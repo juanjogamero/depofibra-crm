@@ -85,7 +85,7 @@ export default function DashboardEditorialV5() {
 
       <section className="crm5-command-strip" aria-label="Situación comercial">
         <Link to="/oportunidades" className="crm5-command-lead">
-          <span>REQUISITOS DE ATENCIÓN</span>
+          <span>PENDIENTES DE ATENCIÓN</span>
           <div><strong>{pending.length}</strong><span>solicitudes que requieren<br/>gestión comercial</span></div>
           <small>Abrir bandeja <ArrowRight size={16} aria-hidden="true"/></small>
         </Link>
