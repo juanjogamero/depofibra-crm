@@ -34,6 +34,7 @@ test('V5: datos comerciales, filtros, búsqueda y capturas de escritorio',async(
   await expect(page.locator('.crm5-command-strip')).toBeVisible();
   await expect(page.locator('.crm5-priority-record').first()).toBeVisible();
   await expect(page.locator('.crm5-command-figures a')).toHaveCount(4);
+  await page.screenshot({path:'test-results/corporativo-v5-inicio.png',fullPage:true});
   await page.getByRole('button',{name:/Abiertas/}).click();
   await expect(page.getByRole('button',{name:/Abiertas/})).toHaveAttribute('aria-pressed','true');
   await page.getByRole('button',{name:/Por presupuestar/}).click();
@@ -41,7 +42,6 @@ test('V5: datos comerciales, filtros, búsqueda y capturas de escritorio',async(
   const search=page.getByRole('searchbox',{name:'Buscar registros del CRM'});
   await search.fill('Agro Sierra');
   await expect(page.locator('.crm5-search-results button').first()).toContainText('Agro Sierra');
-  await page.screenshot({path:'test-results/corporativo-v5-inicio.png',fullPage:true});
   await page.locator('.crm5-search-results button').first().click();
   await expect(page).toHaveURL(/#\/oportunidades\//);
   await page.goto(root+'#/oportunidades');
