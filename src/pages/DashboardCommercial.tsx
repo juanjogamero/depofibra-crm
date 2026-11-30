@@ -114,7 +114,7 @@ export default function DashboardCommercial() {
         </div>
         <div className="commercial-page-actions">
           <Link to="/presupuestos/nuevo" className="commercial-outline-action">Nuevo presupuesto</Link>
-          <Link to="/oportunidades" className="commercial-primary-action"><Plus size={16}/> Nueva solicitud</Link>
+          <Link to="/oportunidades/nueva" className="commercial-primary-action"><Plus size={16}/> Nueva solicitud</Link>
         </div>
       </div>
 
