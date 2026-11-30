@@ -1,6 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { useCrm } from './store';
-import Dashboard from './pages/DashboardReferenceV10';
+import Dashboard from './pages/DashboardCorporateV11';
 import { Opportunities, OpportunityNew, OpportunityDetail, Quotes, QuoteNew, QuoteDetail } from './pages/Sales';
 import { Clients, ClientDetail, Orders, OrderDetail, Commissions, FactoryHome } from './pages/Operations';
 import { Agenda, Results, Finance, Catalog, Configuration, TransportCalculator } from './pages/Management';
