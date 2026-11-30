@@ -531,3 +531,42 @@
   color: #4b6881;
   font-size: 12px;
 }
+
+/* Móvil: la bandeja se convierte en filas de información, no tarjetas.
+   Se mantienen los enlaces, estados y próximos pasos visibles. */
+@media (max-width: 660px) {
+  .ops4-table-wrap { overflow: visible; }
+  .ops4-table { display: block; width: 100%; min-width: 0; }
+  .ops4-table thead { display: none; }
+  .ops4-table tbody { display: block; }
+  .ops4-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "contacto estado"
+      "producto producto"
+      "accion fecha";
+    gap: 8px 10px;
+    padding: 13px 14px 14px;
+    border-bottom: 1px solid #e8edf2;
+  }
+  .ops4-table tbody tr:last-child { border-bottom: 0; }
+  .ops4-table td {
+    display: block;
+    min-width: 0;
+    padding: 0 !important;
+    border: 0;
+  }
+  .ops4-table td:nth-child(1) { grid-area: contacto; }
+  .ops4-table td:nth-child(2) { grid-area: producto; }
+  .ops4-table td:nth-child(3) { grid-area: estado; justify-self: end; }
+  .ops4-table td:nth-child(4) { grid-area: accion; align-self: end; }
+  .ops4-table td:nth-child(5) { grid-area: fecha; align-self: end; }
+  .ops4-table td:nth-child(6) { display: none; }
+  .ops4-table td:nth-child(1) small { margin-top: 2px; }
+  .ops4-table td:nth-child(2) small { margin-top: 2px; }
+  .ops4-row-product { font-size: 11px; }
+  .ops4-status { font-size: 10px; white-space: nowrap; }
+  .ops4-next-action { font-size: 10.5px; color: #50697f; }
+  .ops4-table time { font-size: 10px; }
+}
