@@ -685,3 +685,54 @@
 @media(prefers-reduced-motion:reduce) {
   .crm5-home *, .crm5-nav-link { transition:none !important; }
 }
+
+
+/* Ajustes tras inspección Chromium:
+   - Los indicadores de estado en listados son etiquetas de trabajo, no chips decorativos.
+   - Eliminar iniciales circulares de cada fila cuando ya aparece el cliente.
+   - Aprovechar altura de pantalla sin ocultar ninguna operación del pedido. */
+@media(min-width:841px) {
+  .app-root.crm5-shell .page-crm-record.crm-order-office {
+    padding-bottom: 0 !important;
+  }
+}
+.app-root.crm5-shell .op-client-cell > .initials {
+  display: none;
+}
+.app-root.crm5-shell .app-main .page:not(.crm5-home) .op-status-pill {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  width: auto !important;
+  max-width: none !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  text-overflow: clip;
+  white-space: normal;
+  color: #496a82 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  font-size: 11px !important;
+  font-weight: 750;
+}
+.app-root.crm5-shell .app-main .page:not(.crm5-home) .op-status-pill::before {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #7795a9;
+}
+.app-root.crm5-shell .app-main .page:not(.crm5-home) .op-status-pill.is-won {
+  color: #23765d !important;
+}
+.app-root.crm5-shell .app-main .page:not(.crm5-home) .op-status-pill.is-won::before {
+  background: #23765d;
+}
+.app-root.crm5-shell .app-main .page:not(.crm5-home) .op-status-pill.is-lost {
+  color: #a54e44 !important;
+}
+.app-root.crm5-shell .app-main .page:not(.crm5-home) .op-status-pill.is-lost::before {
+  background: #a54e44;
+}
