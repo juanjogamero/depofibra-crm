@@ -56,6 +56,7 @@ import './dashboard-welcome-v8.css';
 import './depofibra-ui-system-v1.css';
 import './dashboard-v9-one-screen.css';
 import './dashboard-reference-v10.css';
+import './dashboard-corporate-v11.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
