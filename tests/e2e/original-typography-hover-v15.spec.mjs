@@ -19,10 +19,12 @@ test('V15: hover ocupa toda la fila de Inicio, incluido el estado y la flecha',a
     expect(geometry.widthDifference).toBeLessThan(20); // scrollbar visible can consume width
     expect(geometry.paddingLeft).toBe('0px');
     await row.hover();
-    const bg=await row.evaluate(el=>getComputedStyle(el).backgroundColor);
-    expect(bg).toBe('rgb(216, 234, 246)');
-    const shadow=await row.evaluate(el=>getComputedStyle(el).boxShadow);
-    expect(shadow).toContain('inset');
+    // Esperar a que termine el transition CSS de 150 ms. El valor inicial
+    // transparente no es un fallo de hover, sino la animación en su primer frame.
+    await expect.poll(async()=>row.evaluate(el=>getComputedStyle(el).backgroundColor))
+      .toBe('rgb(216, 234, 246)');
+    await expect.poll(async()=>row.evaluate(el=>getComputedStyle(el).boxShadow))
+      .toContain('inset');
     expect(await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth)).toBeLessThanOrEqual(3);
   }
   await page.setViewportSize({width:1440,height:900});
