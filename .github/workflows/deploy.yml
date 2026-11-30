@@ -486,6 +486,40 @@ jobs:
           test -s dist/original-v16-preview/index.html
           test -s dist/original-v17-preview/index.html
           test -s dist/original-v18-preview/index.html
+      - name: Checkout ORIGINAL CRM V19 dashboard at review SHA
+        uses: actions/checkout@v4
+        with:
+          repository: juanjogamero/depofibra-crm
+          ref: cf1a3796a2da49c5ad5db9ff655cfb90ed89160c
+          path: original-v19-preview-source
+          persist-credentials: false
+      - name: Build isolated ORIGINAL V19 dashboard demo
+        working-directory: original-v19-preview-source
+        env:
+          VITE_APP_MODE: demo
+          VITE_BASE_PATH: /depofibra-crm/original-v19-preview/
+        run: |
+          npm install --no-audit --no-fund
+          npm run test:unit
+          npm run build
+          test -s dist/index.html
+          grep -q '/depofibra-crm/original-v19-preview/assets/' dist/index.html
+          grep -q 'crm-original-dashboard-v19.css' src/main.tsx
+      - name: Include independent V19 without replacing root or earlier demos
+        run: |
+          mkdir -p dist/original-v19-preview
+          cp -a original-v19-preview-source/dist/. dist/original-v19-preview/
+          python3 - <<'PY'
+          from pathlib import Path
+          page=Path("dist/original-v19-preview/index.html")
+          html=page.read_text(encoding="utf-8")
+          html=html.replace("<head>",'<head><meta name="robots" content="noindex,nofollow">',1)
+          html=html.replace("<title>Depofibra CRM · Entorno de desarrollo</title>","<title>Depofibra CRM original · Bienvenida y calendario V19</title>",1)
+          page.write_text(html,encoding="utf-8")
+          PY
+          test -s dist/index.html
+          for version in v6 v7 v8 v9 v10 v11; do test -s "dist/$version-preview/index.html"; done
+          for version in 12 13 14 15 16 17 18 19; do test -s "dist/original-v$version-preview/index.html"; done
       - name: Preserve browser failures for diagnosis
         if: failure()
         uses: actions/upload-artifact@v4
