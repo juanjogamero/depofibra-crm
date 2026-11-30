@@ -19,7 +19,7 @@ jobs:
           node-version: '22'
       - name: Install dependencies
         run: npm install --no-audit --no-fund
-      - name: Gate: derivative of V18 with dashboard-only changes
+      - name: 'Gate: derivative of V18 with dashboard-only changes'
         run: |
           test -s src/crm-original-global-finish-v18.css
           test -s src/crm-original-dashboard-v19.css
