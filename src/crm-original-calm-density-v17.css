@@ -166,6 +166,14 @@
  border-radius:0;
  background:#01488e;
 }
+/* La base de legibilidad aplica un selector más específico sobre las pestañas. */
+.app-body .app-main .page-opportunities .op-phase-tab {
+ font-size:11.9px;
+ font-weight:575;
+}
+.app-body .app-main .page-opportunities .op-phase-tab.is-active {
+ font-weight:715;
+}
 /* 3 · Buscador y filtros: una sola jerarquía clara, controles secundarios
  * de borde neutro, sin contenedores adicionales ni sombras. */
 .page-opportunities .op-searchbar {
@@ -240,7 +248,7 @@
  background:linear-gradient(180deg,#fdfdfe 0%,#fbfcfd 100%);
  color:#6e7881;
  border-bottom:1px solid #e8ebee;
- font-size:11.7px;
+ font-size:12px;
  font-weight:710;
  letter-spacing:.045em;
  box-shadow:none;
