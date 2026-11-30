@@ -1,0 +1,319 @@
+/*
+ * DEPOFIBRA CRM ORIGINAL · V13 · 30/11/2026
+ * Revisión corporativa de TABLAS, PANELES y RECUADROS sobre V12 verificada.
+ * Alcance: exclusivamente CSS visual. Mantiene jerarquía, navegación, columnas,
+ * scroll, alturas, datos, rutas, formularios, auth y estilos responsive de V12.
+ * Prioridad: lectura de cada fila, estructura de bloques y acciones reconocibles.
+ */
+:root {
+  --dfr13-surface:#fff;
+  --dfr13-border:#d5e1eb;
+  --dfr13-border-soft:#e5edf3;
+  --dfr13-head-bg:#f2f6fa;
+  --dfr13-row-alt:#fbfdff;
+  --dfr13-row-hover:#eef6fd;
+  --dfr13-ink:#19364e;
+  --dfr13-sub:#536e83;
+  --dfr13-shadow:0 2px 9px rgba(0,45,89,.045);
+}
+/* 1 · Tarjetas y contenedores: borde preciso, fondo limpio y profundidad mínima.
+   Se conserva su padding, layout y alturas calculadas por cada pantalla. */
+.app-main .page :is(
+  .panel,.op-table-panel,.settings-panel,.fin-panel,.ri-panel,
+  .catalog3-workspace,.catalog3-sidebar
+) {
+  border-color:var(--dfr13-border);
+  border-radius:11px;
+  background-color:var(--dfr13-surface);
+  box-shadow:var(--dfr13-shadow);
+}
+.app-main .dashboard-focus :is(.focus-card,.focus-calendar) {
+  border:1px solid var(--dfr13-border);
+  border-radius:11px;
+  background:#fff;
+  box-shadow:var(--dfr13-shadow);
+}
+/* Agrupar visualmente el título y el contenido, sin sumar tarjetas. */
+.page-crm-record .panel-head,
+.page-crm-form .panel-head,
+.page-settings .settings-panel-head,
+.page-results-insights .ri-panel-head {
+  border-bottom:1px solid var(--dfr13-border-soft);
+  padding-bottom:11px;
+}
+.app-main .page :is(.panel-head h3,.settings-panel h3,.ri-panel-head h2) {
+  color:#173d5e;
+  font-weight:790;
+  letter-spacing:-.018em;
+}
+/* Cabecera del listado principal: el CTA se distingue, sin más botones. */
+.app-main .page-opportunities .op-new-button,
+.app-main .page :is(.btn-primary,.catalog3-primary) {
+  border-color:#01488e;
+  box-shadow:0 2px 5px rgba(1,72,142,.12);
+}
+.app-main .page-opportunities :is(.op-export-button,.op-filter-toggle,.op-reset-filters) {
+  border-color:#cadce9;
+  background:#fff;
+  color:#235477;
+}
+.app-main .page-opportunities :is(.op-export-button,.op-filter-toggle,.op-reset-filters):hover:not(:disabled) {
+  border-color:#98bfdc;
+  background:#f3f8fd;
+  color:#01488e;
+}
+/* 2 · Tablas comerciales: cabecera distinguible y cuerpo sereno. No alterar
+   width/table-layout ni ocultar columnas en escritorio o móvil. */
+.app-body .app-main .page-opportunities .op-table-panel {
+  border:1px solid #cddce8;
+  border-radius:11px;
+  background:#fff;
+  box-shadow:0 3px 12px rgba(0,45,89,.055);
+}
+.app-body .app-main .page-opportunities .op-data-table thead th {
+  background:var(--dfr13-head-bg);
+  background-image:none;
+  color:#365a74;
+  font-weight:790;
+  letter-spacing:.025em;
+  border-bottom:1px solid #cfdeea;
+  box-shadow:none;
+  text-transform:uppercase;
+}
+.app-body .app-main .page-opportunities .op-data-table thead th:not(:last-child) {
+  box-shadow:inset -1px 0 #e4ecf3;
+}
+.app-body .app-main .page-opportunities .op-data-table tbody td {
+  border-bottom:1px solid var(--dfr13-border-soft);
+  color:#355369;
+  font-weight:560;
+  background:#fff;
+  transition:background-color .12s ease;
+}
+.app-body .app-main .page-opportunities .op-data-table tbody tr:nth-child(even) td {
+  background:var(--dfr13-row-alt);
+}
+.app-body .app-main .page-opportunities .op-data-table tbody tr:is(:hover,:focus-within) td {
+  background:var(--dfr13-row-hover);
+}
+.app-body .app-main .page-opportunities .op-data-table tbody tr:focus-within td:first-child {
+  box-shadow:inset 3px 0 #01488e;
+}
+.app-main .page-opportunities .op-data-table :is(.op-client-name,.commission-client-link) {
+  color:var(--dfr13-ink);
+  font-weight:790;
+}
+.app-main .page-opportunities .op-data-table :is(.op-client-sub,.op-product-sub) {
+  color:var(--dfr13-sub);
+}
+.app-main .page-opportunities .op-data-table :is(.op-reference,time,.quote-amount,.commission-amount) {
+  font-variant-numeric:tabular-nums;
+}
+.app-main .page-opportunities .op-data-table .op-reference {
+  color:#01488e;
+  font-weight:780;
+}
+.app-main .page-opportunities .op-data-table :is(.op-status-pill,.orders-status,.commission-state) {
+  border:1px solid rgba(32,83,121,.10);
+  border-radius:6px;
+  font-weight:760;
+  letter-spacing:0;
+}
+.app-body .app-main .page-opportunities .op-table-footer {
+  border-top:1px solid #d5e2eb;
+  background:#f7fafc;
+  background-image:none;
+  color:#4e6a80;
+}
+.page-quotes .quote-data-table .quote-amount,
+.page-commissions .commissions-data-table .commission-amount {
+  color:#003b70;
+  font-weight:830;
+  font-variant-numeric:tabular-nums;
+}
+/* 3 · Tablas especializadas: mismas pautas gráficas sin reformar sus anchos. */
+.page-catalog.catalog3 .catalog3-table th,
+.page-results-insights :is(.ri-study-table,.ri-product-table) th,
+.page-finance.finance-analytics .fin-order-table th {
+  background:var(--dfr13-head-bg);
+  background-image:none;
+  color:#395d76;
+  border-bottom:1px solid #ccdeea;
+  font-weight:780;
+  letter-spacing:.02em;
+}
+.page-catalog.catalog3 .catalog3-table td,
+.page-results-insights :is(.ri-study-table,.ri-product-table) td,
+.page-finance.finance-analytics .fin-order-table td {
+  border-bottom:1px solid var(--dfr13-border-soft);
+  color:#35546b;
+}
+.page-catalog.catalog3 .catalog3-table tbody tr:nth-child(even),
+.page-results-insights :is(.ri-study-table,.ri-product-table) tbody tr:nth-child(even),
+.page-finance.finance-analytics .fin-order-table tbody tr:nth-child(even) {
+  background:var(--dfr13-row-alt);
+}
+.page-catalog.catalog3 .catalog3-table tbody tr:hover,
+.page-results-insights :is(.ri-study-table,.ri-product-table) tbody tr:hover,
+.page-finance.finance-analytics .fin-order-table tbody tr:hover {
+  background:var(--dfr13-row-hover);
+}
+.page-catalog.catalog3 .catalog3-table td strong,
+.page-finance.finance-analytics .fin-order-table td a {
+  color:var(--dfr13-ink);
+  font-weight:780;
+}
+.page-catalog.catalog3 :is(.catalog3-overview-row,.catalog3-product-row) {
+  border-bottom-color:var(--dfr13-border-soft);
+}
+.page-catalog.catalog3 :is(.catalog3-overview-row,.catalog3-product-row):hover {
+  background:#f1f7fc;
+}
+.page-catalog.catalog3 .catalog3-overview-name strong {
+  font-size:13.6px;
+  line-height:1.45;
+}
+.page-catalog.catalog3 .catalog3-overview-name small {
+  color:var(--dfr13-sub);
+  font-size:12px;
+}
+.page-catalog.catalog3 .catalog3-sidebar-title {
+  color:var(--dfr13-ink);
+}
+/* 4 · Recuadros de lectura en fichas: delimitar datos, no multiplicar módulos. */
+.page-crm-record .info-item {
+  min-width:0;
+  padding:10px 12px;
+  border:1px solid #e1eaf1;
+  border-radius:8px;
+  background:#f9fbfd;
+}
+.page-crm-record .info-item span {
+  color:#56748b;
+  font-size:12px;
+  line-height:1.4;
+  font-weight:650;
+}
+.page-crm-record .info-item strong {
+  display:block;
+  color:#173b57;
+  font-size:13.8px;
+  line-height:1.45;
+  font-weight:780;
+}
+.page-crm-record :is(.note-area,.inline-tip),
+.page-crm-form .inline-tip {
+  border-color:#dbe7f0;
+  background:#f5f9fc;
+  color:#365a73;
+}
+.page-crm-record .summary-line {
+  border-bottom-color:var(--dfr13-border-soft);
+}
+.page-crm-record .summary-line strong,
+.page-crm-record .money-summary strong {
+  color:#063c6c;
+  font-variant-numeric:tabular-nums;
+}
+.page-crm-record .detail-tabs button.selected {
+  color:#01488e;
+  font-weight:790;
+}
+/* Formularios: campo, etiqueta y foco distinguibles; V12 determina la escala
+   14px escritorio / 16px móvil para impedir zoom. */
+.app-main .page :is(.form-field input,.form-field select,.form-field textarea,
+  .op-search input,.op-advanced-filters input,.op-advanced-filters select,
+  .catalog3-search-row input,.settings-panel input,.settings-panel select) {
+  background:#fff;
+  border-color:#c3d6e5;
+  color:#19384e;
+  box-shadow:none;
+}
+.app-main .page :is(.form-field input,.form-field select,.form-field textarea,
+  .op-search input,.op-advanced-filters input,.op-advanced-filters select,
+  .catalog3-search-row input,.settings-panel input,.settings-panel select):focus-visible {
+  border-color:#1675af;
+  outline:2px solid rgba(22,117,175,.35);
+  outline-offset:1px;
+}
+.app-main .page .form-field .field-label {
+  color:#2f536c;
+  font-weight:760;
+}
+/* 5 · Inicio y analítica: tarjetas originales, con secciones y cifras legibles.
+   No introducir nuevas métricas ni reordenar el panel de primera pantalla. */
+.dashboard-focus :is(.focus-card-heading,.focus-calendar .hr-panel-heading) {
+  border-bottom:1px solid var(--dfr13-border-soft);
+}
+.dashboard-focus :is(.focus-card-heading h2,.focus-calendar .hr-panel-heading h2) {
+  color:#143e60;
+  font-weight:810;
+}
+.dashboard-focus .focus-requests .focus-request-row:nth-child(even) {
+  background:#fbfdff;
+}
+.dashboard-focus .focus-requests .focus-request-row:is(:hover,:focus-visible) {
+  background:#eef6fd;
+}
+.dashboard-focus .focus-request-detail strong {
+  color:#143d5d;
+  font-weight:760;
+}
+.dashboard-focus .focus-request-detail small {
+  color:#5e788d;
+}
+.page-results-insights .ri-kpi,
+.page-finance.finance-analytics .fin-kpi {
+  border-color:var(--dfr13-border);
+  box-shadow:var(--dfr13-shadow);
+}
+.page-results-insights .ri-kpi strong,
+.page-finance.finance-analytics .fin-kpi strong {
+  font-variant-numeric:tabular-nums;
+}
+.page-agenda.agenda-pro .agenda-pro-task-row {
+  border-bottom-color:var(--dfr13-border-soft);
+}
+.page-settings .settings-panel :is(p,li,dd) {
+  color:#3e5b70;
+}
+/* Pantallas pequeñas: respetar las columnas visibles existentes; únicamente
+   contraste, borde y tamaños de ayuda, sin afectar a los test de altura/scroll. */
+@media(max-width:660px) {
+  .app-body .app-main .page-opportunities .op-data-table thead th:not(:last-child) {
+    box-shadow:none;
+  }
+  .app-body .app-main .page-opportunities .op-data-table tbody td {
+    letter-spacing:0;
+  }
+  .page-crm-record .info-item {
+    padding:9px 10px;
+  }
+  .page-catalog.catalog3 .catalog3-overview-name strong {
+    font-size:12.8px;
+  }
+}
+@media(prefers-contrast:more) {
+  .app-main .page :is(.panel,.op-table-panel,.settings-panel,.fin-panel,.ri-panel) {
+    border-color:#7899b2;
+    box-shadow:none;
+  }
+  .app-body .app-main .page-opportunities .op-data-table thead th {
+    background:#eaf2fb;
+    color:#002d59;
+  }
+  .app-body .app-main .page-opportunities .op-data-table tbody td {
+    border-bottom-color:#b7cbdc;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .app-body .app-main .page-opportunities .op-data-table tbody td {
+    transition:none;
+  }
+}
+@media print {
+  .app-main .page :is(.panel,.op-table-panel,.settings-panel,.fin-panel,.ri-panel) {
+    background:#fff;
+    box-shadow:none;
+  }
+}
