@@ -29,11 +29,14 @@ const screens=[
   {path:'/configuracion/seguridad',name:'21-configuracion-seguridad',sel:'.page-settings .settings-panel'},
   {path:'/oportunidades/OP-104',name:'22-ficha-oportunidad',sel:'.page-crm-record .record-hero'},
   {path:'/presupuestos/PRE-022',name:'23-ficha-presupuesto',sel:'.page-crm-record .record-hero'},
+  {path:'/clientes/CLI-001',name:'26-ficha-cliente',sel:'.page-crm-record .record-hero'},
+  {path:'/pedidos/PED-203',name:'27-ficha-pedido',sel:'.page-crm-record .record-hero'},
+  {path:'/configuracion/actividad',name:'28-registro-actividad',sel:'.page-settings .settings-panel'},
   {path:'/oportunidades/nueva',name:'24-alta-oportunidad',sel:'.page-crm-form .panel'},
   {path:'/presupuestos/nuevo',name:'25-alta-presupuesto',sel:'.page-crm-form .panel'},
 ];
 
-test('V18: 25 pantallas revisadas una a una en escritorio sin desbordamientos',async({page})=>{
+test('V18: 28 pantallas revisadas una a una en escritorio sin desbordamientos',async({page})=>{
   test.setTimeout(180000);
   await page.setViewportSize({width:1440,height:900});
   const errors=[];page.on('pageerror',err=>errors.push(err.message));
@@ -53,7 +56,7 @@ test('V18: 25 pantallas revisadas una a una en escritorio sin desbordamientos',a
   expect(errors).toEqual([]);
 });
 
-test('V18: 18 pantallas funcionales en móvil sin scroll lateral',async({page})=>{
+test('V18: pantallas funcionales en móvil sin scroll lateral',async({page})=>{
   test.setTimeout(180000);
   await page.setViewportSize({width:390,height:844});
   const errors=[];page.on('pageerror',err=>errors.push(err.message));
