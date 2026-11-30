@@ -407,6 +407,45 @@ jobs:
           test -s dist/original-v14-preview/index.html
           test -s dist/original-v15-preview/index.html
           test -s dist/original-v16-preview/index.html
+      - name: Checkout ORIGINAL CRM V17 calm-density at reviewed commit
+        uses: actions/checkout@v4
+        with:
+          repository: juanjogamero/depofibra-crm
+          ref: f1abeaad5b56649920405abb8d6a540925555213
+          path: original-v17-preview-source
+          persist-credentials: false
+      - name: Build isolated ORIGINAL V17 calm-density preview
+        working-directory: original-v17-preview-source
+        env:
+          VITE_APP_MODE: demo
+          VITE_BASE_PATH: /depofibra-crm/original-v17-preview/
+        run: |
+          npm install --no-audit --no-fund
+          npm run test:unit
+          npm run build
+          test -s dist/index.html
+          grep -q '/depofibra-crm/original-v17-preview/assets/' dist/index.html
+          grep -q 'crm-original-calm-density-v17.css' src/main.tsx
+      - name: Include independent V17 without replacing root or V6-V16
+        run: |
+          mkdir -p dist/original-v17-preview
+          cp -a original-v17-preview-source/dist/. dist/original-v17-preview/
+          python3 - <<'PY'
+          from pathlib import Path
+          page=Path("dist/original-v17-preview/index.html")
+          html=page.read_text(encoding="utf-8")
+          html=html.replace("<head>",'<head><meta name="robots" content="noindex,nofollow">',1)
+          html=html.replace("<title>Depofibra CRM · Entorno de desarrollo</title>","<title>Depofibra CRM original · Diseño calmado V17</title>",1)
+          page.write_text(html,encoding="utf-8")
+          PY
+          test -s dist/index.html
+          for version in v6 v7 v8 v9 v10 v11; do test -s "dist/$version-preview/index.html"; done
+          test -s dist/original-v12-preview/index.html
+          test -s dist/original-v13-preview/index.html
+          test -s dist/original-v14-preview/index.html
+          test -s dist/original-v15-preview/index.html
+          test -s dist/original-v16-preview/index.html
+          test -s dist/original-v17-preview/index.html
       - name: Preserve browser failures for diagnosis
         if: failure()
         uses: actions/upload-artifact@v4
