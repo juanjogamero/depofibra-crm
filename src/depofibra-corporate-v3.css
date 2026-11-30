@@ -51,7 +51,7 @@
   min-height: 42px; padding: 10px 12px; margin: 2px 0;
   border: none; border-radius: 7px; background: transparent;
   color: #496079; box-shadow: none;
-  font: 650 12.8px/1.25 Inter,Arial,sans-serif;
+  font: 650 13px/1.25 Inter,Arial,sans-serif;
   transform: none; transition: background .16s, color .16s;
 }
 .app-root .sidebar-reference .nav-link svg { color: #8798a9; }
@@ -358,4 +358,17 @@
 }
 @media(prefers-reduced-motion:reduce) {
  .df3-page *, .app-root .sidebar-reference .nav-link { transition:none !important; }
+}
+
+/* QA 1440 × 900: agenda completa sin recortar los últimos controles. */
+@media (min-width: 1200px) and (max-height: 940px) {
+  .app-body.is-agenda .app-main > .page.page-agenda.agenda-pro {
+    padding-top: 9px;
+  }
+  .app-body.is-agenda .page-agenda.agenda-pro .op-screen-heading {
+    margin-bottom: 8px;
+  }
+  .app-body.is-agenda .page-agenda.agenda-pro .agenda-pro-layout {
+    margin-bottom: 7px;
+  }
 }
