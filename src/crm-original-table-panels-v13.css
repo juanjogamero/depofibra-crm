@@ -34,7 +34,7 @@
   box-shadow:var(--dfr13-shadow);
 }
 /* Agrupar visualmente el título y el contenido, sin sumar tarjetas. */
-.page-crm-record .panel-head,
+.page-crm-record:not(.crm-order-office) .panel-head,
 .page-crm-form .panel-head,
 .page-settings .settings-panel-head,
 .page-results-insights .ri-panel-head {
