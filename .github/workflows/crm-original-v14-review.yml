@@ -1,0 +1,53 @@
+name: CRM Original V14 · professional surfaces visual QA
+on:
+  push:
+    branches:
+      - design/crm-original-pro-surfaces-v14-20261130
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visual-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Check visual scope only, not CRM logic or backend
+        run: |
+          test -s src/crm-original-table-panels-v13.css
+          test -s src/crm-original-pro-surfaces-v14.css
+          grep -q "crm-original-pro-surfaces-v14.css" src/main.tsx
+          CHANGED=$(git diff 68d9f442be6ab1e65fcad46f3c9c9118582833d8 --name-only)
+          echo "$CHANGED"
+          if echo "$CHANGED" | grep -v -E '^(src/main.tsx|src/crm-original-pro-surfaces-v14.css|tests/e2e/original-pro-surfaces-v14.spec.mjs|.github/workflows/crm-original-v14-review.yml)$'; then
+            echo "Unexpected changes outside visual QA"; exit 1
+          fi
+      - name: Unit tests and business rules
+        run: npm run test:unit
+      - name: Compile isolated demo
+        run: npm run build
+      - name: Compile real frontend without deployment
+        run: npm run build:real
+      - name: Install Playwright runner
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund @playwright/test@1.55.0
+          google-chrome --version
+      - name: Test full original CRM plus V14 surfaces on desktop/mobile
+        run: npm run test:e2e
+      - name: Preserve design screenshots and traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: depofibra-original-v14-visual-review
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7
