@@ -95,6 +95,40 @@ jobs:
           test -s dist/index.html
           test -s dist/v6-preview/index.html
           test -s dist/v7-preview/index.html
+      - name: Checkout V8 design at reviewed commit
+        uses: actions/checkout@v4
+        with:
+          repository: juanjogamero/depofibra-crm
+          ref: cde1d5b1a1d44bc8d2a073870ff5ff4437e3fa4a
+          path: v8-preview-source
+          persist-credentials: false
+      - name: Build separate V8 interactive demo with fictitious data
+        working-directory: v8-preview-source
+        env:
+          VITE_APP_MODE: demo
+          VITE_BASE_PATH: /depofibra-crm/v8-preview/
+        run: |
+          npm install --no-audit --no-fund
+          npm run test:unit
+          npm run build
+          test -s dist/index.html
+          grep -q '/depofibra-crm/v8-preview/assets/' dist/index.html
+      - name: Install V8 under separate URL keeping earlier previews
+        run: |
+          mkdir -p dist/v8-preview
+          cp -a v8-preview-source/dist/. dist/v8-preview/
+          python3 - <<'PY'
+          from pathlib import Path
+          page = Path("dist/v8-preview/index.html")
+          html = page.read_text(encoding="utf-8")
+          html = html.replace("<head>", '<head><meta name="robots" content="noindex,nofollow">', 1)
+          html = html.replace("<title>Depofibra CRM · Entorno de desarrollo</title>", "<title>Depofibra CRM · Dashboard V8 de revisión</title>", 1)
+          page.write_text(html, encoding="utf-8")
+          PY
+          test -s dist/index.html
+          test -s dist/v6-preview/index.html
+          test -s dist/v7-preview/index.html
+          test -s dist/v8-preview/index.html
       - name: Preserve browser failures for diagnosis
         if: failure()
         uses: actions/upload-artifact@v4
