@@ -132,7 +132,7 @@
 .app-body .app-main .page-opportunities .op-data-table tbody tr:focus-within td:first-child{
  box-shadow:none;
 }
-.app-main .page-opportunities .op-data-table :is(.op-client-name,.commission-client-link){
+.app-body .app-main .page-opportunities .op-data-table :is(.op-client-name,.commission-client-link){
  color:#18232c;
  font-size:14.6px;
  font-weight:700;
