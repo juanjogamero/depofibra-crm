@@ -117,7 +117,7 @@ function Sidebar({ mobileOpen, onClose, collapsed, onToggle, onSignOut }: { mobi
         {label:'Resultados',path:'/resultados',icon:BarChart3},
         {label:'Finanzas',path:'/finanzas',icon:ChartPie},
         {label:'Catálogo',path:'/catalogo',icon:Boxes},
-        {label:'Calculadora de transporte',path:'/transporte',icon:Truck}
+        {label:'Transporte',path:'/transporte',icon:Truck}
       ]}
     ];
   return <>
