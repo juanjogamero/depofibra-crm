@@ -44,8 +44,8 @@
  }
  .app-root.crm10-home-shell .sidebar-reference .nav-group {margin:9px 0!important;}
  .app-root.crm10-home-shell .sidebar-reference .nav-link {
-  display:flex!important;width:53px!important;height:39px!important;
-  min-height:39px!important;margin:3px 0!important;
+  display:flex!important;width:53px!important;height:43px!important;
+  min-height:43px!important;margin:3px 0!important;
   padding:0!important;justify-content:center!important;
   border-radius:11px!important;transform:none!important;
   color:#e4f0ff!important;background:transparent!important;
