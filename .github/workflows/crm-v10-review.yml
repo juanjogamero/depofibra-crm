@@ -1,0 +1,41 @@
+name: CRM V10 dashboard replica QA
+on:
+  push:
+    branches:
+      - design/crm-v10-replica-exacta-dashboard-20261130
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  design-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Unit tests
+        run: npm run test:unit
+      - name: Compile fake-data preview
+        run: npm run build
+      - name: Compile real frontend without deployment
+        run: npm run build:real
+      - name: Browser test dependencies
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund @playwright/test@1.55.0
+          google-chrome --version
+      - name: Full browser regression and 1 to 1 layout checks
+        run: npm run test:e2e
+      - name: Save review screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: depofibra-v10-reference-dashboard
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7
