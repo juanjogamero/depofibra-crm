@@ -34,11 +34,11 @@ test('V6: menú lateral original recuperado, selector animado y plegado funciona
 test('V6: Inicio centrado en las gestiones con búsqueda y filtros reales',async({page})=>{
   await page.setViewportSize({width:1440,height:900});
   await page.goto(root+'#/');
-  await expect(page.getByRole('heading',{name:'Actividad comercial'})).toBeVisible();
-  await expect(page.getByRole('heading',{name:'Bandeja comercial'})).toBeVisible();
-  await expect(page.locator('.df6-snapshot a')).toHaveCount(4);
-  await expect(page.locator('.df6-focus-panel')).toBeVisible();
-  await expect(page.locator('.df6-list-row').first()).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Tu jornada comercial'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Qué necesita atención'})).toBeVisible();
+  await expect(page.locator('.df7-metric')).toHaveCount(4);
+  await expect(page.locator('.df7-next-panel')).toBeVisible();
+  await expect(page.locator('.df7-queue-row').first()).toBeVisible();
   await page.screenshot({path:'test-results/depofibra-v6-inicio-desktop.png',fullPage:true});
   await page.getByRole('button',{name:/Todas abiertas/}).click();
   await expect(page.getByRole('button',{name:/Todas abiertas/})).toHaveAttribute('aria-pressed','true');
@@ -69,7 +69,7 @@ test('V6: oportunidades, ficha, presupuestos y pedidos conservados y rediseñado
 test('V6: móvil con menú original y sin desbordamiento global',async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.goto(root+'#/');
-  await expect(page.getByRole('heading',{name:'Actividad comercial'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Tu jornada comercial'})).toBeVisible();
   await expect(page.getByRole('link',{name:'Nueva solicitud'}).first()).toBeVisible();
   await page.getByRole('button',{name:'Abrir menú lateral'}).click();
   await expect(page.locator('.sidebar-reference')).toHaveClass(/is-open/);
