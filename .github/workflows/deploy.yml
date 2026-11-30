@@ -168,7 +168,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: juanjogamero/depofibra-crm
-          ref: cc12388cb601483fc3367471526cc64ee2adb696
+          ref: 66353406d94174fbef65026f4bafb4f2dc9c0d67
           path: v10-preview-source
           persist-credentials: false
       - name: Build V10 isolated preview with fictitious CRM data
