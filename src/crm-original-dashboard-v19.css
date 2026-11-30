@@ -1,0 +1,572 @@
+/*
+ * DEPOFIBRA CRM ORIGINAL — INICIO V19 · 30/11/2026
+ * Cambio visual de bienvenida y mini-calendario, a partir de V18.
+ * Respeta Oportunidades V17 (aprobada), sidebar #002d59, datos,
+ * búsqueda, acciones, navegación y semántica de estados.
+ * Estado: PROPUESTA visual, exclusiva demo/PR; sin despliegue real.
+ */
+.app-body.is-dashboard .app-main>.page.page-dashboard.dashboard-hr.dashboard-focus {
+  --dfr19-brand:#01488e;
+  --dfr19-ink:#202d37;
+  --dfr19-muted:#6d7f8e;
+  --dfr19-line:#e4ebf1;
+  background:#f7f8fa;
+  padding:clamp(16px,2.4vh,24px) clamp(17px,2.25vw,32px) clamp(16px,2.4vh,24px);
+}
+.dashboard-focus .focus-topline {
+  align-items:center;
+  min-height:34px;
+}
+.dashboard-focus .focus-topline .focus-eyebrow {
+  color:#768796;
+  font-size:10px;
+  font-weight:750;
+  letter-spacing:.11em;
+}
+.dashboard-focus .focus-topline-date {
+  flex-direction:row;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:15px;
+}
+.dashboard-focus .focus-topline-date .focus-today {
+  color:#697c89;
+  font-size:12px;
+  font-weight:650;
+}
+.dashboard-focus .focus-overdue {
+  gap:7px;
+  padding:7px 10px;
+  border:1px solid #f2dfbe;
+  border-radius:8px;
+  color:#93652a;
+  background:#fff8eb;
+  text-decoration:none;
+  font-size:11.5px;
+  transition:background .16s ease,color .16s ease;
+}
+.dashboard-focus .focus-overdue:hover,
+.dashboard-focus .focus-overdue:focus-visible {
+  background:#fff1d9;
+  color:#764c13;
+  text-decoration:none;
+}
+.dashboard-focus .focus-center-stage {
+  flex:1 1 0;
+  justify-content:flex-start;
+  align-items:stretch;
+  width:100%;
+  max-width:1370px;
+  padding:clamp(18px,3.8vh,38px) 0 0;
+  gap:clamp(14px,2vh,20px);
+}
+.dashboard-focus .focus-center-stage > .focus-greeting {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex:0 0 auto;
+  gap:24px;
+  position:relative;
+  isolation:isolate;
+  min-height:132px;
+  padding:26px clamp(22px,2.8vw,42px);
+  overflow:hidden;
+  border:1px solid #dfeaf3;
+  border-radius:16px;
+  background:linear-gradient(112deg,#eaf2fb 0%,#f4f9ff 66%,#f6fbf7 100%);
+  text-align:left;
+}
+.dashboard-focus .focus-center-stage > .focus-greeting::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:275px;
+  height:275px;
+  right:5%;
+  top:-194px;
+  border-radius:50%;
+  background:rgba(78,157,210,.085);
+  pointer-events:none;
+}
+.dashboard-focus .focus-center-stage > .focus-greeting::after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:200px;
+  height:200px;
+  right:-102px;
+  bottom:-160px;
+  border-radius:50%;
+  background:rgba(72,174,128,.1);
+  pointer-events:none;
+}
+.dashboard-focus .focus-greeting-copy {min-width:0;}
+.dashboard-focus .focus-greeting-kicker {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:11px;
+  color:#527a98;
+  font:750 10px/1.3 Inter,sans-serif;
+  letter-spacing:.1em;
+}
+.dashboard-focus .focus-greeting-spark {
+  display:block;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#eebd66;
+  box-shadow:0 0 0 4px rgba(238,189,102,.18);
+}
+.dashboard-focus .focus-greeting h1 {
+  margin:0;
+  max-width:680px;
+  color:#002d59;
+  font-family:"Plus Jakarta Sans",Inter,sans-serif;
+  font-size:clamp(25px,2.35vw,35px);
+  font-weight:790;
+  line-height:1.2;
+  letter-spacing:-.043em;
+}
+.dashboard-focus .focus-greeting h1 .focus-profile-name {
+  color:#01488e;
+  font-weight:800;
+}
+.dashboard-focus .focus-greeting p {
+  margin:9px 0 0;
+  color:#688195;
+  font:475 12.7px/1.5 Inter,sans-serif;
+}
+.dashboard-focus .focus-greeting-actions {
+  display:flex;
+  flex:0 0 auto;
+  align-items:center;
+  gap:9px;
+}
+.dashboard-focus .focus-greeting-actions a {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:40px;
+  gap:8px;
+  padding:10px 13px;
+  border:1px solid transparent;
+  border-radius:9px;
+  font:720 11.6px/1.3 Inter,sans-serif;
+  text-decoration:none;
+  white-space:nowrap;
+  transition:transform .15s ease,background .15s ease,border-color .15s ease;
+}
+.dashboard-focus .focus-greeting-actions a:hover {transform:translateY(-1px);}
+.dashboard-focus .focus-greeting-actions a:focus-visible,
+.dashboard-focus .focus-calendar button:focus-visible {
+  outline:2px solid #01488e;
+  outline-offset:2px;
+}
+.dashboard-focus .focus-greeting-actions .focus-hero-secondary {
+  color:#225b8c;
+  border-color:#d6e5f1;
+  background:#fff;
+}
+.dashboard-focus .focus-greeting-actions .focus-hero-secondary:hover {
+  background:#f8fbff;
+  border-color:#bcd3e7;
+}
+.dashboard-focus .focus-greeting-actions .focus-hero-primary {
+  background:#01488e;
+  color:white;
+  box-shadow:0 2px 6px rgba(1,72,142,.13);
+}
+.dashboard-focus .focus-greeting-actions .focus-hero-primary:hover {background:#003e7b;}
+.dashboard-focus .focus-center-stage > .focus-search {
+  align-self:center;
+  width:min(100%,1030px);
+  max-width:1030px;
+}
+.dashboard-focus .focus-center-stage .focus-search-field {
+  height:52px;
+  min-height:52px;
+  padding-inline:17px;
+  border:1px solid #dbe5ed;
+  border-radius:12px;
+  background:#fff;
+  box-shadow:0 2px 9px rgba(25,60,90,.035);
+}
+.dashboard-focus .focus-center-stage .focus-search-field:focus-within {
+  border-color:#9bbfdf;
+  box-shadow:0 0 0 3px rgba(1,72,142,.09);
+}
+.dashboard-focus .focus-center-stage > .focus-main {
+  display:grid;
+  flex:1 1 auto;
+  grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);
+  align-items:stretch;
+  width:100%;
+  min-height:350px;
+  height:clamp(360px,47vh,480px);
+  max-height:480px;
+  gap:16px;
+}
+.dashboard-focus .focus-main > .focus-card,
+.dashboard-focus .focus-main > .focus-calendar {
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  min-height:0;
+  height:100%;
+  max-height:100%;
+  border:1px solid #e2e8ed;
+  border-radius:13px;
+  background:#fff;
+  box-shadow:0 3px 14px rgba(28,57,79,.04);
+  overflow:hidden;
+}
+.dashboard-focus .focus-requests .focus-card-heading,
+.dashboard-focus .focus-calendar .hr-panel-heading {
+  flex:0 0 77px;
+  min-height:77px;
+  display:flex;
+  align-items:center;
+  padding:17px 20px;
+  background:#fff;
+  border-bottom:1px solid #edf1f4;
+}
+.dashboard-focus .focus-requests .focus-card-heading h2,
+.dashboard-focus .focus-calendar .hr-panel-heading h2 {
+  color:#1e3445;
+  font:765 16px/1.35 "Plus Jakarta Sans",Inter,sans-serif;
+  letter-spacing:-.025em;
+}
+.dashboard-focus .focus-requests .focus-card-heading p {
+  color:#8a98a3;
+  margin:4px 0 0;
+  font-size:11.7px;
+}
+.dashboard-focus .focus-requests .focus-inline-link {
+  min-height:32px;
+  padding:5px 8px;
+  border-radius:7px;
+  color:#01488e;
+  font-size:11.4px;
+  font-weight:720;
+}
+.dashboard-focus .focus-requests .focus-inline-link:hover {
+  background:#edf5fb;
+  text-decoration:none;
+}
+.dashboard-focus .focus-requests .focus-requests-list {
+  flex:1 1 auto;
+  min-height:0;
+  padding:0;
+  scrollbar-color:#cddae4 transparent;
+}
+.dashboard-focus .focus-requests .focus-request-row {
+  flex:0 0 auto;
+  width:100%;
+  min-height:61px;
+  max-height:none;
+  gap:11px;
+  padding:10px 18px;
+  border-bottom:1px solid #f0f3f5;
+  background:#fff;
+  transition:background .12s ease;
+}
+.dashboard-focus .focus-requests .focus-request-row:nth-child(even) {background:#fcfdfe;}
+.dashboard-focus .focus-requests .focus-request-row:is(:hover,:focus-visible) {
+  background:#eaf3f9;
+  outline-offset:-2px;
+}
+.dashboard-focus .focus-requests .focus-request-avatar {
+  width:33px;
+  height:33px;
+  flex-basis:33px;
+  border-radius:10px;
+  background:#eef4f7;
+  color:#426e86;
+  font-size:10.4px;
+}
+.dashboard-focus .focus-requests .focus-request-detail {gap:4px;}
+.dashboard-focus .focus-requests .focus-request-detail strong {
+  color:#213543;
+  font-size:13.6px;
+  font-weight:700;
+}
+.dashboard-focus .focus-requests .focus-request-detail small {
+  color:#83929e;
+  font-size:11.2px;
+}
+.dashboard-focus .focus-requests .focus-request-status {
+  border-radius:6px;
+  font-size:10px;
+  font-weight:650;
+  white-space:nowrap;
+  max-width:160px;
+}
+.dashboard-focus .focus-requests .focus-request-status.is-urgent {
+  background:#fff4e5;
+  color:#926229;
+}
+.dashboard-focus .focus-requests .focus-request-date {color:#8e9ba7;font-size:10.4px;}
+.dashboard-focus .focus-requests .focus-request-arrow {color:#4d809f;}
+.dashboard-focus .focus-requests .focus-requests-foot {
+  min-height:31px;
+  padding:8px 18px;
+  background:#fbfcfd;
+  color:#8b9aa5;
+  font-size:9.5px;
+}
+.dashboard-focus .focus-calendar .hr-calendar-head {
+  justify-content:space-between;
+  gap:10px;
+}
+.dashboard-focus .focus-calendar .hr-month-selector {
+  display:inline-flex;
+  align-items:center;
+  min-height:36px;
+  gap:4px;
+  padding:3px;
+  border:1px solid #e6edf2;
+  border-radius:9px;
+  background:#f7f9fb;
+}
+.dashboard-focus .focus-calendar .hr-month-selector>span {
+  min-width:120px;
+  color:#526778;
+  font-size:11.4px;
+  font-weight:730;
+  text-align:center;
+  text-transform:capitalize;
+}
+.dashboard-focus .focus-calendar .hr-month-selector button {
+  display:grid;
+  place-items:center;
+  flex:0 0 28px;
+  width:28px;
+  height:28px;
+  padding:0;
+  border:0;
+  border-radius:6px;
+  background:transparent;
+  color:#56738a;
+  cursor:pointer;
+}
+.dashboard-focus .focus-calendar .hr-month-selector button:hover {
+  background:#e5eff7;
+  color:#01488e;
+}
+.dashboard-focus .focus-calendar .hr-calendar-weekdays {
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  flex:0 0 37px;
+  align-items:center;
+  min-height:37px;
+  margin:11px 17px 0;
+  background:transparent;
+  border-bottom:1px solid #f0f3f5;
+}
+.dashboard-focus .focus-calendar .hr-calendar-weekdays span {
+  color:#84939f;
+  font-size:10.6px;
+  font-weight:750;
+}
+.dashboard-focus .focus-calendar .hr-calendar-weekdays span:nth-last-child(-n+2) {color:#acb7bd;}
+.dashboard-focus .focus-calendar .hr-calendar-days {
+  flex:1 1 0;
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  grid-auto-rows:minmax(0,1fr);
+  min-height:0;
+  gap:3px 0;
+  margin:4px 17px 13px;
+}
+.dashboard-focus .focus-calendar .hr-calendar-day {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  width:min(100%,44px);
+  height:100%;
+  min-height:0;
+  max-height:47px;
+  margin:0 auto;
+  padding:2px 0;
+  border:1px solid transparent;
+  border-radius:9px;
+  background:transparent;
+  color:#40586b;
+  font:680 12.1px/1.1 Inter,sans-serif;
+  cursor:pointer;
+  transition:background .14s ease,border-color .14s ease,color .14s ease;
+}
+.dashboard-focus .focus-calendar .hr-calendar-day:hover {
+  background:#edf5fb;
+  color:#01488e;
+}
+.dashboard-focus .focus-calendar .hr-calendar-day.is-today:not(.is-selected) {
+  border-color:#a9cce6;
+  background:#f1f8fe;
+  color:#01488e;
+}
+.dashboard-focus .focus-calendar .hr-calendar-day.is-selected {
+  background:#01488e;
+  border-color:#01488e;
+  box-shadow:none;
+  color:#fff;
+}
+.dashboard-focus .focus-calendar .hr-calendar-day.is-selected:hover {background:#003d79;}
+.dashboard-focus .focus-calendar .hr-calendar-day i {
+  position:absolute;
+  bottom:4px;
+  left:50%;
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  background:#40b59c;
+  transform:translateX(-50%);
+}
+.dashboard-focus .focus-calendar .hr-calendar-day.is-selected i {background:#c9f3e7;}
+.dashboard-focus .focus-calendar .hr-calendar-footer {
+  display:flex;
+  flex:0 0 61px;
+  justify-content:space-between;
+  align-items:center;
+  min-width:0;
+  gap:8px;
+  padding:10px 17px;
+  border-top:1px solid #edf1f4;
+  background:#fbfcfd;
+}
+.dashboard-focus .focus-calendar .hr-selected-date {
+  color:#738594;
+  font-size:11px;
+  font-weight:650;
+}
+.dashboard-focus .focus-calendar .focus-calendar-create {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 auto;
+  min-height:34px;
+  gap:5px;
+  padding:8px 10px;
+  border-radius:8px;
+  background:#eaf2fb;
+  color:#01488e;
+  font-size:11px;
+  font-weight:720;
+}
+.dashboard-focus .focus-calendar .focus-calendar-create:hover {
+  background:#dcebf7;
+  text-decoration:none;
+}
+.dashboard-focus .focus-calendar .hr-calendar-footer>a:last-child {
+  font-size:11px;
+  font-weight:720;
+}
+.dashboard-focus .focus-calendar .hr-calendar-inspector {
+  left:15px;
+  right:15px;
+  bottom:61px;
+  border-color:#dce9f1;
+  border-radius:11px;
+  box-shadow:0 12px 30px rgba(18,54,78,.15);
+}
+@media(min-width:841px) and (max-height:760px) {
+  .dashboard-focus .focus-center-stage {padding-top:10px;gap:12px;}
+  .dashboard-focus .focus-center-stage > .focus-greeting {min-height:105px;padding:15px 23px;}
+  .dashboard-focus .focus-greeting-kicker {margin-bottom:5px;}
+  .dashboard-focus .focus-greeting p {margin-top:5px;}
+  .dashboard-focus .focus-center-stage .focus-search-field {height:45px;min-height:45px;}
+  .dashboard-focus .focus-center-stage > .focus-main {
+    flex:1 1 0;
+    height:clamp(285px,48vh,380px);
+    min-height:280px;
+  }
+  .dashboard-focus .focus-requests .focus-card-heading,
+  .dashboard-focus .focus-calendar .hr-panel-heading {flex-basis:58px;min-height:58px;padding:10px 13px;}
+  .dashboard-focus .focus-calendar .hr-calendar-weekdays {margin-top:3px;flex-basis:27px;}
+  .dashboard-focus .focus-calendar .hr-calendar-footer {flex-basis:43px;padding:6px 12px;}
+  .dashboard-focus .focus-calendar .hr-calendar-inspector {bottom:43px;}
+  .dashboard-focus .focus-requests .focus-request-row {min-height:51px;padding:7px 13px;}
+}
+@media(min-width:841px) {
+  @container crm-content (max-width:1080px) {
+    .dashboard-focus .focus-center-stage > .focus-greeting {gap:13px;padding:18px 22px;}
+    .dashboard-focus .focus-greeting h1 {font-size:clamp(23px,2.2vw,29px);}
+    .dashboard-focus .focus-greeting-actions {gap:6px;}
+    .dashboard-focus .focus-greeting-actions a {font-size:10px;padding:8px;}
+    .dashboard-focus .focus-center-stage > .focus-main {grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);gap:12px;}
+    .dashboard-focus .focus-calendar .hr-calendar-weekdays {margin-inline:10px;}
+    .dashboard-focus .focus-calendar .hr-calendar-days {margin-inline:10px;}
+    .dashboard-focus .focus-calendar .hr-calendar-footer {padding-inline:10px;}
+    .dashboard-focus .focus-calendar .hr-selected-date {display:none;}
+  }
+  @container crm-content (max-width:810px) {
+    .dashboard-focus .focus-greeting-actions {display:none;}
+    .dashboard-focus .focus-requests .focus-request-status {display:none;}
+    .dashboard-focus .focus-calendar .hr-month-selector>span {min-width:83px;font-size:10px;}
+  }
+}
+@media(max-width:840px) {
+  .app-body.is-dashboard .app-main>.page.page-dashboard.dashboard-hr.dashboard-focus {
+    height:auto;
+    min-height:100%;
+    max-height:none;
+    padding:13px 12px calc(80px + env(safe-area-inset-bottom));
+    overflow:visible;
+  }
+  .dashboard-focus .focus-topline {align-items:flex-start;}
+  .dashboard-focus .focus-topline-date {flex-direction:column;align-items:flex-end;gap:5px;}
+  .dashboard-focus .focus-center-stage {height:auto;min-height:0;padding:17px 0 0;gap:13px;}
+  .dashboard-focus .focus-center-stage > .focus-greeting {
+    min-height:0;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:17px;
+    padding:22px 18px;
+  }
+  .dashboard-focus .focus-greeting h1 {font-size:clamp(24px,5vw,32px);}
+  .dashboard-focus .focus-greeting p {font-size:12px;}
+  .dashboard-focus .focus-greeting-actions {width:100%;flex-wrap:wrap;}
+  .dashboard-focus .focus-center-stage > .focus-main {
+    display:flex;
+    flex:0 0 auto;
+    flex-direction:column;
+    width:100%;
+    height:auto;
+    min-height:0;
+    max-height:none;
+    gap:13px;
+  }
+  .dashboard-focus .focus-main > .focus-requests,
+  .dashboard-focus .focus-main > .focus-calendar {
+    flex:0 0 auto;
+    height:390px;
+    min-height:390px;
+    max-height:none;
+  }
+  .dashboard-focus .focus-calendar .hr-calendar-weekdays {margin-top:8px;}
+}
+@media(max-width:460px) {
+  .dashboard-focus .focus-overdue {font-size:10.1px;padding:6px;}
+  .dashboard-focus .focus-greeting h1 {font-size:24px;}
+  .dashboard-focus .focus-greeting-actions a {min-height:37px;font-size:10.6px;}
+  .dashboard-focus .focus-center-stage .focus-search-field {height:48px;min-height:48px;}
+  .dashboard-focus .focus-card-heading h2 {font-size:14px;}
+  .dashboard-focus .focus-requests .focus-card-heading p {font-size:10px;}
+  .dashboard-focus .focus-requests .focus-request-row {padding-inline:12px;}
+  .dashboard-focus .focus-requests .focus-request-status {display:none;}
+  .dashboard-focus .focus-calendar .hr-calendar-head {padding-inline:12px;gap:7px;}
+  .dashboard-focus .focus-calendar .hr-month-selector>span {min-width:91px;font-size:10px;}
+  .dashboard-focus .focus-calendar .hr-month-selector button {width:24px;height:24px;flex-basis:24px;}
+  .dashboard-focus .focus-calendar .hr-calendar-days {margin-inline:9px;}
+  .dashboard-focus .focus-calendar .hr-calendar-weekdays {margin-inline:9px;}
+  .dashboard-focus .focus-calendar .hr-calendar-footer {padding-inline:10px;}
+  .dashboard-focus .focus-calendar .hr-selected-date {display:none;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .dashboard-focus .focus-greeting-actions a,
+  .dashboard-focus .focus-requests .focus-request-row,
+  .dashboard-focus .focus-calendar .hr-calendar-day {transition:none;}
+}
