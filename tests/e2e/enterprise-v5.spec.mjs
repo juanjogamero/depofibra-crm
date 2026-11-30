@@ -11,7 +11,7 @@ test('V5: navegación superior corporativa y menú completo sin perder rutas',as
   await expect(nav).toBeVisible();
   await expect(page.locator('.crm5-header')).toBeVisible();
   await expect(page.locator('.sidebar-reference')).toBeHidden();
-  await expect(page.getByRole('heading',{name:'Centro de operaciones.'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Centro de operaciones'})).toBeVisible();
   await expect(nav.getByRole('link',{name:/Oportunidades/})).toBeVisible();
   await nav.getByRole('button',{name:/Más/}).click();
   const extra=page.getByRole('navigation',{name:'Otras herramientas'});
@@ -30,7 +30,7 @@ test('V5: navegación superior corporativa y menú completo sin perder rutas',as
 test('V5: datos comerciales, filtros, búsqueda y capturas de escritorio',async({page})=>{
   await page.setViewportSize({width:1440,height:900});
   await page.goto(root+'#/');
-  await expect(page.getByRole('heading',{name:'Centro de operaciones.'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Centro de operaciones'})).toBeVisible();
   await expect(page.locator('.crm5-command-strip')).toBeVisible();
   await expect(page.locator('.crm5-priority-record').first()).toBeVisible();
   await expect(page.locator('.crm5-command-figures a')).toHaveCount(4);
@@ -62,7 +62,7 @@ test('V5: navegación móvil original y ausencia de desbordamiento global',async
   await page.setViewportSize({width:390,height:844});
   await page.goto(root+'#/');
   await expect(page.locator('.crm5-header')).toBeHidden();
-  await expect(page.getByRole('heading',{name:'Centro de operaciones.'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Centro de operaciones'})).toBeVisible();
   await expect(page.getByRole('button',{name:'Abrir menú lateral'})).toBeVisible();
   await page.getByRole('button',{name:'Abrir menú lateral'}).click();
   await expect(page.locator('.sidebar-reference')).toHaveClass(/is-open/);
