@@ -1,0 +1,292 @@
+/*
+ * DEPOFIBRA CRM ORIGINAL · V15 / 30-11-2026
+ * CORRECCIONES EXPRESAS DE DIRECCIÓN tras revisión de V14:
+ *  - Quitar railes / líneas azules superiores decorativas.
+ *  - Hover de Inicio de borde a borde (listado sin padding recortado).
+ *  - Tipografía y escala de tablas inspiradas en captura aportada por
+ *    Dirección: nombres claros, cuerpo más grande, cabeceras medidas.
+ *
+ * Exclusivamente presentación. Datos de la imagen: nunca reproducidos.
+ * Conserva arquitectura, menú, rutas, autorización y datos originales.
+ */
+:root {
+ --dfr15-text:#172c3c;
+ --dfr15-body:#3d5263;
+ --dfr15-muted:#657786;
+ --dfr15-hover:#d8eaf6;
+ --dfr15-hover-line:#aac9df;
+ --dfr15-row-alt:#edf3f7;
+}
+/* 1 · Eliminar el truco visual de raya de 3px. El borde normal del panel y
+ * su cabecera ya organizan el espacio, sin decoración de cabecera genérica. */
+.app-main .dashboard-focus .focus-requests,
+.app-main .page-crm-record:not(.crm-order-office) .detail-grid>.panel:first-child,
+.app-main .page-catalog.catalog3 .catalog3-workspace {
+ box-shadow:var(--dfr14-shadow);
+ border-top-color:var(--dfr14-border);
+}
+/* 2 · Hover real: antes la lista tenía 12px de padding horizontal, por eso
+ * la superficie se veía cortada frente a cabecera y pie. Ahora el fondo
+ * abarca de borde a borde del panel, el texto conserva exactamente el mismo
+ * margen de lectura (12px + 3px = 15px). */
+.app-main .dashboard-focus .focus-requests-list {
+ padding-right:0;
+ padding-left:0;
+}
+.app-main .dashboard-focus .focus-requests .focus-request-row {
+ width:100%;
+ min-width:0;
+ box-sizing:border-box;
+ margin-inline:0;
+ padding-inline:15px;
+ border-radius:0;
+ background-clip:border-box;
+ border-bottom:1px solid #cddce7;
+ box-shadow:none;
+ position:relative;
+ transition:background-color .15s ease, box-shadow .15s ease;
+}
+.app-main .dashboard-focus .focus-requests .focus-request-row:nth-child(even) {
+ background-color:#eaf1f7;
+}
+.app-main .dashboard-focus .focus-requests .focus-request-row:is(:hover,:focus-visible) {
+ background-color:var(--dfr15-hover);
+ box-shadow:inset 0 1px 0 var(--dfr15-hover-line),
+            inset 0 -1px 0 var(--dfr15-hover-line);
+ border-bottom-color:var(--dfr15-hover-line);
+ outline:none;
+}
+.app-main .dashboard-focus .focus-requests .focus-request-row:is(:hover,:focus-visible)
+ :is(.focus-request-detail strong,.focus-request-arrow) {
+ color:#00447d;
+}
+.app-main .dashboard-focus .focus-requests .focus-request-row:focus-visible {
+ outline:2px solid #1675b7;
+ outline-offset:-2px;
+}
+/* Para tablas: sombrear TODAS las celdas, también fecha/estado/acción. */
+.app-body .app-main .page-opportunities .op-data-table tbody tr:is(:hover,:focus-within) td {
+ background-color:#dcebf6;
+ border-bottom-color:#b7cde0;
+}
+/* 3 · Escala inspirada en la captura: JetBrains-like no, se conserva Inter
+ * para texto + Plus Jakarta Sans para titulares. Peso medio (no todo bold).
+ * Titular 27/30; tabla nombre 14.6; datos 14.0; encabezados 12.5.
+ * Los ancho de columna, alturas estructurales y truncamientos son los V14. */
+.app-root {
+ -webkit-font-smoothing:antialiased;
+ text-rendering:optimizeLegibility;
+ font-feature-settings:"kern" 1;
+}
+.app-main .page :is(.op-heading-copy h1,.page-header h1,.record-hero h1,.ri-header h1,.fin-heading h1) {
+ font-size:clamp(25px,1.9vw,29px);
+ font-weight:780;
+ letter-spacing:-.03em;
+ line-height:1.28;
+}
+.app-main .page :is(.op-heading-copy p,.page-header p,.record-hero p,.ri-header p,.fin-heading p) {
+ font-size:14px;
+ font-weight:450;
+ line-height:1.5;
+ color:#5a7081;
+}
+.app-main .page :is(.panel-head h3,.settings-panel h3,.ri-panel-head h2,.fin-panel-head h2) {
+ font-size:16px;
+ font-weight:770;
+ letter-spacing:-.012em;
+ line-height:1.4;
+}
+.app-main .page-opportunities .op-data-table {
+ font-family:Inter,Arial,sans-serif;
+ font-kerning:normal;
+}
+.app-body .app-main .page-opportunities .op-data-table thead th {
+ font-size:12.5px;
+ line-height:1.45;
+ font-weight:760;
+ letter-spacing:.06em;
+ color:#466075;
+}
+.app-body .app-main .page-opportunities .op-data-table tbody td {
+ font-size:14px;
+ line-height:1.53;
+ font-weight:450;
+ color:var(--dfr15-body);
+ padding-top:13px;
+ padding-bottom:13px;
+}
+/* Nombre, no todos los datos. El contraste y peso definen jerarquía. */
+.app-body .app-main .page-opportunities .op-data-table
+ :is(.op-client-name,.commission-client-link) {
+ font-size:14.6px;
+ line-height:1.42;
+ font-weight:700;
+ letter-spacing:-.009em;
+ color:var(--dfr15-text);
+}
+.app-body .app-main .page-opportunities .op-data-table :is(.op-client-sub,.op-product-sub) {
+ font-size:12.7px;
+ line-height:1.45;
+ font-weight:440;
+ color:#60768a;
+}
+.app-body .app-main .page-opportunities .op-data-table :is(.op-product,.op-location,.op-reference,.quote-amount,.commission-amount) {
+ font-size:13.8px;
+ line-height:1.5;
+}
+.app-body .app-main .page-opportunities .op-data-table time {
+ font-size:12.8px;
+ font-variant-numeric:tabular-nums;
+ color:#5b7387;
+}
+.app-body .app-main .page-opportunities .op-data-table
+ :is(.op-status-pill,.orders-status,.commission-state) {
+ font-size:11.8px;
+ font-weight:700;
+ letter-spacing:0;
+}
+/* La búsqueda y las acciones deben acompañar el nuevo tamaño de tabla. */
+.app-main .page-opportunities .op-search input {
+ font-size:14px;
+ font-weight:450;
+}
+.app-main .page :is(.op-new-button,.op-export-button,.op-filter-toggle,.op-reset-filters,.btn,.crm-office-link) {
+ font-size:13.5px;
+ font-weight:690;
+ letter-spacing:0;
+}
+/* 4 · En Inicio, filas más legibles sin obligar a que cinco eventos siempre
+ * quepan: se conserva scroll interno para pantallas de altura limitada. */
+.app-main .dashboard-focus :is(.focus-card-heading h2,.focus-calendar .hr-panel-heading h2) {
+ font-size:16.5px;
+ font-weight:770;
+ line-height:1.35;
+ letter-spacing:-.022em;
+}
+.app-main .dashboard-focus .focus-card-heading p {
+ font-size:12.8px;
+ font-weight:450;
+ line-height:1.45;
+ color:#60798e;
+}
+.app-main .dashboard-focus .focus-inline-link {
+ font-size:12.4px;
+ font-weight:700;
+}
+.app-main .dashboard-focus .focus-request-detail strong {
+ font-size:14px;
+ font-weight:710;
+ line-height:1.42;
+ letter-spacing:-.01em;
+ color:#18354a;
+}
+.app-main .dashboard-focus .focus-request-detail small {
+ font-size:12.4px;
+ font-weight:440;
+ line-height:1.4;
+ color:#597489;
+}
+.app-main .dashboard-focus .focus-request-status {
+ font-size:11.4px;
+ font-weight:690;
+ line-height:1.3;
+}
+.app-main .dashboard-focus .focus-request-row time {
+ font-size:11.4px;
+ font-weight:630;
+}
+.app-main .dashboard-focus .focus-request-arrow {
+ color:#2f719e;
+}
+/* 5 · Fichas y formularios: campos y contenido en la misma escala.
+ * No sustituimos campos por cards ni alteramos grids ni el pedido sensible. */
+.app-main .page-crm-record:not(.crm-order-office) .info-item strong {
+ font-size:14.6px;
+ font-weight:690;
+ line-height:1.48;
+}
+.app-main .page-crm-record:not(.crm-order-office) .info-item span {
+ font-size:12.8px;
+ font-weight:590;
+ line-height:1.48;
+}
+.app-main .page .form-field .field-label {
+ font-size:13.2px;
+ font-weight:690;
+}
+.app-main .page :is(.panel-sub,.record-meta,.cell-note,.settings-note) {
+ font-size:12.9px;
+ line-height:1.5;
+}
+.page-catalog.catalog3 .catalog3-table th,
+.page-results-insights :is(.ri-study-table,.ri-product-table) th,
+.page-finance.finance-analytics .fin-order-table th {
+ font-size:12.5px;
+ font-weight:760;
+ letter-spacing:.05em;
+}
+.page-catalog.catalog3 .catalog3-table td,
+.page-results-insights :is(.ri-study-table,.ri-product-table) td,
+.page-finance.finance-analytics .fin-order-table td {
+ font-size:13.8px;
+ line-height:1.5;
+ font-weight:450;
+}
+.page-catalog.catalog3 .catalog3-overview-name strong,
+.page-catalog.catalog3 .catalog3-product-row strong {
+ font-size:14.5px;
+ font-weight:710;
+ letter-spacing:-.01em;
+}
+.page-catalog.catalog3 .catalog3-overview-name small {
+ font-size:12.7px;
+}
+/* Cabeceras de bloques anchos: no añadimos una raya para destacar. */
+.app-main .page :is(.op-screen-heading,.ri-header,.fin-heading,.catalog3-heading,.page-header) {
+ border-bottom:0;
+}
+/* 6 · Responsividad: escalas progresivas sin recortar datos ni abrir
+ * scroll horizontal. El móvil conserva un cuerpo contenido y su tipografía
+ * de inputs >=16px para no activar zoom en iOS. */
+@media(max-width:1260px) {
+ .app-body .app-main .page-opportunities .op-data-table tbody td {
+  font-size:13.5px;
+  padding-top:12px;
+  padding-bottom:12px;
+ }
+ .app-body .app-main .page-opportunities .op-data-table
+  :is(.op-client-name,.commission-client-link) {font-size:13.8px;}
+ .app-body .app-main .page-opportunities .op-data-table
+  :is(.op-product,.op-location,.op-reference,.quote-amount,.commission-amount) {font-size:13.3px;}
+ .app-main .dashboard-focus .focus-request-detail strong {font-size:13.1px;}
+ .app-main .dashboard-focus .focus-request-detail small {font-size:11.8px;}
+}
+@media(max-width:840px) {
+ .app-main .page :is(.op-heading-copy h1,.page-header h1,.record-hero h1,.ri-header h1,.fin-heading h1) {
+  font-size:23px;
+ }
+ .app-main .dashboard-focus :is(.focus-card-heading h2,.focus-calendar .hr-panel-heading h2) {
+  font-size:15px;
+ }
+ .app-main .dashboard-focus .focus-requests .focus-request-row {
+  padding-inline:12px;
+ }
+ .app-main .dashboard-focus .focus-request-detail strong {font-size:13.3px;}
+ .app-main .dashboard-focus .focus-request-detail small {font-size:11.8px;}
+}
+@media(max-width:600px) {
+ .app-body .app-main .page-opportunities .op-data-table tbody td {font-size:12.8px;}
+ .app-body .app-main .page-opportunities .op-data-table thead th {font-size:11.5px;letter-spacing:.015em;}
+ .app-body .app-main .page-opportunities .op-data-table
+  :is(.op-client-name,.commission-client-link) {font-size:12.9px;}
+ .app-body .app-main .page-opportunities .op-data-table
+  :is(.op-product,.op-location,.op-reference,.quote-amount,.commission-amount) {font-size:12.7px;}
+ .app-main .page-crm-record:not(.crm-order-office) .info-item strong {font-size:13.7px;}
+ .app-main .page :is(.op-heading-copy p,.page-header p,.record-hero p) {font-size:13px;}
+}
+@media(prefers-reduced-motion:reduce) {
+ .app-main .dashboard-focus .focus-requests .focus-request-row {transition:none;}
+}
+@media print {
+ .app-main .dashboard-focus .focus-requests .focus-request-row:is(:hover,:focus-visible) {background:#fff;box-shadow:none;}
+}
