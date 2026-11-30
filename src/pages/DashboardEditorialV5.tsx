@@ -74,7 +74,7 @@ export default function DashboardEditorialV5() {
       <header className="crm5-intro">
         <div className="crm5-title">
           <span className="crm5-kicker">ÁREA COMERCIAL / DEPOFIBRA</span>
-          <h1>Centro de operaciones<span>.</span></h1>
+          <h1>Centro de operaciones</h1>
           <p>Solicitudes, presupuestos y compromisos comerciales en una sola vista.</p>
         </div>
         <div className="crm5-title-actions">
@@ -99,7 +99,7 @@ export default function DashboardEditorialV5() {
 
       <div className="crm5-operational-grid">
         <section className="crm5-priorities" aria-labelledby="crm5-priorities-title">
-          <SectionHead index="01" heading="Prioridad comercial" action="Todas las oportunidades" href="/oportunidades"/>
+          <SectionHead index="GESTIÓN" heading="Prioridad comercial" action="Todas las oportunidades" href="/oportunidades"/>
           <p className="crm5-section-description">Registros ordenados por fecha pendiente y estado de gestión.</p>
           <div className="crm5-priority-tools">
             <div className="crm5-filters" role="group" aria-label="Filtrar prioridad comercial">
@@ -150,7 +150,7 @@ export default function DashboardEditorialV5() {
 
         <aside className="crm5-sidebar-panels" aria-label="Seguimiento de ventas">
           <section className="crm5-side-panel" aria-labelledby="crm5-drafts-title">
-            <SectionHead index="02" heading="Presupuestos por terminar" action="Ver todos" href="/presupuestos"/>
+            <SectionHead index="OFERTAS" heading="Presupuestos por terminar" action="Ver todos" href="/presupuestos"/>
             <div className="crm5-side-rows">
               {drafts.slice(0,3).map(q=><Link className="crm5-side-row" key={q.id} to={'/presupuestos/'+q.id}>
                 <span><strong>{q.name}</strong><small>{q.product}</small></span>
@@ -160,7 +160,7 @@ export default function DashboardEditorialV5() {
             </div>
           </section>
           <section className="crm5-side-panel" aria-labelledby="crm5-tasks-title">
-            <SectionHead index="03" heading="Próximos seguimientos" action="Abrir agenda" href="/agenda"/>
+            <SectionHead index="AGENDA" heading="Próximos seguimientos" action="Abrir agenda" href="/agenda"/>
             <div className="crm5-side-rows">
               {tasks.slice(0,4).map(t=><Link className="crm5-side-row crm5-side-task" key={t.id} to={'/agenda?fecha='+t.due}>
                 <time dateTime={t.due} className={t.due<now?'late':''}>{dateText(t.due)}</time>
