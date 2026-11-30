@@ -66,7 +66,7 @@ test('V17: filtros, fases y CTA siguen accesibles y operativos',async({page})=>{
   await expect(tabs.nth(1)).toHaveAttribute('aria-pressed','true');
   await tabs.first().click();
   await newButton.click();
-  await expect(page.getByRole('dialog')).toBeVisible();
+  await expect(page.locator('.modal-form')).toBeVisible();
 });
 
 test('V17: diseño de listas legible en portátil y móvil, sin scroll lateral',async({page})=>{
