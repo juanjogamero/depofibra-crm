@@ -1169,3 +1169,60 @@
   box-shadow:none;
  }
 }
+
+
+/* 13 — Detalles detectados al auditar las 25 capturas (QA 1):
+ * mantener margen de flecha/papelera, campos de 16px en móvil,
+ * notas sin corte y legibilidad de tareas >=13.8px. */
+/* El código preexistente traslada la flecha -10px para centrarla,
+ * pero con la nueva densidad en Presupuestos quedaba a <9px del borde. */
+.app-body .app-main .page:is(.page-quotes,.page-clients,.page-orders,.page-commissions)
+ .op-table-panel tbody td.op-col-open > :is(.op-row-open,.crm-trash-restore),
+.app-body .app-main .page-commissions
+ .op-table-panel tbody td.commission-col-open > .op-row-open {
+ transform:translateX(-17px);
+}
+/* Calendario/notas: no ocultar el CTA «Crear primera nota» bajo el footer.
+ * La lista puede desplazarse cuando acumule notas; no se eliminan mensajes. */
+.page-agenda.agenda-pro .agenda-pro-notes {
+ max-height:none;
+ overflow:visible;
+}
+.page-agenda.agenda-pro .agenda-pro-note-list {
+ overflow-y:auto;
+}
+.page-agenda.agenda-pro .agenda-pro-note-empty {
+ padding:18px 12px 14px;
+ margin:0;
+ min-height:0;
+}
+.page-agenda.agenda-pro .agenda-pro-note-empty p {
+ color:#74818b;
+ font-size:12.9px;
+ line-height:1.45;
+}
+.page-agenda.agenda-pro .agenda-pro-task-text strong {
+ font-size:14px;
+ line-height:1.4;
+}
+/* Las fichas admiten fondo blanco real, no el transparente heredado de
+ * algún estilo con mayor especificidad. Ningún cambio dimensional. */
+.app-main .page.page-crm-record .record-hero {
+ background-color:#fff!important;
+}
+/* iOS evita zoom si el texto de un input, select o textarea es >=16px.
+ * Se acota a otros módulos, para no modificar Oportunidades V17 aprobada. */
+@media(max-width:600px) {
+ .app-main .page:is(.page-quotes,.page-clients,.page-orders,.page-commissions,.page-agenda,
+  .page-results-insights,.page-finance,.page-catalog,.page-transport,.page-settings,
+  .page-crm-form,.page-crm-record) :is(
+   input:not([type=checkbox]):not([type=radio]),select,textarea) {
+  font-size:16px!important;
+ }
+ .app-body .app-main .page:is(.page-quotes,.page-clients,.page-orders,.page-commissions)
+  .op-table-panel tbody td.op-col-open > :is(.op-row-open,.crm-trash-restore),
+ .app-body .app-main .page-commissions
+  .op-table-panel tbody td.commission-col-open > .op-row-open {
+  transform:translateX(-14px);
+ }
+}
