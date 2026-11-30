@@ -129,6 +129,41 @@ jobs:
           test -s dist/v6-preview/index.html
           test -s dist/v7-preview/index.html
           test -s dist/v8-preview/index.html
+      - name: Checkout V9 review code at verified SHA
+        uses: actions/checkout@v4
+        with:
+          repository: juanjogamero/depofibra-crm
+          ref: 1f56989dc78dcdfc4d0ad00cd359b95b9fc9e2bc
+          path: v9-preview-source
+          persist-credentials: false
+      - name: Build isolated V9 demo with fictional records
+        working-directory: v9-preview-source
+        env:
+          VITE_APP_MODE: demo
+          VITE_BASE_PATH: /depofibra-crm/v9-preview/
+        run: |
+          npm install --no-audit --no-fund
+          npm run test:unit
+          npm run build
+          test -s dist/index.html
+          grep -q '/depofibra-crm/v9-preview/assets/' dist/index.html
+      - name: Include brand-consistent V9 without replacing other demos
+        run: |
+          mkdir -p dist/v9-preview
+          cp -a v9-preview-source/dist/. dist/v9-preview/
+          python3 - <<'PY'
+          from pathlib import Path
+          page = Path("dist/v9-preview/index.html")
+          html = page.read_text(encoding="utf-8")
+          html = html.replace("<head>", '<head><meta name="robots" content="noindex,nofollow">', 1)
+          html = html.replace("<title>Depofibra CRM · Entorno de desarrollo</title>", "<title>CRM Depofibra V9 · Diseño corporativo en revisión</title>", 1)
+          page.write_text(html, encoding="utf-8")
+          PY
+          test -s dist/index.html
+          test -s dist/v6-preview/index.html
+          test -s dist/v7-preview/index.html
+          test -s dist/v8-preview/index.html
+          test -s dist/v9-preview/index.html
       - name: Preserve browser failures for diagnosis
         if: failure()
         uses: actions/upload-artifact@v4
