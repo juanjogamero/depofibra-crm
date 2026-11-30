@@ -71,8 +71,7 @@
   box-shadow:0 3px 12px rgba(0,45,89,.055);
 }
 .app-body .app-main .page-opportunities .op-data-table thead th {
-  background:var(--dfr13-head-bg);
-  background-image:none;
+  background:linear-gradient(180deg,#f8fbfe 0%,#f0f5fa 100%);
   color:#365a74;
   font-weight:790;
   letter-spacing:.025em;
@@ -121,8 +120,7 @@
 }
 .app-body .app-main .page-opportunities .op-table-footer {
   border-top:1px solid #d5e2eb;
-  background:#f7fafc;
-  background-image:none;
+  background:linear-gradient(100deg,#fbfdff 0%,#f4f8fc 100%);
   color:#4e6a80;
 }
 .page-quotes .quote-data-table .quote-amount,
@@ -181,20 +179,20 @@
   color:var(--dfr13-ink);
 }
 /* 4 · Recuadros de lectura en fichas: delimitar datos, no multiplicar módulos. */
-.page-crm-record .info-item {
+.page-crm-record:not(.crm-order-office) .info-item {
   min-width:0;
   padding:10px 12px;
   border:1px solid #e1eaf1;
   border-radius:8px;
   background:#f9fbfd;
 }
-.page-crm-record .info-item span {
+.page-crm-record:not(.crm-order-office) .info-item span {
   color:#56748b;
   font-size:12px;
   line-height:1.4;
   font-weight:650;
 }
-.page-crm-record .info-item strong {
+.page-crm-record:not(.crm-order-office) .info-item strong {
   display:block;
   color:#173b57;
   font-size:13.8px;
@@ -286,7 +284,7 @@
   .app-body .app-main .page-opportunities .op-data-table tbody td {
     letter-spacing:0;
   }
-  .page-crm-record .info-item {
+  .page-crm-record:not(.crm-order-office) .info-item {
     padding:9px 10px;
   }
   .page-catalog.catalog3 .catalog3-overview-name strong {
