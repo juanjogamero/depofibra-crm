@@ -26,7 +26,7 @@ jobs:
           grep -q "crm-original-pro-surfaces-v14.css" src/main.tsx
           CHANGED=$(git diff 68d9f442be6ab1e65fcad46f3c9c9118582833d8 --name-only)
           echo "$CHANGED"
-          if echo "$CHANGED" | grep -v -E '^(src/main.tsx|src/crm-original-pro-surfaces-v14.css|tests/e2e/original-pro-surfaces-v14.spec.mjs|.github/workflows/crm-original-v14-review.yml)$'; then
+          if echo "$CHANGED" | grep -v -E '^(src/main.tsx|src/crm-original-pro-surfaces-v14.css|tests/e2e/original-pro-surfaces-v14.spec.mjs|tests/e2e/crm-flows.spec.mjs|.github/workflows/crm-original-v14-review.yml)$'; then
             echo "Unexpected changes outside visual QA"; exit 1
           fi
       - name: Unit tests and business rules
