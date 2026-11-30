@@ -30,6 +30,38 @@ jobs:
           google-chrome --version
       - name: Full CRM browser regression tests
         run: npm run test:e2e
+      - name: Checkout V6 review source at verified commit
+        uses: actions/checkout@v4
+        with:
+          repository: juanjogamero/depofibra-crm
+          ref: ba04b04f4d378be48c5176e5cc5d2b4fe6cb31e7
+          path: v6-preview-source
+          persist-credentials: false
+      - name: Build independent V6 demo using fictitious local data
+        working-directory: v6-preview-source
+        env:
+          VITE_APP_MODE: demo
+          VITE_BASE_PATH: /depofibra-crm/v6-preview/
+        run: |
+          npm install --no-audit --no-fund
+          npm run test:unit
+          npm run build
+          test -s dist/index.html
+          grep -q '/depofibra-crm/v6-preview/assets/' dist/index.html
+      - name: Include separate V6 URL without replacing existing demo
+        run: |
+          mkdir -p dist/v6-preview
+          cp -a v6-preview-source/dist/. dist/v6-preview/
+          python3 - <<'PY'
+          from pathlib import Path
+          page = Path("dist/v6-preview/index.html")
+          html = page.read_text(encoding="utf-8")
+          html = html.replace("<head>", '<head><meta name="robots" content="noindex,nofollow">', 1)
+          html = html.replace("<title>Depofibra CRM · Entorno de desarrollo</title>", "<title>CRM Depofibra V6 · Revisión visual</title>", 1)
+          page.write_text(html, encoding="utf-8")
+          PY
+          test -s dist/index.html
+          test -s dist/v6-preview/index.html
       - name: Preserve browser failures for diagnosis
         if: failure()
         uses: actions/upload-artifact@v4
