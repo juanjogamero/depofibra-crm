@@ -330,7 +330,7 @@
 }
 .df6-page-head p {margin:0;color:#7d90a1;font-size:12.8px;}
 .df6-header-actions {display:flex;align-items:center;gap:17px;flex:none;}
-.df6-header-actions time {font-size:11px;color:#8a9dad;text-transform:capitalize;}
+.df6-header-actions time {font-size:11px;color:#8a9dad;}
 .df6-primary {
   display:inline-flex;align-items:center;justify-content:center;gap:7px;
   min-height:43px;
