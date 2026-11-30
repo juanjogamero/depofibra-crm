@@ -56,6 +56,7 @@ import './crm-original-pro-surfaces-v14.css';
 import './crm-original-typography-hover-v15.css';
 import './crm-original-editorial-minimal-v16.css';
 import './crm-original-calm-density-v17.css';
+import './crm-original-global-finish-v18.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
