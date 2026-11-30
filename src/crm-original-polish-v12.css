@@ -1,0 +1,306 @@
+/*
+ * DEPOFIBRA CRM · Pulido visual corporativo del diseño OPERATIVO ORIGINAL.
+ * 30/11/2026 · Solo presentación, sin modificar estructura, rutas ni lógica.
+ * Rama base: feat/crm-original-ui-persistencia-real-20261127.
+ *
+ * Regla de marca: azul #01488e para acciones / enlaces; marino #002d59
+ * para encabezados; azul suave #eaf2fb para selección. Texto gris azulado
+ * oscuro de contraste alto, en lugar de grises muy claros sobre blanco.
+ * Tipografía existente: Plus Jakarta Sans en titulares / Inter en interfaz.
+ *
+ * Escala: 12px secundarios; 13px metadatos/acciones; 14px cuerpo; 16px
+ * secciones; 26px páginas. Ritmo: 4/8/12/16/24px. NO reconstruir módulos,
+ * estrechar grids, ocultar campos, cambiar navegación ni animaciones.
+ */
+:root {
+  --dfr-brand:#01488e;
+  --dfr-navy:#002d59;
+  --dfr-brand-soft:#eaf2fb;
+  --dfr-ink:#19344c;
+  --dfr-body:#345066;
+  --dfr-secondary:#587186;
+  --dfr-muted:#718699;
+  --dfr-line:#dce6ee;
+  --dfr-row-line:#e4ecf2;
+  --dfr-field-line:#cddce8;
+  --dfr-surface:#fff;
+  --dfr-radius:9px;
+  --dfr-control-radius:7px;
+  --dfr-space:8px;
+  --crm-read-ink:var(--dfr-ink);
+  --crm-read-body:var(--dfr-body);
+  --crm-read-secondary:var(--dfr-secondary);
+  --crm-read-line:var(--dfr-line);
+  --crm-read-soft:#f4f8fc;
+  --crm-read-focus:var(--dfr-brand);
+  --crm-read-radius:var(--dfr-radius);
+  --blue:var(--dfr-brand);
+  --navy:var(--dfr-navy);
+  --ink:var(--dfr-ink);
+  --muted:var(--dfr-secondary);
+  --line:var(--dfr-line);
+}
+.app-root{
+  font-family:var(--crm-font-body,Inter,Arial,sans-serif);
+  font-size:14px;
+  line-height:1.55;
+  color:var(--dfr-body);
+}
+.app-root :is(button,input,select,textarea){
+  font-family:var(--crm-font-body,Inter,Arial,sans-serif);
+  letter-spacing:0;
+}
+.app-root :is(h1,h2,h3,h4){
+  font-family:var(--crm-font-display,"Plus Jakarta Sans",Inter,Arial,sans-serif);
+  color:var(--dfr-ink);
+}
+.app-root :is(a,button,input,textarea,select):focus-visible{
+  outline:2px solid #1977b5;
+  outline-offset:2px;
+}
+/* Sidebar original: conserva diseño, iconos, movimiento y navegación. */
+.sidebar.sidebar-reference{background-color:var(--dfr-navy);}
+.sidebar-reference .nav-caption{
+  font-size:11px;
+  letter-spacing:.06em;
+  color:#bed1e3;
+  font-weight:740;
+}
+.sidebar-reference .nav-link,.sidebar-reference .ri-sidebar-sublink{
+  min-height:44px;
+  font-size:13.8px;
+  line-height:1.36;
+  font-weight:640;
+  color:#e4effa;
+}
+.sidebar-reference .nav-link:not(.active):hover{
+  background-color:#ffffff20;
+  color:#fff;
+}
+.sidebar-reference .nav-link.active{
+  color:var(--dfr-navy);
+  font-weight:760;
+}
+.sidebar-reference .sidebar-account-name strong{font-size:13px;}
+.sidebar-reference .sidebar-account-name small{font-size:12px;color:#bfcee0;}
+
+/* Jerarquía por página — respetar dimensiones flex/grid existentes. */
+.app-main .page :is(.op-heading-copy h1,.page-header h1,.record-hero h1,.ri-header h1,.fin-heading h1){
+  font-size:clamp(23px,1.9vw,27px);
+  font-family:var(--crm-font-display,"Plus Jakarta Sans",Inter,sans-serif);
+  font-weight:790;
+  line-height:1.26;
+  letter-spacing:-.03em;
+  color:var(--dfr-ink);
+}
+.app-main .page :is(.op-heading-copy p,.page-header p,.record-hero p,.ri-header p,.fin-heading p){
+  font-size:13.5px;
+  line-height:1.55;
+  color:var(--dfr-secondary);
+}
+.app-main .page :is(.panel-head h3,.settings-panel h3,.minor-title,.ri-panel-head h2,.ri-focus-head h2,.agenda-pro-heading h2){
+  font-family:var(--crm-font-display,"Plus Jakarta Sans",Inter,sans-serif);
+  font-size:16px;
+  font-weight:765;
+  line-height:1.36;
+  letter-spacing:-.015em;
+  color:var(--dfr-ink);
+}
+.app-main .page :is(.panel-sub,.settings-note,.cell-note,.record-meta,.info-item>span){
+  font-size:12.5px;
+  line-height:1.55;
+  color:var(--dfr-secondary);
+}
+/* Solo bordes y contraste: no reemplazar tarjetas por otro diseño. */
+.app-main .page :is(.panel,.op-table-panel,.settings-panel,.fin-panel,.catalog3-workspace,.catalog3-sidebar,.ri-panel){
+  border-color:var(--dfr-line);
+  box-shadow:none;
+}
+/* Acciones: tamaño y contraste homogéneos sin alterar disposición. */
+.app-main .page :is(.btn,.op-new-button,.op-export-button,.op-filter-toggle,.op-reset-filters,.crm-office-link,.catalog3-primary){
+  min-height:40px;
+  font-size:13px;
+  line-height:1.4;
+  font-weight:745;
+}
+.app-main .page :is(.btn-primary,.op-new-button,.catalog3-primary){
+  background-color:var(--dfr-brand);
+  color:#fff;
+}
+.app-main .page :is(.btn-primary,.op-new-button,.catalog3-primary):hover:not(:disabled){
+  background-color:var(--dfr-navy);
+}
+.app-main .page :is(.link-action,.subtle-link,.op-reference,.catalog3-link){
+  color:var(--dfr-brand);
+}
+.app-main .page :is(.pill,.op-status-pill,.orders-status,.commission-state){
+  font-size:11.8px;
+  line-height:1.35;
+  font-weight:735;
+}
+/* Campos: más altura de lectura y bordes identificables; sin rehacer formularios. */
+.app-main .page :is(
+  .form-field input,.form-field select,.form-field textarea,
+  .op-search input,.op-advanced-filters input,.op-advanced-filters select,
+  .settings-panel input,.settings-panel select
+){
+  font-size:14px;
+  line-height:1.52;
+  border-color:var(--dfr-field-line);
+  color:var(--dfr-ink);
+}
+.app-main .page :is(.form-field input,.form-field select,.op-search input){
+  min-height:43px;
+}
+.app-main .page :is(.form-field textarea,.message-editor,.note-area){
+  line-height:1.6;
+  color:var(--dfr-ink);
+}
+.app-main .page .form-field .field-label{
+  color:#355570;
+  font-size:12.8px;
+  font-weight:750;
+  line-height:1.5;
+}
+.app-main .page .form-grid{row-gap:16px;}
+.app-main .page .info-grid{row-gap:12px;}
+/* Filas: contraste, ritmo y separación legible. No cambiar anchuras de tabla,
+ * celdas que contienen acciones ni distribuciones responsive existentes. */
+.app-body .app-main .page-opportunities .op-data-table thead th{
+  color:#3e6079;
+  font-size:12px;
+  font-weight:790;
+  letter-spacing:.02em;
+  line-height:1.45;
+  padding-top:11px;
+  padding-bottom:11px;
+  border-bottom:1px solid #cddce8;
+}
+.app-body .app-main .page-opportunities .op-data-table tbody td{
+  font-size:13.5px;
+  line-height:1.52;
+  color:var(--dfr-body);
+  padding-top:12px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--dfr-row-line);
+}
+.app-main .page-opportunities .op-data-table tbody tr:hover{
+  background-color:#f1f7fc;
+}
+.app-main .page-opportunities .op-data-table .op-client-name,
+.app-main .page-opportunities .op-data-table .commission-client-link{
+  color:var(--dfr-ink);
+  font-size:13.6px;
+  font-weight:790;
+  line-height:1.45;
+}
+.app-main .page-opportunities .op-data-table :is(.op-client-sub,.op-product-sub){
+  color:var(--dfr-secondary);
+  font-size:12.2px;
+  line-height:1.45;
+}
+.app-main .page-opportunities .op-data-table :is(.op-product,.op-location,.op-reference,.quote-amount,.commission-amount){
+  font-size:13.2px;
+  line-height:1.45;
+}
+.app-body .app-main .page-opportunities .op-table-footer{
+  font-size:12px;
+  color:var(--dfr-secondary);
+  border-top:1px solid var(--dfr-line);
+}
+.app-main .page-opportunities .op-phase-tab{
+  min-height:42px;
+  font-size:12.8px;
+  font-weight:735;
+}
+.app-main .page-opportunities .op-phase-tab strong{font-size:12px;}
+.app-main .page-opportunities .op-screen-heading{gap:16px;}
+.app-main .page-opportunities .op-searchbar{gap:12px;}
+/* Fichas y paneles: bloques distinguibles sin añadir líneas decorativas. */
+.page-crm-record .detail-grid,
+.page-crm-record .crm-quote-detail-grid,
+.page-crm-record .crm-order-overview-grid{row-gap:16px;}
+.page-crm-record :is(.info-item strong,.timeline-event strong){
+  color:var(--dfr-ink);
+  font-size:13.6px;
+}
+.page-crm-record :is(.record-meta,.timeline-event span){color:var(--dfr-secondary);}
+.page-crm-form .form-grid{row-gap:18px;}
+.app-main .page .detail-tabs button{font-size:13px;min-height:42px;}
+/* Inicio existente, no sustituir su layout ni forzar scroll / no-scroll. */
+.app-main .dashboard-focus :is(.focus-welcome h1,.focus-greeting h1){
+  font-family:var(--crm-font-display,"Plus Jakarta Sans",Inter,sans-serif);
+  color:var(--dfr-ink);
+  font-size:clamp(22px,1.8vw,26px);
+  line-height:1.25;
+}
+.app-main .dashboard-focus :is(.focus-card-heading h2,.hr-panel-heading h2){
+  color:var(--dfr-ink);
+  font-size:16px;
+  line-height:1.35;
+}
+.app-main .dashboard-focus :is(.focus-request-detail strong,.focus-agenda-main strong){
+  color:var(--dfr-ink);
+  font-size:13.6px;
+  line-height:1.45;
+}
+.app-main .dashboard-focus :is(.focus-request-detail small,.focus-agenda-main small){
+  color:var(--dfr-secondary);
+  font-size:12.2px;
+  line-height:1.45;
+}
+.app-main .dashboard-focus .focus-request-row{
+  min-height:51px;
+  border-bottom-color:var(--dfr-row-line);
+}
+/* Agenda, resultados, catálogo, finanzas: solo escala y lectura. */
+.page-agenda.agenda-pro .agenda-pro-task-text strong{font-size:14px;line-height:1.5;}
+.page-agenda.agenda-pro .agenda-pro-task-text small,
+.page-agenda.agenda-pro .agenda-pro-task-row time{font-size:12.4px;color:var(--dfr-secondary);}
+.page-agenda.agenda-pro .agenda-pro-task-row{
+  border-bottom-color:var(--dfr-row-line);
+}
+.page-results-insights.ri-gsc :is(.ri-study-table td,.ri-study-table th){
+  line-height:1.5;
+  color:var(--dfr-body);
+}
+.page-results-insights.ri-gsc .ri-study-table th{
+  font-size:12.2px;
+  font-weight:750;
+  color:#47667d;
+  border-bottom-color:var(--dfr-line);
+}
+.page-results-insights.ri-gsc .ri-study-table td{font-size:13.2px;}
+.page-catalog.catalog3 :is(.catalog3-overview-name strong,.catalog3-product-row strong){
+  font-size:13.8px;
+  color:var(--dfr-ink);
+}
+.page-catalog.catalog3 :is(.catalog3-overview-name small,.catalog3-attribute-summary span){
+  font-size:12.3px;
+  color:var(--dfr-secondary);
+}
+.page-catalog.catalog3 :is(.catalog3-overview-row,.catalog3-product-row){
+  border-bottom-color:var(--dfr-row-line);
+}
+.page-finance.finance-analytics .fin-metric-head{color:var(--dfr-secondary);}
+.page-settings .settings-panel :is(p,li,dd){font-size:13.4px;line-height:1.6;}
+/* Móvil: facilitar lectura sin invadir el ancho o activar zoom iOS. */
+@media(max-width:840px){
+  .sidebar-reference .nav-link{font-size:14px;min-height:44px;}
+  .app-main .page :is(.op-heading-copy h1,.page-header h1,.record-hero h1){font-size:23px;}
+  .app-main .page :is(.op-heading-copy p,.page-header p){font-size:13px;}
+}
+@media(max-width:600px){
+  .app-main .page :is(.form-field input,.form-field select,.form-field textarea,.op-search input){
+    font-size:16px;
+  }
+  .app-body .app-main .page-opportunities .op-data-table tbody td{font-size:12.8px;}
+  .app-body .app-main .page-opportunities .op-data-table thead th{font-size:11.5px;}
+  .app-main .page :is(.btn,.op-new-button,.op-export-button){min-height:42px;}
+}
+@media(prefers-reduced-motion:reduce){
+  .app-root :is(a,button){scroll-behavior:auto;}
+}
+@media print{
+  .app-main .page :is(.panel,.op-table-panel,.settings-panel){box-shadow:none;}
+}
