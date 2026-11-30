@@ -1,0 +1,1171 @@
+/*
+ * DEPOFIBRA CRM ORIGINAL — SISTEMA VISUAL GLOBAL V18
+ * 30/11/2026 · La pantalla Oportunidades V17 con sidebar de marca es
+ * REFERENCIA APROBADA por Dirección (captura 30/11 20:29 CET).
+ *
+ * OBJETIVO: aplicar tamaños, colores, contraste, márgenes y superficies
+ * sobre TODAS las otras pantallas, una familia por bloque. Diseño V17
+ * Oportunidades se deja completamente intacto; sidebar #002d59 intacta.
+ *
+ * Sólo CSS de presentación. No JSX, React state, API, rutas, permisos,
+ * datos, lógica de precios o transportes. Mantener semántica de estados,
+ * foco accesible, espacios de tabla, mobile sin desbordamiento.
+ */
+:root {
+ --dfr18-canvas:#f7f8fa;
+ --dfr18-paper:#fff;
+ --dfr18-head:#fdfdfe;
+ --dfr18-row:#fcfcfd;
+ --dfr18-line:#e5e9ec;
+ --dfr18-row-line:#f0f2f4;
+ --dfr18-ink:#202d37;
+ --dfr18-body:#596771;
+ --dfr18-muted:#7b8893;
+ --dfr18-hover:#eaf3f9;
+ --dfr18-brand:#01488e;
+ --dfr18-shadow:0 1px 3px rgba(13,36,55,.03);
+}
+/* 1 — Presupuestos, Clientes y Pedidos.
+ * Mismo sistema de Oportunidades pero NO tocar su ruta aprobada. */
+.app-body .app-main .page.page-opportunities:is(.page-quotes,.page-clients,.page-orders) {
+ background:transparent!important;
+ color:var(--dfr18-body);
+}
+.app-body .app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-screen-heading {
+ min-height:69px;
+ margin-bottom:8px;
+ gap:12px;
+}
+.app-body .app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-heading-copy h1 {
+ font-family:"Plus Jakarta Sans",Inter,sans-serif;
+ font-size:clamp(24px,1.9vw,28px);
+ font-weight:750;
+ line-height:1.26;
+ letter-spacing:-.03em;
+ color:var(--dfr18-ink);
+}
+.app-body .app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-heading-copy p {
+ font-family:Inter,Arial,sans-serif;
+ font-size:13px;
+ font-weight:440;
+ color:#75818a;
+ line-height:1.45;
+}
+.app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-heading-actions {
+ gap:8px;
+}
+.app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-export-button {
+ min-height:36px;
+ padding:7px 10px;
+ font-size:12px;
+ font-weight:600;
+ background:transparent;
+ border:1px solid #e0e5e9;
+ box-shadow:none;
+ border-radius:6px;
+ color:#5f7080;
+}
+.app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-new-button {
+ min-height:37px;
+ padding:8px 13px;
+ font-size:12.3px;
+ font-weight:720;
+ background:#01488e;
+ border-color:#01488e;
+ border-radius:6px;
+ box-shadow:none;
+}
+.app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-phase-tabs {
+ min-height:44px;
+ gap:0 clamp(7px,1.18vw,16px);
+ margin-bottom:13px;
+ padding-bottom:0;
+ background:transparent;
+ border-bottom:1px solid #e5e9ed;
+}
+.app-body .app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-phase-tab {
+ min-height:43px;
+ gap:6px;
+ padding:7px 3px 11px;
+ border:0;
+ border-radius:0;
+ background:transparent;
+ color:#6b7986;
+ font-size:11.9px;
+ font-weight:575;
+ line-height:1.35;
+}
+.app-body .app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-phase-tab.is-active {
+ font-weight:715;
+ color:#124a77;
+ background:transparent;
+}
+.app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-phase-tab strong {
+ min-width:19px;
+ height:19px;
+ padding:0 5px;
+ border-radius:999px;
+ background:#eef1f4;
+ color:#667684;
+ font-size:10px;
+ font-weight:675;
+}
+.app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-phase-tab.is-active strong {
+ background:#e6f0f7;
+ color:#295879;
+}
+.app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-searchbar {
+ min-height:39px;
+ gap:10px;
+ margin-bottom:13px;
+}
+.app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-search {
+ flex-basis:390px;
+ height:39px;
+ padding-inline:11px;
+ border:1px solid #dfe5e9;
+ border-radius:6px;
+ background:#fff;
+ box-shadow:none;
+}
+.app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-search input {
+ font-size:13px;
+ font-weight:450;
+ color:#2c4151;
+}
+.app-main .page:is(.page-quotes,.page-clients,.page-orders) :is(.op-date-range-trigger,.op-filter-toggle) {
+ min-height:39px;
+ padding:8px 10px;
+ font-size:11.9px;
+ font-weight:640;
+ color:#526878;
+ border:1px solid #dfe5e9;
+ background:#fff;
+ border-radius:6px;
+ box-shadow:none;
+}
+.app-body .app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-table-panel {
+ background:#fff;
+ border:1px solid #e5e9ed;
+ border-radius:6px;
+ box-shadow:var(--dfr18-shadow);
+}
+.app-body .app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-data-table thead th {
+ height:43px;
+ padding:9px 10px;
+ background:linear-gradient(180deg,#fdfdfe 0%,#fbfcfd 100%);
+ color:#6e7881;
+ border-bottom:1px solid #e8ebee;
+ font-size:12px;
+ font-weight:710;
+ letter-spacing:.045em;
+ box-shadow:none;
+}
+.app-body .app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-data-table tbody tr {
+ height:60px;
+}
+.app-body .app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-data-table tbody td {
+ height:60px;
+ padding:8px 10px;
+ background:#fff;
+ color:#596771;
+ border-bottom:1px solid #f0f2f4;
+ font-size:13.6px;
+ font-weight:460;
+ line-height:1.4;
+}
+.app-body .app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-data-table tbody tr:nth-child(even) td {
+ background:#fcfcfd;
+}
+.app-body .app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-data-table tbody tr:is(:hover,:focus-within) td {
+ background:#eaf3f9;
+ border-bottom-color:#dbe8f0;
+}
+.app-body .app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-data-table
+ :is(.op-client-name,.commission-client-link) {
+ font-size:14.5px;
+ line-height:1.35;
+ font-weight:660;
+ color:#202d37;
+ letter-spacing:-.013em;
+}
+.app-body .app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-data-table
+ :is(.op-client-sub,.op-product-sub,.orders-delivery) {
+ font-size:11.8px;
+ line-height:1.32;
+ font-weight:435;
+ color:#81909b;
+}
+.app-body .app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-data-table
+ :is(.op-product,.op-location) {
+ font-size:13px;
+ font-weight:520;
+ color:#566775;
+}
+.app-body .app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-data-table time {
+ font-size:12px;
+ font-weight:520;
+ color:#74818b;
+ font-variant-numeric:tabular-nums;
+}
+.app-body .app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-data-table .op-reference {
+ font-size:12.6px;
+ color:#245d86;
+ font-weight:715;
+ font-variant-numeric:tabular-nums;
+}
+.app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-client-cell {
+ gap:9px;
+}
+.app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-client-cell .initials {
+ width:29px;
+ height:29px;
+ flex:0 0 29px;
+ background:#edf2f5;
+ color:#506e82;
+ font-size:10px;
+ font-weight:740;
+ border-radius:50%;
+}
+.app-body .app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-data-table
+ :is(.op-status-pill,.orders-status,.clients-count) {
+ padding:4px 7px;
+ max-width:100%;
+ font-size:11.2px;
+ font-weight:650;
+ line-height:1.24;
+ border:1px solid rgba(52,88,111,.085);
+ border-radius:5px;
+ box-shadow:none;
+}
+.app-body .app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-data-table
+ :is(.quote-amount,.orders-payment-value) {
+ color:#1e3649;
+ font-size:13.5px;
+ font-weight:710;
+ font-variant-numeric:tabular-nums;
+}
+.app-body .app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-table-footer {
+ min-height:39px;
+ background:linear-gradient(180deg,#fdfdfe 0%,#fbfcfd 100%);
+ border-top:1px solid #e8ebee;
+ color:#6f7e89;
+ font-size:11.5px;
+}
+.app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-advanced-filters {
+ background:#fff;
+ border:1px solid #e5e9ec;
+ box-shadow:none;
+ border-radius:7px;
+}
+.app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-advanced-filters
+ :is(input,select) {
+ color:#334b5d;
+ border-color:#dfe5e9;
+ box-shadow:none;
+}
+/* 2 — Mis comisiones: tarjetas de datos sin fondos fotográficos dominantes. */
+.app-body .app-main .page.page-commissions {
+ background:transparent!important;
+}
+.page-commissions .op-screen-heading {min-height:69px;margin-bottom:12px;}
+.page-commissions .op-heading-copy h1 {
+ color:#202d37;
+ font:750 clamp(24px,1.9vw,28px)/1.26 "Plus Jakarta Sans",Inter,sans-serif;
+ letter-spacing:-.03em;
+}
+.page-commissions .op-heading-copy p {color:#75818a;font-size:13px;font-weight:440;}
+.page-commissions .commission-banners {gap:10px;margin-bottom:13px;}
+.page-commissions .commission-banner {
+ background:#fff!important;
+ background-image:none!important;
+ border:1px solid #e5e9ec;
+ border-radius:6px;
+ box-shadow:var(--dfr18-shadow);
+ color:#202d37;
+}
+.page-commissions .commission-banner::before,
+.page-commissions .commission-banner::after {display:none;}
+.page-commissions .commission-banner-icon {
+ color:#667f91;
+ background:#f2f5f7;
+ border:1px solid #edf1f3;
+}
+.page-commissions .commission-banner-heading {
+ color:#6e7c86;
+ font-size:11.9px;
+ font-weight:630;
+}
+.page-commissions .commission-banner-value {
+ color:#20313e;
+ font-size:clamp(19px,1.7vw,23px);
+ font-weight:740;
+ font-variant-numeric:tabular-nums;
+}
+.page-commissions .commission-banner-caption {font-size:11.6px;color:#7e8d98;}
+.page-commissions .commission-toolbar {gap:10px;margin-bottom:12px;}
+.page-commissions .commission-toolbar .op-search {
+ background:#fff;
+ border:1px solid #dfe5e9;
+ border-radius:6px;
+ box-shadow:none;
+}
+.page-commissions .commission-tabs {
+ gap:10px;
+ border-bottom:1px solid #e5e9ed;
+ background:transparent;
+}
+.page-commissions .commission-tabs .op-phase-tab {
+ font-size:11.9px;
+ color:#697987;
+ font-weight:590;
+}
+.page-commissions .commissions-table-panel {
+ border:1px solid #e5e9ed;
+ border-radius:6px;
+ box-shadow:var(--dfr18-shadow);
+ background:#fff;
+}
+.page-commissions .commissions-data-table thead th {
+ padding:9px 10px;
+ font-size:12px;
+ font-weight:710;
+ color:#6e7881;
+ letter-spacing:.045em;
+ border-bottom:1px solid #e8ebee;
+ background:#fcfcfd;
+}
+.page-commissions .commissions-data-table tbody td {
+ padding:10px;
+ border-bottom:1px solid #f0f2f4;
+ color:#596771;
+ font-size:13.3px;
+}
+.page-commissions .commissions-data-table tbody tr:nth-child(even) {
+ background:#fcfcfd;
+}
+.page-commissions .commissions-data-table tbody tr:hover {
+ background:#eaf3f9;
+}
+.page-commissions .commission-client-link {
+ font-size:14.2px;
+ font-weight:660;
+ color:#202d37;
+}
+.page-commissions .commission-amount {
+ font-variant-numeric:tabular-nums;
+ font-size:13.4px;
+ color:#2c4354;
+ font-weight:680;
+}
+.page-commissions .commission-state {
+ font-size:11.2px;
+ font-weight:650;
+ border-radius:5px;
+ border:1px solid rgba(52,88,111,.085);
+ box-shadow:none;
+}
+/* 3 — Inicio: tipografía editorial y fondos iguales a los módulos V17.
+ * Conserva la altura y el scroll interno para no romper 1440×900. */
+.dashboard-focus .focus-greeting h1 {
+ color:#202d37;
+ font-family:"Plus Jakarta Sans",Inter,sans-serif;
+ font-weight:750;
+ letter-spacing:-.03em;
+}
+.dashboard-focus .focus-greeting .focus-profile-name {
+ color:#202d37;
+ font-weight:750;
+}
+.dashboard-focus .focus-topline,
+.dashboard-focus .focus-topline-date {
+ color:#75818a;
+}
+.app-main .dashboard-focus :is(.focus-card,.focus-calendar,.focus-pulse) {
+ border:1px solid #e5e9ed;
+ background:#fff;
+ border-radius:6px;
+ box-shadow:var(--dfr18-shadow);
+}
+.dashboard-focus .focus-requests .focus-card-heading,
+.dashboard-focus .focus-calendar .hr-panel-heading {
+ background:#fff;
+ border-bottom:1px solid #e8ebee;
+ box-shadow:none;
+}
+.dashboard-focus :is(.focus-card-heading h2,.focus-calendar .hr-panel-heading h2) {
+ color:#202d37;
+ font-size:15.5px;
+ font-weight:735;
+ letter-spacing:-.017em;
+}
+.dashboard-focus .focus-card-heading p {
+ color:#75818a;
+ font-size:12.2px;
+ font-weight:445;
+}
+.dashboard-focus .focus-request-detail strong {
+ color:#202d37;
+ font-size:13.7px;
+ font-weight:660;
+}
+.dashboard-focus .focus-request-detail small {
+ color:#81909b;
+ font-size:11.8px;
+ font-weight:450;
+}
+.dashboard-focus .focus-request-avatar {
+ background:#edf2f5;
+ color:#506e82;
+}
+.dashboard-focus .focus-requests .focus-request-row {
+ border-bottom:1px solid #f0f2f4;
+}
+.dashboard-focus .focus-requests .focus-request-row:nth-child(even) {
+ background:#fcfcfd;
+}
+.dashboard-focus .focus-requests .focus-request-row:is(:hover,:focus-visible) {
+ background:#d8eaf6;
+}
+.dashboard-focus .focus-requests-foot {
+ background:#fbfcfd;
+ border-top-color:#e8ebee;
+ color:#778894;
+}
+.dashboard-focus .focus-calendar .hr-calendar-weekdays {
+ background:#fcfcfd;
+ color:#70818e;
+}
+/* La búsqueda sigue siendo el único campo blanco y con borde neutro. */
+.dashboard-focus .focus-search-field {
+ background:#fff;
+ border-color:#dfe5e9;
+ box-shadow:none;
+ border-radius:6px;
+}
+.dashboard-focus .focus-search-field input {
+ color:#304758;
+ font-weight:450;
+}
+/* 4 — Agenda: los tres paneles cuentan con cabeceras, subtítulos,
+ * tareas y notas del mismo sistema sin cambiar la cuadrícula de calendario. */
+.page.page-agenda.agenda-pro {
+ background:transparent!important;
+ color:#596771;
+}
+.page-agenda.agenda-pro .op-heading-copy h1 {
+ color:#202d37;
+ font:750 clamp(24px,1.9vw,28px)/1.26 "Plus Jakarta Sans",Inter,sans-serif;
+ letter-spacing:-.03em;
+}
+.page-agenda.agenda-pro .op-heading-copy p {
+ color:#75818a;
+ font-size:13px;
+ font-weight:440;
+}
+.page-agenda.agenda-pro :is(.agenda-pro-calendar,.agenda-pro-notes,.agenda-pro-tasks) {
+ border:1px solid #e5e9ed;
+ border-radius:6px;
+ background:#fff;
+ box-shadow:var(--dfr18-shadow);
+}
+.page-agenda.agenda-pro .agenda-pro-heading {
+ background:#fff;
+ border-bottom:1px solid #e8ebee;
+}
+.page-agenda.agenda-pro .agenda-pro-heading h2 {
+ color:#202d37;
+ font:735 15px/1.35 "Plus Jakarta Sans",Inter,sans-serif;
+ letter-spacing:-.017em;
+}
+.page-agenda.agenda-pro .agenda-pro-heading p {
+ color:#75818a;
+ font-size:11.9px;
+ font-weight:445;
+}
+.page-agenda.agenda-pro .agenda-pro-weekdays {
+ background:#fcfcfd;
+ color:#75818a;
+}
+.page-agenda.agenda-pro .agenda-pro-task-row,
+.page-agenda.agenda-pro .agenda-pro-note,
+.page-agenda.agenda-pro .agenda-pro-day-list li {
+ background:#fff;
+ border-bottom-color:#f0f2f4;
+ box-shadow:none;
+}
+.page-agenda.agenda-pro .agenda-pro-task-row:nth-child(even) {
+ background:#fcfcfd;
+}
+.page-agenda.agenda-pro .agenda-pro-task-row:is(:hover,:focus-within) {
+ background:#eaf3f9;
+}
+.page-agenda.agenda-pro :is(.agenda-pro-task-text strong,.agenda-pro-note h3,.agenda-pro-day-list li strong) {
+ color:#202d37;
+ font-size:13.5px;
+ font-weight:660;
+}
+.page-agenda.agenda-pro :is(.agenda-pro-task-text small,.agenda-pro-note p,.agenda-pro-day-list li small) {
+ color:#7b8893;
+ font-size:11.8px;
+ font-weight:450;
+}
+.page-agenda.agenda-pro :is(.agenda-pro-task-row time,.agenda-pro-day-heading span) {
+ color:#768693;
+ font-size:11.7px;
+}
+.page-agenda.agenda-pro .agenda-pro-day.is-selected {
+ background:#eaf2f8;
+ color:#01488e;
+}
+/* 5 — Fichas y formularios: menos recuadro repetido, tipografía consistente,
+ * paneles blancos, etiquetas de datos discretas, botones sin sombra. */
+.app-main .page.page-crm-record,
+.app-main .page.page-crm-form {
+ background:transparent!important;
+ color:#596771;
+}
+.app-main .page-crm-record .record-hero {
+ background:#fff;
+ border:1px solid #e5e9ed;
+ border-radius:6px;
+ box-shadow:var(--dfr18-shadow);
+}
+.app-main .page-crm-record .record-hero h1 {
+ color:#202d37;
+ font:750 clamp(23px,1.9vw,27px)/1.27 "Plus Jakarta Sans",Inter,sans-serif;
+ letter-spacing:-.03em;
+}
+.app-main .page-crm-record .record-hero :is(.record-meta,.eyebrow,p) {
+ color:#75818a;
+ font-size:12.2px;
+ font-weight:460;
+}
+.app-main .page-crm-record .record-identity>.initials {
+ background:#edf2f5;
+ color:#506e82;
+ box-shadow:none;
+}
+.app-main .page-crm-record .detail-tabs {
+ border-bottom:1px solid #e5e9ed;
+ background:transparent;
+}
+.app-main .page-crm-record .detail-tabs button {
+ color:#6b7986;
+ font-size:12px;
+ font-weight:580;
+}
+.app-main .page-crm-record .detail-tabs button.selected {
+ color:#01488e;
+ font-weight:710;
+ background:transparent;
+}
+.app-main .page-crm-record .detail-tabs button.selected::after {
+ background:#01488e;
+ height:2px;
+}
+.app-main .page-crm-record .detail-tabs .tab-count {
+ background:#eef1f4;
+ color:#667684;
+ border-radius:999px;
+ font-size:10px;
+}
+.app-main .page :is(.panel,.settings-panel,.fin-panel,.ri-panel) {
+ background:#fff;
+ border-color:#e5e9ed;
+ border-radius:6px;
+ box-shadow:var(--dfr18-shadow);
+}
+.app-main .page-crm-record :is(.panel-head,.crm-quote-detail-heading),
+.app-main .page-crm-form .panel-head {
+ background:#fff;
+ border-bottom:1px solid #e8ebee;
+ box-shadow:none;
+}
+.app-main .page-crm-record :is(.panel-head h3,.panel h3,.minor-title),
+.app-main .page-crm-form :is(.panel-head h3,.panel h3) {
+ color:#202d37;
+ font:735 15px/1.35 "Plus Jakarta Sans",Inter,sans-serif;
+ letter-spacing:-.017em;
+}
+.app-main .page-crm-record .info-item {
+ box-shadow:none;
+}
+.app-main .page-crm-record:not(.crm-order-office) .info-item {
+ background:transparent;
+ border:0;
+ border-radius:0;
+}
+.app-main .page-crm-record:not(.crm-order-office) .info-item span {
+ color:#75818a;
+ font-size:11.9px;
+ font-weight:550;
+ line-height:1.45;
+}
+.app-main .page-crm-record:not(.crm-order-office) .info-item strong {
+ color:#202d37;
+ font-size:13.7px;
+ font-weight:660;
+ line-height:1.45;
+}
+.app-main .page-crm-record :is(.simple-item,.summary-line,.crm-office-product,.crm-office-summary) {
+ border-color:#e8ebee;
+}
+.app-main .page-crm-record .simple-item:is(:hover,:focus-within) {
+ background:#eaf3f9;
+}
+.app-main .page-crm-record :is(.summary-line strong,.money-summary strong,.crm-quote-breakdown .align-right) {
+ color:#20394b;
+ font-variant-numeric:tabular-nums;
+}
+.app-main .page-crm-record .crm-quote-breakdown thead th {
+ color:#6e7881;
+ background:#fcfcfd;
+ border-color:#e8ebee;
+ font-size:12px;
+ font-weight:710;
+}
+.app-main .page-crm-record .crm-quote-breakdown tbody td {
+ color:#596771;
+ font-size:13.2px;
+ border-color:#f0f2f4;
+}
+.app-main .page-crm-form .page-header h1 {
+ color:#202d37;
+ font:750 clamp(23px,1.9vw,27px)/1.27 "Plus Jakarta Sans",Inter,sans-serif;
+ letter-spacing:-.03em;
+}
+.app-main .page-crm-form .page-header p,
+.app-main .page-crm-form .panel-sub {
+ color:#75818a;
+ font-size:12.7px;
+ font-weight:450;
+}
+.app-main .page-crm-form .form-field .field-label,
+.app-main .page-crm-record .form-field .field-label {
+ color:#566b7a;
+ font-size:12.5px;
+ font-weight:650;
+}
+.app-main .page:is(.page-crm-form,.page-crm-record) .form-field :is(input,select,textarea) {
+ color:#263f50;
+ border:1px solid #dfe5e9;
+ background:#fff;
+ box-shadow:none;
+ border-radius:6px;
+ font-weight:465;
+}
+.app-main .page-crm-form :is(.crm-quote-line,.crm-quote-private-summary,.crm-quote-line-attrs) {
+ border-color:#e8ebee;
+ box-shadow:none;
+}
+.app-main .page-crm-form .crm-quote-line-header strong {
+ color:#202d37;
+ font-size:13.5px;
+ font-weight:685;
+}
+.app-main .page-crm-form :is(.crm-quote-help,.crm-quote-line-total span) {
+ color:#75818a;
+ font-size:12px;
+}
+.app-main .page-crm-form .crm-quote-subtotal strong {
+ color:#20394b;
+ font-variant-numeric:tabular-nums;
+}
+.app-main .page-crm-record.crm-order-office :is(.panel,.crm-order-itemized-panel) {
+ background:#fff;
+ border-color:#e5e9ed;
+ box-shadow:var(--dfr18-shadow);
+}
+/* Geometría Oficina/Fábrica no alterada: sus pasos, alturas y permisos
+ * están cubiertos por pruebas independientes de uso. */
+.app-main .page-crm-record.crm-order-office :is(.crm-office-section-heading h4,.crm-office-top h3) {
+ color:#202d37;
+ font-weight:700;
+}
+.app-main .page-crm-record.crm-order-office :is(.crm-office-top p,.crm-office-section-heading p,.crm-office-fields .field-label) {
+ color:#75818a;
+}
+/* 6 — Resultados: mismo sistema neutro sobre sus 9 informes, sin quitar
+ * gráficas, mapas, series, semántica de conversión ni fuentes. */
+.app-body .app-main .page-results-insights {
+ --ri-line:#e5e9ec;
+ --ri-muted:#788693;
+ --ri-ink:#202d37;
+ background:transparent!important;
+ color:#596771;
+}
+.app-main .page-results-insights .ri-header h1 {
+ color:#202d37;
+ font:750 clamp(24px,1.9vw,28px)/1.26 "Plus Jakarta Sans",Inter,sans-serif;
+ letter-spacing:-.03em;
+}
+.app-main .page-results-insights .ri-header p {
+ color:#75818a;
+ font-size:13px;
+ font-weight:440;
+}
+.app-main .page-results-insights :is(.ri-toolbar-workspace,.ri-section-nav,.ri-active-content) {
+ background:transparent;
+ box-shadow:none;
+}
+.app-main .page-results-insights .ri-section-nav {
+ border-bottom:1px solid #e5e9ed;
+}
+.app-main .page-results-insights .ri-section-nav .ri-section-tab {
+ color:#6b7986;
+ background:transparent;
+ border-color:transparent;
+ font-size:11.9px;
+ font-weight:590;
+}
+.app-main .page-results-insights .ri-section-nav .ri-section-tab.is-active {
+ color:#01488e;
+ background:transparent;
+ font-weight:715;
+}
+.app-main .page-results-insights :is(.ri-panel,.ri-focus-overview,.ri-kpi,.ri-focus-stat,.ri-focus-priority,.ri-focus-conversion) {
+ background:#fff;
+ border:1px solid #e5e9ed;
+ border-radius:6px;
+ box-shadow:var(--dfr18-shadow);
+}
+.app-main .page-results-insights :is(.ri-panel-head,.ri-focus-head,.ri-kpi-head) {
+ background:#fff;
+ border-color:#e8ebee;
+ box-shadow:none;
+}
+.app-main .page-results-insights :is(.ri-panel-head h2,.ri-focus-head h2,.ri-focus-priority-title>strong) {
+ color:#202d37;
+ font:735 15px/1.35 "Plus Jakarta Sans",Inter,sans-serif;
+ letter-spacing:-.017em;
+}
+.app-main .page-results-insights :is(.ri-panel-head p,.ri-focus-head p,.ri-view-caption,.ri-kpi small,.ri-focus-stat small) {
+ color:#75818a;
+ font-size:11.9px;
+ font-weight:455;
+}
+.app-main .page-results-insights :is(.ri-kpi strong,.ri-focus-stat strong,.ri-focus-conversion strong) {
+ color:#202d37;
+ font-weight:735;
+ font-variant-numeric:tabular-nums;
+}
+.app-main .page-results-insights :is(.ri-study-table,.ri-product-table) th {
+ color:#6e7881;
+ background:#fcfcfd;
+ font-size:12px;
+ font-weight:710;
+ border-bottom:1px solid #e8ebee;
+}
+.app-main .page-results-insights :is(.ri-study-table,.ri-product-table) td {
+ color:#596771;
+ font-size:13.2px;
+ border-bottom:1px solid #f0f2f4;
+}
+.app-main .page-results-insights :is(.ri-study-table,.ri-product-table) tbody tr:nth-child(even) {
+ background:#fcfcfd;
+}
+.app-main .page-results-insights :is(.ri-study-table,.ri-product-table) tbody tr:hover {
+ background:#eaf3f9;
+}
+/* 7 — Finanzas: métricas y gráfica mantienen datos/series con jerarquía
+ * de Oportunidades; se rebaja azul de tarjetas y de encabezados. */
+.app-body .app-main .page-finance.finance-analytics {
+ background:transparent!important;
+ color:#596771;
+}
+.app-main .page-finance.finance-analytics .fin-heading h1 {
+ color:#202d37;
+ font:750 clamp(24px,1.9vw,28px)/1.26 "Plus Jakarta Sans",Inter,sans-serif;
+ letter-spacing:-.03em;
+}
+.app-main .page-finance.finance-analytics .fin-heading p {
+ color:#75818a;
+ font-size:13px;
+ font-weight:440;
+}
+.app-main .page-finance.finance-analytics .fin-toolbar {
+ background:transparent;
+ box-shadow:none;
+ border-color:#e5e9ec;
+}
+.app-main .page-finance.finance-analytics .fin-period-tabs button {
+ color:#6b7986;
+ background:transparent;
+ font-size:11.9px;
+ font-weight:590;
+ border-radius:0;
+}
+.app-main .page-finance.finance-analytics .fin-period-tabs button.is-active {
+ color:#01488e;
+ background:transparent;
+ font-weight:715;
+}
+.app-main .page-finance.finance-analytics :is(.fin-panel,.fin-metric,.fin-kpi) {
+ background:#fff;
+ border:1px solid #e5e9ed;
+ border-radius:6px;
+ box-shadow:var(--dfr18-shadow);
+}
+.app-main .page-finance.finance-analytics :is(.fin-panel-head,.fin-metric-head) {
+ background:#fff;
+ border-color:#e8ebee;
+ box-shadow:none;
+}
+.app-main .page-finance.finance-analytics .fin-panel-head h2 {
+ color:#202d37;
+ font:735 15px/1.35 "Plus Jakarta Sans",Inter,sans-serif;
+ letter-spacing:-.017em;
+}
+.app-main .page-finance.finance-analytics :is(.fin-panel-head p,.fin-metric-head,.fin-metric>small) {
+ color:#75818a;
+ font-size:11.9px;
+ font-weight:450;
+}
+.app-main .page-finance.finance-analytics :is(.fin-metric>strong,.fin-kpi strong) {
+ color:#202d37;
+ font-weight:735;
+ font-variant-numeric:tabular-nums;
+}
+.app-main .page-finance.finance-analytics .fin-order-table th {
+ color:#6e7881;
+ background:#fcfcfd;
+ font-size:12px;
+ font-weight:710;
+ border-bottom:1px solid #e8ebee;
+}
+.app-main .page-finance.finance-analytics .fin-order-table td {
+ color:#596771;
+ font-size:13.2px;
+ border-bottom:1px solid #f0f2f4;
+}
+.app-main .page-finance.finance-analytics .fin-order-table tbody tr:nth-child(even) {
+ background:#fcfcfd;
+}
+.app-main .page-finance.finance-analytics .fin-order-table tbody tr:hover {
+ background:#eaf3f9;
+}
+/* 8 — Catálogo: sidebar funcional gris muy claro, tabla uniforme,
+ * títulos/campos iguales; no tocar flujos categorías/productos/atributos. */
+.app-body .app-main .page-catalog.catalog3 {
+ background:transparent!important;
+ color:#596771;
+}
+.app-main .page-catalog.catalog3 .catalog3-heading h1 {
+ color:#202d37;
+ font:750 clamp(24px,1.9vw,28px)/1.26 "Plus Jakarta Sans",Inter,sans-serif;
+ letter-spacing:-.03em;
+}
+.app-main .page-catalog.catalog3 .catalog3-heading p {
+ color:#75818a;
+ font-size:13px;
+ font-weight:440;
+}
+.app-main .page-catalog.catalog3 :is(.catalog3-workspace,.catalog3-sidebar) {
+ border:1px solid #e5e9ed;
+ border-radius:6px;
+ box-shadow:var(--dfr18-shadow);
+}
+.app-main .page-catalog.catalog3 .catalog3-workspace {
+ background:#fff;
+}
+.app-main .page-catalog.catalog3 .catalog3-sidebar {
+ background:#f9fafb;
+}
+.app-main .page-catalog.catalog3 :is(.catalog3-panel-heading,.catalog3-sidebar-title) {
+ background:transparent;
+ border-bottom:1px solid #e8ebee;
+ box-shadow:none;
+}
+.app-main .page-catalog.catalog3 .catalog3-panel-heading h2 {
+ color:#202d37;
+ font:735 15px/1.35 "Plus Jakarta Sans",Inter,sans-serif;
+ letter-spacing:-.017em;
+}
+.app-main .page-catalog.catalog3 :is(.catalog3-subtitle,.catalog3-sidebar-settings>span) {
+ color:#75818a;
+ font-size:11.9px;
+}
+.app-main .page-catalog.catalog3 .catalog3-tabs {
+ border-bottom:1px solid #e5e9ed;
+}
+.app-main .page-catalog.catalog3 .catalog3-tabs :is(a,button) {
+ color:#6b7986;
+ font-size:11.9px;
+ font-weight:590;
+}
+.app-main .page-catalog.catalog3 .catalog3-tabs .is-active {
+ color:#01488e;
+ font-weight:715;
+}
+.app-main .page-catalog.catalog3 .catalog3-category {
+ border-color:transparent;
+ background:transparent;
+ color:#506171;
+ font-size:12.5px;
+ font-weight:560;
+}
+.app-main .page-catalog.catalog3 .catalog3-category.is-active {
+ background:#eaf2f8;
+ color:#01488e;
+ border-color:#d8e5ee;
+ font-weight:700;
+}
+.app-main .page-catalog.catalog3 .catalog3-search-row input {
+ border-color:#dfe5e9;
+ border-radius:6px;
+ color:#304758;
+ font-size:13px;
+ box-shadow:none;
+}
+.app-main .page-catalog.catalog3 .catalog3-table th {
+ color:#6e7881;
+ background:#fcfcfd;
+ font-size:12px;
+ font-weight:710;
+ border-bottom:1px solid #e8ebee;
+}
+.app-main .page-catalog.catalog3 .catalog3-table td {
+ color:#596771;
+ font-size:13.2px;
+ border-bottom:1px solid #f0f2f4;
+}
+.app-main .page-catalog.catalog3 .catalog3-table tbody tr:nth-child(even) {
+ background:#fcfcfd;
+}
+.app-main .page-catalog.catalog3 .catalog3-table tbody tr:hover {
+ background:#eaf3f9;
+}
+.app-main .page-catalog.catalog3 :is(.catalog3-product-row,.catalog3-overview-row) {
+ background:#fff;
+ border-color:#f0f2f4;
+ box-shadow:none;
+}
+.app-main .page-catalog.catalog3 :is(.catalog3-product-row,.catalog3-overview-row):nth-child(even) {
+ background:#fcfcfd;
+}
+.app-main .page-catalog.catalog3 :is(.catalog3-product-row,.catalog3-overview-row):is(:hover,:focus-visible) {
+ background:#eaf3f9;
+}
+.app-main .page-catalog.catalog3 :is(.catalog3-overview-name strong,.catalog3-product-row strong) {
+ color:#202d37;
+ font-size:13.6px;
+ font-weight:660;
+}
+.app-main .page-catalog.catalog3 :is(.catalog3-overview-name small,.catalog3-product-row small) {
+ color:#81909b;
+ font-size:11.8px;
+}
+/* 9 — Calculadora de transporte. Sin modificar fórmula ni bloque de
+ * resultados, solo su presentación y entradas. */
+.app-body .app-main .page.page-transport {
+ background:transparent!important;
+}
+.app-main .page-transport .op-heading-copy h1 {
+ color:#202d37;
+ font:750 clamp(24px,1.9vw,28px)/1.26 "Plus Jakarta Sans",Inter,sans-serif;
+ letter-spacing:-.03em;
+}
+.app-main .page-transport .op-heading-copy p {
+ color:#75818a;
+ font-size:13px;
+ font-weight:440;
+}
+.app-main .page-transport .transport-fast {
+ background:#fff;
+ border:1px solid #e5e9ed;
+ border-radius:6px;
+ box-shadow:var(--dfr18-shadow);
+}
+.app-main .page-transport .transport-fast :is(.transport-fast-form,.transport-fast-estimate) {
+ background:#fff;
+}
+.app-main .page-transport .transport-fast :is(.transport-fast-origin,.transport-fast-field small,.transport-fast-result-description) {
+ color:#75818a;
+}
+.app-main .page-transport .transport-fast :is(.transport-fast-origin strong,.transport-fast-total) {
+ color:#202d37;
+ font-weight:710;
+}
+.app-main .page-transport .transport-fast :is(input,select) {
+ border-color:#dfe5e9;
+ border-radius:6px;
+ box-shadow:none;
+ background:#fff;
+ color:#304758;
+}
+.app-main .page-transport .transport-fast :is(.transport-fast-divider,.transport-fast-breakdown>div) {
+ border-color:#e8ebee;
+}
+/* 10 — Configuración y perfil (todas sus pestañas) */
+.app-main .page.page-settings {
+ background:transparent!important;
+ color:#596771;
+}
+.app-main .page-settings .op-heading-copy h1 {
+ color:#202d37;
+ font:750 clamp(24px,1.9vw,28px)/1.26 "Plus Jakarta Sans",Inter,sans-serif;
+ letter-spacing:-.03em;
+}
+.app-main .page-settings .op-heading-copy p {
+ color:#75818a;
+ font-size:13px;
+ font-weight:440;
+}
+.app-main .page-settings :is(.settings-panel,.settings-sections,.settings-main) {
+ border-color:#e5e9ed;
+ box-shadow:var(--dfr18-shadow);
+ border-radius:6px;
+}
+.app-main .page-settings .settings-panel {
+ background:#fff;
+}
+.app-main .page-settings :is(.settings-panel-head,.settings-sections-label) {
+ background:#fff;
+ border-bottom:1px solid #e8ebee;
+ box-shadow:none;
+}
+.app-main .page-settings :is(.settings-panel h2,.settings-panel h3) {
+ color:#202d37;
+ font:735 15px/1.35 "Plus Jakarta Sans",Inter,sans-serif;
+ letter-spacing:-.017em;
+}
+.app-main .page-settings :is(.settings-panel p,.settings-note,.settings-feature-row small) {
+ color:#75818a;
+ font-size:12.1px;
+ line-height:1.5;
+}
+.app-main .page-settings .settings-section-link {
+ color:#566b7a;
+ font-size:12.5px;
+ font-weight:560;
+}
+.app-main .page-settings .settings-section-link.active {
+ background:#eaf2f8;
+ color:#01488e;
+ font-weight:700;
+}
+.app-main .page-settings .settings-form-grid :is(input,select,textarea) {
+ border-color:#dfe5e9;
+ border-radius:6px;
+ box-shadow:none;
+ color:#304758;
+}
+.app-main .page-settings .settings-actions :is(.btn,.btn-primary,.settings-inline-link) {
+ border-radius:6px;
+}
+/* 11 — Oficina de Fábrica: mismo lenguaje, pero los controles
+ * de estados/pagos/avisos siguen marcados para seguridad operativa. */
+.app-main .page.page-factory {
+ background:transparent!important;
+ color:#596771;
+}
+.app-main .page-factory .op-heading-copy h1 {
+ color:#202d37;
+ font:750 clamp(24px,1.9vw,28px)/1.26 "Plus Jakarta Sans",Inter,sans-serif;
+ letter-spacing:-.03em;
+}
+.app-main .page-factory :is(.panel,.factory-orders-panel,.crm-workspace-kpis .kpi) {
+ background:#fff;
+ border:1px solid #e5e9ed;
+ border-radius:6px;
+ box-shadow:var(--dfr18-shadow);
+}
+.app-main .page-factory .panel-head h3 {
+ color:#202d37;
+ font:735 15px/1.35 "Plus Jakarta Sans",Inter,sans-serif;
+ letter-spacing:-.017em;
+}
+.app-main .page-factory :is(.crm-workspace-kpis .kpi-value,.factory-orders-panel .simple-item strong) {
+ color:#202d37;
+ font-weight:680;
+}
+.app-main .page-factory :is(.crm-workspace-kpis .kpi-foot,.factory-orders-panel .simple-item small) {
+ color:#75818a;
+ font-weight:445;
+}
+/* 12 — Accesibilidad y responsividad. El usuario ha aprobado la V17,
+ * por tanto no sustituimos ni su navegación ni las medidas de Oportunidades. */
+@media(max-width:1260px) {
+ .app-body .app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-data-table tbody td {
+  padding-inline:8px;
+  font-size:13.2px;
+ }
+ .app-body .app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-data-table .op-client-name {
+  font-size:13.9px;
+ }
+ .app-main .page-results-insights :is(.ri-kpi,.ri-panel),
+ .app-main .page-finance.finance-analytics :is(.fin-metric,.fin-panel) {
+  box-shadow:none;
+ }
+}
+@media(max-width:840px) {
+ .app-body .app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-screen-heading {
+  min-height:0;
+ }
+ .app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-phase-tabs {
+  gap:0 6px;
+  margin-bottom:10px;
+ }
+ .app-body .app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-phase-tab {
+  min-height:37px;
+  padding:6px 3px 9px;
+  font-size:11px;
+ }
+ .app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-searchbar {
+  margin-bottom:10px;
+ }
+ .app-body .app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-data-table tbody td {
+  padding-inline:6px;
+  font-size:12.8px;
+ }
+}
+@media(max-width:600px) {
+ .app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-heading-copy h1,
+ .app-main .page-agenda.agenda-pro .op-heading-copy h1,
+ .app-main .page-results-insights .ri-header h1,
+ .app-main .page-finance.finance-analytics .fin-heading h1,
+ .app-main .page-catalog.catalog3 .catalog3-heading h1,
+ .app-main .page-settings .op-heading-copy h1,
+ .app-main .page-transport .op-heading-copy h1 {
+  font-size:22px;
+ }
+ .app-body .app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-data-table thead th {
+  font-size:11px;
+  padding-inline:5px;
+ }
+ .app-body .app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-data-table tbody td {
+  padding-inline:5px;
+  font-size:12.7px;
+ }
+ .app-body .app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-data-table .op-client-name {
+  font-size:12.9px;
+ }
+ .app-main .page:is(.page-crm-record,.page-crm-form) .form-field :is(input,select,textarea),
+ .app-main .page-settings .settings-form-grid :is(input,select,textarea),
+ .app-main .page-transport .transport-fast :is(input,select) {
+  font-size:max(16px,1em);
+ }
+}
+@media(prefers-reduced-motion:reduce) {
+ .app-body .app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-data-table tbody td {
+  transition:none;
+ }
+}
+@media(prefers-contrast:more) {
+ .app-body .app-main .page:is(.page-quotes,.page-clients,.page-orders) .op-data-table tbody td,
+ .app-main .page-results-insights :is(.ri-study-table,.ri-product-table) td,
+ .app-main .page-finance.finance-analytics .fin-order-table td {
+  color:#243b4c;
+  border-bottom-color:#a4b7c5;
+ }
+ .app-main .page :is(.panel,.fin-panel,.ri-panel,.settings-panel) {
+  border-color:#8fa4b4;
+  box-shadow:none;
+ }
+}
+@media print {
+ .app-main .page :is(.panel,.fin-panel,.ri-panel,.settings-panel) {
+  box-shadow:none;
+ }
+}
