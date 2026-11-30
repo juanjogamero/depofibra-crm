@@ -1,0 +1,44 @@
+name: CRM Flair design - safe validation
+
+on:
+  push:
+    branches:
+      - design/flair-depofibra-crm-20261130
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  frontend-and-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install frontend dependencies
+        run: npm install --no-audit --no-fund
+      - name: Unit tests for business rules
+        run: npm run test:unit
+      - name: Build demo without deploying
+        run: npm run build
+      - name: Typecheck and build real CRM interface
+        run: npm run build:real
+      - name: Install isolated browser test dependency
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund @playwright/test@1.55.0
+          google-chrome --version
+      - name: Browser regression and Flair responsive QA
+        run: npm run test:e2e
+      - name: Upload QA screenshots and failure traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: crm-flair-qa
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7
