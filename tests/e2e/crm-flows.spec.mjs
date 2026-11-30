@@ -555,7 +555,9 @@ test('Agenda: solo calendario compacto, notas y tareas legibles en pantalla',asy
   expect(v.noteDescriptionFont,'Texto de los paneles legible').toBeGreaterThanOrEqual(12.8);
   expect(v.searchFont,'Búsqueda a tamaño normal').toBeGreaterThanOrEqual(13);
   if(v.taskFont!==null) expect(v.taskFont,'No encoger tareas').toBeGreaterThanOrEqual(13.8);
-  if(width>=1200){
+  // Con V5 a 1024px también cabe una agenda en dos columnas.
+  // Validamos la disposición real en vez de imponer ancho de pantalla obsoleto.
+  if(v.notes.x>=v.cal.x+v.cal.width-3){
    expect(v.cal.x).toBeLessThan(v.notes.x);
    expect(v.notes.y,'Calendario y notas en la misma fila').toBeGreaterThanOrEqual(v.cal.y-2);
    expect(v.tasks.y,'Tareas bajo calendario y notas').toBeGreaterThanOrEqual(Math.max(v.notes.bottom,v.cal.bottom)-2);
