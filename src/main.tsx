@@ -52,6 +52,7 @@ import './vps-preview-banner.css';
 import './crm-global-legibility-20261127.css';
 import './refined-crm-v6.css';
 import './daily-workspace-v7.css';
+import './dashboard-welcome-v8.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
