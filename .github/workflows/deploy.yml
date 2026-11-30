@@ -411,7 +411,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: juanjogamero/depofibra-crm
-          ref: f1abeaad5b56649920405abb8d6a540925555213
+          ref: 2532f71b5dd68303a5fe24eebf9be70289139381
           path: original-v17-preview-source
           persist-credentials: false
       - name: Build isolated ORIGINAL V17 calm-density preview
