@@ -19,7 +19,7 @@
 /* Sidebar: el azul dominante pasa a azul-pizarra menos saturado.
  * Conserva el logo oficial, la agrupación y el patrón activo original. */
 .sidebar.sidebar-reference {
- background:#112b43;
+ background:#002d59;
  color:#e7edf3;
 }
 .sidebar-reference .nav-group+.nav-group {
@@ -413,7 +413,7 @@
 }
 @media(max-width:840px) {
  .sidebar.sidebar-reference {
-  background:#112b43;
+  background:#002d59;
  }
  .page-opportunities .op-screen-heading {
   min-height:0;
