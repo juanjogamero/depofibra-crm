@@ -1,0 +1,485 @@
+/*
+ * DEPOFIBRA CRM ORIGINAL · V17 · 30/11/2026
+ * Dirección: la pantalla nueva de Oportunidades se percibe saturada frente
+ * al CRM antiguo de Clientes. Reducir PRESIÓN VISUAL sin perder registros,
+ * estados, filtros, acciones, navegación ni tamaños mínimos de lectura.
+ *
+ * Base intocable: V16 editorial minimalista. V17 es sólo una capa visual.
+ * No hay CSS de "línea azul de IA", tarjetas inventadas ni datos nuevos.
+ */
+:root {
+ --dfr17-ink:#1d2b37;
+ --dfr17-secondary:#576571;
+ --dfr17-muted:#788693;
+ --dfr17-border:#e5e9ec;
+ --dfr17-alt:#fcfcfd;
+ --dfr17-hover:#eaf3f9;
+ --dfr17-navy:#102b42;
+}
+/* Sidebar: el azul dominante pasa a azul-pizarra menos saturado.
+ * Conserva el logo oficial, la agrupación y el patrón activo original. */
+.sidebar.sidebar-reference {
+ background:#002d59;
+ color:#e7edf3;
+}
+.sidebar-reference .nav-group+.nav-group {
+ border-top-color:rgba(222,232,240,.12);
+}
+.sidebar-reference .nav-caption {
+ color:#aabfce;
+ font-weight:690;
+ letter-spacing:.075em;
+}
+.sidebar-reference .nav-link {
+ color:#cfdbe4;
+ font-weight:510;
+}
+.sidebar-reference .nav-link svg {
+ color:#a5becf;
+ stroke-width:1.75;
+}
+.sidebar-reference .nav-link:hover {
+ background:rgba(255,255,255,.075);
+ color:#fff;
+}
+.sidebar-reference .nav-link.active,
+.sidebar-reference .nav-link.active:hover {
+ background:#f4f7f9;
+ color:#18374f;
+ font-weight:710;
+}
+.sidebar-reference .nav-count {
+ background:rgba(255,255,255,.11);
+ color:#f1f6fa;
+}
+.sidebar-reference .nav-link.active .nav-count {
+ background:#e9eff4;
+ color:#335c79;
+}
+.sidebar-reference .sidebar-bottom {
+ border-top-color:rgba(222,232,240,.12);
+}
+/* 1 · Cabecera y ritmo vertical: menos "barra tras barra", espacios
+ * proporcionados como en Clientes antiguo. No se toca scroll ni estructura. */
+.app-body.is-opportunities .page.page-opportunities {
+ padding-top:clamp(14px,1.8vh,22px);
+}
+.page-opportunities .op-screen-heading {
+ min-height:69px;
+ margin-bottom:8px;
+ gap:12px;
+}
+.app-main .page-opportunities .op-heading-copy h1 {
+ font-size:clamp(24px,1.9vw,28px);
+ font-weight:750;
+ letter-spacing:-.03em;
+ color:var(--dfr17-ink);
+}
+.app-main .page-opportunities .op-heading-copy p {
+ font-size:13px;
+ color:#75818a;
+ font-weight:440;
+ line-height:1.45;
+}
+.page-opportunities .op-heading-actions {
+ gap:8px;
+}
+.app-main .page-opportunities .op-export-button {
+ min-height:36px;
+ padding:7px 10px;
+ background:transparent;
+ border:1px solid #e0e5e9;
+ box-shadow:none;
+ color:#5f7080;
+ font-size:12px;
+ font-weight:600;
+ border-radius:6px;
+}
+.app-main .page-opportunities .op-export-button:hover:not(:disabled) {
+ background:#f1f5f8;
+ color:#17466b;
+ border-color:#cddae3;
+}
+.app-main .page-opportunities .op-new-button {
+ min-height:37px;
+ padding:8px 13px;
+ font-size:12.3px;
+ font-weight:720;
+ letter-spacing:0;
+ border-radius:6px;
+ background:#01488e;
+ border-color:#01488e;
+ box-shadow:none;
+}
+/* 2 · Pestañas: son navegación secundaria, no una fila de chips llamativos.
+ * Marcador azul fino sólo en la opción activa. Contadores en neutro. */
+.page-opportunities .op-phase-tabs {
+ min-height:44px;
+ gap:0 clamp(7px,1.18vw,16px);
+ margin-bottom:13px;
+ padding-bottom:0;
+ border-bottom:1px solid #e5e9ed;
+}
+.page-opportunities .op-phase-tab {
+ min-height:43px;
+ gap:6px;
+ padding:7px 3px 11px;
+ border:0;
+ border-radius:0;
+ background:transparent;
+ color:#6b7986;
+ font-size:11.9px;
+ font-weight:575;
+ line-height:1.35;
+}
+.page-opportunities .op-phase-tab:hover {
+ color:#164e78;
+ background:transparent;
+ border:0;
+}
+.page-opportunities .op-phase-tab strong,
+.page-opportunities :is(.op-phase-new,.op-phase-working,.op-phase-quote,.op-phase-sent,.op-phase-won,.op-phase-lost) strong {
+ min-width:19px;
+ height:19px;
+ padding:0 5px;
+ background:#eef1f4;
+ color:#667684;
+ font-size:10px;
+ font-weight:675;
+ border-radius:999px;
+}
+.page-opportunities .op-phase-tab.is-active {
+ color:#124a77;
+ font-weight:715;
+ background:transparent;
+ border:0;
+}
+.page-opportunities .op-phase-tab.is-active strong {
+ background:#e6f0f7;
+ color:#295879;
+}
+.page-opportunities .op-phase-tab.is-active::after {
+ bottom:-1px;
+ left:2px;
+ right:2px;
+ height:2px;
+ border-radius:0;
+ background:#01488e;
+}
+/* La base de legibilidad aplica un selector más específico sobre las pestañas. */
+.app-body .app-main .page-opportunities .op-phase-tab {
+ font-size:11.9px;
+ font-weight:575;
+}
+.app-body .app-main .page-opportunities .op-phase-tab.is-active {
+ font-weight:715;
+}
+/* 3 · Buscador y filtros: una sola jerarquía clara, controles secundarios
+ * de borde neutro, sin contenedores adicionales ni sombras. */
+.page-opportunities .op-searchbar {
+ min-height:39px;
+ gap:10px;
+ margin-bottom:13px;
+}
+.page-opportunities .op-search {
+ flex-basis:390px;
+ height:39px;
+ padding-inline:11px;
+ border:1px solid #dfe5e9;
+ border-radius:6px;
+ background:#fff;
+ color:#8494a2;
+ box-shadow:none;
+}
+.page-opportunities .op-search input {
+ font-size:13px;
+ font-weight:450;
+ color:#2c4151;
+}
+.page-opportunities .op-search input::placeholder {
+ color:#909da7;
+}
+.page-opportunities .op-searchbar-actions {
+ gap:8px;
+}
+.page-opportunities .op-date-range-trigger,
+.page-opportunities .op-filter-toggle {
+ min-height:39px;
+ padding:8px 10px;
+ border:1px solid #dfe5e9;
+ background:#fff;
+ box-shadow:none;
+ border-radius:6px;
+ color:#526878;
+ font-size:11.9px;
+ font-weight:640;
+}
+.page-opportunities .op-date-range-trigger svg:first-child {
+ color:#668297;
+}
+.page-opportunities .op-date-range-trigger svg:last-child,
+.page-opportunities .op-filter-toggle svg {
+ color:#728998;
+}
+.page-opportunities :is(.op-date-range-trigger,.op-filter-toggle):hover {
+ background:#f8fafb;
+ border-color:#cad7df;
+ color:#164b72;
+}
+.page-opportunities .op-advanced-filters {
+ padding:11px 12px;
+ margin-bottom:12px;
+ background:#fff;
+ border:1px solid #e5e9ec;
+ box-shadow:none;
+ border-radius:7px;
+}
+/* 4 · Tabla: recuperar calma del CRM anterior. Blancos neutrales, línea
+ * mínima y jerarquía por peso, no por fondo. Se conserva TODO el contenido. */
+.app-body .app-main .page-opportunities .op-table-panel {
+ border:1px solid #e5e9ed;
+ border-radius:6px;
+ background:#fff;
+ box-shadow:0 1px 3px rgba(13,36,55,.03);
+}
+.app-body .app-main .page-opportunities .op-data-table thead th {
+ height:43px;
+ padding:9px 10px;
+ background:linear-gradient(180deg,#fdfdfe 0%,#fbfcfd 100%);
+ color:#6e7881;
+ border-bottom:1px solid #e8ebee;
+ font-size:12px;
+ font-weight:710;
+ letter-spacing:.045em;
+ box-shadow:none;
+}
+.app-body .app-main .page-opportunities .op-data-table tbody tr {
+ height:60px;
+}
+.app-body .app-main .page-opportunities .op-data-table tbody td {
+ height:60px;
+ padding:8px 10px;
+ background:#fff;
+ color:#596771;
+ font-size:13.6px;
+ line-height:1.4;
+ font-weight:460;
+ border-bottom:1px solid #f0f2f4;
+}
+.app-body .app-main .page-opportunities .op-data-table tbody tr:nth-child(even) td {
+ background:#fcfcfd;
+}
+.app-body .app-main .page-opportunities .op-data-table tbody tr:is(:hover,:focus-within) td {
+ background:#eaf3f9;
+ border-bottom-color:#dbe8f0;
+}
+.app-body .app-main .page-opportunities .op-data-table tbody tr:focus-within td:first-child {
+ box-shadow:inset 2px 0 #01488e;
+}
+.page-opportunities .op-client-cell {
+ gap:9px;
+}
+.page-opportunities .op-client-cell .initials {
+ flex:0 0 29px;
+ width:29px;
+ height:29px;
+ border-radius:50%;
+ background:#edf2f5;
+ color:#506e82;
+ font-size:10px;
+ font-weight:740;
+}
+.page-opportunities .op-client-copy {
+ gap:3px;
+}
+.app-body .app-main .page-opportunities .op-data-table .op-client-name,
+.app-body .app-main .page-opportunities .op-data-table .commission-client-link {
+ font-size:14.5px;
+ line-height:1.35;
+ font-weight:660;
+ color:#202d37;
+ letter-spacing:-.013em;
+}
+.app-body .app-main .page-opportunities .op-data-table .op-client-sub {
+ font-size:11.8px;
+ line-height:1.32;
+ font-weight:435;
+ color:#81909b;
+}
+.app-body .app-main .page-opportunities .op-data-table .op-product {
+ font-size:13px;
+ font-weight:550;
+ line-height:1.35;
+ color:#40515e;
+}
+.app-body .app-main .page-opportunities .op-data-table .op-product-sub {
+ margin-top:3px;
+ font-size:11.5px;
+ font-weight:440;
+ color:#83919c;
+}
+.app-body .app-main .page-opportunities .op-data-table .op-location {
+ font-size:12.5px;
+ color:#6d7983;
+ font-weight:445;
+}
+.app-body .app-main .page-opportunities .op-data-table time {
+ font-size:12px;
+ color:#74818b;
+ font-weight:520;
+ font-variant-numeric:tabular-nums;
+}
+.app-body .app-main .page-opportunities .op-data-table .op-reference {
+ font-size:12.6px;
+ font-weight:715;
+ color:#245d86;
+ font-variant-numeric:tabular-nums;
+}
+.app-body .app-main .page-opportunities .op-data-table :is(.op-status-pill,.orders-status,.commission-state) {
+ max-width:100%;
+ padding:4px 7px;
+ border:1px solid rgba(52,88,111,.085);
+ border-radius:5px;
+ box-shadow:none;
+ font-size:11.2px;
+ font-weight:650;
+ line-height:1.24;
+}
+/* Estados siguen teniendo semántica real, pero tintes mucho menos saturados. */
+.page-opportunities .op-status-pill.is-new {
+ background:#edf4f8;
+ color:#3e6e8d;
+}
+.page-opportunities .op-status-pill.is-working {
+ background:#edf5f4;
+ color:#416f6c;
+}
+.page-opportunities .op-status-pill.is-quote {
+ background:#f8f2e8;
+ color:#856639;
+}
+.page-opportunities .op-status-pill.is-sent {
+ background:#f2eff9;
+ color:#6e6289;
+}
+.page-opportunities .op-status-pill.is-won {
+ background:#edf5ef;
+ color:#457961;
+}
+.page-opportunities .op-status-pill.is-lost {
+ background:#faefef;
+ color:#9b6161;
+}
+.app-body .app-main .page-opportunities .op-table-footer {
+ min-height:39px;
+ background:linear-gradient(180deg,#fdfdfe 0%,#fbfcfd 100%);
+ border-top:1px solid #e8ebee;
+ color:#6f7e89;
+ font-size:11.5px;
+}
+/* Oportunidades, específicamente: más anchura para estado y flecha,
+ * evitando etiquetas partidas en dos líneas que sobrecargan la fila.
+ * Las columnas especiales de Clientes/Presupuestos/Pedidos quedan intactas. */
+@media(min-width:1051px) {
+ .page.page-opportunities:not(.page-clients):not(.page-quotes):not(.page-orders):not(.page-commissions) .op-col-id {width:8%;}
+ .page.page-opportunities:not(.page-clients):not(.page-quotes):not(.page-orders):not(.page-commissions) .op-col-client {width:26%;}
+ .page.page-opportunities:not(.page-clients):not(.page-quotes):not(.page-orders):not(.page-commissions) .op-col-product {width:24%;}
+ .page.page-opportunities:not(.page-clients):not(.page-quotes):not(.page-orders):not(.page-commissions) .op-col-city {width:15%;}
+ .page.page-opportunities:not(.page-clients):not(.page-quotes):not(.page-orders):not(.page-commissions) .op-col-date {width:10%;}
+ .page.page-opportunities:not(.page-clients):not(.page-quotes):not(.page-orders):not(.page-commissions) .op-col-status {width:14%;}
+ .page.page-opportunities:not(.page-clients):not(.page-quotes):not(.page-orders):not(.page-commissions) .op-col-open {width:3%;}
+ .page.page-opportunities:not(.page-clients):not(.page-quotes):not(.page-orders):not(.page-commissions) .op-status-pill {
+  white-space:nowrap;
+  overflow-wrap:normal;
+ }
+}
+/* 5 · Variantes móviles: misma información y botones, sin scroll horizontal. */
+@media(max-width:1260px) {
+ .page-opportunities .op-phase-tabs {
+  gap:0 7px;
+ }
+ .page-opportunities .op-phase-tab {
+  font-size:11.5px;
+  padding-inline:3px;
+ }
+ .app-body .app-main .page-opportunities .op-data-table tbody td {
+  font-size:13.2px;
+  padding-inline:8px;
+ }
+ .app-body .app-main .page-opportunities .op-data-table .op-client-name,
+ .app-body .app-main .page-opportunities .op-data-table .commission-client-link {
+  font-size:13.9px;
+ }
+}
+@media(max-width:840px) {
+ .sidebar.sidebar-reference {
+  background:#002d59;
+ }
+ .page-opportunities .op-screen-heading {
+  min-height:0;
+ }
+ .page-opportunities .op-phase-tabs {
+  gap:0 6px;
+  margin-bottom:10px;
+ }
+ .page-opportunities .op-phase-tab {
+  min-height:37px;
+  padding-block:6px 9px;
+  font-size:11px;
+ }
+ .page-opportunities .op-phase-tab strong {
+  min-width:17px;
+  height:17px;
+  font-size:9.6px;
+ }
+ .page-opportunities .op-searchbar {
+  margin-bottom:10px;
+ }
+ .app-body .app-main .page-opportunities .op-data-table tbody td {
+  padding:8px 6px;
+  font-size:12.8px;
+ }
+ .page-opportunities .op-data-table .op-status-pill {
+  white-space:normal;
+ }
+}
+@media(max-width:600px) {
+ .app-main .page-opportunities .op-heading-copy h1 {font-size:22px;}
+ .app-main .page-opportunities .op-heading-copy p {font-size:12px;}
+ .page-opportunities .op-search {height:37px;}
+ .page-opportunities .op-date-range-trigger,
+ .page-opportunities .op-filter-toggle {min-height:36px;padding:7px 8px;font-size:10.7px;}
+ .page-opportunities .op-phase-tab {font-size:10.6px;}
+ .app-body .app-main .page-opportunities .op-data-table thead th {
+  font-size:11px;
+  padding-inline:5px;
+ }
+ .app-body .app-main .page-opportunities .op-data-table tbody td {
+  padding-inline:5px;
+  font-size:12.7px;
+ }
+ .app-body .app-main .page-opportunities .op-data-table .op-client-name,
+ .app-body .app-main .page-opportunities .op-data-table .commission-client-link {
+  font-size:12.9px;
+ }
+ .page-opportunities .op-client-cell .initials {
+  flex-basis:25px;
+  width:25px;
+  height:25px;
+  font-size:9.4px;
+ }
+}
+@media(prefers-reduced-motion:reduce) {
+ .app-body .app-main .page-opportunities .op-data-table tbody td {transition:none;}
+}
+@media(prefers-contrast:more) {
+ .app-body .app-main .page-opportunities .op-data-table tbody td {
+  color:#1e3547;
+  border-bottom-color:#bdcbd5;
+ }
+ .page-opportunities .op-status-pill {border-color:#9cabb7;}
+}
+@media print {
+ .sidebar.sidebar-reference {background:#fff;color:#000;}
+ .app-body .app-main .page-opportunities .op-table-panel {box-shadow:none;}
+}

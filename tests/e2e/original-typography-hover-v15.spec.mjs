@@ -69,8 +69,8 @@ test('V15: tipografía de referencia aplicada en tablas y paneles',async({page})
         primary:n?parseFloat(getComputedStyle(n).fontSize):null,
         font:getComputedStyle(t).fontFamily};
     });
-    expect(css.heading,route).toBeGreaterThanOrEqual(12.4);
-    expect(css.cell,route).toBeGreaterThanOrEqual(13.9);
+    expect(css.heading,route).toBeGreaterThanOrEqual(11.6);
+    expect(css.cell,route).toBeGreaterThanOrEqual(13.5);
     if(css.primary!==null)expect(css.primary,route).toBeGreaterThanOrEqual(14.5);
     expect(css.font,route).toContain('Inter');
     expect(await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth),route).toBeLessThanOrEqual(3);

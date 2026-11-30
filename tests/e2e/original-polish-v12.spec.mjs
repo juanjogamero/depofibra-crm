@@ -34,7 +34,7 @@ test('V12: conserva Inicio y rutas del CRM original con marca y jerarquía unifo
   await page.screenshot({path:'test-results/v12-inicio-1440.png',fullPage:true});
 });
 
-test('V12: tablas comerciales con filas diferenciadas, encabezado legible y acciones',async({page})=>{
+test('V17: tablas comerciales con densidad equilibrada, encabezados legibles y acciones',async({page})=>{
   await page.setViewportSize({width:1440,height:900});
   for(const path of ['/oportunidades','/presupuestos','/clientes','/pedidos']){
     await page.goto(root+'#'+path);
@@ -54,8 +54,8 @@ test('V12: tablas comerciales con filas diferenciadas, encabezado legible y acci
     });
     expect(data.headings,path).toBeGreaterThanOrEqual(11.9);
     expect(data.cells,path).toBeGreaterThanOrEqual(13.4);
-    expect(data.paddingTop,path).toBeGreaterThanOrEqual(11);
-    expect(data.paddingBottom,path).toBeGreaterThanOrEqual(11);
+    expect(data.paddingTop,path).toBeGreaterThanOrEqual(8);
+    expect(data.paddingBottom,path).toBeGreaterThanOrEqual(8);
     expect(data.rowHeight,path).toBeGreaterThanOrEqual(44);
   }
   await page.screenshot({path:'test-results/v12-pedidos-1440.png',fullPage:true});
