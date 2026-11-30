@@ -196,6 +196,38 @@ jobs:
           PY
           test -s dist/index.html
           for version in v6 v7 v8 v9 v10; do test -s "dist/$version-preview/index.html"; done
+      - name: Checkout V11 corporate workspace at reviewed SHA
+        uses: actions/checkout@v4
+        with:
+          repository: juanjogamero/depofibra-crm
+          ref: fee420d327d3ef194e7c1e9769df97016048b64b
+          path: v11-preview-source
+          persist-credentials: false
+      - name: Build standalone V11 demo with fictitious records only
+        working-directory: v11-preview-source
+        env:
+          VITE_APP_MODE: demo
+          VITE_BASE_PATH: /depofibra-crm/v11-preview/
+        run: |
+          npm install --no-audit --no-fund
+          npm run test:unit
+          npm run build
+          test -s dist/index.html
+          grep -q '/depofibra-crm/v11-preview/assets/' dist/index.html
+      - name: Keep all earlier demos and add separate V11 URL
+        run: |
+          mkdir -p dist/v11-preview
+          cp -a v11-preview-source/dist/. dist/v11-preview/
+          python3 - <<'PY'
+          from pathlib import Path
+          page=Path("dist/v11-preview/index.html")
+          html=page.read_text(encoding="utf-8")
+          html=html.replace("<head>",'<head><meta name="robots" content="noindex,nofollow">',1)
+          html=html.replace("<title>Depofibra CRM · Entorno de desarrollo</title>","<title>Depofibra CRM · Mesa comercial V11</title>",1)
+          page.write_text(html,encoding="utf-8")
+          PY
+          test -s dist/index.html
+          for version in v6 v7 v8 v9 v10 v11; do test -s "dist/$version-preview/index.html"; done
       - name: Preserve browser failures for diagnosis
         if: failure()
         uses: actions/upload-artifact@v4
