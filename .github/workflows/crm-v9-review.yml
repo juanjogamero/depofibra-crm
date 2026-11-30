@@ -1,0 +1,41 @@
+name: CRM V9 - unified brand system & no-scroll dashboard
+on:
+  push:
+    branches:
+      - design/crm-v9-sistema-visual-dashboard-sin-scroll-20261130
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  design-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install reproducible dependencies
+        run: npm install --no-audit --no-fund
+      - name: Unit tests
+        run: npm run test:unit
+      - name: Build fake-data demo
+        run: npm run build
+      - name: Build real CRM frontend without deploying
+        run: npm run build:real
+      - name: Install Chromium test runner
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund @playwright/test@1.55.0
+          google-chrome --version
+      - name: Full browser regression, dashboard no-scroll and cross-module tokens
+        run: npm run test:e2e
+      - name: Save screenshots and failure traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: depofibra-v9-design-validation
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7
