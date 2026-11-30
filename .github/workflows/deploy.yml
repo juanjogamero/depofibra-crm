@@ -490,7 +490,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: juanjogamero/depofibra-crm
-          ref: ed8619426c3c6284bc06f4cf190c90d4b168ed0b
+          ref: cf1a3796a2da49c5ad5db9ff655cfb90ed89160c
           path: original-v19-preview-source
           persist-credentials: false
       - name: Build isolated ORIGINAL V19 dashboard demo
