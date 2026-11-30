@@ -82,7 +82,7 @@
   background: transparent;
   border: 0;
   color: #4b5b70;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
   box-shadow: none;
   transform: none;
@@ -591,4 +591,18 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .flair-dashboard *, .app-root .sidebar-reference .nav-link { transition: none !important; }
+}
+
+/* QA portátil: mantener calendario, notas y tareas visibles sin encoger texto.
+   Compensa el margen superior del nuevo marco claro; conserva scroll natural. */
+@media (min-width: 1200px) and (max-height: 940px) {
+  .app-body.is-agenda .app-main > .page.page-agenda.agenda-pro {
+    padding-top: 11px;
+  }
+  .app-body.is-agenda .page-agenda.agenda-pro .op-screen-heading {
+    margin-bottom: 10px;
+  }
+  .app-body.is-agenda .page-agenda.agenda-pro .agenda-pro-layout {
+    margin-bottom: 9px;
+  }
 }
