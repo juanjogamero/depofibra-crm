@@ -105,7 +105,7 @@ export default function DashboardCommercial() {
       <span className="commercial-topbar-meta">{fullDate()}</span>
     </div>
 
-    <main className="commercial-desk-body">
+    <div className="commercial-desk-body">
       <div className="commercial-pagehead">
         <div>
           <p className="commercial-overline">DIRECCIÓN · VENTAS</p>
@@ -219,6 +219,6 @@ export default function DashboardCommercial() {
         <span>La información procede de los registros del CRM; los importes mostrados son precios de venta sin IVA.</span>
         <Link to="/resultados">Ver análisis comercial <ArrowRight size={15}/></Link>
       </div>
-    </main>
+    </div>
   </div>;
 }
