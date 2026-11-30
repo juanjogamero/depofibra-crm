@@ -476,3 +476,14 @@
 @media (prefers-reduced-motion: reduce) {
   .ops4-page *, .app-root .sidebar-reference .nav-link { transition: none !important; }
 }
+
+/* Ajuste de cabida en portátil 1440 × 900, preservando tamaños legibles.
+   No cambia calendario, notas, tareas ni sus interacciones. */
+@media (min-width: 1200px) and (max-height: 940px) {
+  .app-body.is-agenda .app-main > .page.page-agenda.agenda-pro {
+    padding-top: 8px;
+  }
+  .app-body.is-agenda .page-agenda.agenda-pro .op-screen-heading {
+    margin-bottom: 8px;
+  }
+}
