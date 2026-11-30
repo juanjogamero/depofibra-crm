@@ -1,0 +1,53 @@
+name: CRM Original V18 · all screens one by one QA
+on:
+  push:
+    branches:
+      - design/crm-original-sistema-global-v18-20261130
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  all-screen-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 32
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Gate visual CSS and tests only beyond approved V17
+        run: |
+          test -s src/crm-original-calm-density-v17.css
+          test -s src/crm-original-global-finish-v18.css
+          grep -q "crm-original-global-finish-v18.css" src/main.tsx
+          CHANGED=$(git diff 0f91f6b7e2610bf0e4c3594a28467c1d5eaa4d67 --name-only)
+          echo "$CHANGED"
+          if echo "$CHANGED" | grep -v -E '^(src/main.tsx|src/crm-original-global-finish-v18.css|tests/e2e/original-global-system-v18.spec.mjs|.github/workflows/crm-original-v18-review.yml)$'; then
+            echo "Unexpected changes outside CSS and visual QA"; exit 1
+          fi
+      - name: Unit tests and business rules
+        run: npm run test:unit
+      - name: Compile isolated demo
+        run: npm run build
+      - name: Compile real frontend without deployment
+        run: npm run build:real
+      - name: Install Playwright runner
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund @playwright/test@1.55.0
+          google-chrome --version
+      - name: Full regression and screen-by-screen visual test
+        run: npm run test:e2e
+      - name: Preserve all 25 screenshots and traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: depofibra-original-v18-all-screens
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7
