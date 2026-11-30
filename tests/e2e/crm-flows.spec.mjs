@@ -447,14 +447,18 @@ test('Tablas: cabecera y franja inferior minimalistas, sin cambiar datos',async(
     if(!th||!footer)return null;
     return {
      headerGradient:getComputedStyle(th).backgroundImage,
+     headerColor:getComputedStyle(th).backgroundColor,
      footerGradient:getComputedStyle(footer).backgroundImage,
+     footerColor:getComputedStyle(footer).backgroundColor,
      footerFontSize:parseFloat(getComputedStyle(footer).fontSize),
      footerMinHeight:parseFloat(getComputedStyle(footer).minHeight)
     };
    });
    expect(visual,route).not.toBeNull();
-   expect(visual.headerGradient).toContain('linear-gradient');
-   expect(visual.footerGradient).toContain('linear-gradient');
+   expect(visual.headerGradient).toBe('none');
+   expect(visual.headerColor).toBe('rgb(247, 249, 251)');
+   expect(visual.footerGradient).toBe('none');
+   expect(visual.footerColor).toBe('rgb(255, 255, 255)');
    expect(visual.footerFontSize).toBeGreaterThanOrEqual(10);
    expect(visual.footerMinHeight).toBeGreaterThanOrEqual(36);
    if(route==='/oportunidades'||route==='/presupuestos'){
