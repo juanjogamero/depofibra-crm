@@ -3,15 +3,15 @@ const root='http://127.0.0.1:4173/depofibra-crm/';
 test('V7: Inicio es mesa diaria operativa, sin métricas decorativas',async({page})=>{
   await page.setViewportSize({width:1440,height:900});
   await page.goto(root+'#/');
-  await expect(page.getByRole('heading',{name:'Tu jornada comercial'})).toBeVisible();
-  await expect(page.getByRole('heading',{name:'Qué necesita atención'})).toBeVisible();
-  await expect(page.locator('.df7-metric')).toHaveCount(4);
-  await expect(page.locator('.df7-queue-row').first()).toBeVisible();
-  await expect(page.getByRole('heading',{name:'Ofertas por terminar'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:/Buenos días|Buenas tardes|Buenas noches/})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Gestiones prioritarias'})).toBeVisible();
+  await expect(page.locator('.df8-stat')).toHaveCount(4);
+  await expect(page.locator('.df8-lead-row').first()).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Mis presupuestos'})).toBeVisible();
   await page.getByRole('button',{name:/Todas abiertas/}).click();
   await expect(page.getByRole('button',{name:/Todas abiertas/})).toHaveAttribute('aria-pressed','true');
-  await expect(page.getByRole('link',{name:'Nueva solicitud'}).first()).toHaveAttribute('href','#/oportunidades/nueva');
-  await page.screenshot({path:'test-results/depofibra-v7-inicio.png',fullPage:true});
+  await expect(page.getByRole('link',{name:/Nueva solicitud/}).first()).toHaveAttribute('href','#/oportunidades/nueva');
+  await page.screenshot({path:'test-results/depofibra-v8-inicio.png',fullPage:true});
 });
 test('V7: fichas con borde uniforme sin línea azul decorativa',async({page})=>{
   await page.setViewportSize({width:1440,height:900});
@@ -31,8 +31,8 @@ test('V7: fichas con borde uniforme sin línea azul decorativa',async({page})=>{
 test('V7: Inicio móvil navegable sin desbordamiento',async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.goto(root+'#/');
-  await expect(page.getByRole('heading',{name:'Tu jornada comercial'})).toBeVisible();
-  await expect(page.getByRole('heading',{name:'Qué necesita atención'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:/Buenos días|Buenas tardes|Buenas noches/})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Gestiones prioritarias'})).toBeVisible();
   await page.getByRole('button',{name:'Abrir menú lateral'}).click();
   await expect(page.locator('.sidebar-reference')).toHaveClass(/is-open/);
   await page.getByRole('button',{name:'Cerrar menú'}).click();
@@ -40,5 +40,5 @@ test('V7: Inicio móvil navegable sin desbordamiento',async({page})=>{
   await page.waitForTimeout(350);
   const width=await page.evaluate(()=>({window:innerWidth,html:document.documentElement.scrollWidth}));
   expect(width.html).toBeLessThanOrEqual(width.window+3);
-  await page.screenshot({path:'test-results/depofibra-v7-movil.png',fullPage:true});
+  await page.screenshot({path:'test-results/depofibra-v8-movil.png',fullPage:true});
 });
