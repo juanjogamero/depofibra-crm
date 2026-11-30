@@ -53,6 +53,8 @@ import './crm-global-legibility-20261127.css';
 import './refined-crm-v6.css';
 import './daily-workspace-v7.css';
 import './dashboard-welcome-v8.css';
+import './depofibra-ui-system-v1.css';
+import './dashboard-v9-one-screen.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
