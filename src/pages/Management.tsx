@@ -170,7 +170,9 @@ export function Agenda(){
             <p>Las notas de Dirección no están disponibles en esta vista.</p>
           </div>}
         </div>
-        <p className="agenda-pro-local-hint">Las notas se guardan en este navegador. La privacidad por usuario se activará con el acceso del servidor.</p>
+        <p className="agenda-pro-local-hint">{import.meta.env.VITE_APP_MODE==='real'
+          ? 'Las notas se guardan en PostgreSQL. Hasta validar el CRM, utiliza solo datos de prueba.'
+          : 'Las notas se guardan en este navegador. La privacidad por usuario se activará con el acceso del servidor.'}</p>
       </section>
     </div>
     <section className="agenda-pro-tasks" aria-label="Listado de tareas">
