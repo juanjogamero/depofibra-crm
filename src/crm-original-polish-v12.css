@@ -284,6 +284,20 @@
 }
 .page-finance.finance-analytics .fin-metric-head{color:var(--dfr-secondary);}
 .page-settings .settings-panel :is(p,li,dd){font-size:13.4px;line-height:1.6;}
+/* Los formularios de alta poseen reglas históricas más específicas.
+ * Restituir allí tamaño 14 px real, no 13.4 px, sin modificar sus columnas. */
+.app-main .page-crm-form .form-field :is(input,select,textarea),
+.app-main .page-crm-record .form-field :is(input,select,textarea){
+  font-size:14px;
+}
+/* En portátiles de 900px de alto, la agenda excedía 0.84px por el espacio
+ * entre su primera franja y las tareas. Reducir solo ese hueco 3px.
+ * Ninguna tarjeta, campo ni fila pierde altura o contenido. */
+@media(min-width:1100px) and (max-height:920px){
+ .app-body.is-agenda .page.page-agenda.agenda-pro .agenda-pro-layout{
+   margin-bottom:9px;
+ }
+}
 /* Móvil: facilitar lectura sin invadir el ancho o activar zoom iOS. */
 @media(max-width:840px){
   .sidebar-reference .nav-link{font-size:14px;min-height:44px;}
