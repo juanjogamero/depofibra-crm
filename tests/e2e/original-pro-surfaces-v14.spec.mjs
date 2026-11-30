@@ -4,7 +4,7 @@ const root='http://127.0.0.1:4173/depofibra-crm/';
 const routes=['/','/oportunidades','/presupuestos','/clientes','/pedidos',
   '/comisiones','/catalogo','/resultados','/finanzas','/agenda'];
 
-test('V14: tres niveles de superficie reconocibles sin perder legibilidad',async({page})=>{
+test('V16: canvas neutro y paneles editoriales conservan legibilidad',async({page})=>{
   test.setTimeout(90000);
   await page.setViewportSize({width:1440,height:900});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -20,7 +20,7 @@ test('V14: tres niveles de superficie reconocibles sin perder legibilidad',async
         overflow:document.documentElement.scrollWidth-window.innerWidth
       };
     });
-    expect(value.canvas,path).toBe('rgb(230, 237, 243)');
+    expect(value.canvas,path).toBe('rgb(247, 248, 250)');
     expect(value.image,path).toBe('none');
     expect(value.overflow,path+' no debe desbordar').toBeLessThanOrEqual(3);
   }
@@ -34,12 +34,12 @@ test('V14: tres niveles de superficie reconocibles sin perder legibilidad',async
       header:header?getComputedStyle(header).backgroundColor:null,
       rows:table?getComputedStyle(table).backgroundColor:null};
   });
-  expect(visual.card).toBe('rgb(242, 246, 249)');
-  expect(visual.header).toBe('rgb(226, 235, 243)');
+  expect(visual.card).toBe('rgb(255, 255, 255)');
+  expect(visual.header).toBe('rgb(255, 255, 255)');
   await page.screenshot({path:'test-results/v14-inicio-canvas-profesional.png',fullPage:true});
 });
 
-test('V14: cabecera, filas y pie de tablas se distinguen en portátil y móvil',async({page})=>{
+test('V16: tabulados neutros conservan lectura y columnas en escritorio y móvil',async({page})=>{
   test.setTimeout(90000);
   for(const width of [1440,390]){
     await page.setViewportSize({width,height:900});
@@ -71,7 +71,7 @@ test('V14: cabecera, filas y pie de tablas se distinguen en portátil y móvil',
   await page.screenshot({path:'test-results/v14-tablas-legibles.png',fullPage:true});
 });
 
-test('V14: ficha incorpora un nivel interior, conserva formularios y sin cortes en móvil',async({page})=>{
+test('V16: fichas sin cajas anidadas, con formularios completos en móvil',async({page})=>{
   test.setTimeout(90000);
   for(const width of [1440,390]){
     await page.setViewportSize({width,height:844});
@@ -84,8 +84,8 @@ test('V14: ficha incorpora un nivel interior, conserva formularios y sin cortes 
       accent:getComputedStyle(el).borderLeftColor,
       text:getComputedStyle(el.querySelector('strong')).color
     }));
-    expect(surface.bg).toBe('rgb(234, 241, 246)');
-    expect(surface.text).toBe('rgb(22, 55, 81)');
+    expect(surface.bg).toBe('rgba(0, 0, 0, 0)');
+    expect(surface.text).toBe('rgb(33, 49, 64)');
     expect(await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth))
       .toBeLessThanOrEqual(3);
   }
