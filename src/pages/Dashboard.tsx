@@ -213,7 +213,15 @@ export default function Dashboard(){
     </header>
     <div className="focus-center-stage">
       <div className="focus-greeting">
-        <h1>{greeting}, <span className="focus-profile-name">{profileName}</span></h1>
+        <div className="focus-greeting-copy">
+          <span className="focus-greeting-kicker"><span className="focus-greeting-spark" aria-hidden="true"/> TU JORNADA, DE UN VISTAZO</span>
+          <h1>{greeting}, <span className="focus-profile-name">{profileName}</span></h1>
+          <p>Todo lo que importa hoy, claro y a mano.</p>
+        </div>
+        <div className="focus-greeting-actions">
+          <Link className="focus-hero-secondary" to="/oportunidades">Ver oportunidades <ArrowRight size={16}/></Link>
+          <Link className="focus-hero-primary" to={'/agenda?fecha='+today()+'&nueva=1'}><Plus size={16}/> Anotar tarea</Link>
+        </div>
       </div>
       <QuickSearch/>
       <div className="focus-main">
