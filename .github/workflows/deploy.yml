@@ -62,6 +62,39 @@ jobs:
           PY
           test -s dist/index.html
           test -s dist/v6-preview/index.html
+      - name: Checkout V7 review source at verified commit
+        uses: actions/checkout@v4
+        with:
+          repository: juanjogamero/depofibra-crm
+          ref: 5cfc49782d016b7a999330acf135fddfd883d3ee
+          path: v7-preview-source
+          persist-credentials: false
+      - name: Build independent V7 demo using fictitious local data
+        working-directory: v7-preview-source
+        env:
+          VITE_APP_MODE: demo
+          VITE_BASE_PATH: /depofibra-crm/v7-preview/
+        run: |
+          npm install --no-audit --no-fund
+          npm run test:unit
+          npm run build
+          test -s dist/index.html
+          grep -q '/depofibra-crm/v7-preview/assets/' dist/index.html
+      - name: Publish V7 to separate URL, preserving V6 and original demo
+        run: |
+          mkdir -p dist/v7-preview
+          cp -a v7-preview-source/dist/. dist/v7-preview/
+          python3 - <<'PY'
+          from pathlib import Path
+          page = Path("dist/v7-preview/index.html")
+          html = page.read_text(encoding="utf-8")
+          html = html.replace("<head>", '<head><meta name="robots" content="noindex,nofollow">', 1)
+          html = html.replace("<title>Depofibra CRM · Entorno de desarrollo</title>", "<title>CRM Depofibra V7 · Revisión interactiva</title>", 1)
+          page.write_text(html, encoding="utf-8")
+          PY
+          test -s dist/index.html
+          test -s dist/v6-preview/index.html
+          test -s dist/v7-preview/index.html
       - name: Preserve browser failures for diagnosis
         if: failure()
         uses: actions/upload-artifact@v4
