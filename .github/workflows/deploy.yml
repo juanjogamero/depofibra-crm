@@ -373,7 +373,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: juanjogamero/depofibra-crm
-          ref: c7d53c41a322e9ef2966e761173e5ac6c03bed5d
+          ref: 3e2f38ac26cb655ef51680e925339a22a8e3e471
           path: original-v16-preview-source
           persist-credentials: false
       - name: Build isolated ORIGINAL V16 editorial minimal preview
