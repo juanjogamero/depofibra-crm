@@ -28,3 +28,16 @@ V8 sigue como referencia de revisión previa. V9 deriva de ella sin reconstruir 
 2. Ejecutar Playwright E2E en todas las rutas y resoluciones referidas, con comprobación numérica de `scrollHeight - clientHeight` en Inicio.
 3. Comprobar rutas, botones, filtros, foco, móvil, y que el cambio de tokens no recorte formularios o tablas de otras pestañas.
 4. Publicar una URL aislada de GitHub Pages para revisión humana. La publicación técnica no equivale a aprobación estética ni a puesta en producción.
+
+## Revisión Dirección 30/11/2026 — V11 corporativa (en revisión)
+
+Dirección ha rechazado expresamente la composición en mosaicos de V10, las tarjetas redondeadas, ilustraciones y secciones con apariencia de plantilla generada por IA. La autorización para modificar el color **no** supone aprobar una nueva paleta definitiva. Se propone un diseño editorial empresarial de una sola superficie: fondo blanco, tinta azul grafito, azul Depofibra solo en interacción, contraste y marca, sin fondos de tarjeta en KPIs, sin sombras, gradientes ni decoración.
+
+En Inicio:
+- Cabecera de herramienta compacta, saludo y fecha; indicadores de negocio solo con tipografía y reglas verticales.
+- Tabla de gestiones comerciales como contenido principal; filtros auténticos y acceso a los registros completos.
+- Agenda y borradores como listados junto a la tabla, con una única línea divisoria; tareas y próximo seguimiento en una banda inferior sin tarjetas.
+- Objetivo sin scroll vertical de Inicio a 1280×720, 1366×768, 1440×900, 1920×1080; en móvil se permite scroll para preservar legibilidad.
+- El sistema global anterior **se conserva** para los demás módulos y no se cambia sin validación; estilos V11 solo en Inicio, sin tocar datos ni API.
+
+**Estados:** requisito de revisión de Dirección = CONFIRMADO; interfaz en rama V11 = IMPLEMENTADO; publicación GitHub Pages = pendiente de CI; aprobación visual de la V11 y producción = PENDIENTE. El prototipo no prueba aprobación estética. 
