@@ -66,7 +66,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: juanjogamero/depofibra-crm
-          ref: 5cfc49782d016b7a999330acf135fddfd883d3ee
+          ref: 69af01e9e97ebae5ac5be4a58a3ce24951a8c580
           path: v7-preview-source
           persist-credentials: false
       - name: Build independent V7 demo using fictitious local data
