@@ -1,0 +1,52 @@
+name: CRM Original V13 · tables and panels visual QA
+on:
+  push:
+    branches:
+      - design/crm-original-tablas-paneles-v13-20261130
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visual-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Verify inherited original V12 plus isolated V13 stylesheet
+        run: |
+          test -s src/crm-original-polish-v12.css
+          test -s src/crm-original-table-panels-v13.css
+          grep -q "crm-original-polish-v12.css" src/main.tsx
+          grep -q "crm-original-table-panels-v13.css" src/main.tsx
+          if git diff 1800beeb58a2b59a795536bade6afd2ba1fb9238 --name-only | grep -v -E '^(src/main.tsx|src/crm-original-table-panels-v13.css|.github/workflows/crm-original-v13-review.yml)$'; then
+            echo "Unexpected changes outside V13 presentation / QA"; exit 1
+          fi
+      - name: Business unit tests
+        run: npm run test:unit
+      - name: Build demo with fictional records
+        run: npm run build
+      - name: Build real frontend without deployment
+        run: npm run build:real
+      - name: Install Playwright runner
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund @playwright/test@1.55.0
+          google-chrome --version
+      - name: Original CRM functional browser regression (desktop and mobile)
+        run: npm run test:e2e
+      - name: Keep browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: depofibra-original-v13-review
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7

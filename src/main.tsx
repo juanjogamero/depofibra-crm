@@ -51,6 +51,7 @@ import './crm-five-screen-layout-20261126.css';
 import './vps-preview-banner.css';
 import './crm-global-legibility-20261127.css';
 import './crm-original-polish-v12.css';
+import './crm-original-table-panels-v13.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
