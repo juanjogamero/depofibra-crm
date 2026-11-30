@@ -68,6 +68,9 @@ test('V5: navegación móvil original y ausencia de desbordamiento global',async
   await expect(page.locator('.sidebar-reference')).toHaveClass(/is-open/);
   await expect(page.locator('.sidebar-reference a[href="#/oportunidades"]')).toBeVisible();
   await page.getByRole('button',{name:'Cerrar menú'}).click();
+  await expect(page.locator('.sidebar-reference')).not.toHaveClass(/is-open/);
+  await expect(page.locator('.nav-backdrop')).not.toHaveClass(/is-visible/);
+  await page.waitForTimeout(300); // terminar la transición antes de fotografiar la pantalla
   const widths=await page.evaluate(()=>({
     viewport:window.innerWidth,
     document:document.documentElement.scrollWidth,
