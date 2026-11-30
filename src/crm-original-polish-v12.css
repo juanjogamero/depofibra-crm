@@ -298,6 +298,18 @@
    margin-bottom:9px;
  }
 }
+/* Prioridad frente a los estilos del formulario original, que fijaban 13.4px
+ * con una regla histórica más fuerte; esta corrección sí eleva el tamaño real. */
+.app-main .page.page-crm-form .form-field :is(input,select,textarea),
+.app-main .page.page-crm-record .form-field :is(input,select,textarea){
+  font-size:14px!important;
+}
+@media(max-width:600px){
+  .app-main .page.page-crm-form .form-field :is(input,select,textarea),
+  .app-main .page.page-crm-record .form-field :is(input,select,textarea){
+    font-size:16px!important;
+  }
+}
 /* Móvil: facilitar lectura sin invadir el ancho o activar zoom iOS. */
 @media(max-width:840px){
   .sidebar-reference .nav-link{font-size:14px;min-height:44px;}
