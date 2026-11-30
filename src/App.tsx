@@ -119,7 +119,7 @@ function Sidebar({ mobileOpen, onClose, collapsed, onToggle, onSignOut }: { mobi
       ]},
       { caption:'HERRAMIENTAS', links:[
         {label:'Catálogo',path:'/catalogo',icon:Boxes},
-        {label:'Calculadora de transporte',path:'/transporte',icon:Truck}
+        {label:'Transporte',path:'/transporte',icon:Truck}
       ]}
     ];
   return <>
