@@ -275,6 +275,8 @@ export default function App({ onSecureLogout }: { onSecureLogout?: () => Promise
       </main>
     </div>
     <BottomBar/>
-    <div className="help-chip" title="Ayuda de la plataforma · Conexiones de servidor pendientes"><HelpCircle size={16}/></div>
+    <div className="help-chip" title={onSecureLogout
+        ? 'Ayuda del CRM · sesión autenticada'
+        : 'Ayuda de la plataforma · Conexiones de servidor pendientes'}><HelpCircle size={16}/></div>
   </div>;
 }
