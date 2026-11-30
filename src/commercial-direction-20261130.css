@@ -187,6 +187,7 @@
   border-collapse: collapse;
 }
 .app-root .app-main > .page:not(.commercial-desk) .op-data-table thead th {
+  background-image: none !important;
   color: #697d91;
   background: #f7f9fb;
   border-bottom: 1px solid #dfe6ed;
@@ -264,7 +265,7 @@
   margin: 0 0 6px;
   color: #172b3e;
   font: 790 clamp(28px, 2.7vw, 35px)/1.15 "Plus Jakarta Sans", Inter,Arial,sans-serif;
-  letter-spacing: -.043em;
+  letter-spacing: -.024em;
 }
 .commercial-page-description {
   margin: 0;
@@ -412,7 +413,7 @@
   margin: 0 0 5px;
   color: #192f44;
   font: 760 20px/1.2 "Plus Jakarta Sans",Inter,Arial,sans-serif;
-  letter-spacing: -.026em;
+  letter-spacing: -.015em;
 }
 .commercial-section-head p:not(.commercial-overline) { margin: 0; color: #83909e; font-size: 12px; }
 .commercial-section-link,
@@ -464,9 +465,9 @@
 }
 .commercial-tabs button.is-active span { background: #eaf2fb; color: #01488e; }
 .commercial-work-table-scroll { width: 100%; overflow-x: auto; }
-.commercial-work-table { width: 100%; min-width: 780px; border-collapse: collapse; }
+.commercial-work-table { width: 100%; min-width: 680px; border-collapse: collapse; table-layout: fixed; }
 .commercial-work-table th {
-  padding: 12px 14px;
+  padding: 12px 10px;
   color: #8594a2;
   background: #fafbfd;
   font-size: 10.5px;
@@ -477,7 +478,7 @@
   border-bottom: 1px solid #e9edf2;
 }
 .commercial-work-table td {
-  padding: 17px 14px;
+  padding: 17px 10px;
   color: #385069;
   border-bottom: 1px solid #edf1f4;
   font-size: 12px;
@@ -486,8 +487,14 @@
 }
 .commercial-work-table tr:last-child td { border-bottom: 0; }
 .commercial-work-table tbody tr:hover { background: #f8fbff; }
-.commercial-work-table td:first-child { padding-left: 25px; }
-.commercial-work-table th:first-child { padding-left: 25px; }
+.commercial-work-table td:first-child { padding-left: 20px; }
+.commercial-work-table th:first-child { padding-left: 20px; }
+.commercial-work-table th:nth-child(1) { width: 26%; }
+.commercial-work-table th:nth-child(2) { width: 23%; }
+.commercial-work-table th:nth-child(3) { width: 18%; }
+.commercial-work-table th:nth-child(4) { width: 25%; }
+.commercial-work-table th:nth-child(5) { width: 8%; }
+.commercial-work-table td:last-child { padding-right: 9px; }
 .commercial-table-name {
   color: #1a344c;
   font-size: 13px;
@@ -536,6 +543,7 @@
   white-space: nowrap;
 }
 .commercial-open-record:hover { text-decoration: underline; }
+@media(max-width: 1600px) { .commercial-open-record svg { display:none; } }
 .commercial-table-footer {
   display: flex;
   justify-content: space-between;
@@ -710,4 +718,11 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .commercial-desk *, .app-root .sidebar-reference .nav-link { transition: none !important; }
+}
+
+
+/* Tablas corporativas: cabecera y pie planos, sin degradados heredados. */
+.app-root .app-main > .page:not(.commercial-desk) .op-table-footer {
+  background-image: none !important;
+  background-color: #ffffff;
 }
