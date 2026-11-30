@@ -539,12 +539,14 @@
     max-height:none;
     gap:13px;
   }
+  /* El flex-basis fijo de V18 (340px en Solicitudes) tiene prioridad sobre height.
+     Fijamos ambos paneles al mismo alto real en móvil, sin tapar su scroll interno. */
   .dashboard-focus .focus-main > .focus-requests,
   .dashboard-focus .focus-main > .focus-calendar {
-    flex:0 0 auto;
+    flex:0 0 390px;
     height:390px;
     min-height:390px;
-    max-height:none;
+    max-height:390px;
   }
   .dashboard-focus .focus-calendar .hr-calendar-weekdays {margin-top:8px;}
 }
