@@ -72,7 +72,7 @@ export default function DashboardWelcomeV8(){
     {key:'ofertar' as const,title:'Por presupuestar',count:quoting.length}
   ];
   const source=filter==='accion'?pending:filter==='ofertar'?quoting:live;
-  const rows=source.slice().sort((a,b)=>priority(a,now)-priority(b,now)||(b.receivedAt||b.createdAt).localeCompare(a.receivedAt||a.createdAt)).slice(0,5);
+  const rows=source.slice().sort((a,b)=>priority(a,now)-priority(b,now)||(b.receivedAt||b.createdAt).localeCompare(a.receivedAt||a.createdAt)).slice(0,3);
   const first=pending[0];
   const hits=useMemo<Hit[]>(()=>{
     const term=fold(query.trim());
@@ -95,12 +95,12 @@ export default function DashboardWelcomeV8(){
     const iso=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
     return {iso,day:new Intl.DateTimeFormat('es-ES',{weekday:'short'}).format(d).replace('.',''),number:d.getDate(),count:tasks.filter(t=>t.due===iso).length};
   });
-  const selectedTasks=selectedDay===now?tasks.slice(0,4):tasks.filter(t=>t.due===selectedDay).slice(0,4);
+  const selectedTasks=(selectedDay===now?tasks:tasks.filter(t=>t.due===selectedDay)).slice(0,2);
   const completedCount=data.tasks.filter(t=>t.done).length;
   const completionRate=data.tasks.length?Math.round(completedCount/data.tasks.length*100):0;
   const immediate=pending[0];
 
-  return <div className="page df8-page" data-design="inspired-welcome-v8">
+  return <div className="page df8-page" data-design="corporate-welcome-v9-no-scroll">
     <div className="df8-workspace">
       <header className="df8-header">
         <div className="df8-welcome">
@@ -170,7 +170,7 @@ export default function DashboardWelcomeV8(){
             <section className="df8-panel df8-quote-panel" aria-labelledby="df8-quotes-title">
               <div className="df8-panel-heading df8-panel-heading--compact"><div><span className="df8-label">POR TERMINAR</span><h2 id="df8-quotes-title">Mis presupuestos</h2></div><SectionLink to="/presupuestos">Ver todos</SectionLink></div>
               <div className="df8-quote-list">
-                {drafts.slice(0,3).map(q=><Link key={q.id} to={'/presupuestos/'+q.id} className="df8-quote-row">
+                {drafts.slice(0,2).map(q=><Link key={q.id} to={'/presupuestos/'+q.id} className="df8-quote-row">
                   <div><small>{q.id}</small><strong>{q.name}</strong><span>{q.product||'Producto pendiente'}</span></div>
                   <b>{money(q.amount)}</b><ChevronRight size={15} aria-hidden="true"/>
                 </Link>)}
@@ -224,7 +224,7 @@ export default function DashboardWelcomeV8(){
           </section>
         </aside>
       </div>
-      <p className="df8-note">Las cifras proceden de registros del CRM. Esta vista de revisión usa datos ficticios y almacenamiento local.</p>
+      <p className="df8-note">Cifras obtenidas del CRM. Demo de revisión con datos ficticios.</p>
     </div>
   </div>;
 }
