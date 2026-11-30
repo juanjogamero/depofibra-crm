@@ -1,0 +1,410 @@
+/*
+ * DEPOFIBRA CRM ORIGINAL · VISUAL SYSTEM V14 · 30/11/2026
+ * Diseño de superficies profesionales a partir de V13, NO una nueva plataforma.
+ * Investigación: IBM Carbon layering, Shopify Polaris Pro/Density, Linear y Attio.
+ * OBJETIVO: quitar la monotonía blanco sobre blanco, construir profundidad por
+ * funciones y dirigir la lectura; sin fabricar información ni modificar lógica.
+ *
+ * Tres niveles:
+ *  1 Canvas gris azulado mineral — contextualiza.
+ *  2 Contenedores azul pizarra claro — agrupan trabajo.
+ *  3 Blanco de lectura/edición — reservado a datos primarios.
+ *
+ * Sin nuevas cards, desplazamientos, iconos, métricas, cambios DOM ni anchos.
+ */
+:root{
+ --dfr14-canvas:#e6edf3;
+ --dfr14-panel:#f2f6f9;
+ --dfr14-panel-strong:#e5edf4;
+ --dfr14-inset:#eaf1f6;
+ --dfr14-white:#fff;
+ --dfr14-border:#bdcfdd;
+ --dfr14-separator:#d1dee8;
+ --dfr14-shadow:0 1px 3px rgba(0,39,75,.045),0 6px 18px rgba(0,39,75,.065);
+ --dfr14-slate:#183b57;
+ --dfr14-secondary:#49657c;
+ --dfr14-focus:#01488e;
+}
+/* 1. CANVAS. Se desactiva el fondo con múltiples degradados heredado.
+ * La separación perceptiva proviene de las capas de superficie reales. */
+.app-body .app-main,
+.app-body.is-dashboard .app-main {
+ background-color:var(--dfr14-canvas)!important;
+ background-image:none!important;
+}
+.app-body .app-main>.page {
+ background-color:transparent!important;
+ background-image:none!important;
+}
+/* 2. PANELES. Los bordes tienen suficiente presencia para separar capas sin
+ * trazar una cuadricula de cajas blancas. No se toca padding/height/overflow. */
+.app-main .page :is(.panel,.settings-panel,.fin-panel,.ri-panel,
+ .catalog3-workspace,.catalog3-sidebar) {
+ background:var(--dfr14-panel);
+ border:1px solid var(--dfr14-border);
+ border-radius:10px;
+ box-shadow:var(--dfr14-shadow);
+}
+.app-main .page :is(.op-table-panel,.commissions-table-panel) {
+ background:var(--dfr14-white);
+ border-color:#b4c8d8;
+ border-radius:10px;
+ box-shadow:var(--dfr14-shadow);
+}
+.app-main .dashboard-focus :is(.focus-card,.focus-calendar) {
+ background:var(--dfr14-panel);
+ border-color:var(--dfr14-border);
+ border-radius:10px;
+ box-shadow:var(--dfr14-shadow);
+}
+/* Los paneles principales tienen una única línea de orientación de marca; el
+ * resto compite menos, no se colocan railes en todas las tarjetas. */
+.dashboard-focus .focus-requests,
+.page-crm-record:not(.crm-order-office) .detail-grid>.panel:first-child,
+.page-catalog.catalog3 .catalog3-workspace {
+ box-shadow:inset 0 3px 0 #01488e,var(--dfr14-shadow);
+}
+/* 3. ENCABEZADOS DE CONTENIDO. Una zona tonal propia hace que títulos y
+ * acciones estén agrupados; se conserva la geometría y flujo del original. */
+.dashboard-focus :is(.focus-card-heading,.focus-calendar .hr-panel-heading),
+.page-results-insights .ri-panel-head,
+.page-finance.finance-analytics .fin-panel-head,
+.page-catalog.catalog3 :is(.catalog3-panel-heading,.catalog3-sidebar-title),
+.page-settings .settings-panel-head {
+ background:#e2ebf3;
+ border-bottom:1px solid #c3d6e4;
+ box-shadow:inset 0 -1px 0 rgba(255,255,255,.55);
+}
+.dashboard-focus :is(.focus-card-heading h2,.focus-calendar .hr-panel-heading h2),
+.page-results-insights .ri-panel-head h2,
+.page-finance.finance-analytics .fin-panel-head h2,
+.page-catalog.catalog3 .catalog3-panel-heading h2,
+.page-settings .settings-panel-head h3 {
+ color:#163b5a;
+ font-weight:800;
+ letter-spacing:-.02em;
+}
+.page-crm-record:not(.crm-order-office) .panel-head,
+.page-crm-form .panel-head {
+ border-bottom:1px solid #bdcfdf;
+}
+.app-main .page :is(.panel-head h3,.minor-title,.ri-section-title h2) {
+ color:#173d5c;
+ font-weight:795;
+}
+/* Mantener un encabezado de página amplio y editorial: sin una tarjeta extra,
+ * con un subrayado sobrio para orientar la vista. */
+.app-main .page :is(.op-screen-heading,.ri-header,.fin-heading,.catalog3-heading,.page-header) {
+ border-bottom:1px solid rgba(95,124,145,.24);
+}
+.app-main .page :is(.op-heading-copy h1,.page-header h1,.ri-header h1,.fin-heading h1,.catalog3-heading h1) {
+ color:#0d3456;
+ letter-spacing:-.035em;
+}
+.app-main .page :is(.op-heading-copy p,.page-header p,.ri-header p,.fin-heading p,.catalog3-heading p) {
+ color:#4b6a80;
+}
+/* 4. TABLAS: la cabecera debe parecer parte del sistema de datos, no una fila
+ * blanca más. El degradado de 2 tonos es apenas funcional, no decorativo;
+ * los test del CRM original esperan una cabecera y un pie diferenciados. */
+.app-body .app-main .page-opportunities .op-table-panel {
+ background:#fff;
+ border-color:#b4c9d9;
+ box-shadow:var(--dfr14-shadow);
+}
+.app-body .app-main .page-opportunities .op-data-table thead th {
+ background:linear-gradient(180deg,#dce8f0 0%,#d5e2ec 100%);
+ color:#294e69;
+ border-bottom:1px solid #acc3d4;
+ font-weight:800;
+ letter-spacing:.02em;
+ box-shadow:none;
+}
+.app-body .app-main .page-opportunities .op-data-table thead th:not(:last-child) {
+ box-shadow:inset -1px 0 rgba(159,184,203,.35);
+}
+.app-body .app-main .page-opportunities .op-data-table tbody td {
+ background-color:#fff;
+ color:#2b4a62;
+ border-bottom:1px solid var(--dfr14-separator);
+}
+.app-body .app-main .page-opportunities .op-data-table tbody tr:nth-child(even) td {
+ background-color:#edf3f7;
+}
+.app-body .app-main .page-opportunities .op-data-table tbody tr:is(:hover,:focus-within) td {
+ background-color:#e1edf6;
+}
+.app-body .app-main .page-opportunities .op-data-table tbody tr:focus-within td:first-child {
+ box-shadow:inset 3px 0 #01488e;
+}
+.app-body .app-main .page-opportunities .op-table-footer {
+ background:linear-gradient(100deg,#e1ebf3 0%,#eaf1f6 100%);
+ border-top:1px solid #b7cddd;
+ color:#365a73;
+}
+.app-main .page-opportunities .op-data-table :is(.op-client-name,.commission-client-link) {
+ color:#102f49;
+ font-weight:800;
+}
+.app-main .page-opportunities .op-data-table :is(.op-client-sub,.op-product-sub,.op-location) {
+ color:#4d697f;
+}
+.app-main .page-opportunities .op-data-table :is(.op-reference,time,.quote-amount,.commission-amount) {
+ font-variant-numeric:tabular-nums;
+}
+.app-main .page-opportunities .op-data-table .op-reference {
+ color:#01488e;
+ font-weight:800;
+}
+.app-main .page-opportunities .op-data-table :is(.op-status-pill,.orders-status,.commission-state) {
+ border:1px solid rgba(51,100,133,.18);
+ box-shadow:0 1px 0 rgba(255,255,255,.6) inset;
+}
+/* No cambiar semántica real de colores para ganado, perdido, borrador, etc. */
+.page-quotes .quote-data-table .quote-amount,
+.page-commissions .commissions-data-table .commission-amount {
+ color:#00375f;
+ font-weight:830;
+ font-variant-numeric:tabular-nums;
+}
+/* Tablas de Catálogo, Resultados, Finanzas y contenido de fichas. */
+.page-catalog.catalog3 .catalog3-table th,
+.page-results-insights :is(.ri-study-table,.ri-product-table) th,
+.page-finance.finance-analytics .fin-order-table th,
+.page-crm-record .crm-quote-breakdown thead th {
+ background:#dce7ef;
+ color:#2b516e;
+ border-bottom:1px solid #b8cfdf;
+ font-weight:790;
+}
+.page-catalog.catalog3 .catalog3-table td,
+.page-results-insights :is(.ri-study-table,.ri-product-table) td,
+.page-finance.finance-analytics .fin-order-table td,
+.page-crm-record .crm-quote-breakdown tbody td {
+ border-bottom-color:var(--dfr14-separator);
+ color:#2a4d66;
+}
+.page-catalog.catalog3 .catalog3-table tbody tr:nth-child(even),
+.page-results-insights :is(.ri-study-table,.ri-product-table) tbody tr:nth-child(even),
+.page-finance.finance-analytics .fin-order-table tbody tr:nth-child(even) {
+ background:#edf3f7;
+}
+.page-catalog.catalog3 .catalog3-table tbody tr:hover,
+.page-results-insights :is(.ri-study-table,.ri-product-table) tbody tr:hover,
+.page-finance.finance-analytics .fin-order-table tbody tr:hover {
+ background:#e1edf6;
+}
+/* 5. FICHAS: eliminar el efecto de tarjetas anidadas y sustituirlo por bandas
+ * de lectura de tonos diferenciados. No añadimos contenedores ni líneas inútiles. */
+.page-crm-record:not(.crm-order-office) .info-item {
+ background:var(--dfr14-inset);
+ border:0;
+ border-left:3px solid #b8d0e0;
+ border-radius:5px;
+ box-shadow:inset 0 0 0 1px rgba(166,192,209,.35);
+}
+.page-crm-record:not(.crm-order-office) .info-item span {
+ color:#4b687f;
+ font-weight:690;
+}
+.page-crm-record:not(.crm-order-office) .info-item strong {
+ color:#163751;
+ font-weight:790;
+}
+.page-crm-record .record-hero {
+ background:#e0eaf2;
+ border-color:#b8cddd;
+}
+.page-crm-record .record-hero h1 {
+ color:#0a3556;
+}
+.page-crm-record :is(.note-area,.inline-tip),
+.page-crm-form .inline-tip {
+ background:#eaf1f6;
+ border-color:#bfd2e0;
+ color:#31566f;
+}
+.page-crm-record .summary-line {
+ border-bottom-color:#c3d5e2;
+}
+.page-crm-record .summary-line strong,
+.page-crm-record .money-summary strong {
+ color:#043962;
+ font-variant-numeric:tabular-nums;
+}
+/* El pedido tiene una composición sensible al alto en 1440x900. Se evita
+ * cualquier cambio en sus paddings y dimensiones ya corregidas en V12/V13. */
+.page-crm-record.crm-order-office .panel,
+.page-crm-record.crm-order-office .crm-order-itemized-panel {
+ background:#f3f7fa;
+ border-color:#bdcfdd;
+}
+/* 6. DASHBOARD: mayor jerarquía sin introducir tarjetas nuevas. 
+ * La cabecera de oportunidades y el calendario se diferencian del cuerpo. */
+.dashboard-focus .focus-requests-list {
+ background:#f9fbfd;
+}
+.dashboard-focus .focus-requests .focus-request-row {
+ border-bottom-color:#cfdeea;
+}
+.dashboard-focus .focus-requests .focus-request-row:nth-child(even) {
+ background:#eaf1f7;
+}
+.dashboard-focus .focus-requests .focus-request-row:is(:hover,:focus-visible) {
+ background:#deebf5;
+}
+.dashboard-focus .focus-request-detail strong,
+.dashboard-focus .focus-agenda-main strong {
+ color:#183d5a;
+ font-weight:770;
+}
+.dashboard-focus .focus-request-detail small,
+.dashboard-focus .focus-agenda-main small {
+ color:#4f6c82;
+}
+.dashboard-focus .focus-pulse {
+ border:1px solid #bfd1df;
+ border-radius:10px;
+ background:#dfeaf3;
+ box-shadow:var(--dfr14-shadow);
+}
+.dashboard-focus .focus-pulse h2,
+.dashboard-focus .focus-pulse-trend strong {
+ color:#123e60;
+}
+.dashboard-focus .focus-calendar .hr-calendar-weekdays {
+ background:#edf3f7;
+}
+/* Resultados y Finanzas: los KPI son zonas de resumen, no otra colección
+ * de tarjetas blancas idénticas. */
+.page-results-insights .ri-kpi,
+.page-finance.finance-analytics :is(.fin-kpi,.fin-metric) {
+ background:#e6eff6;
+ border:1px solid #bfd0de;
+ box-shadow:inset 0 2px 0 #8eafc9,0 3px 9px rgba(0,45,89,.06);
+}
+.page-results-insights .ri-kpi strong,
+.page-finance.finance-analytics :is(.fin-kpi strong,.fin-metric strong) {
+ color:#143f61;
+ font-variant-numeric:tabular-nums;
+}
+.page-results-insights .ri-panel,
+.page-finance.finance-analytics .fin-panel {
+ background:#f5f8fb;
+}
+/* 7. CATÁLOGO: orientación clara entre navegación y ficha de trabajo. */
+.page-catalog.catalog3 .catalog3-sidebar {
+ background:#e1eaf2;
+}
+.page-catalog.catalog3 .catalog3-workspace {
+ background:#f5f8fb;
+}
+.page-catalog.catalog3 :is(.catalog3-overview-row,.catalog3-product-row) {
+ background:#f8fbfd;
+ border-bottom-color:#cbdbe6;
+}
+.page-catalog.catalog3 :is(.catalog3-overview-row,.catalog3-product-row):nth-child(even) {
+ background:#eaf1f7;
+}
+.page-catalog.catalog3 :is(.catalog3-overview-row,.catalog3-product-row):is(:hover,:focus-visible) {
+ background:#dfedf7;
+}
+.page-catalog.catalog3 .catalog3-category.is-active {
+ background:#d5e5f1;
+ border-color:#a9c5d8;
+ color:#003f74;
+}
+.page-catalog.catalog3 .catalog3-overview-name strong,
+.page-catalog.catalog3 .catalog3-product-row strong {
+ color:#183e5a;
+}
+/* 8. FORMULARIOS Y ACCIONES. El campo blanco se reconoce como elemento
+ * editable porque ahora contrasta con su panel gris pizarra. */
+.app-main .page :is(
+ .form-field input,.form-field select,.form-field textarea,
+ .op-search input,.op-advanced-filters input,.op-advanced-filters select,
+ .catalog3-search-row input,.settings-panel input,.settings-panel select
+){
+ background:#fff;
+ border-color:#aec6d7;
+ color:#19384e;
+ box-shadow:0 1px 2px rgba(0,45,89,.035);
+}
+.app-main .page :is(
+ .form-field input,.form-field select,.form-field textarea,
+ .op-search input,.op-advanced-filters input,.op-advanced-filters select,
+ .catalog3-search-row input,.settings-panel input,.settings-panel select
+):focus-visible {
+ border-color:#01488e;
+ outline:2px solid rgba(1,72,142,.31);
+ outline-offset:1px;
+}
+.app-main .page .form-field .field-label {
+ color:#294f6a;
+}
+.app-main .page :is(.btn-primary,.op-new-button,.catalog3-primary) {
+ background-color:#01488e;
+ border-color:#003a71;
+ box-shadow:0 2px 5px rgba(0,45,89,.17);
+}
+.app-main .page :is(.btn-primary,.op-new-button,.catalog3-primary):hover:not(:disabled) {
+ background-color:#003764;
+}
+.app-main .page-opportunities :is(.op-export-button,.op-filter-toggle,.op-reset-filters) {
+ background:#e5eef5;
+ border-color:#bbcedd;
+ color:#24516f;
+}
+.app-main .page-opportunities :is(.op-export-button,.op-filter-toggle,.op-reset-filters):hover:not(:disabled) {
+ background:#dce9f3;
+ border-color:#9bbbd1;
+}
+.page-settings .settings-panel :is(p,li,dd) {
+ color:#3e5b70;
+}
+/* Respeto de accesibilidad y apariencia externa, sin agrandar controles,
+ * ni introducir scroll en portátiles o móvil. */
+@media(max-width:840px) {
+ .app-body .app-main,.app-body.is-dashboard .app-main {
+  background-color:#e6edf3!important;
+  background-image:none!important;
+ }
+}
+@media(max-width:660px) {
+ .app-body .app-main .page-opportunities .op-data-table thead th:not(:last-child) {
+  box-shadow:none;
+ }
+ .page-catalog.catalog3 .catalog3-sidebar {
+  background:#e8f0f6;
+ }
+ .page-crm-record:not(.crm-order-office) .info-item {
+  border-left-width:2px;
+ }
+}
+@media(prefers-contrast:more) {
+ .app-body .app-main,.app-body.is-dashboard .app-main {
+  background:#dfe9f1!important;
+ }
+ .app-main .page :is(.panel,.settings-panel,.fin-panel,.ri-panel,.catalog3-workspace,.catalog3-sidebar){
+  border-color:#7899b2;
+  box-shadow:none;
+ }
+ .app-body .app-main .page-opportunities .op-data-table thead th {
+  background:linear-gradient(180deg,#dce9f3 0%,#d2e2ee 100%);
+  color:#002d59;
+ }
+}
+@media(prefers-reduced-motion:reduce) {
+ .app-body .app-main .page-opportunities .op-data-table tbody td {
+  transition:none;
+ }
+}
+@media print {
+ .app-body .app-main,.app-body.is-dashboard .app-main {
+  background:#fff!important;
+ }
+ .app-main .page :is(.panel,.settings-panel,.fin-panel,.ri-panel) {
+  box-shadow:none;
+  background:#fff;
+ }
+}
