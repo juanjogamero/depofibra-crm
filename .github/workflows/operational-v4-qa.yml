@@ -1,0 +1,44 @@
+name: Depofibra · interfaz comercial V4 · QA aislada
+
+on:
+  push:
+    branches:
+      - design/depofibra-crm-operativo-v4-20261130
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  frontend-visual-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Business logic unit tests
+        run: npm run test:unit
+      - name: Demo build without publishing
+        run: npm run build
+      - name: Real CRM interface build without deploying
+        run: npm run build:real
+      - name: Install isolated browser runner
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund @playwright/test@1.55.0
+          google-chrome --version
+      - name: Run all E2E tests
+        run: npm run test:e2e
+      - name: Export real browser screenshots and failure traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: depofibra-v4-ui-screenshots
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7
