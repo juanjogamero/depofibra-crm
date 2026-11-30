@@ -46,8 +46,8 @@ for(const viewport of [
     expect(metrics.progressVisible).toBe(true);
     expect(metrics.agendaVisible).toBe(true);
     expect(metrics.quotesVisible).toBe(true);
-    expect(metrics.blue).toBe('rgb(1, 72, 142)');
-    expect(metrics.background).toBe('rgb(245, 248, 252)');
+    expect(metrics.blue).toBe('rgb(0, 45, 89)');
+    expect(metrics.background).toBe('rgb(248, 250, 252)');
     expect(metrics.font).toContain('Plus Jakarta Sans');
     await page.screenshot({path:'test-results/depofibra-v9-'+viewport.width+'.png',fullPage:true});
   });
