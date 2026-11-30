@@ -124,7 +124,7 @@ test('V18: fichas, resultados, finanzas, agenda y catálogo usan superficies neu
   const checks=[
     ['/oportunidades/OP-104','.page-crm-record .record-hero'],
     ['/presupuestos/PRE-022','.page-crm-record .record-hero'],
-    ['/resultados','.page-results-insights .ri-panel'],
+    ['/resultados','.page-results-insights .ri-focus-overview'],
     ['/finanzas','.page-finance.finance-analytics .fin-panel'],
     ['/agenda','.page-agenda.agenda-pro .agenda-pro-calendar'],
     ['/catalogo','.page-catalog.catalog3 .catalog3-workspace'],
