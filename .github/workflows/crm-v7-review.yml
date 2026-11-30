@@ -1,0 +1,41 @@
+name: CRM V7 daily workspace - safe QA
+on:
+  push:
+    branches:
+      - design/crm-v7-mesa-diaria-20261130
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visual-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Unit tests
+        run: npm run test:unit
+      - name: Build demo
+        run: npm run build
+      - name: Build real frontend without deploying
+        run: npm run build:real
+      - name: Install Playwright runner
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund @playwright/test@1.55.0
+          google-chrome --version
+      - name: CRM browser regression
+        run: npm run test:e2e
+      - name: Preserve evidence on failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: depofibra-v7-ui-qa
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7
