@@ -20,6 +20,8 @@ test('V6: menú lateral original recuperado, selector animado y plegado funciona
   await expect(page.getByRole('button',{name:'Expandir menú lateral'})).toBeVisible();
   await page.getByRole('button',{name:'Expandir menú lateral'}).click();
   await expect(sidebar).not.toHaveClass(/is-collapsed/);
+  await expect.poll(async()=>sidebar.evaluate(el=>el.getBoundingClientRect().width),
+    {message:'La sidebar completa su animación de expansión'}).toBeGreaterThan(210);
   const measure=await sidebar.evaluate(el=>({
     width:el.getBoundingClientRect().width,
     transition:getComputedStyle(el).transitionProperty
