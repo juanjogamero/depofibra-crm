@@ -417,7 +417,9 @@ export function Orders(){
        {!list.length&&<Empty title="No hay pedidos" body="Prueba otra búsqueda o modifica los filtros."/>}
      </div>
      <footer className="op-table-footer">Mostrando <strong>{list.length}</strong> de <strong>{data.orders.length}</strong> pedidos
-       <span className="orders-footer-note">Pagos y fechas anotados en este navegador, pendientes de validación documental.</span>
+       <span className="orders-footer-note">{import.meta.env.VITE_APP_MODE==='real'
+          ? 'Los estados de pago y las fechas se registran en el servidor, pero requieren validación documental.'
+          : 'Pagos y fechas anotados en este navegador, pendientes de validación documental.'}</span>
      </footer>
    </section>
  </div>;
@@ -614,7 +616,9 @@ function FactoryWorkflow({order,updateOrder,onPayment}:{order:Order;
    <p>El saldo de comisión, si existe, está pendiente de liquidación. El cobro no se registra automáticamente.</p></div>
   </div>}
   {notice&&<div role="status" className="crm-office-notice"><CheckCircle2 size={16}/>{notice}</div>}
-  <p className="crm-office-disclaimer">Los avisos a Dirección quedan anotados en este navegador. No se envían WhatsApp o correos hasta que exista backend, usuarios autenticados y proveedor configurado.</p>
+  <p className="crm-office-disclaimer">{import.meta.env.VITE_APP_MODE==='real'
+          ? 'Los avisos quedan registrados en el servidor; no se envían mensajes de WhatsApp ni correos automáticamente.'
+          : 'Los avisos a Dirección quedan anotados en este navegador. No se envían WhatsApp o correos hasta que exista backend, usuarios autenticados y proveedor configurado.'}</p>
  </div>;
 }
 
