@@ -1,0 +1,53 @@
+name: CRM Original V19 · Dashboard y calendario QA
+on:
+  push:
+    branches:
+      - design/crm-original-dashboard-v19-20261130
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dashboard-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 32
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Gate: derivative of V18 with dashboard-only changes
+        run: |
+          test -s src/crm-original-global-finish-v18.css
+          test -s src/crm-original-dashboard-v19.css
+          grep -q "crm-original-dashboard-v19.css" src/main.tsx
+          CHANGED=$(git diff 0b5062858e0923b5615fe0d5f1f0505549ae6043 --name-only)
+          echo "$CHANGED"
+          if echo "$CHANGED" | grep -v -E '^(src/main.tsx|src/pages/Dashboard.tsx|src/crm-original-dashboard-v19.css|tests/e2e/original-dashboard-v19.spec.mjs|.github/workflows/crm-original-v19-review.yml)$'; then
+            echo "Unexpected changes outside dashboard presentation and QA"; exit 1
+          fi
+      - name: Unit tests and business rules
+        run: npm run test:unit
+      - name: Compile isolated demo
+        run: npm run build
+      - name: Compile real frontend without deployment
+        run: npm run build:real
+      - name: Install Playwright runner
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund @playwright/test@1.55.0
+          google-chrome --version
+      - name: Full regression and V19 dashboard geometry, calendar and responsive
+        run: npm run test:e2e
+      - name: Preserve screenshots and traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: depofibra-original-v19-dashboard
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7
