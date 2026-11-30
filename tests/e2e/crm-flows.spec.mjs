@@ -401,7 +401,7 @@ test('Acciones al final de tablas: separación del borde en cinco áreas y papel
  }
 });
 
-test('Fondo Depofibra V14: canvas sobrio y módulos legibles sin capas duplicadas',async({page})=>{
+test('Fondo Depofibra V16: superficie neutra y módulos legibles sin capas decorativas',async({page})=>{
   test.setTimeout(120000);
   for(const width of [1366,390]){
     await page.setViewportSize({width,height:900});
@@ -420,7 +420,7 @@ test('Fondo Depofibra V14: canvas sobrio y módulos legibles sin capas duplicada
       });
       expect(surfaces,route+' debe tener superficie principal').not.toBeNull();
       expect(surfaces.backdrop,route+' no debe tener un fondo decorativo').toBe('none');
-      expect(surfaces.canvasColor,route+' mantiene el canvas pizarra V14').toBe('rgb(230, 237, 243)');
+      expect(surfaces.canvasColor,route+' mantiene canvas neutro V16').toBe('rgb(247, 248, 250)');
       expect(surfaces.screenColor,route+' no debe ocultar el fondo').toBe('rgba(0, 0, 0, 0)');
       expect(surfaces.screenImage).toBe('none');
       await expect(page.locator('.app-main h1').first(),route+' mantiene el título legible').toBeVisible();
