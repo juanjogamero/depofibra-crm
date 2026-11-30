@@ -85,7 +85,7 @@ test('V16: fichas sin cajas anidadas, con formularios completos en móvil',async
       text:getComputedStyle(el.querySelector('strong')).color
     }));
     expect(surface.bg).toBe('rgba(0, 0, 0, 0)');
-    expect(surface.text).toBe('rgb(33, 49, 64)');
+    expect(surface.text).toBe('rgb(32, 45, 55)');
     expect(await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth))
       .toBeLessThanOrEqual(3);
   }
