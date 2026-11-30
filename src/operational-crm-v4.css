@@ -487,3 +487,47 @@
     margin-bottom: 8px;
   }
 }
+
+/* Limpieza de la tabla: suprimir avatares simulados y etiquetas multicolor
+   propios de dashboards de plantilla. Estados visibles como texto + punto. */
+.app-root .app-main > .page:not(.ops4-page) .op-client-cell > .initials {
+  display: none;
+}
+.app-root .app-main > .page:not(.ops4-page) .op-status-pill {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  max-width: none !important;
+  width: auto !important;
+  overflow: visible !important;
+  text-overflow: clip;
+  white-space: nowrap;
+  font-size: 11px !important;
+  font-weight: 680;
+  color: #57758d !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0;
+  padding: 0 !important;
+}
+.app-root .app-main > .page:not(.ops4-page) .op-status-pill::before {
+  display: block; content: "";
+  width: 6px; height: 6px; flex: none;
+  background: #94a9b9; border-radius: 50%;
+}
+.app-root .app-main > .page:not(.ops4-page) .op-status-pill.is-won { color: #277057 !important; }
+.app-root .app-main > .page:not(.ops4-page) .op-status-pill.is-won::before { background: #277057; }
+.app-root .app-main > .page:not(.ops4-page) .op-status-pill.is-lost { color: #a4524b !important; }
+.app-root .app-main > .page:not(.ops4-page) .op-status-pill.is-lost::before { background: #a4524b; }
+.app-root .app-main > .page:not(.ops4-page) .op-data-table th.op-col-status,
+.app-root .app-main > .page:not(.ops4-page) .op-data-table td.op-col-status {
+  min-width: 145px;
+}
+.app-root .app-main > .page:not(.ops4-page) .record-identity .initials {
+  width: 40px; height: 40px;
+  min-width: 40px;
+  border-radius: 6px;
+  background: #edf2f7;
+  color: #4b6881;
+  font-size: 12px;
+}
