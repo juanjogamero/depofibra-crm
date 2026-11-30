@@ -9,7 +9,7 @@ test('V8: bienvenida inspirada en las tres referencias con tarjetas pastel y tar
   await expect(page.getByRole('heading',{name:/Buenos días|Buenas tardes|Buenas noches/})).toBeVisible();
   await expect(page.getByRole('heading',{name:'Gestiones prioritarias'})).toBeVisible();
   await expect(page.locator('.df8-stat')).toHaveCount(4);
-  await expect(page.locator('.df8-right-column .df8-today')).toBeVisible();
+  await expect(page.locator('.df11-aside .df11-agenda')).toBeVisible();
   await expect(page.locator('.df8-week button')).toHaveCount(7);
   await expect(page.getByRole('heading',{name:'Mis presupuestos'})).toBeVisible();
   await expect(page.getByRole('link',{name:/Nueva solicitud/}).first()).toHaveAttribute('href','#/oportunidades/nueva');
