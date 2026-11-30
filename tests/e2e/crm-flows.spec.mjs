@@ -401,7 +401,7 @@ test('Acciones al final de tablas: separación del borde en cinco áreas y papel
  }
 });
 
-test('Fondo Depofibra: degradado tenue sin alterar módulos ni legibilidad',async({page})=>{
+test('Fondo corporativo blanco sin alterar módulos ni legibilidad',async({page})=>{
   test.setTimeout(120000);
   for(const width of [1366,390]){
     await page.setViewportSize({width,height:900});
@@ -413,13 +413,15 @@ test('Fondo Depofibra: degradado tenue sin alterar módulos ni legibilidad',asyn
         if(!main||!screen)return null;
         return {
           backdrop:getComputedStyle(main).backgroundImage,
+          backdropColor:getComputedStyle(main).backgroundColor,
           screenColor:getComputedStyle(screen).backgroundColor,
           screenImage:getComputedStyle(screen).backgroundImage
         };
       });
       expect(surfaces,route+' debe tener superficie principal').not.toBeNull();
-      expect(surfaces.backdrop,route+' debe mostrar el degradado azul').toContain('linear-gradient');
-      expect(surfaces.screenColor,route+' no debe ocultar el fondo').toBe('rgba(0, 0, 0, 0)');
+      expect(surfaces.backdrop,route+' mantiene la superficie sin degradado').toBe('none');
+       expect(surfaces.backdropColor,route+' usa fondo blanco corporativo').toBe('rgb(255, 255, 255)');
+      expect(['rgba(0, 0, 0, 0)','rgb(255, 255, 255)'],route+' usa superficie transparente o blanca').toContain(surfaces.screenColor);
       expect(surfaces.screenImage).toBe('none');
       await expect(page.locator('.app-main h1').first(),route+' mantiene el título legible').toBeVisible();
     }
@@ -451,8 +453,8 @@ test('Tablas: cabecera y franja inferior minimalistas, sin cambiar datos',async(
     };
    });
    expect(visual,route).not.toBeNull();
-   expect(visual.headerGradient).toContain('linear-gradient');
-   expect(visual.footerGradient).toContain('linear-gradient');
+   expect(visual.headerGradient).toBe('none');
+   expect(visual.footerGradient).toBe('none');
    expect(visual.footerFontSize).toBeGreaterThanOrEqual(10);
    expect(visual.footerMinHeight).toBeGreaterThanOrEqual(36);
    if(route==='/oportunidades'||route==='/presupuestos'){
