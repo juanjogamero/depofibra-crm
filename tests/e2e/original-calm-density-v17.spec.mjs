@@ -31,7 +31,7 @@ test('V17: Oportunidades recupera jerarquía tranquila sin perder columnas',asyn
       widthOverflow:document.documentElement.scrollWidth-window.innerWidth
     };
   });
-  expect(css.sidebar).toBe('rgb(17, 43, 67)');
+  expect(css.sidebar).toBe('rgb(0, 45, 89)');
   expect(css.tabFont).toBeLessThanOrEqual(12.1);
   expect(css.nameFont).toBeGreaterThanOrEqual(14.4);
   expect(css.avatarWidth).toBeLessThanOrEqual(31);
