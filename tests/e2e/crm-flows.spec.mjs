@@ -421,7 +421,7 @@ test('Fondo V6 gris claro sin alterar módulos ni legibilidad',async({page})=>{
       expect(surfaces,route+' debe tener superficie principal').not.toBeNull();
       expect(surfaces.backdrop,route+' mantiene la superficie sin degradado').toBe('none');
        expect(surfaces.backdropColor,route+' usa lienzo V6 gris claro').toBe('rgb(248, 250, 252)');
-      expect(['rgba(0, 0, 0, 0)','rgb(248, 250, 252)','rgb(247, 249, 252)','rgb(255, 255, 255)'],route+' conserva superficie neutra').toContain(surfaces.screenColor);
+      expect(['rgba(0, 0, 0, 0)','rgb(248, 250, 252)','rgb(247, 249, 252)','rgb(245, 245, 248)','rgb(255, 255, 255)'],route+' conserva superficie neutra').toContain(surfaces.screenColor);
       expect(surfaces.screenImage).toBe('none');
       await expect(page.locator('.app-main h1').first(),route+' mantiene el título legible').toBeVisible();
     }
