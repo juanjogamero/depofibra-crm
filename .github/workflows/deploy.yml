@@ -164,6 +164,38 @@ jobs:
           test -s dist/v7-preview/index.html
           test -s dist/v8-preview/index.html
           test -s dist/v9-preview/index.html
+      - name: Checkout V10 exact-reference dashboard source
+        uses: actions/checkout@v4
+        with:
+          repository: juanjogamero/depofibra-crm
+          ref: cc12388cb601483fc3367471526cc64ee2adb696
+          path: v10-preview-source
+          persist-credentials: false
+      - name: Build V10 isolated preview with fictitious CRM data
+        working-directory: v10-preview-source
+        env:
+          VITE_APP_MODE: demo
+          VITE_BASE_PATH: /depofibra-crm/v10-preview/
+        run: |
+          npm install --no-audit --no-fund
+          npm run test:unit
+          npm run build
+          test -s dist/index.html
+          grep -q '/depofibra-crm/v10-preview/assets/' dist/index.html
+      - name: Add independent V10 without changing previous demos
+        run: |
+          mkdir -p dist/v10-preview
+          cp -a v10-preview-source/dist/. dist/v10-preview/
+          python3 - <<'PY'
+          from pathlib import Path
+          page=Path("dist/v10-preview/index.html")
+          html=page.read_text(encoding="utf-8")
+          html=html.replace("<head>",'<head><meta name="robots" content="noindex,nofollow">',1)
+          html=html.replace("<title>Depofibra CRM · Entorno de desarrollo</title>","<title>Depofibra CRM · Dashboard V10 referencia</title>",1)
+          page.write_text(html,encoding="utf-8")
+          PY
+          test -s dist/index.html
+          for version in v6 v7 v8 v9 v10; do test -s "dist/$version-preview/index.html"; done
       - name: Preserve browser failures for diagnosis
         if: failure()
         uses: actions/upload-artifact@v4
