@@ -1,0 +1,53 @@
+name: CRM Original V17 · calm density visual QA
+on:
+  push:
+    branches:
+      - design/crm-original-calm-density-v17-20261130
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visual-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Gate: CSS plus browser tests only, preserving original CRM
+        run: |
+          test -s src/crm-original-editorial-minimal-v16.css
+          test -s src/crm-original-calm-density-v17.css
+          grep -q "crm-original-calm-density-v17.css" src/main.tsx
+          CHANGED=$(git diff 3e2f38ac26cb655ef51680e925339a22a8e3e471 --name-only)
+          echo "$CHANGED"
+          if echo "$CHANGED" | grep -v -E '^(src/main.tsx|src/crm-original-calm-density-v17.css|tests/e2e/original-calm-density-v17.spec.mjs|tests/e2e/original-editorial-minimal-v16.spec.mjs|tests/e2e/original-typography-hover-v15.spec.mjs|.github/workflows/crm-original-v17-review.yml)$'; then
+            echo "Unexpected changes beyond CSS + visual QA"; exit 1
+          fi
+      - name: Unit tests and business rules
+        run: npm run test:unit
+      - name: Compile isolated demo
+        run: npm run build
+      - name: Compile real frontend without deployment
+        run: npm run build:real
+      - name: Install Playwright runner
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund @playwright/test@1.55.0
+          google-chrome --version
+      - name: Test full original CRM plus calm-density V17 desktop/mobile
+        run: npm run test:e2e
+      - name: Preserve screenshots and traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: depofibra-original-v17-review
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7
