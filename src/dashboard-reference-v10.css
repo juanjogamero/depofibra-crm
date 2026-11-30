@@ -336,6 +336,7 @@
 .df10-page .df10-ring>strong{font:790 19px var(--df-font-title);}
 .df10-page .df10-mini-stat>span{display:flex;flex-direction:column;min-width:0;gap:5px;}
 .df10-page .df10-mini-stat>span>strong{font-size:11.8px;line-height:1.2;color:#163653;font-weight:770;}
+.df10-page .df10-mini-stat>span>h2{font:770 11.8px/1.2 var(--df-font-body);color:#163653;margin:0;}
 .df10-page .df10-mini-stat>span>small{font-size:10.1px;color:#7a92a8;line-height:1.3;}
 .df10-page .df8-today.df10-followup{
  background:#fff!important;display:flex!important;flex-direction:column!important;justify-content:start!important;
