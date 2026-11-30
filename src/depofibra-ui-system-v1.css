@@ -1,0 +1,144 @@
+/*
+ * DEPOFIBRA CRM / Sistema visual transversal v1 · 30/11/2026
+ * Fuente oficial de tokens para TODAS las pantallas. Válido para nuevos módulos.
+ * No altera negocio, ancho de columnas, acciones, rutas ni permisos.
+ *
+ * Identidad corporativa:
+ * Títulos: Plus Jakarta Sans. Interfaz y lectura: Inter.
+ * Azul #01488e; marino #002d59; azul claro #eaf2fb.
+ * Escala 4/8px, tipografía 12/13/14/17/26, radios 8/12px.
+ * No reducir el texto pequeño a 9-10px para lograr espacio.
+ */
+:root {
+  --df-font-title: "Plus Jakarta Sans", Inter, Arial, sans-serif;
+  --df-font-body: Inter, Arial, sans-serif;
+  --df-brand: #01488e;
+  --df-brand-dark: #002d59;
+  --df-brand-soft: #eaf2fb;
+  --df-blue-pale: #dceafa;
+  --df-blue-mist: #f0f6fc;
+  --df-bg: #f5f8fc;
+  --df-surface: #fff;
+  --df-text-strong: #163653;
+  --df-text: #334f69;
+  --df-text-muted: #61798e;
+  --df-border: #dfe8f0;
+  --df-focus: #177cc6;
+  --df-space-1: 4px;
+  --df-space-2: 8px;
+  --df-space-3: 12px;
+  --df-space-4: 16px;
+  --df-space-5: 20px;
+  --df-space-6: 24px;
+  --df-radius-control: 8px;
+  --df-radius-panel: 12px;
+  --df-type-caption: 12px;
+  --df-type-body: 14px;
+  --df-type-action: 13px;
+  --df-type-section: 17px;
+  --df-type-page: 26px;
+  --df-leading: 1.45;
+  --crm-font-display: var(--df-font-title);
+  --crm-font-body: var(--df-font-body);
+  --crm-read-ink: var(--df-text-strong);
+  --crm-read-body: var(--df-text);
+  --crm-read-secondary: var(--df-text-muted);
+  --crm-read-line: var(--df-border);
+  --crm-read-soft: var(--df-brand-soft);
+  --crm-read-focus: var(--df-focus);
+  --crm-read-radius: var(--df-radius-panel);
+  --crm-type-title: var(--df-text-strong);
+  --crm-type-body: var(--df-text);
+  --crm-type-muted: var(--df-text-muted);
+  --blue: var(--df-brand);
+  --navy: var(--df-brand-dark);
+  --line: var(--df-border);
+  --base: var(--df-bg);
+}
+.app-root.crm6-shell {font-family:var(--df-font-body);font-size:var(--df-type-body);line-height:var(--df-leading);color:var(--df-text);}
+.app-root.crm6-shell :is(button,input,select,textarea) {font-family:var(--df-font-body);}
+.app-root.crm6-shell .app-main :is(h1,h2,h3,h4) {font-family:var(--df-font-title);letter-spacing:-.025em;}
+.app-root.crm6-shell .app-main > .page:not(.df8-page) {color:var(--df-text);background-image:none;}
+/* Proporciones comunes en todas las secciones del CRM; sin imponer alturas/paddings
+ * que oculten formularios, notas, gráficos, tablas o calendarios de otros módulos. */
+.app-root.crm6-shell .app-main > .page:not(.df8-page) :is(
+  .page-header h1,.op-heading-copy h1,.record-hero h1,
+  .fin-heading h1,.ri-header h1
+) {
+  font:780 var(--df-type-page)/1.23 var(--df-font-title);
+  letter-spacing:-.03em;
+  color:var(--df-text-strong);
+}
+.app-root.crm6-shell .app-main > .page:not(.df8-page) :is(
+  .panel-head h3,.settings-panel h3,.minor-title,
+  .ri-panel-head h2,.ri-focus-head h2,.crm-quote-detail-heading h3
+) {
+  font:760 var(--df-type-section)/1.34 var(--df-font-title);
+  letter-spacing:-.017em;
+  color:var(--df-text-strong);
+}
+.app-root.crm6-shell .app-main > .page:not(.df8-page) :is(
+  .op-heading-copy p,.page-header p,.record-hero p,.panel-sub,.settings-note
+) {font-size:var(--df-type-action);line-height:1.48;color:var(--df-text-muted);}
+.app-root.crm6-shell .app-main > .page:not(.df8-page) :is(
+  .panel,.op-table-panel,.settings-panel,.fin-panel,.crm-office-panel
+) {
+  background-color:var(--df-surface);
+  border:1px solid var(--df-border);
+  border-radius:var(--df-radius-panel);
+  box-shadow:none;
+}
+.app-root.crm6-shell .app-main > .page:not(.df8-page) :is(
+  .op-new-button,.btn-primary,.crm-office-primary
+) {
+  min-height:39px;
+  border-radius:var(--df-radius-control);
+  font-size:var(--df-type-action);
+  line-height:1.35;
+  background-color:var(--df-brand);
+  box-shadow:none;
+}
+.app-root.crm6-shell .app-main > .page:not(.df8-page) :is(
+  .op-new-button,.btn-primary,.crm-office-primary
+):hover {background-color:var(--df-brand-dark);box-shadow:none;}
+.app-root.crm6-shell .app-main > .page:not(.df8-page) :is(
+  .op-search,.op-date-range-trigger,.op-filter-toggle,.op-export-button,
+  .op-reset-filters,.form-field input,.form-field select,
+  .form-field textarea,.settings-panel input,.settings-panel select
+) {
+  border-radius:var(--df-radius-control);
+  border-color:var(--df-border);
+}
+.app-root.crm6-shell .app-main > .page:not(.df8-page) :is(
+  .form-field input,.form-field select,.op-search input
+) {font-size:14px;line-height:1.48;}
+.app-root.crm6-shell .app-main > .page:not(.df8-page) :is(
+  .form-field .field-label,.settings-panel label
+) {font-size:var(--df-type-caption);font-weight:700;color:var(--df-text);}
+.app-root.crm6-shell .app-main > .page:not(.df8-page) :is(
+  .op-data-table,.data-table,.ri-study-table
+) :is(td,th) {font-family:var(--df-font-body);line-height:1.45;}
+.app-root.crm6-shell .app-main > .page:not(.df8-page) :is(
+  .op-data-table,.data-table,.ri-study-table
+) th {font-size:var(--df-type-caption);font-weight:740;color:var(--df-text-muted);}
+.app-root.crm6-shell .app-main > .page:not(.df8-page) :is(
+  .op-data-table,.data-table,.ri-study-table
+) td {font-size:var(--df-type-action);color:var(--df-text);}
+.app-root.crm6-shell .app-main > .page:not(.df8-page) :is(
+  .op-phase-tab,.detail-tabs button,.catalog3-tabs button,.ri-reports-nav-item
+) {font-family:var(--df-font-body);font-size:var(--df-type-action);}
+.app-root.crm6-shell .app-main > .page:not(.df8-page) :is(
+  .record-hero,.crm-quote-summary,.crm-office-panel
+) {border-left-color:var(--df-border);}
+.app-root.crm6-shell .sidebar-reference .nav-link,
+.app-root.crm6-shell .sidebar-reference .ri-sidebar-sublink {font-family:var(--df-font-body);font-size:13.3px;}
+.app-root.crm6-shell .sidebar-reference .nav-caption {font-size:11px;}
+.app-root.crm6-shell .app-main :is(a,button,input,select,textarea):focus-visible {outline:2px solid var(--df-focus);outline-offset:2px;}
+@media(max-width:600px){
+  .app-root.crm6-shell .app-main > .page:not(.df8-page) :is(
+    .form-field input,.form-field select,.op-search input
+  ){font-size:16px;}
+}
+@media(prefers-reduced-motion:reduce){
+ .app-root.crm6-shell :is(button,a,input,select){scroll-behavior:auto;}
+}
