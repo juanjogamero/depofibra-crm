@@ -237,7 +237,7 @@ export default function DashboardWelcomeV8(){
           <div className="df10-bottom-stats">
             <Link to="/presupuestos" className="df10-panel df8-quote-panel df10-mini-stat">
               <div className="df10-ring"><strong>{drafts.length}</strong></div>
-              <span><strong>Mis presupuestos</strong><small>Borradores por terminar</small></span>
+              <span><h2>Mis presupuestos</h2><small>Borradores por terminar</small></span>
             </Link>
             <Link to="/pedidos" className="df10-panel df10-mini-stat">
               <div className="df10-ring df10-ring-alt"><strong>{openOrders.length}</strong></div>
