@@ -232,7 +232,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: juanjogamero/depofibra-crm
-          ref: abb63686a59f3fa48a3e48f926d317cd0839d17f
+          ref: dd0102540c8f67679760fead900731f0df3dcd20
           path: original-v12-preview-source
           persist-credentials: false
       - name: Build isolated original V12 preview with fictitious data
