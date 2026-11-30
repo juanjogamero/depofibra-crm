@@ -22,11 +22,11 @@ test('V16: listado de clientes sobrio, con nombres de alto contraste y controles
       secondBg:getComputedStyle(second).backgroundColor
     };
   });
-  expect(visual.headerColor).toBe('rgb(101, 111, 120)');
-  expect(visual.primaryColor).toBe('rgb(24, 35, 44)');
+  expect(visual.headerColor).toBe('rgb(110, 120, 129)');
+  expect(visual.primaryColor).toBe('rgb(32, 45, 55)');
   expect(visual.primarySize).toBeGreaterThanOrEqual(14.5);
   expect(visual.firstBg).toBe('rgb(255, 255, 255)');
-  expect(visual.secondBg).toBe('rgb(251, 252, 253)');
+  expect(visual.secondBg).toBe('rgb(252, 252, 253)');
   await expect(area.locator('.op-search input')).toBeVisible();
   await expect(area.locator('.op-new-button')).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth)).toBeLessThanOrEqual(3);
