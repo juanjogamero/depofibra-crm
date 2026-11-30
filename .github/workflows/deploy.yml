@@ -300,7 +300,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: juanjogamero/depofibra-crm
-          ref: 7a302d536c306c671a5f260cecd5c49354e4eb0d
+          ref: 24eb80a0e97a7a1a818c73748702473b6833f004
           path: original-v14-preview-source
           persist-credentials: false
       - name: Build isolated ORIGINAL V14 pro surfaces preview
