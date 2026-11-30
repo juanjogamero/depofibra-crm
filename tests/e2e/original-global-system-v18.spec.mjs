@@ -135,3 +135,34 @@ test('V18: fichas, resultados, finanzas, agenda y catálogo usan superficies neu
     expect(color,path).toBe('rgb(255, 255, 255)');
   }
 });
+
+
+test('V18: el botón de primera nota se ve sin recortes y Agenda cabe en portátil',async({page})=>{
+  for(const viewport of [{width:1440,height:900},{width:1024,height:850}]){
+    await page.setViewportSize(viewport);
+    await page.goto(root+'#/agenda');
+    const noteList=page.locator('.page-agenda.agenda-pro .agenda-pro-note-list');
+    const btn=noteList.getByRole('button',{name:'Crear primera nota'});
+    await expect(btn).toBeVisible();
+    const p=await page.evaluate(()=>{
+      const list=document.querySelector('.agenda-pro-note-list');
+      const button=list?.querySelector('.agenda-pro-note-empty button');
+      const tasks=document.querySelector('.agenda-pro-tasks');
+      if(!list||!button||!tasks)return null;
+      return {
+        buttonBottom:button.getBoundingClientRect().bottom,
+        visibleBottom:list.getBoundingClientRect().bottom,
+        tasksBottom:tasks.getBoundingClientRect().bottom,
+        listScroll:list.scrollTop
+      };
+    });
+    expect(p).not.toBeNull();
+    expect(p.buttonBottom,'CTA notas no debe quedar tapado a '+viewport.width)
+      .toBeLessThanOrEqual(p.visibleBottom+2);
+    expect(p.listScroll).toBe(0);
+    if(viewport.width>=1200)expect(p.tasksBottom).toBeLessThanOrEqual(viewport.height+2);
+  }
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto(root+'#/agenda');
+  await page.screenshot({path:'test-results/v18-agenda-cta-visible-1440.png',fullPage:true});
+});
