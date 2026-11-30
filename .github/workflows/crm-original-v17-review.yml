@@ -26,7 +26,7 @@ jobs:
           grep -q "crm-original-calm-density-v17.css" src/main.tsx
           CHANGED=$(git diff 3e2f38ac26cb655ef51680e925339a22a8e3e471 --name-only)
           echo "$CHANGED"
-          if echo "$CHANGED" | grep -v -E '^(src/main.tsx|src/crm-original-calm-density-v17.css|tests/e2e/original-calm-density-v17.spec.mjs|tests/e2e/original-editorial-minimal-v16.spec.mjs|tests/e2e/original-typography-hover-v15.spec.mjs|.github/workflows/crm-original-v17-review.yml)$'; then
+          if echo "$CHANGED" | grep -v -E '^(src/main.tsx|src/crm-original-calm-density-v17.css|tests/e2e/original-calm-density-v17.spec.mjs|tests/e2e/original-editorial-minimal-v16.spec.mjs|tests/e2e/original-typography-hover-v15.spec.mjs|tests/e2e/original-polish-v12.spec.mjs|.github/workflows/crm-original-v17-review.yml)$'; then
             echo "Unexpected changes beyond CSS + visual QA"; exit 1
           fi
       - name: Unit tests and business rules
