@@ -200,7 +200,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: juanjogamero/depofibra-crm
-          ref: 25b623b3fd0dcab44924dfe6669480af3ef60b7c
+          ref: fee420d327d3ef194e7c1e9769df97016048b64b
           path: v11-preview-source
           persist-credentials: false
       - name: Build standalone V11 demo with fictitious records only
