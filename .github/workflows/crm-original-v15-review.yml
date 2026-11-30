@@ -1,0 +1,53 @@
+name: CRM Original V15 · typography hover QA
+on:
+  push:
+    branches:
+      - design/crm-original-tipografia-hover-v15-20261130
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  typography-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Confirm visual-only change to original CRM V14
+        run: |
+          test -s src/crm-original-pro-surfaces-v14.css
+          test -s src/crm-original-typography-hover-v15.css
+          grep -q "crm-original-typography-hover-v15.css" src/main.tsx
+          CHANGED=$(git diff 24eb80a0e97a7a1a818c73748702473b6833f004 --name-only)
+          echo "$CHANGED"
+          if echo "$CHANGED" | grep -v -E '^(src/main.tsx|src/crm-original-typography-hover-v15.css|tests/e2e/original-typography-hover-v15.spec.mjs|.github/workflows/crm-original-v15-review.yml)$'; then
+            echo "Unexpected changes outside visual QA"; exit 1
+          fi
+      - name: Unit tests and business rules
+        run: npm run test:unit
+      - name: Compile independent demo
+        run: npm run build
+      - name: Compile real frontend without deployment
+        run: npm run build:real
+      - name: Install Playwright runner
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund @playwright/test@1.55.0
+          google-chrome --version
+      - name: Test full original CRM plus typography and hover corrections
+        run: npm run test:e2e
+      - name: Keep screenshots and traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: depofibra-original-v15-visual-review
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7
