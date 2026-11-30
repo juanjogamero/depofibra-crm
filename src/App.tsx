@@ -102,20 +102,22 @@ function Sidebar({ mobileOpen, onClose, collapsed, onToggle, onSignOut }: { mobi
   const groups: Group[] = role === 'fabrica'
     ? [{ caption:'ÁREA DEL FABRICANTE', links:[{label:'Mis pedidos',path:'/fabrica',icon:Factory},{label:'Pedidos',path:'/pedidos',icon:PackageCheck,badge:unreadOfficeAlerts}] }]
     : [
-      { caption:'ESPACIO DE TRABAJO', links:[
+      { caption:'COMERCIAL', links:[
         {label:'Inicio',path:'/',icon:LayoutDashboard},
         {label:'Oportunidades',path:'/oportunidades',icon:Inbox,badge:pending},
         {label:'Presupuestos',path:'/presupuestos',icon:FileText}
       ]},
-      { caption:'VENTAS CONFIRMADAS', links:[
+      { caption:'OPERACIONES', links:[
         {label:'Clientes',path:'/clientes',icon:UsersRound},
-        {label:'Pedidos',path:'/pedidos',icon:PackageCheck,badge:unreadOfficeAlerts},
-        {label:'Mis comisiones',path:'/comisiones',icon:Wallet}
+        {label:'Pedidos',path:'/pedidos',icon:PackageCheck,badge:unreadOfficeAlerts}
       ]},
-      { caption:'ORGANIZACIÓN', links:[
+      { caption:'CONTROL', links:[
         {label:'Agenda y notas',path:'/agenda',icon:CalendarDays},
         {label:'Resultados',path:'/resultados',icon:BarChart3},
         {label:'Finanzas',path:'/finanzas',icon:ChartPie},
+        {label:'Mis comisiones',path:'/comisiones',icon:Wallet}
+      ]},
+      { caption:'HERRAMIENTAS', links:[
         {label:'Catálogo',path:'/catalogo',icon:Boxes},
         {label:'Calculadora de transporte',path:'/transporte',icon:Truck}
       ]}
