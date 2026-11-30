@@ -115,7 +115,7 @@ export default function DashboardDailyV7(){
       </section>
 
       <div className="df7-columns">
-        <main className="df7-primary-column">
+        <div className="df7-primary-column">
           <section className="df7-queue" aria-labelledby="df7-queue-title">
             <header className="df7-section-header">
               <div>
@@ -174,7 +174,7 @@ export default function DashboardDailyV7(){
               {!drafts.length&&<div className="df7-compact-empty">No hay presupuestos en borrador.</div>}
             </div>
           </section>
-        </main>
+        </div>
 
         <aside className="df7-side" aria-label="Organización del día">
           <section className="df7-next-panel">
