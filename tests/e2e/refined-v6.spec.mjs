@@ -37,7 +37,7 @@ test('V6: Inicio centrado en las gestiones con búsqueda y filtros reales',async
   await expect(page.getByRole('heading',{name:/Buenos días|Buenas tardes|Buenas noches/})).toBeVisible();
   await expect(page.getByRole('heading',{name:'Gestiones prioritarias'})).toBeVisible();
   await expect(page.locator('.df8-stat')).toHaveCount(4);
-  await expect(page.locator('.df8-today')).toBeVisible();
+  await expect(page.locator('.df11-aside')).toBeVisible();
   await expect(page.locator('.df8-lead-row').first()).toBeVisible();
   await page.screenshot({path:'test-results/depofibra-v6-inicio-desktop.png',fullPage:true});
   await page.getByRole('button',{name:/Todas abiertas/}).click();
