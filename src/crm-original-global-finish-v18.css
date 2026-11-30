@@ -1226,7 +1226,7 @@
  }
 }
 .page-agenda.agenda-pro .agenda-pro-task-text strong {
- font-size:14px;
+ font-size:14px!important;
  line-height:1.4;
 }
 /* Las fichas admiten fondo blanco real, no el transparente heredado de
