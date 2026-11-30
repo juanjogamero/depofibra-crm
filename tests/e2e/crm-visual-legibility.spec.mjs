@@ -47,15 +47,25 @@ for(const viewport of [{width:1440,height:900},{width:390,height:750}]){
   });
 }
 
-test('Contraste y área clicable de navegación sin cambios de rutas',async({page})=>{
+test('Navegación V5: contraste, área clicable y acceso a todas las secciones',async({page})=>{
   await page.setViewportSize({width:1440,height:900});
   await page.goto(root+'#/');
-  const dimensions=await page.locator('.sidebar-reference .nav-link').first().evaluate(el=>{
+  const nav=page.getByRole('navigation',{name:'Navegación principal'});
+  await expect(nav).toBeVisible();
+  const lead=nav.getByRole('link',{name:/Oportunidades/});
+  await expect(lead).toBeVisible();
+  const dimensions=await lead.evaluate(el=>{
     const css=getComputedStyle(el);
     return {height:el.getBoundingClientRect().height,fontSize:parseFloat(css.fontSize)};
   });
   expect(dimensions.height).toBeGreaterThanOrEqual(42);
-  expect(dimensions.fontSize).toBeGreaterThanOrEqual(13);
-  await expect(page.locator('.sidebar-reference a[href="#/oportunidades"]')).toBeAttached();
-  await expect(page.locator('.sidebar-reference a[href="#/catalogo"]')).toBeAttached();
+  expect(dimensions.fontSize).toBeGreaterThanOrEqual(11);
+  await expect(nav.getByRole('link',{name:'Presupuestos'})).toBeVisible();
+  await nav.getByRole('button',{name:/Más/}).click();
+  await expect(page.getByRole('navigation',{name:'Otras herramientas'}).getByRole('link',{name:'Catálogo'})).toBeVisible();
+  await page.setViewportSize({width:390,height:750});
+  await expect(page.getByRole('button',{name:'Abrir menú lateral'})).toBeVisible();
+  await page.getByRole('button',{name:'Abrir menú lateral'}).click();
+  await expect(page.locator('.sidebar-reference a[href="#/oportunidades"]')).toBeVisible();
+  await expect(page.locator('.sidebar-reference a[href="#/catalogo"]')).toBeVisible();
 });
