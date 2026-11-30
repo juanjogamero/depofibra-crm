@@ -1,0 +1,44 @@
+name: Depofibra CRM V6 - modern sidebar - safe QA
+
+on:
+  push:
+    branches:
+      - design/depofibra-modern-sidebar-v6-20261130
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  visual-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Business logic tests
+        run: npm run test:unit
+      - name: Build demo without publishing
+        run: npm run build
+      - name: Build real CRM UI without deploying
+        run: npm run build:real
+      - name: Install Chromium test runner
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund @playwright/test@1.55.0
+          google-chrome --version
+      - name: E2E functional and visual regression
+        run: npm run test:e2e
+      - name: Capture screenshots and trace failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: depofibra-v6-modern-sidebar-captures
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7
