@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - feat/crm-original-ui-persistencia-real-20261127
+  pull_request:
+    branches:
+      - feat/crm-original-ui-persistencia-real-20261127
   workflow_dispatch:
 
 permissions:
