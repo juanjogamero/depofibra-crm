@@ -153,7 +153,7 @@ function MiniCalendar({ tasks }: { tasks: Task[] }) {
       </div>
     </div>
     <div className="hr-calendar-weekdays">{weekdays.map((d,i)=><span key={i}>{d}</span>)}</div>
-    <div className="hr-calendar-days">
+    <div className="hr-calendar-days" key={year+"-"+m}>
       {Array.from({length:positions},(_,i)=>{
         const day=i-offset+1;
         if(day<1||day>dayCount) return <span key={'blank-'+i} aria-hidden="true"/>;
@@ -229,7 +229,7 @@ function MonthlyActivity({ opportunities }: { opportunities: Opportunity[] }) {
       <div className="quix-chart-plot" aria-hidden="true">
         <div className="quix-chart-guides"><span/><span/><span/></div>
         <div className="quix-chart-columns">
-          {months.map((m, i) => <div className="quix-chart-column" key={m.key}>
+          {months.map((m, i) => <div className="quix-chart-column" key={m.key} data-hint={m.label + " · " + m.count + " " + (m.count===1 ? "solicitud" : "solicitudes")}>
             <span className={'quix-chart-bar' + (i === months.length - 1 ? ' is-current' : '')}
               style={{height: m.count ? Math.max(8, Math.round(m.count / maximum * 100)) + '%' : '2px'}}
               title={m.label + ': ' + m.count + ' solicitudes'}/>
