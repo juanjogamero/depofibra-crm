@@ -31,7 +31,7 @@ CREATE TABLE crm.email_outbox (
   id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   event_key text NOT NULL UNIQUE CHECK(length(event_key) BETWEEN 8 AND 240),
   user_id uuid NOT NULL REFERENCES crm.users(id) ON DELETE CASCADE,
-  kind text NOT NULL CHECK(kind IN ('new_opportunity','opportunity_due','task_due')),
+  kind text NOT NULL CHECK(kind IN ('new_opportunity','opportunity_due','task_due','quote_expiry')),
   entity_id text NOT NULL CHECK(length(entity_id) BETWEEN 1 AND 120),
   due_date date,
   enqueued_at timestamptz NOT NULL DEFAULT now(),
