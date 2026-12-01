@@ -54,8 +54,10 @@ test('V17: tablas comerciales con densidad equilibrada, encabezados legibles y a
     });
     expect(data.headings,path).toBeGreaterThanOrEqual(11.9);
     expect(data.cells,path).toBeGreaterThanOrEqual(13.4);
-    expect(data.paddingTop,path).toBeGreaterThanOrEqual(8);
-    expect(data.paddingBottom,path).toBeGreaterThanOrEqual(8);
+    // V20 mantiene 8px en oportunidades y usa 6px en las otras tablas compactadas.
+    const minPadding=['/presupuestos','/clientes','/pedidos'].includes(path)?6:8;
+    expect(data.paddingTop,path).toBeGreaterThanOrEqual(minPadding);
+    expect(data.paddingBottom,path).toBeGreaterThanOrEqual(minPadding);
     expect(data.rowHeight,path).toBeGreaterThanOrEqual(44);
   }
   await page.screenshot({path:'test-results/v12-pedidos-1440.png',fullPage:true});
