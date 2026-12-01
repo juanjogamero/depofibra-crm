@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Bell, CalendarClock, ChevronRight, LogOut, Plus, Settings2, ShieldCheck, UserRound, PackageCheck, ClipboardList } from 'lucide-react';
+import { Bell, Search, CalendarClock, ChevronRight, LogOut, Plus, Settings2, ShieldCheck, UserRound, PackageCheck, ClipboardList } from 'lucide-react';
 import { useCrm } from './store';
 import { today } from './domain';
 
@@ -104,6 +104,15 @@ export default function CrmTopActions({ onSignOut }: { onSignOut: () => void }) 
   return <header className="crm-topbar" aria-label="Acciones de usuario">
     <div className="crm-topbar-actions" ref={root}>
       <div className="crm-topbar-group">
+        {role === 'direccion' && <NavLink className="crm-topbar-create" to="/oportunidades/nueva" onClick={() => setActive(null)}
+          aria-label="Registrar nueva oportunidad">
+          <Plus size={18} strokeWidth={2} aria-hidden="true"/>
+          <span className="crm-topbar-create-label">Nueva oportunidad</span>
+        </NavLink>}
+        {location.pathname === '/' && <button type="button" className="crm-topbar-search" aria-label="Abrir búsqueda rápida del CRM"
+          onClick={() => {setActive(null);window.dispatchEvent(new Event('depofibra:focus-dashboard-search'));}}>
+          <Search size={19} strokeWidth={1.85} aria-hidden="true"/>
+        </button>}
         <button type="button" className={'crm-topbar-bell' + (active === 'notifications' ? ' is-active' : '')}
           aria-label={count ? 'Notificaciones: ' + count + ' pendientes' : 'Notificaciones'}
           aria-controls="crm-topbar-notifications" aria-expanded={active === 'notifications'}
@@ -111,11 +120,6 @@ export default function CrmTopActions({ onSignOut }: { onSignOut: () => void }) 
           <Bell size={20} strokeWidth={1.85} aria-hidden="true"/>
           {count > 0 && <span className="crm-topbar-unread" aria-hidden="true"/>}
         </button>
-        {role === 'direccion' && <NavLink className="crm-topbar-create" to="/oportunidades/nueva" onClick={() => setActive(null)}
-          aria-label="Registrar nueva oportunidad">
-          <span className="crm-topbar-create-label">Nueva oportunidad</span>
-          <Plus size={18} strokeWidth={2} aria-hidden="true"/>
-        </NavLink>}
         <button type="button" className={'crm-topbar-avatar-button' + (active === 'profile' ? ' is-active' : '')}
           aria-label="Abrir menú de cuenta"
           aria-controls="crm-topbar-account" aria-expanded={active === 'profile'}
