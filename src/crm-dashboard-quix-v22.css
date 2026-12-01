@@ -855,6 +855,23 @@
   .quix-dashboard .quix-bottom-grid .hr-calendar-head { flex-basis: 38px; min-height: 38px; padding-top: 7px; }
   .quix-dashboard .quix-bottom-grid .hr-calendar-footer { flex-basis: 31px; min-height: 31px; }
 }
+/* En portátil de 1000–1100 px se conserva la retícula 3×2:
+ * el CSS heredado apilaba la columna derecha y rompía el ajuste al viewport. */
+@media (min-width: 1000px) and (max-width: 1100px) {
+  .quix-dashboard .quix-overview-grid > .quix-overview-stack:last-child {
+    grid-column: auto;
+    display: flex;
+    flex-direction: column;
+    grid-template-columns: none;
+    min-height: 0;
+  }
+  .quix-dashboard .quix-overview-grid > .quix-overview-stack:last-child .quix-quote-card {
+    min-height: 0;
+  }
+  .quix-dashboard .quix-overview-grid > .quix-overview-stack:last-child .quix-small-stat {
+    align-self: stretch;
+  }
+}
 /* Ancho tablet: mantener navegación y scroll normal para no ocultar registros. */
 @media (max-width: 999px), (max-height: 689px) {
   .app-root .app-body.is-dashboard .app-main { overflow-y: auto !important; height: auto !important; }
