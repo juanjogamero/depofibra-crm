@@ -32,9 +32,7 @@ test('el sidebar conserva la navegación, permisos y acciones originales', () =>
 
 test('la barra estrecha replica accesos ya existentes, sin nuevos apartados', () => {
   const app=read('src/App.tsx');
-  assert.match(app, /const railGroups: Group\[\] = role==='fabrica' \? groups :/);
-  assert.match(app, /links:groups\[0\]\.links/);
-  assert.match(app, /groups\.flatMap\(g=>g\.links\)\.filter/);
+  assert.match(app, /const railGroups: Group\[\] = groups;/);
   assert.match(app, /sidebar-rail-expand/);
   assert.match(app, /sidebar-main-pane/);
   assert.match(app, /aria-label=\{n\.label\}/);
@@ -62,6 +60,17 @@ test('la capa visual V23 es final y aislada del contenido del CRM', () => {
     assert.ok(css.includes(rule),'Falta regla ' + rule);
   }
   assert.doesNotMatch(css,/\.app-main|\.page-dashboard|\.op-table-panel/);
+});
+
+test('expandido solo panel, contraído solo rail, móvil solo panel y fondo corporativo',()=>{
+  const css=read('src/crm-sidebar-dual-reference-v23.css');
+  assert.match(css,/\.sidebar-dual-rail \.sidebar-rail \{display:none!important;\}/);
+  assert.match(css,/\.sidebar-dual-rail\.is-collapsed \.sidebar-pane \{display:none!important;\}/);
+  assert.match(css,/\.sidebar-dual-rail\.is-collapsed \.sidebar-rail\s*\{[\s\S]*?display:flex!important;/);
+  assert.match(css,/@media \(max-width:840px\)\s*\{[\s\S]*?\.sidebar-dual-rail \.sidebar-rail \{display:none!important;\}/);
+  assert.match(css,/--side-navy:#002D59/);
+  assert.match(css,/--side-gradient:linear-gradient\(180deg,#002D59 0%,#063C6B 100%\)/);
+  assert.match(css,/\.sidebar-dual-rail \.nav-scroll \.nav-link\.active/);
 });
 
 test('el modo real continúa dependiendo del control de acceso previo y no de la vista previa',()=>{
