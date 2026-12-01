@@ -36,6 +36,13 @@ export function dueItems(state, today = localDateMadrid()) {
       result.push({ kind: 'opportunity_due', entityId: x.id, dueDate: x.nextDate });
     }
   }
+  for (const x of state?.quotes || []) {
+    if (x && typeof x.id === 'string' && uuidLike.test(x.id)
+      && !x.archivedAt && !['Aceptado','Rechazado'].includes(x.status)
+      && typeof x.validUntil === 'string' && dates.has(x.validUntil)) {
+      result.push({ kind: 'quote_expiry', entityId: x.id, dueDate: x.validUntil });
+    }
+  }
   for (const x of state?.tasks || []) {
     if (x && typeof x.id === 'string' && uuidLike.test(x.id) && !x.done
       && typeof x.due === 'string' && dates.has(x.due)) {
