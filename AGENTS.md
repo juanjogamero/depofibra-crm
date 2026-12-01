@@ -10,3 +10,11 @@ Para cualquier cambio de interfaz en este repositorio, antes de editar CSS o com
 6. V21 es el entorno VPS operativo; la rama V22 y GitHub Pages son **demostración** hasta aceptación y despliegue expreso. No confundir compilación con QA funcional ni usar datos reales hasta cerrar T-097.
 
 Estado 01/12/2026: norma de tipografía **aprobada como criterio por delegación de Dirección**, pero **pendiente de aplicar y validar** en CSS de V22. La documentación anterior sobre estilos debe contrastarse con la versión vigente de Drive.
+
+## Contrato cromático (propuesto · 01/12/2026)
+
+- Consultar antes de crear colores la [guía cromática CRM V1](docs/CRM_PALETA_CROMATICA_V1.md) y su [fuente canónica Drive](https://docs.google.com/document/d/1YGcY2k2t0q_HYOoIUJy-Gdh5EVZfWLF7ZXtn8o-3XW0/edit).
+- Identidad corporativa conservada: azul profundo #002D59, azul acción #01488E, claro histórico #EAF2FB. Neutros propuestos: canvas #EEF4F8, panel #F9FCFD, cabecera #F0F6FA y texto #172F46/#354D62/#52697D.
+- Estados de CRM deben disponer de fondo suave, texto oscuro y nombre explícito; «Nueva», «Cualificación», «Por presupuestar», «Presupuesto enviado», «Aceptada», «Perdida» y «Seguimiento» tienen correspondencias cromáticas documentadas. No modificar nombres/semántica de backend por estilo.
+- Contraste mínimo 4,5:1 para texto normal, no colorear filas enteras, no usar rojo para simple pendiente, no inferir vencimientos, y no crear variaciones arbitrarias por pantalla.
+- **ESTADO: propuesta pendiente de validación expresa de Dirección; NO aplicada a CSS ni a VPS.** No reemplazar la paleta actual hasta que se apruebe y se pruebe de forma aislada en V22 GitHub Pages.
