@@ -40,7 +40,8 @@ export function emailText(kind, dueDate) {
       text: 'Se ha registrado una nueva oportunidad. Entra al panel privado para revisarla.'
     };
   }
-  const label = kind === 'opportunity_due' ? 'seguimiento comercial' : 'tarea pendiente';
+  const label = kind === 'opportunity_due' ? 'seguimiento comercial'
+    : kind === 'quote_expiry' ? 'presupuesto con vigencia a punto de terminar' : 'tarea pendiente';
   return {
     subject: 'Depofibra CRM · Recordatorio pendiente',
     text: `Tienes un ${label} con fecha ${dueDate || 'próxima'}. Revísalo en el panel privado.`
