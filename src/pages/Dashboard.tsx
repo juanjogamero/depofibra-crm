@@ -259,6 +259,14 @@ export default function Dashboard(){
   const pendingToday = data.tasks.filter(t => !t.done && t.due <= today()).length;
   const quoteCount = data.quotes.length;
   const sentQuotes = data.quotes.filter(q => q.status === 'Enviado').length;
+  const quoteMonths = Array.from({length: 7}, (_, i) => {
+    const d = new Date(new Date().getFullYear(), new Date().getMonth() - 6 + i, 1);
+    const key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+    return {key, total: data.quotes.filter(q => q.createdAt.slice(0, 7) === key).length};
+  });
+  const quoteMax = Math.max(1, ...quoteMonths.map(m => m.total));
+  const quotePoints = quoteMonths.map((m, i) => (10 + i * 46) + ',' + (74 - (m.total / quoteMax) * 55)).join(' ');
+  const quoteArea = 'M ' + quotePoints.split(' ').join(' L ') + ' L 286,79 L 10,79 Z';
 
   return <div className="page page-dashboard dashboard-hr dashboard-focus quix-dashboard">
     <div className="quix-dashboard-inner">
@@ -309,7 +317,12 @@ export default function Dashboard(){
               <Link to="/presupuestos" className="quix-icon-link" aria-label="Ver presupuestos"><ArrowRight size={17}/></Link>
             </div>
             <div className="quix-quote-stat"><span>Total registrados</span><strong>{quoteCount}</strong></div>
-            <div className="quix-quote-ornament" aria-hidden="true"><span/><span/><span/><span/><span/><span/><span/></div>
+            <svg className="quix-quote-trend" viewBox="0 0 296 88" preserveAspectRatio="none" role="img"
+              aria-label={'Presupuestos por mes, últimos siete meses: ' + quoteMonths.map(m=>m.key+' '+m.total).join(', ')}>
+              <defs><linearGradient id="quix-trend-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#92c4df" stopOpacity=".5"/><stop offset="100%" stopColor="#92c4df" stopOpacity=".03"/></linearGradient></defs>
+              <path d={quoteArea} fill="url(#quix-trend-fill)"/>
+              <polyline points={quotePoints} fill="none" stroke="#01488e" strokeWidth="2.3" strokeLinejoin="round" strokeLinecap="round"/>
+            </svg>
             <div className="quix-quote-footer"><span>{sentQuotes} enviados</span><Link to="/presupuestos">Ver presupuestos <ArrowRight size={15}/></Link></div>
           </section>
           <Link to="/agenda" className="quix-panel quix-small-stat quix-pending-stat">
