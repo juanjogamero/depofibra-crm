@@ -1,0 +1,50 @@
+/* DEPOFIBRA CRM V20: densidad adaptada a portatiles y monitores.
+   No ocultar informacion ni bloquear el desplazamiento necesario. */
+@media (min-width:1024px) and (max-height:950px) {
+  .app-body .app-main .page:is(.page-clients,.page-quotes,.page-orders,.page-commissions) {
+    padding-top:14px;
+    padding-bottom:14px;
+  }
+  .app-body .app-main .page:is(.page-clients,.page-quotes,.page-orders,.page-commissions) .op-screen-heading {
+    min-height:54px;
+    margin-bottom:4px;
+  }
+  .app-body .app-main .page:is(.page-clients,.page-quotes,.page-orders,.page-commissions) .op-phase-tabs {
+    min-height:36px;
+    margin-bottom:8px;
+  }
+  .app-body .app-main .page:is(.page-clients,.page-quotes,.page-orders,.page-commissions) .op-phase-tab {
+    min-height:35px;
+    padding-top:6px;
+    padding-bottom:7px;
+  }
+  .app-body .app-main .page:is(.page-clients,.page-quotes,.page-orders,.page-commissions) .op-searchbar {
+    min-height:35px;
+    margin-bottom:8px;
+  }
+  .app-body .app-main .page:is(.page-clients,.page-quotes,.page-orders) .op-data-table thead th {
+    height:36px;
+    padding-top:6px;
+    padding-bottom:6px;
+  }
+  .app-body .app-main .page:is(.page-clients,.page-quotes,.page-orders) .op-data-table tbody tr,
+  .app-body .app-main .page:is(.page-clients,.page-quotes,.page-orders) .op-data-table tbody td {
+    height:50px;
+  }
+  .app-body .app-main .page:is(.page-clients,.page-quotes,.page-orders) .op-data-table tbody td {
+    padding-top:6px;
+    padding-bottom:6px;
+  }
+  .app-main .page.page-crm-record:not(.crm-opportunity-detail) {
+    padding-top:14px;
+    padding-bottom:18px;
+  }
+  .app-main .page.page-crm-record:not(.crm-opportunity-detail) .record-hero {
+    min-height:unset;
+    padding-top:12px;
+    padding-bottom:12px;
+  }
+  .app-main .page.page-crm-record:not(.crm-opportunity-detail) .detail-tabs {
+    margin-bottom:8px;
+  }
+}

@@ -259,10 +259,6 @@ export default function App({ onSecureLogout }: { onSecureLogout?: () => Promise
     <div className={'app-body' + (onDashboard ? ' is-dashboard' : '') + (isCompactList ? ' is-opportunities' : '') + (onQuotesList ? ' is-quotes' : '') + (onClientsList ? ' is-clients' : '') + (onOrdersList ? ' is-orders' : '') + (onCommissionsList ? ' is-commissions' : '') + (onAgendaList ? ' is-agenda' : '') + (onResultsList ? ' is-results' : '') + (onFinance ? ' is-finance' : '') + (onCatalog ? ' is-catalog' : '') + (onConfiguration ? ' is-configuration' : '') + (onTransport ? ' is-transport' : '') + (onFactory ? ' is-factory' : '')}>
       <button type="button" className="dashboard-mobile-menu" aria-label="Abrir menú lateral" onClick={()=>setOpen(true)}><Menu size={21}/></button>
       <main className="app-main" id="main-content">
-        {onSecureLogout&&<div className="vps-preview-banner" role="status">
-          <strong>CRM Depofibra · sesión real de Dirección</strong>
-          <span>{savePending?'Guardando cambios en PostgreSQL…':'Los cambios se registran en el servidor. No usar datos de ejemplo.'}</span>
-        </div>}
         {vpsPreview&&<div className="vps-preview-banner" role="status">
           <strong>VPS · entorno de pruebas protegido</strong>
           <span>Sin cuentas reales ni base de datos. Los cambios se guardan solo en este navegador. No introduzcas datos comerciales ni personales.</span>

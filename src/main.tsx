@@ -58,6 +58,7 @@ import './crm-original-editorial-minimal-v16.css';
 import './crm-original-calm-density-v17.css';
 import './crm-original-global-finish-v18.css';
 import './crm-original-dashboard-v19.css';
+import './crm-compact-v20.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
