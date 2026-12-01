@@ -265,7 +265,8 @@ test('Agenda compacta: calendario proporcionado, día actual seleccionado y nota
  expect(noteBox.width,'notas aprovechan el ancho liberado').toBeGreaterThan(calBox.width);
  expect(taskBox.y,'tabla de tareas visible en primera pantalla').toBeLessThan(630);
  await expect(calendar.locator('.agenda-pro-day[aria-pressed=true]')).toHaveCount(1);
- await expect(calendar.locator('.agenda-pro-day')).toHaveCount(30);
+ const calendarDays=await page.evaluate(()=>{ const now=new Date(); return new Date(now.getFullYear(),now.getMonth()+1,0).getDate(); });
+ await expect(calendar.locator('.agenda-pro-day')).toHaveCount(calendarDays);
  const month=await calendar.locator('.agenda-pro-month strong').textContent();
  await calendar.getByRole('button',{name:'Mes siguiente'}).click();
  expect(await calendar.locator('.agenda-pro-month strong').textContent()).not.toBe(month);
