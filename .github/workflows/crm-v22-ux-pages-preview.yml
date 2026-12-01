@@ -79,7 +79,7 @@ jobs:
       pages: write
       id-token: write
     environment:
-      name: github-pages
+      name: crm-v22-preview
       url: ${{ steps.deployment.outputs.page_url }}ux-v22/
     steps:
       - uses: actions/configure-pages@v5
