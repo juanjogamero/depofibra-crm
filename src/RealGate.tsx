@@ -29,7 +29,7 @@ const action: CSSProperties = {
 export default function RealGate() {
   const [phase, setPhase] = useState<'checking'|'guest'|'ready'|'fault'>('checking');
   const [identity, setIdentity] = useState<RealIdentity | null>(null);
-  const [username, setUsername] = useState('direccion');
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [working, setWorking] = useState(false);
   const [error, setError] = useState('');
@@ -53,13 +53,13 @@ export default function RealGate() {
     event.preventDefault();
     setWorking(true); setError('');
     try {
-      await request('/api/login', { method: 'POST', body: JSON.stringify({ username, password }) });
+      await request('/api/login', { method: 'POST', body: JSON.stringify({ identifier: username, password }) });
       const user = await request<RealIdentity>('/api/me');
       setIdentity(user);
       setPhase('ready');
     } catch (reason) {
       setError(reason instanceof ApiError && reason.status === 401
-        ? 'Usuario o contraseña incorrectos.'
+        ? 'Correo o contraseña incorrectos.'
         : 'No se ha podido verificar el acceso. No se han cargado datos.');
     } finally {
       setPassword('');
@@ -100,12 +100,12 @@ export default function RealGate() {
       </>
       : <>
         <h1>Acceso privado</h1>
-        <p>Entra con tu usuario real. Los datos se guardarán en PostgreSQL, no en este navegador.</p>
+        <p>Entra con tu correo verificado o tu usuario autorizado. Los datos se guardarán en PostgreSQL, no en este navegador.</p>
         <form onSubmit={login}>
-          <label htmlFor="real-username">Usuario</label>
+          <label htmlFor="real-username">Correo electrónico</label>
           <input id="real-username" style={field} autoComplete="username" value={username}
-            required minLength={3} maxLength={64}
-            onChange={event => setUsername(event.target.value)}/>
+            required minLength={3} maxLength={254}
+            onChange={event => setUsername(event.target.value)} placeholder="tu@empresa.es"/>
           <label htmlFor="real-password">Contraseña</label>
           <input id="real-password" style={field} type="password" autoComplete="current-password"
             value={password} required onChange={event => setPassword(event.target.value)}/>
