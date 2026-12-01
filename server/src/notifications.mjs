@@ -1,7 +1,7 @@
 // V21: avisos internos sin datos de clientes en el correo.
 // Los eventos son idempotentes a nivel de cola y solo se generan para Dirección,
 // con correo previamente verificado y avisos habilitados.
-const datePattern = /^\\d{4}-\\d{2}-\\d{2}$/;
+const datePattern = /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/;
 const uuidLike = /^[0-9a-z-]{1,120}$/i;
 
 export function localDateMadrid(now = new Date()) {
