@@ -1,0 +1,45 @@
+name: CRM V20 - QA aislada sin despliegue
+
+on:
+  push:
+    branches:
+      - feat/crm-v20-correccion-20261201
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    name: Frontend real, reglas de negocio y navegador
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Instalar dependencias en runner aislado
+        run: npm install --no-audit --no-fund
+      - name: Pruebas unitarias de negocio
+        run: npm run test:unit
+      - name: Compilar demo aislada
+        run: npm run build
+      - name: Compilar CRM modo real (sin despliegue)
+        run: npm run build:real
+      - name: Preparar Playwright solamente en GitHub Actions
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund @playwright/test@1.55.0
+          google-chrome --version
+      - name: Pruebas E2E de navegacion y procesos comerciales (demo aislada)
+        run: npm run test:e2e
+      - name: Guardar errores de navegacion si los hay
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: depofibra-v20-e2e-report
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7
