@@ -80,13 +80,13 @@ async function dispatch(pool, mail) {
            AND u.email IS NOT NULL AND u.email_verified_at IS NOT NULL
            AND u.email_alerts_enabled=true
          ORDER BY q.next_attempt_at,q.id
-         FOR UPDATE OF q SKIP LOCKED LIMIT 1
+         LIMIT 1 FOR UPDATE OF q SKIP LOCKED
       `);
       const notice = selected.rows[0];
       if (!notice) { await client.query('COMMIT'); break; }
       claimed = true;
       const message = emailText(notice.kind, notice.due_date
-        ? String(notice.due_date).slice(0,10) : null);
+        ? (notice.due_date instanceof Date ? notice.due_date.toISOString().slice(0,10) : String(notice.due_date).slice(0,10)) : null);
       try {
         const accepted = await mail.transport.sendMail({
           from: mail.sender, to: notice.email,
