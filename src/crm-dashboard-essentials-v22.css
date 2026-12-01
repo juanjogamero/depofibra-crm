@@ -516,7 +516,7 @@
   .quix-dashboard.smart-dashboard.essentials-dashboard .quix-bottom-grid > .focus-calendar,
   .quix-dashboard.smart-dashboard.essentials-dashboard .quix-bottom-grid > .essential-quotes {min-height:300px !important;height:auto;}
 }
-@media(max-width:1180px) {
+@media(max-width:1179px) {
   .quix-dashboard.smart-dashboard.essentials-dashboard .quix-bottom-grid {
     grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);
   }
