@@ -359,7 +359,6 @@
   font:600 10px/15px Inter,sans-serif;
   padding:4px 5px;
 }
-.quix-dashboard.smart-dashboard .quix-bottom-grid .focus-request-date { display:none; }
 .quix-dashboard.smart-dashboard .quix-bottom-grid .focus-requests-foot {
   flex:0 0 24px;
   padding:4px 15px;
@@ -489,7 +488,7 @@
   display:none;
 }
 /* Compact desktop fit: no page scroll when sufficient space is available. */
-@media (min-width:1180px) and (min-height:720px) {
+@media (min-width:1221px) and (min-height:740px) {
   .app-root .app-body.is-dashboard .app-main {
     display:flex !important;
     flex:1 1 0;
@@ -518,7 +517,7 @@
   .quix-dashboard.smart-dashboard .quix-bottom-grid { height:100%; }
 }
 /* Graceful layouts on laptop/tablet/zoom: allow scrolling rather than clip fields. */
-@media (max-width:1179px), (max-height:719px) {
+@media (max-width:1220px), (max-height:739px) {
   .app-root .app-body.is-dashboard .app-main { height:auto !important; overflow-y:auto !important; }
   .app-root .app-body.is-dashboard .app-main > .page.page-dashboard.dashboard-hr.dashboard-focus.quix-dashboard.smart-dashboard {
     height:auto !important;
