@@ -1,0 +1,582 @@
+/* DEPOFIBRA CRM V22 · Smart-inspired Dashboard concept · 01/12/2026
+ * Referencia proporcionada por Dirección: Smart Home UI + maqueta Depofibra.
+ * SOLO Dashboard y los controles globales cuando Inicio está activo.
+ * Datos de CRM existentes, sin cifras ficticias ni cambios de API/permisos.
+ */
+.app-root .app-body.is-dashboard {
+  background: #f2f1f3;
+}
+.app-root .app-body.is-dashboard > .crm-topbar {
+  position: relative;
+  z-index: 31;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 61px;
+  min-height: 61px;
+  height: 61px;
+  width: 100%;
+  margin: 0 !important;
+  padding: 9px clamp(16px,2.4vw,32px) 2px;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  background-image: none !important;
+}
+.app-root .app-body.is-dashboard > .crm-topbar .crm-topbar-group { gap: 9px; }
+.app-root .app-body.is-dashboard > .crm-topbar .crm-topbar-search,
+.app-root .app-body.is-dashboard > .crm-topbar .crm-topbar-bell {
+  width: 41px; height: 41px; min-width: 41px;
+  display: grid; place-items: center; padding: 0;
+  color: #23384a;
+  border: 1px solid #ebe8ec;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(20,40,58,.045);
+  transition: background-color .18s ease, box-shadow .18s ease, transform .2s ease;
+}
+.app-root .app-body.is-dashboard > .crm-topbar .crm-topbar-avatar-button {
+  width: 43px; min-width: 43px; height: 43px;
+  border: 2px solid #fff; padding: 2px;
+  box-shadow: 0 2px 7px rgba(20,40,58,.09);
+}
+.app-root .app-body.is-dashboard > .crm-topbar .crm-topbar-create {
+  height: 41px; min-height: 41px;
+  padding: 0 17px;
+  gap: 8px;
+  color: #fff;
+  border-radius: 999px;
+  background: #01488e;
+  border-color: #01488e;
+  box-shadow: 0 3px 9px rgba(1,72,142,.15);
+  font-size: 13px;
+  font-weight: 600;
+}
+.app-root .app-body.is-dashboard > .crm-topbar .crm-topbar-unread {
+  top: 7px; right: 7px;
+  border-color: #fff;
+  background: #3279d5;
+}
+.app-root .app-body.is-dashboard .app-main {
+  background: #f2f1f3 !important;
+  background-image: none !important;
+}
+.app-root .app-body.is-dashboard .app-main > .page.page-dashboard.dashboard-hr.dashboard-focus.quix-dashboard.smart-dashboard {
+  padding: 6px clamp(16px,2.4vw,32px) 19px !important;
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  min-height: 0 !important;
+  height: auto;
+  overflow: visible;
+}
+.quix-dashboard.smart-dashboard .quix-dashboard-inner {
+  width: 100%;
+  max-width: 1530px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  min-height: 0;
+}
+.quix-dashboard.smart-dashboard .quix-welcome {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  min-height:65px;
+  gap: 16px;
+  margin: 0;
+  padding: 0 2px;
+}
+.quix-dashboard.smart-dashboard .quix-welcome h1 {
+  font:700 clamp(24px,2.2vw,31px)/1.2 "Plus Jakarta Sans",Inter,sans-serif;
+  letter-spacing: -.042em;
+  color: #13293a;
+}
+.quix-dashboard.smart-dashboard .quix-welcome h1 span {
+  color: #596c7a;
+  font-weight: 400;
+}
+.quix-dashboard.smart-dashboard .quix-welcome p {
+  display: block !important;
+  margin-top: 5px;
+  color: #6f7e8d;
+  font: 400 12px/18px Inter,sans-serif;
+}
+.quix-dashboard.smart-dashboard .quix-welcome-actions { gap: 8px; }
+.quix-dashboard.smart-dashboard .quix-date-pill {
+  font: 500 12px/20px Inter,sans-serif;
+  color: #46596c;
+  background: #fff;
+  border: 1px solid #efecf0;
+  padding-inline: 12px;
+}
+.quix-dashboard.smart-dashboard .quix-action-pill {
+  background: #fff;
+  color: #01488e;
+  border: 1px solid #e6ebf0;
+  font:600 12px/20px Inter,sans-serif;
+}
+.quix-dashboard.smart-dashboard .smart-dashboard-tools {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 10px;
+  min-height: 37px;
+  min-width: 0;
+}
+.quix-dashboard.smart-dashboard .smart-dashboard-shortcuts {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 7px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 1px 0;
+}
+.quix-dashboard.smart-dashboard .smart-dashboard-shortcuts::-webkit-scrollbar { display:none; }
+.quix-dashboard.smart-dashboard .smart-shortcut {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  min-height: 33px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(232,232,237,.7);
+  color: #546372;
+  background: rgba(255,255,255,.62);
+  font: 500 12px/17px Inter,sans-serif;
+  transition: color .18s ease, background-color .18s ease, border-color .18s ease, transform .18s ease;
+}
+.quix-dashboard.smart-dashboard .smart-shortcut.active {
+  color: #01488e;
+  background: #dfecfb;
+  border-color: #d3e6fb;
+  font-weight: 600;
+}
+.quix-dashboard.smart-dashboard .smart-dashboard-search {
+  flex: 0 1 255px;
+  min-width: 160px;
+  position: relative;
+  z-index: 6;
+}
+.quix-dashboard.smart-dashboard .smart-dashboard-search .focus-search-field {
+  min-height: 35px;
+  border-radius: 999px;
+  border: 1px solid #e7e7ec;
+  box-shadow: none;
+  padding: 0 12px;
+  background: rgba(255,255,255,.78);
+}
+.quix-dashboard.smart-dashboard .smart-dashboard-search .focus-search-field input {
+  height: 33px;
+  font: 400 12px/18px Inter,sans-serif;
+}
+.quix-dashboard.smart-dashboard .smart-dashboard-search .focus-search-field input::placeholder {
+  color: #93a0ab;
+}
+.quix-dashboard.smart-dashboard .quix-overview-grid {
+  display:grid;
+  min-width:0;
+  min-height:0;
+  grid-template-columns: minmax(0,.98fr) minmax(0,1.25fr) minmax(0,.98fr);
+  align-items:stretch;
+  gap: 14px;
+}
+.quix-dashboard.smart-dashboard .quix-overview-grid > .quix-panel {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px !important;
+}
+.quix-dashboard.smart-dashboard .quix-panel,
+.quix-dashboard.smart-dashboard .quix-bottom-grid > .focus-card,
+.quix-dashboard.smart-dashboard .quix-bottom-grid > .focus-calendar {
+  border: 1px solid #ecebf0 !important;
+  background: #fff !important;
+  box-shadow: 0 4px 13px rgba(23,39,58,.035) !important;
+  border-radius: 18px !important;
+}
+.quix-dashboard.smart-dashboard .quix-overview-grid > .quix-panel {
+  padding: 17px 18px 13px;
+}
+.quix-dashboard.smart-dashboard .quix-panel-head {
+  min-height: 28px;
+  margin-bottom: 12px;
+  align-items: flex-start;
+}
+.quix-dashboard.smart-dashboard .smart-title-with-icon {
+  display: flex; align-items: center; gap: 9px;
+  color: #36536b;
+  min-width: 0;
+}
+.quix-dashboard.smart-dashboard .smart-title-with-icon h2 {
+  margin:0;
+  font:700 14px/21px "Plus Jakarta Sans",Inter,sans-serif;
+  color: #243648;
+  letter-spacing: -.024em;
+}
+.quix-dashboard.smart-dashboard .quix-icon-link {
+  display: grid;
+  place-items: center;
+  flex: 0 0 30px;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: #f4f6f7;
+  color: #516e83;
+}
+.quix-dashboard.smart-dashboard .smart-main-stat {
+  display: flex; flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-height: 74px;
+}
+.quix-dashboard.smart-dashboard .smart-main-stat strong {
+  color: #172f46;
+  font:700 clamp(31px,3vw,42px)/1.06 "Plus Jakarta Sans",Inter,sans-serif;
+  letter-spacing: -.06em;
+}
+.quix-dashboard.smart-dashboard .smart-main-stat > span {
+  color:#788897;
+  font:400 12px/17px Inter,sans-serif;
+}
+.quix-dashboard.smart-dashboard .smart-sparkline,
+.quix-dashboard.smart-dashboard .quix-quote-card .quix-quote-trend {
+  width: 100%;
+  min-height: 66px;
+  height: 75px;
+  flex: 1 1 0;
+  max-height: none;
+  margin: 6px 0 2px;
+  overflow: visible;
+}
+.quix-dashboard.smart-dashboard .smart-sparkline polyline {
+  animation: quix-v22-line-draw 1.05s ease-out backwards;
+  stroke-dasharray: 680;
+}
+.quix-dashboard.smart-dashboard .smart-card-foot {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:7px;
+  min-height: 29px;
+  padding: 8px 0 0;
+  border-top: 1px solid #edf1f4;
+  color: #536f86;
+  font:600 12px/18px Inter,sans-serif;
+}
+.quix-dashboard.smart-dashboard .smart-card-foot a {
+  display:inline-flex; align-items:center; gap:4px;
+  color:#01488e;
+}
+.quix-dashboard.smart-dashboard .quix-activity {
+  min-height:0;
+  padding:17px 18px 13px;
+}
+.quix-dashboard.smart-dashboard .quix-activity .quix-panel-head {
+  margin-bottom: 5px;
+}
+.quix-dashboard.smart-dashboard .quix-activity .quix-panel-kicker {
+  margin:0 0 3px;
+  color:#8394a0;
+  font:500 10px/13px Inter,sans-serif;
+  letter-spacing:.06em;
+}
+.quix-dashboard.smart-dashboard .quix-activity .quix-panel-head h2 {
+  margin:0;
+  font:700 14px/20px "Plus Jakarta Sans",Inter,sans-serif;
+}
+.quix-dashboard.smart-dashboard .quix-activity .quix-panel-head p {
+  font:400 12px/16px Inter,sans-serif;
+}
+.quix-dashboard.smart-dashboard .quix-chart {
+  min-height:70px;
+  flex: 1 1 0;
+}
+.quix-dashboard.smart-dashboard .quix-chart-topline strong {
+  font:700 21px/26px "Plus Jakarta Sans",Inter,sans-serif;
+}
+.quix-dashboard.smart-dashboard .quix-chart-bar {
+  border-radius: 10px 10px 3px 3px;
+  background: #bed6ec;
+  box-shadow: none;
+}
+.quix-dashboard.smart-dashboard .quix-chart-bar.is-current {
+  background: #01488e;
+}
+.quix-dashboard.smart-dashboard .quix-chart-foot { display: none; }
+.quix-dashboard.smart-dashboard .quix-bottom-grid {
+  display:grid;
+  min-width:0;
+  min-height:0;
+  grid-template-columns: minmax(0,1.52fr) minmax(0,1.02fr) minmax(0,.98fr);
+  gap: 14px;
+  align-items: stretch;
+}
+.quix-dashboard.smart-dashboard .quix-bottom-grid > .focus-card,
+.quix-dashboard.smart-dashboard .quix-bottom-grid > .focus-calendar,
+.quix-dashboard.smart-dashboard .quix-bottom-grid > .smart-followups {
+  min-height:0 !important;
+  max-height:none !important;
+  height:100%;
+  overflow:hidden;
+}
+.quix-dashboard.smart-dashboard .quix-bottom-grid .focus-card-heading {
+  min-height: 48px;
+  padding: 15px 15px 9px;
+}
+.quix-dashboard.smart-dashboard .quix-bottom-grid .focus-card-heading h2 {
+  font:700 14px/20px "Plus Jakarta Sans",Inter,sans-serif;
+}
+.quix-dashboard.smart-dashboard .quix-bottom-grid .focus-card-heading p {
+  font:400 12px/15px Inter,sans-serif;
+}
+.quix-dashboard.smart-dashboard .quix-bottom-grid .focus-requests-list {
+  flex: 1 1 0;
+  min-height:0;
+  padding:0 11px;
+  overflow-y:auto;
+}
+.quix-dashboard.smart-dashboard .quix-bottom-grid .focus-request-row {
+  min-height: 35px;
+  padding: 5px 5px;
+  gap: 7px;
+}
+.quix-dashboard.smart-dashboard .quix-bottom-grid .focus-request-avatar {
+  width: 29px; height:29px; flex-basis:29px;
+}
+.quix-dashboard.smart-dashboard .quix-bottom-grid .focus-request-detail strong {
+  font:600 12px/17px Inter,sans-serif;
+}
+.quix-dashboard.smart-dashboard .quix-bottom-grid .focus-request-detail small {
+  font:400 11px/15px Inter,sans-serif;
+}
+.quix-dashboard.smart-dashboard .quix-bottom-grid .focus-request-status {
+  font:600 10px/15px Inter,sans-serif;
+  padding:4px 5px;
+}
+.quix-dashboard.smart-dashboard .quix-bottom-grid .focus-request-date { display:none; }
+.quix-dashboard.smart-dashboard .quix-bottom-grid .focus-requests-foot {
+  flex:0 0 24px;
+  padding:4px 15px;
+  min-height:24px;
+  font:400 11px/16px Inter,sans-serif;
+}
+.quix-dashboard.smart-dashboard .quix-bottom-grid .hr-calendar-head {
+  flex:0 0 45px;
+  min-height:45px;
+  padding:12px 12px 7px;
+}
+.quix-dashboard.smart-dashboard .quix-bottom-grid .hr-calendar-head h2 {
+  font:700 14px/20px "Plus Jakarta Sans",Inter,sans-serif;
+}
+.quix-dashboard.smart-dashboard .quix-bottom-grid .hr-calendar-weekdays {
+  margin:0 10px;
+  padding:0 6px;
+  flex:0 0 22px;
+}
+.quix-dashboard.smart-dashboard .quix-bottom-grid .hr-calendar-days {
+  margin:0 10px 2px;
+  padding:0 6px;
+  grid-auto-rows:minmax(18px,1fr);
+}
+.quix-dashboard.smart-dashboard .quix-bottom-grid .hr-calendar-day {
+  width:min(100%,30px);
+  max-height:none;
+}
+.quix-dashboard.smart-dashboard .quix-bottom-grid .hr-calendar-footer {
+  flex:0 0 39px;
+  min-height:39px;
+  padding:6px 10px;
+}
+.quix-dashboard.smart-dashboard .smart-followups {
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  min-height:0;
+  padding: 17px 16px 13px;
+}
+.quix-dashboard.smart-dashboard .smart-followups .quix-panel-head {
+  margin-bottom: 1px;
+}
+.quix-dashboard.smart-dashboard .smart-followups-caption {
+  font:400 12px/17px Inter,sans-serif;
+  color:#7e8d99;
+  margin: 0;
+}
+.quix-dashboard.smart-dashboard .smart-followups-body {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap: 13px;
+  flex:1 1 auto;
+  min-height:0;
+  padding: 10px 0;
+}
+.quix-dashboard.smart-dashboard .smart-donut {
+  display:grid;
+  place-items:center;
+  position:relative;
+  border-radius:50%;
+  width: min(120px, 42%);
+  aspect-ratio: 1;
+  flex:0 0 auto;
+  max-width:120px;
+}
+.quix-dashboard.smart-dashboard .smart-donut::before {
+  content:'';
+  position:absolute;
+  inset:16%;
+  border-radius:50%;
+  background:#fff;
+}
+.quix-dashboard.smart-dashboard .smart-donut span {
+  position:relative;
+  display:grid;
+  justify-items:center;
+}
+.quix-dashboard.smart-dashboard .smart-donut strong {
+  font:700 24px/29px "Plus Jakarta Sans",Inter,sans-serif;
+  color:#1e3549;
+}
+.quix-dashboard.smart-dashboard .smart-donut small {
+  font:400 11px/15px Inter,sans-serif;
+  color:#7d8e9b;
+}
+.quix-dashboard.smart-dashboard .smart-followups-legend {
+  flex:1 1 auto;
+  min-width:0;
+  display:grid;
+  gap:10px;
+  font:400 11px/17px Inter,sans-serif;
+  color:#60768a;
+}
+.quix-dashboard.smart-dashboard .smart-followups-legend > div {
+  display:flex; align-items:center; gap:5px; min-width:0;
+}
+.quix-dashboard.smart-dashboard .smart-followups-legend i {
+  width:8px; height:8px; flex:0 0 8px; border-radius:50%;
+}
+.quix-dashboard.smart-dashboard .smart-followups-legend i.is-due { background:#01488e; }
+.quix-dashboard.smart-dashboard .smart-followups-legend i.is-next { background:#86b8e3; }
+.quix-dashboard.smart-dashboard .smart-followups-legend i.is-undated { background:#e1e6eb; }
+.quix-dashboard.smart-dashboard .smart-followups-legend span {
+  min-width:0;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.quix-dashboard.smart-dashboard .smart-followups-legend strong {
+  margin-left:auto;
+  color:#23394d;
+  font:600 12px/18px Inter,sans-serif;
+}
+.quix-dashboard.smart-dashboard .smart-followups-action {
+  display:flex; align-items:center; justify-content:space-between;
+  min-height:38px; gap:9px;
+  padding:9px 10px;
+  border-radius:10px;
+  background:#eaf2fb;
+  color:#01488e;
+  font:600 11px/16px Inter,sans-serif;
+}
+.quix-dashboard.smart-dashboard .smart-followups-action span {
+  display:inline-flex; align-items:center; gap:7px; min-width:0;
+}
+.quix-dashboard.smart-dashboard .smart-task-summary {
+  display:none;
+}
+/* Compact desktop fit: no page scroll when sufficient space is available. */
+@media (min-width:1180px) and (min-height:720px) {
+  .app-root .app-body.is-dashboard .app-main {
+    display:flex !important;
+    flex:1 1 0;
+    height:auto !important;
+    min-height:0;
+    overflow:hidden !important;
+  }
+  .app-root .app-body.is-dashboard .app-main > .page.page-dashboard.dashboard-hr.dashboard-focus.quix-dashboard.smart-dashboard {
+    display:flex !important;
+    flex:1 1 0;
+    flex-direction:column;
+    height:100% !important;
+    max-height:100% !important;
+    overflow:hidden !important;
+    min-height:0 !important;
+  }
+  .quix-dashboard.smart-dashboard .quix-dashboard-inner {
+    display:grid;
+    grid-template-rows:auto auto minmax(0,1fr) minmax(0,1.07fr);
+    gap:clamp(10px,1.5vh,16px);
+    height:100%;
+    max-height:100%;
+    min-height:0;
+  }
+  .quix-dashboard.smart-dashboard .quix-overview-grid,
+  .quix-dashboard.smart-dashboard .quix-bottom-grid { height:100%; }
+}
+/* Graceful layouts on laptop/tablet/zoom: allow scrolling rather than clip fields. */
+@media (max-width:1179px), (max-height:719px) {
+  .app-root .app-body.is-dashboard .app-main { height:auto !important; overflow-y:auto !important; }
+  .app-root .app-body.is-dashboard .app-main > .page.page-dashboard.dashboard-hr.dashboard-focus.quix-dashboard.smart-dashboard {
+    height:auto !important;
+    max-height:none !important;
+    overflow:visible !important;
+  }
+  .quix-dashboard.smart-dashboard .quix-dashboard-inner { height:auto; }
+  .quix-dashboard.smart-dashboard .quix-overview-grid,
+  .quix-dashboard.smart-dashboard .quix-bottom-grid { height:auto; }
+  .quix-dashboard.smart-dashboard .quix-overview-grid > .quix-panel { min-height:250px; }
+  .quix-dashboard.smart-dashboard .quix-bottom-grid > .focus-card,
+  .quix-dashboard.smart-dashboard .quix-bottom-grid > .focus-calendar,
+  .quix-dashboard.smart-dashboard .quix-bottom-grid > .smart-followups { min-height:285px !important; height:auto; }
+}
+@media (max-width:1220px) {
+  .quix-dashboard.smart-dashboard .quix-bottom-grid {
+    grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);
+  }
+  .quix-dashboard.smart-dashboard .smart-followups {
+    grid-column:1 / -1;
+    min-height:180px;
+  }
+  .quix-dashboard.smart-dashboard .smart-followups-body {
+    max-width:600px;
+    align-self:center;
+  }
+}
+@media (max-width:1000px) {
+  .quix-dashboard.smart-dashboard .quix-overview-grid { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  .quix-dashboard.smart-dashboard .quix-activity { grid-column:1 / -1; grid-row:1; min-height:270px; }
+  .quix-dashboard.smart-dashboard .quix-overview-grid > .quix-opportunity-card,
+  .quix-dashboard.smart-dashboard .quix-overview-grid > .quix-quote-card { min-height:260px; }
+}
+@media (max-width:760px) {
+  .quix-dashboard.smart-dashboard .quix-welcome { align-items:flex-start; flex-direction:column; gap:8px; }
+  .quix-dashboard.smart-dashboard .quix-welcome-actions { align-self:stretch; justify-content:flex-start; flex-wrap:wrap; }
+  .quix-dashboard.smart-dashboard .smart-dashboard-tools { flex-direction:column; align-items:stretch; }
+  .quix-dashboard.smart-dashboard .smart-dashboard-search { flex:0 0 auto; width:100%; }
+  .quix-dashboard.smart-dashboard .quix-overview-grid,
+  .quix-dashboard.smart-dashboard .quix-bottom-grid { grid-template-columns:1fr; }
+  .quix-dashboard.smart-dashboard .quix-activity { grid-column:auto; grid-row:auto; }
+  .quix-dashboard.smart-dashboard .smart-followups { grid-column:auto; }
+  .quix-dashboard.smart-dashboard .quix-overview-grid > .quix-panel { min-height:245px; }
+  .quix-dashboard.smart-dashboard .quix-bottom-grid > .focus-card,
+  .quix-dashboard.smart-dashboard .quix-bottom-grid > .focus-calendar,
+  .quix-dashboard.smart-dashboard .quix-bottom-grid > .smart-followups { min-height:270px !important; }
+}
+@media (hover:hover) and (pointer:fine) {
+  .app-root .app-body.is-dashboard > .crm-topbar .crm-topbar-search:hover,
+  .app-root .app-body.is-dashboard > .crm-topbar .crm-topbar-bell:hover {
+    background:#eaf2fb; box-shadow:0 4px 10px rgba(1,72,142,.10); transform:translateY(-1px);
+  }
+  .quix-dashboard.smart-dashboard .smart-shortcut:hover { background:#eaf2fb; color:#01488e; transform:translateY(-1px); }
+  .quix-dashboard.smart-dashboard .smart-followups-action:hover { background:#d7e8fb; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .app-root .app-body.is-dashboard > .crm-topbar .crm-topbar-search,
+  .app-root .app-body.is-dashboard > .crm-topbar .crm-topbar-bell,
+  .quix-dashboard.smart-dashboard .smart-shortcut { transition:none; }
+  .quix-dashboard.smart-dashboard .smart-sparkline polyline { animation:none; }
+}
