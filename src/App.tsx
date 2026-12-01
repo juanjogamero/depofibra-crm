@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { useCrm } from './store';
 import { AppRoutes } from './views';
+import CrmTopActions from './CrmTopActions';
 
 type IconType = typeof LayoutDashboard;
 type NavItem = { label: string; path: string; icon: IconType; badge?: number };
@@ -257,6 +258,7 @@ export default function App({ onSecureLogout }: { onSecureLogout?: () => Promise
   return <div className="app-root">
     <Sidebar mobileOpen={open} onClose={()=>setOpen(false)} collapsed={collapsed} onToggle={()=>setCollapsed(x=>!x)} onSignOut={signOut}/>
     <div className={'app-body' + (onDashboard ? ' is-dashboard' : '') + (isCompactList ? ' is-opportunities' : '') + (onQuotesList ? ' is-quotes' : '') + (onClientsList ? ' is-clients' : '') + (onOrdersList ? ' is-orders' : '') + (onCommissionsList ? ' is-commissions' : '') + (onAgendaList ? ' is-agenda' : '') + (onResultsList ? ' is-results' : '') + (onFinance ? ' is-finance' : '') + (onCatalog ? ' is-catalog' : '') + (onConfiguration ? ' is-configuration' : '') + (onTransport ? ' is-transport' : '') + (onFactory ? ' is-factory' : '')}>
+      <CrmTopActions onSignOut={signOut}/>
       <button type="button" className="dashboard-mobile-menu" aria-label="Abrir menú lateral" onClick={()=>setOpen(true)}><Menu size={21}/></button>
       <main className="app-main" id="main-content">
         {vpsPreview&&<div className="vps-preview-banner" role="status">
