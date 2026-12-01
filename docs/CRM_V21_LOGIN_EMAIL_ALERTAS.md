@@ -43,3 +43,20 @@ Proyecto base: V20 commit 55a74ba. No afecta al CRM publicado ni a la BD VPS mie
 - QA actual del propietario: comisión 0 «Sin comisión» y excluida de «Pagadas» CONFIRMADO POR PROPIETARIO; navegación Productos/Categorías/Atributos CONFIRMADA POR PROPIETARIO; creación/edición/persistencia APARENTA CORRECTO, queda revisión profunda pendiente. No cerrar T-097 ni habilitar clientes reales.
 
 Referencias: bitácora CRM V2 REG-167 (01/12); OWASP Forgot Password Cheat Sheet (para fase de recuperación); Nodemailer SMTP transport documentación.
+
+
+## Decisión de destinatarios y futuro perfil de Fábrica (01/12/2026)
+
+CONFIRMADO POR DIRECCIÓN: el buzón receptor del perfil Dirección ha sido elegido y queda registrado exclusivamente en el repositorio documental PRIVADO de Depofibra. No insertar esa dirección en el código público, CI, variables hardcoded, logs ni ejemplos: el receptor debe venir de `crm.users.email`, asignado solo tras verificar titularidad. En este PR V21 los destinatarios habilitados de los cuatro avisos actuales siguen limitados a `role='direccion'`.
+
+APROBADO COMO REQUISITO FUNCIONAL FUTURO: al crear una cuenta de Fábrica se recogerá el correo propio de esa persona/empresa; solo después de comprobar el control del buzón podrá recibir notificaciones específicas de pedidos que le hayan sido ASIGNADOS. Nunca se enviarán avisos de nuevas oportunidades, presupuestos, comisiones, márgenes ni administración general al usuario Fábrica.
+
+REQUISITOS PARA LA SIGUIENTE FASE, TODAVÍA NO IMPLEMENTADOS:
+1. Separar `direccion`, `oficina` y `fabrica` mediante roles de servidor inequívocos. En V21 el backend solo conoce `direccion/oficina`, mientras el frontend demo usa `fabrica`. Este desacoplamiento está pendiente y NO se debe convertir el perfil demo en permiso operativo.
+2. Cuentas individuales de fábrica con correo único VERIFICADO, contraseña robusta y recuperación segura; alta por Dirección, activación voluntaria de avisos y baja/revocación. Nada de auto-registro público.
+3. Relación explícita `pedido ↔ fábrica autorizada` y API de pedidos de alcance reducido. Comprobar por backend en CADA lectura y escritura que el usuario pertenece a la fábrica asignada; denegar recursos ajenos. Nunca devolver `crm.business_workspace` completo ni campos privados de coste, comisión, margen, datos comerciales innecesarios o documentos no autorizados.
+4. Disparadores previstos a Fábrica: pedido asignado/confirmado para preparar, cambios de especificación autorizados, necesidades de confirmación y fechas acordadas. A Dirección: respuestas/incidencias de fábrica, cambio de fase verificado, preparación y salida. Definir estados exactos y evitar enviar avisos por cada edición cosmética.
+5. Cola por destinatario+pedido+evento con idempotencia, trazabilidad, preferencias/opt-out, suspensiones y prueba de denegación de envío cruzado. Cuerpo del email mínimo: aviso general y enlace autenticado al pedido autorizado, sin datos de cliente ni importes internos.
+6. QA negativo con al menos dos fábricas ficticias: la fábrica A NO puede ver ni recibir datos del pedido de B; re-asignación revoca permisos y notificaciones anteriores; cuentas desactivadas o emails sin verificar no reciben nada; Dirección puede auditar las rutas. Solo entonces habilitar Fábrica real con aprobación separada.
+
+Estado actual: **Fábrica planificada, NO creada, NO autenticada en el CRM V21 operativo, NO activa ni destinataria de SMTP**. El receptor de Dirección también está PENDIENTE de verificación y configuración SMTP; no se ha enviado correo.
