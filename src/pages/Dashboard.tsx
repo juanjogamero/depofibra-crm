@@ -114,7 +114,7 @@ function FocusRequests({opportunities}:{opportunities:Opportunity[]}) {
       })}
       {!items.length&&<div className="focus-empty">No hay registros para mostrar ahora mismo. ¡Estás al día!</div>}
     </div>
-    <div className="focus-requests-foot">Registros de este navegador · Ver historial completo en Oportunidades</div>
+    <div className="focus-requests-foot">Vista rápida · Abre una oportunidad para consultar su seguimiento</div>
   </section>;
 }
 
