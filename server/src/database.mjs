@@ -39,10 +39,12 @@ export class Database {
   async health() {
     await this.pool.query('SELECT 1');
   }
-  async getUser(username) {
+  async getUser(identifier) {
     const result = await this.pool.query(
-      'SELECT id, username, password_hash, role, active, locked_until FROM crm.users WHERE username=$1',
-      [username]
+      `SELECT id,username,password_hash,role,active,locked_until
+         FROM crm.users
+        WHERE username=$1 OR (email=$1 AND email_verified_at IS NOT NULL)`,
+      [identifier]
     );
     return result.rows[0] || null;
   }

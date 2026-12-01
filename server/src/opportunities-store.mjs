@@ -1,3 +1,4 @@
+import { queueEvent } from './notifications.mjs';
 import { InputError } from './opportunities.mjs';
 
 const FIELDS = Object.freeze({
@@ -38,6 +39,9 @@ export async function createOpportunity(pool,actorId,fields) {
     await client.query(
       "INSERT INTO crm.opportunity_events(opportunity_id,actor_id,action,new_version) VALUES($1,$2,'created',1)",
       [result.rows[0].id,actorId]);
+    if (process.env.CRM_ALERTS_ENABLED === '1') {
+      await queueEvent(client, 'new_opportunity', result.rows[0].id);
+    }
     await client.query('COMMIT');
     return {...result.rows[0],activity:[]};
   } catch(error) {

@@ -511,6 +511,7 @@ export function QuoteNew(){
  const [commission,setCommission]=useState('0');
  const [details,setDetails]=useState('');
  const [sent,setSent]=useState(false);
+ const [validUntil,setValidUntil]=useState('');
  const available=data.products.filter(p=>p.active).slice().sort((a,b)=>a.family.localeCompare(b.family,'es')
   ||a.name.localeCompare(b.name,'es')
   ||(Number(a.capacity.replace(/[^\d]/g,''))||0)-(Number(b.capacity.replace(/[^\d]/g,''))||0));
@@ -537,7 +538,7 @@ export function QuoteNew(){
  const validPrivate=commission.trim()!==''&&Number.isFinite(Number(commission))&&Number(commission)>=0
   &&Number.isFinite(Number(transport))&&Number(transport)>=0;
  const canSave=Boolean(lead&&!lead.deletedAt&&validLines&&subtotal>0&&validPrivate
-  &&lines.some(x=>x.kind==='product'));
+  &&lines.some(x=>x.kind==='product')&&(!validUntil||validUntil>=today()));
  const save=(event:FormEvent)=>{
    event.preventDefault();
    if(!canSave||!lead)return;
@@ -547,7 +548,7 @@ export function QuoteNew(){
      productId:products.length===1?products[0].productId:undefined,
      items:parsed,amount:subtotal,transport:roundEuros(Number(transport)),
      commission:roundEuros(Number(commission)),details:details.trim(),
-     status:sent?'Enviado':'Borrador',message:''});
+     status:sent?'Enviado':'Borrador',message:'',validUntil:validUntil||undefined});
    nav('/presupuestos');
  };
  return <div className="page page-crm-form page-quote-catalog crm-quote-multi">
@@ -616,6 +617,8 @@ export function QuoteNew(){
       <div className="crm-quote-subtotal"><span>TOTAL SIN IVA</span><strong>{decimal(subtotal)}</strong></div>
     </Panel>
     <Panel title="Condiciones técnicas y de entrega">
+      <Field label="Fecha de validez comercial (opcional)"><input type="date" min={today()} value={validUntil} onChange={e=>setValidUntil(e.target.value)}/></Field>
+      <p className="crm-quote-help">Solo añadir una fecha si la vigencia ha sido confirmada. La fecha interna de archivado no equivale a caducidad.</p>
       <Field label="Observaciones verificadas"><textarea rows={4} value={details} onChange={e=>setDetails(e.target.value)} placeholder="Condiciones confirmadas y especificaciones de los productos. No incluir acuerdos no contrastados."/></Field>
       <p className="crm-quote-help">Los portes deben figurar como una partida de «Transporte» para sumarse al cliente. La descarga se verifica aparte con el transportista.</p>
       <div className="inline-tip"><Truck size={17}/>Puedes calcular una estimación interna en la <Link to="/transporte">Calculadora de transporte</Link> antes de ofertar.</div>
@@ -653,6 +656,7 @@ export function QuoteDetail(){
  const nav=useNavigate();
  const q=data.quotes.find(x=>x.id===id);
  const [pendingStatus,setPendingStatus]=useState<QuoteStatus|''>('');
+ const [editValidUntil,setEditValidUntil]=useState(q?.validUntil||'');
  if(!q)return <Missing to="/presupuestos"/>;
  const linked=data.orders.find(o=>o.quoteId===q.id);
  const currentStatus=pendingStatus||q.status;
@@ -689,6 +693,7 @@ export function QuoteDetail(){
          <div><span>Producto</span><strong>{q.product}</strong></div>
          <div><span>Cliente</span><strong>{q.name}</strong></div>
          <div><span>Registrado</span><strong>{dateText(q.createdAt)}</strong></div>
+         <div><span>Validez comercial</span><strong>{q.validUntil?dateText(q.validUntil):'No confirmada'}</strong></div>
        </div>
        {q.opportunityId&&<Link className="crm-text-link" to={'/oportunidades/'+q.opportunityId}>Abrir solicitud relacionada <ArrowRight size={16}/></Link>}
        {q.details&&<div className="crm-quote-details"><strong>Características y condiciones anotadas</strong><p>{q.details}</p></div>}
@@ -702,6 +707,11 @@ export function QuoteDetail(){
          <div className="summary-line"><span>Comisión interna (aparte)</span><strong>{decimal(q.commission)}</strong></div>
          <div className="summary-line"><span>Porte interno orientativo (no suma)</span><strong>{decimal(q.transport)}</strong></div>
          <div className="crm-quote-status-control">
+           {!q.archivedAt&&!linked&&<div className="crm-quote-validity-control">
+             <Field label="Validez de la oferta (opcional)"><input type="date" min={today()} value={editValidUntil} onChange={e=>setEditValidUntil(e.target.value)}/></Field>
+             <button type="button" className="crm-record-secondary" disabled={editValidUntil===(q.validUntil||'')||(Boolean(editValidUntil)&&editValidUntil<today())}
+               onClick={()=>updateQuote(q.id,{validUntil:editValidUntil||undefined})}>Guardar validez</button>
+           </div>}
            <Field label="Estado del presupuesto">
              <select value={currentStatus} disabled={Boolean(q.archivedAt||linked)} onChange={e=>setPendingStatus(e.target.value as QuoteStatus)}>
                {quoteStatuses.map(s=><option key={s} value={s}>{s}</option>)}

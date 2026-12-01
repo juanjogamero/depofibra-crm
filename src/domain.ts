@@ -53,6 +53,8 @@ export type Quote = {
   details?: string;
   /** Archivo recuperable. Nunca afecta a ofertas aceptadas ni vinculadas a pedidos. */
   archivedAt?: string;
+  /** Vigencia comercial confirmada manualmente; NO confundir con archivado. */
+  validUntil?: string;
   /** Tras restaurar, ampliar el periodo de visibilidad otros 20 días. */
   retainedUntil?: string;
 };

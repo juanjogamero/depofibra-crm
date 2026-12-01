@@ -54,13 +54,16 @@ export function createApiServer(store, origin) {
         }
         loginAttempts.push(now);
         const payload = await jsonBody(req);
-        const username = payload?.username;
+        const identifier = typeof payload?.identifier === 'string'
+          ? payload.identifier.trim().toLowerCase()
+          : typeof payload?.username === 'string' ? payload.username.trim().toLowerCase() : null;
         const password = payload?.password;
-        if (typeof username !== 'string' || !/^[a-z0-9_.-]{3,64}$/.test(username)
+        if (typeof identifier !== 'string' || !(/^[a-z0-9_.-]{3,64}$/.test(identifier)
+            || /^[a-z0-9._%+!-]+@[a-z0-9.-]+[.][a-z]{2,}$/.test(identifier))
             || typeof password !== 'string' || password.length > 1024 || !password) {
           return reply(res, 400, { error: 'datos_invalidos' });
         }
-        const user = await store.getUser(username);
+        const user = await store.getUser(identifier);
         if (!user || !user.active || (user.locked_until && new Date(user.locked_until).getTime() > now)) {
           await wasteLoginWork(password);
           return reply(res, 401, { error: 'acceso_denegado' });
