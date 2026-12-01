@@ -206,7 +206,7 @@ function Sidebar({ mobileOpen, onClose, collapsed, onToggle, onSignOut }: { mobi
                 aria-expanded={resultsExpanded} aria-controls="ri-sidebar-reports"
                 onClick={()=>setResultsExpanded(v=>!v)} title="Mostrar informes de Resultados"><ChevronDown size={15}/></button>
             </div>
-            {resultsExpanded&&!collapsed&&<nav id="ri-sidebar-reports" className="ri-sidebar-subnav" aria-label="Informes de Resultados">
+            {resultsExpanded&&(!collapsed||mobileOpen)&&<nav id="ri-sidebar-reports" className="ri-sidebar-subnav" aria-label="Informes de Resultados">
               {[
                 ['','Resumen y mapa'],['activity','Evolución'],['products','Productos'],
                 ['channels','Canales'],['zones','Zonas'],['quotes','Presupuestos'],
