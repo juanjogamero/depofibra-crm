@@ -120,6 +120,15 @@ function Sidebar({ mobileOpen, onClose, collapsed, onToggle, onSignOut }: { mobi
         {label:'Calculadora de transporte',path:'/transporte',icon:Truck}
       ]}
     ];
+
+  // La columna de iconos reutiliza rutas y permisos existentes; es un segundo
+  // acceso visual, no una sección nueva ni una copia de los datos.
+  const railGroups: Group[] = role==='fabrica' ? groups : [
+    { caption:'TRABAJO', links:groups[0].links },
+    { caption:'GESTIÓN', links:groups.flatMap(g=>g.links).filter(n=>
+      ['/pedidos','/agenda','/resultados','/catalogo'].includes(n.path)
+    ) }
+  ];
   return <>
     <button
       type="button"
@@ -129,8 +138,51 @@ function Sidebar({ mobileOpen, onClose, collapsed, onToggle, onSignOut }: { mobi
       tabIndex={mobileOpen?0:-1}
       onClick={onClose}
     />
-    <aside className={'sidebar sidebar-reference '+(mobileOpen?'is-open ':'')+(collapsed?'is-collapsed':'')}>
-      <div className="sidebar-top"><Brand/><button type="button" className="sidebar-toggle" aria-label={collapsed?'Expandir menú lateral':'Contraer menú lateral'} title={collapsed?'Expandir menú':'Contraer menú'} onClick={onToggle}>{collapsed?<ChevronsRight size={17}/>:<ChevronsLeft size={17}/>}</button><button type="button" className="sidebar-close" aria-label="Cerrar menú" onClick={onClose}><X size={19}/></button></div>
+    <aside className={'sidebar sidebar-reference sidebar-dual-rail '+(mobileOpen?'is-open ':'')+(collapsed?'is-collapsed':'')}>
+      <div className="sidebar-rail" aria-label="Accesos rápidos">
+        <div className="sidebar-rail-top">
+          <button type="button" className="sidebar-rail-expand"
+            aria-label={collapsed?'Desplegar navegación completa':'Contraer navegación'}
+            aria-expanded={!collapsed} aria-controls="sidebar-main-pane" title={collapsed?'Abrir menú':'Contraer menú'}
+            onClick={onToggle}>{collapsed?<ChevronsRight size={19}/>:<ChevronsLeft size={19}/>}</button>
+        </div>
+        <div className="sidebar-rail-scroll">
+          {railGroups.map(group=><div className="sidebar-rail-group" key={group.caption} role="group" aria-label={group.caption}>
+            <span className="sidebar-rail-caption">{group.caption}</span>
+            {group.links.map(n=><NavLink key={n.path} to={n.path} end={n.path==='/'}
+              className={({isActive})=>'sidebar-rail-link'+(isActive||(n.path==='/resultados'&&location.pathname.startsWith('/resultados'))?' is-current':'')}
+              aria-label={n.label} title={n.label} onClick={onClose}>
+              <n.icon size={19} strokeWidth={1.8} aria-hidden="true"/>
+              {n.badge !== undefined && n.badge>0 && <span className="sidebar-rail-badge" aria-hidden="true">{n.badge>99?'99+':n.badge}</span>}
+            </NavLink>)}
+          </div>)}
+        </div>
+        <div className="sidebar-rail-foot">
+          <button type="button" className="sidebar-rail-account"
+            title="Mostrar opciones de cuenta" aria-label="Mostrar opciones de cuenta"
+            onClick={()=>{if(collapsed)onToggle();setAccountOpen(true);}}>
+            {profile.photo?<img src={profile.photo} alt=""/>:<UserRound size={20} aria-hidden="true"/>}
+          </button>
+        </div>
+      </div>
+      <div className="sidebar-pane" id="sidebar-main-pane">
+        <div className="sidebar-top">
+          <div className="sidebar-pane-brand">
+            <Brand/>
+            <span className="sidebar-brand-subtitle">CRM COMERCIAL</span>
+          </div>
+          <button type="button" className="sidebar-toggle" aria-label={collapsed?'Expandir menú lateral':'Contraer menú lateral'} title={collapsed?'Expandir menú':'Contraer menú'} onClick={onToggle}>
+            {collapsed?<ChevronsRight size={18}/>:<ChevronsLeft size={18}/>}
+          </button>
+          <button type="button" className="sidebar-close" aria-label="Cerrar menú" onClick={onClose}><X size={19}/></button>
+        </div>
+        {role==='direccion'&&<div className="sidebar-primary-action">
+          <span className="sidebar-action-caption">CREAR</span>
+          <NavLink to="/oportunidades/nueva" onClick={onClose} className="sidebar-quick-create" aria-label="Nueva oportunidad">
+            <Inbox size={17} strokeWidth={1.9} aria-hidden="true"/>
+            <span>Nueva oportunidad</span>
+          </NavLink>
+        </div>}
       <div ref={navRef} className={'nav-scroll '+(activePosition?'has-active-indicator':'')+(activePosition?.nested?' has-nested-active':'')}>
         <div
           className="nav-selection-indicator"
@@ -189,6 +241,7 @@ function Sidebar({ mobileOpen, onClose, collapsed, onToggle, onSignOut }: { mobi
           <button type="button" className="sidebar-signout" title="Cerrar sesión" aria-label="Cerrar sesión"
             onClick={onSignOut}><LogOut size={19}/></button>
         </div>
+      </div>
       </div>
     </aside>
   </>;
