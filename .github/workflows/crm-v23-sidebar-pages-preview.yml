@@ -1,0 +1,97 @@
+name: CRM V23 - menú lateral referencia (demo aislada)
+
+on:
+  push:
+    branches:
+      - feat/crm-v23-menu-lateral-referencia-20261201
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    name: Comprobar menú V23 y crear tres vistas demo
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - name: Conservar versión demo anterior en raíz
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: existing
+      - name: Recuperar la referencia UX V22
+        uses: actions/checkout@v4
+        with:
+          ref: feat/crm-v22-estudio-ux-20261201
+          path: previous
+      - name: Obtener la versión V23 del menú lateral
+        uses: actions/checkout@v4
+        with:
+          ref: feat/crm-v23-menu-lateral-referencia-20261201
+          path: proposal
+      - name: Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Comprobar TypeScript, unitarios y build de V23
+        working-directory: proposal
+        run: |
+          npm install --ignore-scripts --no-audit --no-fund
+          npm run check
+          npm run test:unit
+          VITE_BASE_PATH=/depofibra-crm/sidebar-v23/ npm run build
+          test -s dist/index.html
+          grep -q 'sidebar-v23/assets/' dist/index.html
+      - name: Construir V22 en su subruta sin modificarla
+        working-directory: previous
+        run: |
+          npm install --ignore-scripts --no-audit --no-fund
+          VITE_BASE_PATH=/depofibra-crm/ux-v22/ npm run build
+          test -s dist/index.html
+      - name: Reconstruir versión principal conservada
+        working-directory: existing
+        run: |
+          npm install --ignore-scripts --no-audit --no-fund
+          npm run build
+          test -s dist/index.html
+      - name: Ensamblar raíz, V22 y V23 sin datos de producción
+        run: |
+          mkdir -p _site/ux-v22 _site/sidebar-v23
+          cp -a existing/dist/. _site/
+          cp -a previous/dist/. _site/ux-v22/
+          cp -a proposal/dist/. _site/sidebar-v23/
+          test -s _site/index.html
+          test -s _site/ux-v22/index.html
+          test -s _site/sidebar-v23/index.html
+          if grep -R -E 'CRM_SMTP_PASSWORD|BEGIN PRIVATE KEY|depofibra_crm_v2' _site/sidebar-v23/; then
+            echo 'Contenido inesperado en la demo del menú V23' >&2
+            exit 1
+          fi
+      - name: Subir artefacto compuesto de GitHub Pages
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    name: Publicar menú V23 como demo, sin VPS
+    needs: preview
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: crm-v23-preview
+      url: ${{ steps.deployment.outputs.page_url }}sidebar-v23/
+    steps:
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Publicar en GitHub Pages
+        uses: actions/deploy-pages@v4
+        id: deployment
