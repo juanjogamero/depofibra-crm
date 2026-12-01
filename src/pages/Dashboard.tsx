@@ -217,8 +217,7 @@ function MonthlyActivity({ opportunities }: { opportunities: Opportunity[] }) {
   return <section className="quix-panel quix-activity" aria-labelledby="quix-activity-title">
     <div className="quix-panel-head">
       <div>
-        <span className="quix-panel-kicker">EVOLUCIÓN COMERCIAL</span>
-        <h2 id="quix-activity-title">Actividad de oportunidades</h2>
+        <div className="smart-title-with-icon"><BarChart3 size={18}/><h2 id="quix-activity-title">Actividad comercial</h2></div>
         <p>Solicitudes registradas en los últimos 6 meses</p>
       </div>
       <Link to="/oportunidades" className="quix-icon-link" aria-label="Ver todas las oportunidades"><ArrowRight size={17}/></Link>
@@ -296,7 +295,6 @@ export default function Dashboard(){
   const open=liveOpportunities.filter(isPending);
   const newCount=open.filter(o=>o.status==='Nueva').length;
   const toQuote=open.filter(o=>o.status==='Por presupuestar').length;
-  const followUps=open.filter(o=>Boolean(o.nextDate && o.nextDate<=today())).length;
   const overdueTasks=data.tasks.filter(t=>!t.done && t.due<today()).length;
   const quoteCount=data.quotes.length;
   const sentQuotes=data.quotes.filter(q=>q.status==='Enviado').length;
