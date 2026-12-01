@@ -21,10 +21,13 @@ test('fechas de seguimiento y tareas próximas, sin caducidad presupuesta invent
       {id:'OP-3',status:'Nueva',nextDate:'2026-12-04'}
     ],
     tasks:[{id:'TS-1',due:'2026-12-01',done:false},{id:'TS-2',due:'2026-12-02',done:true}],
-    quotes:[{id:'QT-1',retainedUntil:'2026-12-02'}]
+    quotes:[{id:'QT-1',retainedUntil:'2026-12-02'},
+      {id:'QT-2',status:'Enviado',validUntil:'2026-12-02'},
+      {id:'QT-3',status:'Borrador',validUntil:'2026-12-02'}]
   };
   assert.deepEqual(dueItems(state,'2026-12-01'),[
     {kind:'opportunity_due',entityId:'OP-1',dueDate:'2026-12-02'},
+    {kind:'quote_expiry',entityId:'QT-2',dueDate:'2026-12-02'},
     {kind:'task_due',entityId:'TS-1',dueDate:'2026-12-01'}
   ]);
 });
