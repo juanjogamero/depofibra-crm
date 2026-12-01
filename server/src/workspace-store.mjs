@@ -1,3 +1,4 @@
+import { newOpportunityIds, queueEvent } from './notifications.mjs';
 import { createHash } from 'node:crypto';
 
 export const COLLECTIONS = Object.freeze([
@@ -99,6 +100,14 @@ export async function saveWorkspace(pool, actorId, expectedVersion, input) {
   const client = await pool.connect();
   try {
     await client.query('BEGIN');
+    // La cola se genera solo después de comprobar el estado anterior en BD.
+    // Sin la bandera, se conserva exactamente el flujo V20.
+    const alertsEnabled = process.env.CRM_ALERTS_ENABLED === '1';
+    const previous = alertsEnabled
+      ? await client.query('SELECT state FROM crm.business_workspace WHERE workspace_id=1 FOR UPDATE')
+      : null;
+    const newIds = alertsEnabled
+      ? newOpportunityIds(previous?.rows[0]?.state, input) : [];
     const result = expectedVersion === 0
       ? await client.query(
           `INSERT INTO crm.business_workspace(workspace_id,version,state,updated_by)
@@ -121,6 +130,9 @@ export async function saveWorkspace(pool, actorId, expectedVersion, input) {
          (actor_id,prior_version,new_version,state_sha256)
        VALUES($1,$2,$3,$4)`, [actorId, expectedVersion, version, digest]
     );
+    if (alertsEnabled) {
+      for (const id of newIds) await queueEvent(client, 'new_opportunity', id);
+    }
     await client.query('COMMIT');
     return { version };
   } catch (error) {
