@@ -36,3 +36,13 @@ Fuente original: imagen facilitada directamente por Dirección en la conversaci�
 **Realizado en código de desarrollo:** se ajusta `src/crm-dashboard-quix-v22.css` mediante el bloque identificador `REG-CRM-V22-QUIX-FIT-20261201`: fondo gris neutro, cabecera blanca cápsula de altura reducida, saludo sin rótulo superfluo, controles discretos, distribución compacta de tres columnas superiores y dos inferiores, tarjeta de valor azul Depofibra, gráfica y textos contenidos, lista de cinco oportunidades y calendario en tarjetas sin bordes pesados. Para escritorios >=1000 px y >=690 px de alto el Dashboard usa cuadrícula proporcional dentro de viewport y scroll general desactivado; para móviles, tablets estrechas, poco alto o zoom alto se conserva scroll vertical por accesibilidad y para evitar recortes. Se corrige específicamente el antiguo salto a dos columnas de 1000–1100 px. No se usa `:nth-child(n+5) {display:none}`: los cinco registros permanecen disponibles.
 
 **Estado:** propuesta implementada en PR#128 DRAFT, pendiente de evaluación visual de Dirección. No se ha tocado el VPS V21 ni las rutas/roles/datos del CRM. Confirmar CI, Pages, QA de scroll real en navegador y accesibilidad antes de considerar validada la interacción a todos los tamaños.
+
+## Tercera iteración: fluidez e interacciones (01/12/2026)
+
+**Solicitud expresa de Dirección:** el Dashboard V22 se percibe «super estático y básico»; hacer la misma composición más moderna mediante animaciones, hover y fluidez.
+
+**Implementado solo en demo:** capa `REG-CRM-V22-MOTION-20261201` al final de `src/crm-dashboard-quix-v22.css`, y dos atributos de presentación en `src/pages/Dashboard.tsx` para mostrar el valor real del mes al pasar por una barra y animar el cambio de mes del calendario. Entradas discretas escalonadas (48 centésimas de segundo), barras del gráfico con crecimiento progresivo, línea de presupuestos dibujada una vez, transiciones moderadas en tarjetas y botones, hover con elevación de 1–2px, indicador de desplazamiento en filas y respuesta suave del calendario. Se aplica `@media (hover: hover) and (pointer: fine)` para no simular hover pegajoso en pantallas táctiles y `prefers-reduced-motion: reduce` para desactivar movimiento. Los datos visibles siguen calculados de los registros existentes; no hay cifras inventadas ni cambios de navegación o almacenamiento.
+
+Se añade la prueba estática `tests/unit/crm-dashboard-motion-v22.test.mjs` para proteger el alcance, el diseño sin scroll y las rutas existentes.
+
+**Estado:** propuesta de diseño implementada en PR#128 DRAFT; publicación de demo y comprobación técnica a confirmar; QA visual y aceptación por Dirección pendientes. No afecta al VPS V21 ni a permisos, base de datos, comunicaciones o clientes reales.
