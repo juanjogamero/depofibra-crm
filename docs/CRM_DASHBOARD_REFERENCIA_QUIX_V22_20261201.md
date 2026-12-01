@@ -46,3 +46,18 @@ Fuente original: imagen facilitada directamente por Dirección en la conversaci�
 Se añade la prueba estática `tests/unit/crm-dashboard-motion-v22.test.mjs` para proteger el alcance, el diseño sin scroll y las rutas existentes.
 
 **Estado:** propuesta de diseño implementada en PR#128 DRAFT; publicación de demo y comprobación técnica a confirmar; QA visual y aceptación por Dirección pendientes. No afecta al VPS V21 ni a permisos, base de datos, comunicaciones o clientes reales.
+
+
+## Cuarta iteración: Dashboard esencial en vivo · 01/12/2026
+
+**Instrucción expresa de Dirección:** no entregar otra imagen. Montar la última referencia directamente en el entorno interactivo. Mantener bienvenida, fecha, hora, una única gráfica útil con periodo diario/semanal, indicadores comerciales, oportunidades recientes, calendario y presupuestos; mejorar el tamaño de lectura y encajar en una pantalla de escritorio sin hacerlo recargado.
+
+**Realizado en código de la rama V22 (PR #128 DRAFT):**
+- Dashboard.tsx: abandona la retícula 3+3 con varias mini-gráficas y la sustituye por dos módulos superiores («Resumen comercial» con 4 KPIs reales y «Entradas de oportunidades» con UNA gráfica de barras) y tres inferiores (lista existente, calendario interactivo existente y resumen de presupuestos SIN gráfica). KPI: oportunidades abiertas, nuevas entradas del día, pendientes de presupuestar y seguimientos con fecha de hoy o vencida. Presupuestos: registrados, enviados y restantes. No inventa ingresos, importes, porcentajes ni estados.
+- Fecha y reloj local con refresco cada 30 segundos. Selector de gráfica «Últimas 8 semanas / Últimos 8 días». La agrupación utiliza las fechas de oportunidad guardadas en el CRM, sin simulación de crecimientos. Muestra 0 cuando el dato es 0. La búsqueda real, campana, acceso de nueva oportunidad y las demás rutas no cambian.
+- CSS añadido «src/crm-dashboard-essentials-v22.css» y cargado desde main.tsx antes de la capa editorial V22 (la norma de test exige que siga siendo la última). Paneles claros, tipografía legible y efectos hover sobrios, prioridad a ocupar una sola pantalla en escritorio suficientemente ancho/alto; en móvil, zoom o ventanas reducidas se permite scroll para no ocultar nada.
+- Actualizadas pruebas estáticas en tests/unit/crm-dashboard-smart-v22.test.mjs y crm-dashboard-motion-v22.test.mjs conforme al nuevo layout.
+
+**Alcance y estados:** PROPUESTO / código implementado en la rama de desarrollo. PUBLICADO SOLO DEMO cuando el workflow de GitHub Pages de su commit resulte SUCCESS; en todo caso es una vista de datos ficticios del entorno de desarrollo, no un panel conectado a la base real. QA visual multi-resolución y aprobación expresa PENDIENTES. PR#128 sigue DRAFT, sin merge, sin cambios VPS V21, base de datos, emails, permisos o web comercial pública.
+
+**Continuidad:** pedir feedback sobre tamaño de la lista, calendario y métricas. Si no cabe a determinado alto o zoom, permitir desplazamiento antes que reducir tipografía o esconder datos.
