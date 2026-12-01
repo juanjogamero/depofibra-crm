@@ -211,7 +211,7 @@ function OpportunityActivity({ opportunities }: {opportunities:Opportunity[]}) {
   const items=Array.from({length:8},(_,i)=>{
     const start=new Date(monday);
     if(period==='weeks')start.setDate(start.getDate()-(7-i)*7);
-    else start.setDate(current.getDate()-(7-i));
+    else { start.setTime(current.getTime()); start.setDate(current.getDate()-(7-i)); }
     const end=new Date(start);end.setDate(end.getDate()+(period==='weeks'?7:1));
     const count=opportunities.filter(o=>{
       const key=(o.receivedAt||o.createdAt).slice(0,10);
