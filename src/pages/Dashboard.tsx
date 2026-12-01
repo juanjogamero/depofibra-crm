@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { ArrowRight, BarChart3, CalendarDays, ChevronLeft, ChevronRight, FileText, Plus, Search, Target, X, CalendarClock } from 'lucide-react';
+import { ArrowRight, BarChart3, CalendarClock, CalendarDays, ChevronLeft, ChevronRight, Clock3, FileText, Plus, Search, Target, X } from 'lucide-react';
 import { useCrm } from '../store';
 import { dateText, dayDiff, today, type Opportunity, type Task } from '../domain';
 
@@ -201,194 +201,150 @@ function MiniCalendar({ tasks }: { tasks: Task[] }) {
 }
 
 
-function MonthlyActivity({ opportunities }: { opportunities: Opportunity[] }) {
-  const now = new Date();
-  const months = Array.from({length: 6}, (_, i) => {
-    const d = new Date(now.getFullYear(), now.getMonth() - 5 + i, 1);
-    const key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+
+type PeriodMode='weeks'|'days';
+function OpportunityActivity({ opportunities }: {opportunities:Opportunity[]}) {
+  const [period,setPeriod]=useState<PeriodMode>('weeks');
+  const current=new Date(today()+'T12:00:00');
+  const monday=new Date(current.getFullYear(),current.getMonth(),current.getDate());
+  monday.setDate(monday.getDate()-(monday.getDay()+6)%7);
+  const items=Array.from({length:8},(_,i)=>{
+    const start=new Date(monday);
+    if(period==='weeks')start.setDate(start.getDate()-(7-i)*7);
+    else start.setDate(current.getDate()-(7-i));
+    const end=new Date(start);end.setDate(end.getDate()+(period==='weeks'?7:1));
+    const count=opportunities.filter(o=>{
+      const key=(o.receivedAt||o.createdAt).slice(0,10);
+      return key>=makeKey(start.getFullYear(),start.getMonth(),start.getDate())
+        && key<makeKey(end.getFullYear(),end.getMonth(),end.getDate());
+    }).length;
     return {
-      key,
-      label: d.toLocaleDateString('es-ES', {month:'short'}).replace('.', '').toLocaleUpperCase('es-ES'),
-      count: opportunities.filter(o => (o.receivedAt || o.createdAt).slice(0, 7) === key).length
+      id: makeKey(start.getFullYear(),start.getMonth(),start.getDate()),
+      label:period==='weeks'
+        ?start.toLocaleDateString('es-ES',{day:'numeric',month:'short'}).replace('.','')
+        :start.toLocaleDateString('es-ES',{weekday:'short'}).replace('.',''),
+      detail:start.toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'}),
+      count
     };
   });
-  const maximum = Math.max(1, ...months.map(x => x.count));
-  const total = months.reduce((sum, item) => sum + item.count, 0);
-  return <section className="quix-panel quix-activity" aria-labelledby="quix-activity-title">
-    <div className="quix-panel-head">
-      <div>
-        <div className="smart-title-with-icon"><BarChart3 size={18}/><h2 id="quix-activity-title">Actividad comercial</h2></div>
-        <p>Solicitudes registradas en los últimos 6 meses</p>
+  const max=Math.max(1,...items.map(x=>x.count));
+  const sum=items.reduce((acc,item)=>acc+item.count,0);
+  return <section className="quix-panel essential-activity" aria-labelledby="essential-activity-title">
+    <div className="essential-section-header">
+      <div className="essential-heading">
+        <BarChart3 size={19} aria-hidden="true"/>
+        <div><h2 id="essential-activity-title">Entradas de oportunidades</h2><p>{period==='weeks'?'Nuevas solicitudes por semana':'Nuevas solicitudes por día'}</p></div>
       </div>
-      <Link to="/oportunidades" className="quix-icon-link" aria-label="Ver todas las oportunidades"><ArrowRight size={17}/></Link>
+      <select aria-label="Periodo de actividad" value={period} onChange={event=>setPeriod(event.target.value as PeriodMode)}>
+        <option value="weeks">Últimas 8 semanas</option>
+        <option value="days">Últimos 8 días</option>
+      </select>
     </div>
-    <div className="quix-chart-topline">
-      <strong>{total}</strong>
-      <span>consultas registradas</span>
-      <small>6 meses</small>
-    </div>
-    <div className="quix-chart" role="img" aria-label={'Solicitudes por mes: ' + months.map(m => m.label + ' ' + m.count).join(', ')}>
-      <div className="quix-chart-scale" aria-hidden="true">
-        <span>{maximum}</span><span>{Math.ceil(maximum / 2)}</span><span>0</span>
-      </div>
-      <div className="quix-chart-plot" aria-hidden="true">
-        <div className="quix-chart-guides"><span/><span/><span/></div>
-        <div className="quix-chart-columns">
-          {months.map((m, i) => <div className="quix-chart-column" key={m.key} data-hint={m.label + " · " + m.count + " " + (m.count===1 ? "solicitud" : "solicitudes")}>
-            <span className={'quix-chart-bar' + (i === months.length - 1 ? ' is-current' : '')}
-              style={{height: m.count ? Math.max(8, Math.round(m.count / maximum * 100)) + '%' : '2px'}}
-              title={m.label + ': ' + m.count + ' solicitudes'}/>
-          </div>)}
-        </div>
-      </div>
-      <div className="quix-chart-labels" aria-hidden="true">
-        {months.map(m => <span key={m.key}>{m.label}</span>)}
+    <div className="essential-chart-total"><strong>{sum}</strong><span>entradas en el periodo</span></div>
+    <div className="essential-chart" role="group" aria-label={'Entradas registradas: '+items.map(item=>item.detail+' '+item.count).join(', ')}>
+      <div className="essential-chart-guides" aria-hidden="true"><span/><span/><span/></div>
+      <div className="essential-chart-bars">
+        {items.map((item,i)=><div className="essential-chart-entry" key={period+item.id}
+          tabIndex={0} aria-label={item.detail+': '+item.count+(item.count===1?' oportunidad':' oportunidades')}>
+          <span className="essential-chart-value">{item.count}</span>
+          <div className="essential-chart-bar-track">
+            <span className={'essential-chart-bar'+(i===7?' is-current':'')}
+              style={{height:(item.count?Math.max(8,Math.round(item.count/max*100)):2)+'%'}}/>
+          </div>
+          <span className="essential-chart-week">{item.label}</span>
+        </div>)}
       </div>
     </div>
-    <div className="quix-chart-foot">{total ? 'Evolución basada en las fechas guardadas en el CRM.' : 'Aún no hay oportunidades registradas en este periodo.'}</div>
-  </section>;
-}
-
-
-function FollowUpSummary({ opportunities }: { opportunities: Opportunity[] }) {
-  const cutoff=today();
-  const due=opportunities.filter(o=>Boolean(o.nextDate && o.nextDate<=cutoff)).length;
-  const upcoming=opportunities.filter(o=>Boolean(o.nextDate && o.nextDate>cutoff)).length;
-  const withoutDate=opportunities.length-due-upcoming;
-  const total=opportunities.length;
-  const duePct=total?100*due/total:0;
-  const upcomingPct=total?100*upcoming/total:0;
-  const fill=total
-    ? 'conic-gradient(#01488e 0 '+duePct+'%, #86b8e3 '+duePct+'% '+(duePct+upcomingPct)+'%, #e1e6eb '+(duePct+upcomingPct)+'% 100%)'
-    : 'conic-gradient(#e1e6eb 0 100%)';
-  return <section className="quix-panel smart-followups" aria-labelledby="smart-followups-heading">
-    <div className="quix-panel-head">
-      <div className="smart-title-with-icon"><CalendarClock size={18}/><h2 id="smart-followups-heading">Seguimientos</h2></div>
-      <Link to="/oportunidades" className="quix-icon-link" aria-label="Abrir oportunidades y consultar los seguimientos"><ArrowRight size={16}/></Link>
-    </div>
-    <p className="smart-followups-caption">Estado de las oportunidades abiertas</p>
-    <div className="smart-followups-body">
-      <div className="smart-donut" style={{background:fill}} role="img"
-        aria-label={due+' con seguimiento vencido o para hoy, '+upcoming+' con seguimiento próximo y '+withoutDate+' sin fecha'}>
-        <span><strong>{total}</strong><small>abiertas</small></span>
-      </div>
-      <div className="smart-followups-legend">
-        <div><i className="is-due"/><span>Hoy o vencidas</span><strong>{due}</strong></div>
-        <div><i className="is-next"/><span>Programadas</span><strong>{upcoming}</strong></div>
-        <div><i className="is-undated"/><span>Sin fecha</span><strong>{withoutDate}</strong></div>
-      </div>
-    </div>
-    <Link className="smart-followups-action" to="/oportunidades">
-      <span><CalendarDays size={16}/>{due===1?'1 seguimiento por atender':due+' seguimientos por atender'}</span>
-      <ArrowRight size={16}/>
-    </Link>
+    <div className="essential-chart-footer"><span>Datos registrados en el CRM</span><Link to="/oportunidades">Ver oportunidades <ArrowRight size={14}/></Link></div>
   </section>;
 }
 
 export default function Dashboard(){
-  const { data,role }=useCrm();
-  const [hour]=useState(()=>new Date().getHours());
-  const greeting=hour<12?'Buenos días':hour<20?'Buenas tardes':'Buenas noches';
-  const profileName=role==='fabrica'?'Oficina de Fábrica':'Dirección';
-  const todayLabel=new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  const liveOpportunities=data.opportunities.filter(o=>!o.deletedAt);
-  const open=liveOpportunities.filter(isPending);
-  const newCount=open.filter(o=>o.status==='Nueva').length;
+  const {data,role}=useCrm();
+  const [now,setNow]=useState(()=>new Date());
+  useEffect(()=>{
+    const timer=window.setInterval(()=>setNow(new Date()),30_000);
+    return ()=>window.clearInterval(timer);
+  },[]);
+  const greeting=now.getHours()<12?'Buenos días':now.getHours()<20?'Buenas tardes':'Buenas noches';
+  const displayName=role==='fabrica'?'Oficina de Fábrica':'Dirección';
+  const dateLabel=now.toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'long',year:'numeric'}).replace('.','');
+  const timeLabel=now.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
+  const live=data.opportunities.filter(o=>!o.deletedAt);
+  const open=live.filter(isPending);
+  const enteredToday=live.filter(o=>(o.receivedAt||o.createdAt).slice(0,10)===today()).length;
   const toQuote=open.filter(o=>o.status==='Por presupuestar').length;
-  const overdueTasks=data.tasks.filter(t=>!t.done && t.due<today()).length;
-  const quoteCount=data.quotes.length;
+  const dueFollowUps=open.filter(o=>Boolean(o.nextDate && o.nextDate<=today())).length;
+  const quoteTotal=data.quotes.length;
   const sentQuotes=data.quotes.filter(q=>q.status==='Enviado').length;
-  const quoteMonths=Array.from({length:7},(_,i)=>{
-    const d=new Date(new Date().getFullYear(),new Date().getMonth()-6+i,1);
-    const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
-    return {key,total:data.quotes.filter(q=>q.createdAt.slice(0,7)===key).length};
-  });
-  const quoteMax=Math.max(1,...quoteMonths.map(m=>m.total));
-  const quotePoints=quoteMonths.map((m,i)=>(10+i*46)+','+(74-(m.total/quoteMax)*55)).join(' ');
-  const quoteArea='M '+quotePoints.split(' ').join(' L ')+' L 286,79 L 10,79 Z';
-  const activityMonths=Array.from({length:6},(_,i)=>{
-    const d=new Date(new Date().getFullYear(),new Date().getMonth()-5+i,1);
-    const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
-    return liveOpportunities.filter(o=>(o.receivedAt||o.createdAt).slice(0,7)===key).length;
-  });
-  const maxActivity=Math.max(1,...activityMonths);
-  const activityPoints=activityMonths.map((n,i)=>(10+i*55)+','+(65-(n/maxActivity)*43)).join(' ');
-  const activityArea='M '+activityPoints.split(' ').join(' L ')+' L 285,78 L 10,78 Z';
-
-  return <div className="page page-dashboard dashboard-hr dashboard-focus quix-dashboard smart-dashboard">
+  const pendingTasks=data.tasks.filter(t=>!t.done && t.due && t.due<=today()).length;
+  return <div className="page page-dashboard dashboard-hr dashboard-focus quix-dashboard smart-dashboard essentials-dashboard">
     <div className="quix-dashboard-inner">
       <header className="quix-welcome">
         <div className="quix-welcome-copy">
-          <h1>{greeting}, <span>{profileName}</span></h1>
-          <p>Resumen comercial de Depofibra</p>
+          <h1>{greeting}, <span>{displayName}</span></h1>
+          <p>Lo importante de tu actividad comercial, de un vistazo.</p>
         </div>
-        <div className="quix-welcome-actions">
-          <span className="quix-date-pill"><CalendarClock size={16}/>{todayLabel}</span>
-          <Link className="quix-action-pill" to={'/agenda?fecha='+today()+'&nueva=1'}><Plus size={16}/> Anotar tarea</Link>
+        <div className="quix-welcome-actions" aria-label="Fecha y hora">
+          <time className="essential-date" dateTime={makeKey(now.getFullYear(),now.getMonth(),now.getDate())}><CalendarDays size={16}/> {dateLabel}</time>
+          <time className="essential-clock" dateTime={timeLabel}><Clock3 size={16}/> {timeLabel}</time>
         </div>
       </header>
-
       <div className="smart-dashboard-tools">
         <nav className="smart-dashboard-shortcuts" aria-label="Accesos rápidos del CRM">
-          <NavLink end to="/" className="smart-shortcut active">Resumen</NavLink>
+          <NavLink end to="/" className="smart-shortcut active">Inicio</NavLink>
           <Link to="/oportunidades" className="smart-shortcut">Oportunidades</Link>
           <Link to="/presupuestos" className="smart-shortcut">Presupuestos</Link>
-          <Link to="/clientes" className="smart-shortcut">Clientes</Link>
           <Link to="/agenda" className="smart-shortcut">Agenda</Link>
         </nav>
         <div className="smart-dashboard-search"><QuickSearch/></div>
       </div>
 
       <div className="quix-overview-grid">
-        <section className="quix-panel quix-opportunity-card" aria-labelledby="quix-opportunity-title">
-          <div className="quix-panel-head">
-            <div className="smart-title-with-icon"><Target size={18}/><h2 id="quix-opportunity-title">Oportunidades activas</h2></div>
-            <Link to="/oportunidades" className="quix-icon-link" aria-label="Abrir oportunidades"><ArrowRight size={16}/></Link>
+        <section className="quix-panel essential-summary" aria-labelledby="essential-summary-title">
+          <div className="essential-section-header">
+            <div className="essential-heading"><Target size={19} aria-hidden="true"/><h2 id="essential-summary-title">Resumen comercial</h2></div>
           </div>
-          <div className="smart-main-stat">
-            <strong>{open.length}</strong><span>Abiertas actualmente</span>
-          </div>
-          <svg className="smart-sparkline" viewBox="0 0 296 88" preserveAspectRatio="none" role="img"
-            aria-label={'Nuevas oportunidades por mes, últimos seis meses: '+activityMonths.join(', ')}>
-            <defs><linearGradient id="smart-opp-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#b6d5f7" stopOpacity=".65"/><stop offset="100%" stopColor="#b6d5f7" stopOpacity=".06"/></linearGradient></defs>
-            <path d={activityArea} fill="url(#smart-opp-fill)"/>
-            <polyline points={activityPoints} fill="none" stroke="#01488e" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
-          </svg>
-          <div className="smart-card-foot">
-            <span>{newCount} {newCount===1?'nueva':'nuevas'}</span>
-            <span>{toQuote} por presupuestar</span>
-          </div>
-        </section>
-
-        <MonthlyActivity opportunities={liveOpportunities}/>
-
-        <section className="quix-panel quix-quote-card" aria-labelledby="quix-quote-title">
-          <div className="quix-panel-head">
-            <div className="smart-title-with-icon"><FileText size={18}/><h2 id="quix-quote-title">Presupuestos</h2></div>
-            <Link to="/presupuestos" className="quix-icon-link" aria-label="Abrir presupuestos"><ArrowRight size={16}/></Link>
-          </div>
-          <div className="smart-main-stat">
-            <strong>{quoteCount}</strong><span>Registrados en el CRM</span>
-          </div>
-          <svg className="quix-quote-trend" viewBox="0 0 296 88" preserveAspectRatio="none" role="img"
-            aria-label={'Presupuestos por mes, últimos siete meses: '+quoteMonths.map(m=>m.key+' '+m.total).join(', ')}>
-            <defs><linearGradient id="smart-quote-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#a7cff7" stopOpacity=".60"/><stop offset="100%" stopColor="#a7cff7" stopOpacity=".05"/></linearGradient></defs>
-            <path d={quoteArea} fill="url(#smart-quote-fill)"/>
-            <polyline points={quotePoints} fill="none" stroke="#01488e" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round"/>
-          </svg>
-          <div className="smart-card-foot">
-            <span>{sentQuotes} enviados</span>
-            <Link to="/presupuestos">Ver presupuestos <ArrowRight size={14}/></Link>
+          <div className="essential-kpi-grid">
+            <Link to="/oportunidades" className="essential-kpi">
+              <span className="essential-kpi-top"><Target size={18}/><span>Oportunidades abiertas</span></span>
+              <strong>{open.length}</strong><span className="essential-kpi-action">Ver abiertas <ArrowRight size={14}/></span>
+            </Link>
+            <Link to="/oportunidades" className="essential-kpi">
+              <span className="essential-kpi-top"><Plus size={19}/><span>Nuevas hoy</span></span>
+              <strong>{enteredToday}</strong><span className="essential-kpi-action">Ver entradas <ArrowRight size={14}/></span>
+            </Link>
+            <Link to="/oportunidades" className="essential-kpi">
+              <span className="essential-kpi-top"><FileText size={18}/><span>Por presupuestar</span></span>
+              <strong>{toQuote}</strong><span className="essential-kpi-action">Ver pendientes <ArrowRight size={14}/></span>
+            </Link>
+            <Link to="/oportunidades" className="essential-kpi">
+              <span className="essential-kpi-top"><CalendarClock size={18}/><span>Seguimientos por atender</span></span>
+              <strong>{dueFollowUps}</strong><span className="essential-kpi-action">Ver seguimientos <ArrowRight size={14}/></span>
+            </Link>
           </div>
         </section>
+        <OpportunityActivity opportunities={live}/>
       </div>
 
       <div className="quix-bottom-grid">
-        <FocusRequests opportunities={liveOpportunities}/>
+        <FocusRequests opportunities={live}/>
         <MiniCalendar tasks={data.tasks}/>
-        <FollowUpSummary opportunities={open}/>
+        <section className="quix-panel essential-quotes" aria-labelledby="essential-quotes-title">
+          <div className="essential-section-header">
+            <div className="essential-heading"><FileText size={19} aria-hidden="true"/><h2 id="essential-quotes-title">Presupuestos</h2></div>
+            <Link to="/presupuestos" className="quix-icon-link" aria-label="Ver presupuestos"><ArrowRight size={16}/></Link>
+          </div>
+          <p>Resumen de presupuestación</p>
+          <div className="essential-quote-number"><strong>{quoteTotal}</strong><span>registrados</span></div>
+          <div className="essential-quote-secondary"><span>Enviados</span><strong>{sentQuotes}</strong></div>
+          <div className="essential-quote-secondary"><span>Resto de estados</span><strong>{quoteTotal-sentQuotes}</strong></div>
+          <Link className="essential-quote-link" to="/presupuestos">Abrir presupuestos <ArrowRight size={17}/></Link>
+          {pendingTasks>0 && <Link className="essential-task-link" to="/agenda">
+            <CalendarDays size={15}/>{pendingTasks} {pendingTasks===1?'tarea pendiente':'tareas pendientes'} <ArrowRight size={15}/>
+          </Link>}
+        </section>
       </div>
-      {overdueTasks>0 && <span className="smart-task-summary" role="status">{overdueTasks} {overdueTasks===1?'tarea vencida':'tareas vencidas'} · <Link to="/agenda">Ver agenda</Link></span>}
     </div>
   </div>;
 }
