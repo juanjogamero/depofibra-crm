@@ -28,3 +28,10 @@ Estado 01/12/2026: norma de tipografía **aprobada como criterio por delegación
 - Gradientes sugeridos: canvas azulado muy suave, encabezado destacado pequeño y menú azul profundo opcional. **No degradar chips, filas ni controles**; no usar contrastes fuertes ni animaciones; texto siempre accesible.
 - Si la guía de paleta v1 dice evitar «gradientes amplios», se refiere a **degradados invasivos o de alto contraste**. Esta directriz posterior pide precisamente un fondo general amplio de transición suave. Es la corrección vigente del criterio, sin aprobar todavía colores exactos.
 - Estado: directriz de uso **APROBADA**; valores geométricos y colores de gradient **PROPUESTOS PENDIENTES DE REVISIÓN VISUAL**; implementación técnica de V22 **PENDIENTE**; VPS V21 y datos intactos.
+
+
+## Índice único y lagunas por resolver (01/12/2026)
+
+- Consultar antes de cualquier nuevo módulo de interfaz el [índice maestro de diseño y pendientes](docs/CRM_SISTEMA_DISENO_INDICE_V1.md), cuya [fuente canónica está en Drive](https://docs.google.com/document/d/1O7RvCAIAJsBU90WRBZx0woKN7AIz-Zvf2HoCd7nHpuU/edit).
+- Además de las tres guías ya documentadas, quedan **PENDIENTES de definir y aprobar**: biblioteca de componentes, interacción/feedback y estados, navegación/retorno, jerarquía de información y densidad, iconos/microcopy, pantallas vacías/error/loading, QA accesible/responsive y consolidación de CSS/gestión de versiones.
+- No decidir estilos de componentes por improvisación ni declarar aprobadas estas lagunas: registrar decisión con fecha/versión y validar en demo V22 antes de VPS. No introducir datos reales ni alterar reglas de negocio por un diseño.
