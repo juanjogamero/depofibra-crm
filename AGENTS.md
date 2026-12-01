@@ -35,3 +35,12 @@ Estado 01/12/2026: norma de tipografía **aprobada como criterio por delegación
 - Consultar antes de cualquier nuevo módulo de interfaz el [índice maestro de diseño y pendientes](docs/CRM_SISTEMA_DISENO_INDICE_V1.md), cuya [fuente canónica está en Drive](https://docs.google.com/document/d/1O7RvCAIAJsBU90WRBZx0woKN7AIz-Zvf2HoCd7nHpuU/edit).
 - Además de las tres guías ya documentadas, quedan **PENDIENTES de definir y aprobar**: biblioteca de componentes, interacción/feedback y estados, navegación/retorno, jerarquía de información y densidad, iconos/microcopy, pantallas vacías/error/loading, QA accesible/responsive y consolidación de CSS/gestión de versiones.
 - No decidir estilos de componentes por improvisación ni declarar aprobadas estas lagunas: registrar decisión con fecha/versión y validar en demo V22 antes de VPS. No introducir datos reales ni alterar reglas de negocio por un diseño.
+
+
+## Prioridad de réplica de referencias aprobadas (01/12/2026)
+
+**Decisión expresa del propietario — APROBADA como método de trabajo:** diseñar el CRM **pieza por pieza**. Cuando Dirección entregue una captura de referencia para una pieza, **replicar fielmente su composición y patrón visual** (estructura, distribución, proporciones, jerarquía, márgenes y comportamiento visual), adaptando tipografía, colores, escalas/tamaños y detalles al sistema visual Depofibra ya registrado. No sustituir por una reinterpretación genérica ni crear diseños ajenos a la referencia. La captura debe quedar ligada a la pieza/versión que se implemente; no asumir que valida el resto de la plataforma.
+
+**Límite funcional expresamente aprobado:** NO añadir funciones, menús, estados comerciales, flujos ni permisos; NO quitar funciones, campos, apartados o acciones. La adaptación visual debe conservar navegación existente, accesibilidad, responsividad y datos. Si una captura no muestra una función que ya existe, conservarla de forma compatible en vez de eliminarla; antes de un cambio de alcance funcional hace falta nueva decisión expresa de Dirección. No modificar API, base de datos ni VPS por la sola selección de una referencia estética.
+
+**Fase actual:** búsqueda de referencias para MENÚ LATERAL (Pinterest); captura de referencia definitiva NO APORTADA todavía para esta pieza. No hay diseño concreto de menú lateral aprobado, implementación nueva ni despliegue. Próximo paso: Dirección comparte captura y se reproduce en rama V22 con QA visual/funcional antes de proponer publicación.
