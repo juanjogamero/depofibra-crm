@@ -38,7 +38,7 @@ export function dueItems(state, today = localDateMadrid()) {
   }
   for (const x of state?.quotes || []) {
     if (x && typeof x.id === 'string' && uuidLike.test(x.id)
-      && !x.archivedAt && !['Aceptado','Rechazado'].includes(x.status)
+      && !x.archivedAt && x.status === 'Enviado'
       && typeof x.validUntil === 'string' && dates.has(x.validUntil)) {
       result.push({ kind: 'quote_expiry', entityId: x.id, dueDate: x.validUntil });
     }
@@ -55,7 +55,7 @@ export function dueItems(state, today = localDateMadrid()) {
 // Las consultas deben ejecutarse dentro de la misma transacción del cambio
 // que originó el aviso.
 export async function queueEvent(client, kind, entityId, dueDate = null) {
-  if (!['new_opportunity', 'opportunity_due', 'task_due'].includes(kind)
+  if (!['new_opportunity', 'opportunity_due', 'task_due', 'quote_expiry'].includes(kind)
     || !uuidLike.test(entityId)) throw new Error('Tipo de evento inválido');
   const keyPrefix = kind === 'new_opportunity' ? 'new' : kind;
   const eventPart = dueDate ? `:${dueDate}` : '';
