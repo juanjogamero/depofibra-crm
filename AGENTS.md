@@ -18,3 +18,13 @@ Estado 01/12/2026: norma de tipografía **aprobada como criterio por delegación
 - Estados de CRM deben disponer de fondo suave, texto oscuro y nombre explícito; «Nueva», «Cualificación», «Por presupuestar», «Presupuesto enviado», «Aceptada», «Perdida» y «Seguimiento» tienen correspondencias cromáticas documentadas. No modificar nombres/semántica de backend por estilo.
 - Contraste mínimo 4,5:1 para texto normal, no colorear filas enteras, no usar rojo para simple pendiente, no inferir vencimientos, y no crear variaciones arbitrarias por pantalla.
 - **ESTADO: propuesta pendiente de validación expresa de Dirección; NO aplicada a CSS ni a VPS.** No reemplazar la paleta actual hasta que se apruebe y se pruebe de forma aislada en V22 GitHub Pages.
+
+
+## Retícula, márgenes y gradientes — regla transversal (01/12/2026)
+
+- Consultar antes de construir o retocar cualquier pantalla la [guía de retícula, márgenes, espaciado y gradientes v1.0](docs/CRM_RETICULA_ESPACIADO_GRADIENTES_V1.md) y su [original en Drive](https://docs.google.com/document/d/1GkGmDPEZO7GHwOry7T_mkWABSFN2iy6Ojjj8sCOZT-4/edit).
+- Dirección pide explícitamente **márgenes, alineaciones y separaciones sistemáticos** para que título, filtros, búsqueda, tablas, paneles y acciones compartan bordes; **también gradientes discretos en fondos**. Son criterios aprobados, no un CSS publicado.
+- Unidad base propuesta 4px; espacios 4/8/12/16/20/24/32/40/48px. Márgenes exteriores propuestos 32px ≥1440, 24px portátil, 20px tablet, 16px móvil. Grid 12 columnas, separaciones 16–24px y paneles interiores 16/20/24px según viewport. No inventar cada margen por pantalla.
+- Gradientes sugeridos: canvas azulado muy suave, encabezado destacado pequeño y menú azul profundo opcional. **No degradar chips, filas ni controles**; no usar contrastes fuertes ni animaciones; texto siempre accesible.
+- Si la guía de paleta v1 dice evitar «gradientes amplios», se refiere a **degradados invasivos o de alto contraste**. Esta directriz posterior pide precisamente un fondo general amplio de transición suave. Es la corrección vigente del criterio, sin aprobar todavía colores exactos.
+- Estado: directriz de uso **APROBADA**; valores geométricos y colores de gradient **PROPUESTOS PENDIENTES DE REVISIÓN VISUAL**; implementación técnica de V22 **PENDIENTE**; VPS V21 y datos intactos.
