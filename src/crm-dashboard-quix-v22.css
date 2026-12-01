@@ -513,3 +513,359 @@
   .quix-dashboard .quix-icon-link,
   .quix-dashboard .quix-action-pill { transition:none; }
 }
+
+
+/* REG-CRM-V22-QUIX-FIT-20261201 · Ajuste fiel de referencia y encaje en viewport
+ * Directorio V22: no modifica datos ni comportamiento del CRM.
+ * Prioridad: retícula de 3 + 2 tarjetas, menos espacio vertical y vista completa
+ * a 1366×768 / 1440×900, conservando cinco solicitudes y calendario accesibles.
+ * Pantallas estrechas o de altura excepcional conservan scroll natural.
+ */
+.app-root .app-body.is-dashboard {
+  min-height: 0;
+  background: #e9e9eb;
+}
+.app-root .app-body.is-dashboard > .crm-topbar {
+  flex: 0 0 56px;
+  min-height: 56px;
+  margin: 12px clamp(14px, 1.7vw, 22px) 0;
+  background: #fff;
+  border-color: #ebebed;
+  border-radius: 999px;
+  box-shadow: none;
+}
+.app-root .app-body.is-dashboard .app-main {
+  background: #e9e9eb !important;
+  background-image: none !important;
+}
+.app-root .app-body.is-dashboard .app-main > .page.page-dashboard.dashboard-hr.dashboard-focus.quix-dashboard {
+  padding: clamp(12px, 1.4vw, 20px) clamp(14px, 1.7vw, 22px) 16px !important;
+}
+.quix-dashboard .quix-dashboard-inner {
+  gap: 11px;
+  max-width: 1460px;
+}
+.quix-dashboard .quix-welcome {
+  align-items: center;
+  margin: 0;
+  padding-inline: 5px;
+  gap: 12px;
+}
+.quix-dashboard .quix-welcome-eyebrow { display: none; }
+.quix-dashboard .quix-welcome h1 {
+  font-size: clamp(25px, 2.45vw, 32px);
+  line-height: 1.16;
+  font-weight: 600;
+  letter-spacing: -.045em;
+  color: #141d26;
+}
+.quix-dashboard .quix-welcome h1 span {
+  font-weight: 400;
+  color: #86868b;
+}
+.quix-dashboard .quix-welcome p {
+  margin: 3px 0 0;
+  font-size: 12px;
+  line-height: 17px;
+  color: #8a9097;
+}
+.quix-dashboard .quix-welcome-actions { gap: 8px; align-self: center; }
+.quix-dashboard .quix-date-pill,
+.quix-dashboard .quix-action-pill {
+  min-height: 34px;
+  padding: 6px 12px;
+  border: 0;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 20px;
+}
+.quix-dashboard .quix-date-pill { color: #323c48; }
+.quix-dashboard .quix-action-pill { background: #fff; color: #1c344b; }
+.quix-dashboard .quix-toolbar { min-height: 35px; }
+.quix-dashboard .quix-search-slot { width: min(100%, 410px); }
+.quix-dashboard .focus-search-field {
+  min-height: 35px;
+  padding-inline: 12px;
+  border-radius: 999px;
+  background: #f9f9fa;
+  border-color: #e1e2e4;
+}
+.quix-dashboard .focus-search-field > svg { width: 16px; height: 16px; }
+.quix-dashboard .focus-search-field input {
+  height: 33px;
+  font-size: 12px;
+}
+.quix-dashboard .quix-overdue-link {
+  min-height: 33px;
+  padding: 6px 11px;
+  font-weight: 500;
+}
+.quix-dashboard .quix-overview-grid {
+  grid-template-columns: minmax(0, .93fr) minmax(0, 1.58fr) minmax(0, 1fr);
+  gap: 12px;
+  min-height: 0;
+  align-items: stretch;
+}
+.quix-dashboard .quix-overview-stack {
+  min-height: 0;
+  height: 100%;
+  gap: 10px;
+}
+.quix-dashboard .quix-panel,
+.quix-dashboard .quix-bottom-grid > .focus-card,
+.quix-dashboard .quix-bottom-grid > .focus-calendar {
+  border-radius: 20px !important;
+  border: 1px solid #f0f0f1 !important;
+  background: #fff !important;
+  box-shadow: none !important;
+}
+.quix-dashboard .quix-panel {
+  padding: 14px;
+}
+.quix-dashboard .quix-panel-head { margin-bottom: 9px; }
+.quix-dashboard .quix-panel-head h2 {
+  font: 600 13px/19px "Plus Jakarta Sans", Inter, sans-serif;
+  letter-spacing: -.02em;
+}
+.quix-dashboard .quix-panel-head p {
+  font: 400 11px/16px Inter, Arial, sans-serif;
+  margin-top: 2px;
+}
+.quix-dashboard .quix-icon-link,
+.quix-dashboard .quix-small-stat-icon {
+  width: 29px; height: 29px; flex-basis: 29px;
+}
+.quix-dashboard .quix-brand-stat {
+  min-height: 0;
+  flex: 1 1 auto;
+  border-radius: 15px;
+  padding: 15px 14px;
+  background: #01488e;
+}
+.quix-dashboard .quix-brand-stat strong { font-size: clamp(32px, 3vw, 42px); }
+.quix-dashboard .quix-card-meta {
+  padding-top: 9px;
+  font-size: 10.5px;
+}
+.quix-dashboard .quix-small-stat {
+  min-height: 56px;
+  flex: 0 0 auto;
+  padding: 9px 13px;
+}
+.quix-dashboard .quix-small-stat strong {
+  font-size: 20px;
+  line-height: 22px;
+}
+.quix-dashboard .quix-small-stat small { font-size: 11px; }
+.quix-dashboard .quix-activity {
+  min-height: 0;
+  height: 100%;
+  padding: 16px 16px 10px;
+}
+.quix-dashboard .quix-activity .quix-panel-head {
+  margin-bottom: 5px;
+}
+.quix-dashboard .quix-chart-topline { min-height: 28px; margin-bottom: 5px; }
+.quix-dashboard .quix-chart-topline strong { font-size: 24px; line-height: 28px; }
+.quix-dashboard .quix-chart {
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr) 19px;
+  flex: 1 1 0;
+}
+.quix-dashboard .quix-chart-bar {
+  width: min(100%, 49px);
+  border-radius: 999px 999px 9px 9px;
+  border: none;
+  background: #a9ccde;
+}
+.quix-dashboard .quix-chart-bar.is-current { background: #01488e; }
+.quix-dashboard .quix-chart-foot {
+  padding-top: 6px;
+  margin-top: 5px;
+  font-size: 10px;
+  line-height: 13px;
+}
+.quix-dashboard .quix-quote-card {
+  min-height: 0;
+  overflow: hidden;
+}
+.quix-dashboard .quix-quote-stat strong {font-size:clamp(29px, 3vw, 40px);}
+.quix-dashboard .quix-quote-trend {
+  flex: 1 1 0;
+  min-height: 0;
+  margin: 3px -4px 2px;
+  width: calc(100% + 8px);
+}
+.quix-dashboard .quix-quote-footer {
+  flex-wrap: wrap;
+  padding-top: 6px;
+  gap: 4px;
+}
+.quix-dashboard .quix-bottom-grid {
+  grid-template-columns: minmax(0, 2.34fr) minmax(0, 1fr);
+  min-height: 0;
+  gap: 12px;
+}
+.quix-dashboard .quix-bottom-grid > .focus-card,
+.quix-dashboard .quix-bottom-grid > .focus-calendar {
+  display: flex;
+  min-height: 0 !important;
+  max-height: none !important;
+  height: 100%;
+  padding: 0;
+}
+.quix-dashboard .quix-bottom-grid .focus-card-heading {
+  min-height: 0;
+  padding: 12px 15px 8px;
+  margin: 0;
+}
+.quix-dashboard .quix-bottom-grid .focus-card-heading h2 {
+  font: 600 13px/19px "Plus Jakarta Sans", Inter, sans-serif;
+}
+.quix-dashboard .quix-bottom-grid .focus-card-heading p {
+  margin-top: 1px;
+  font-size: 11px;
+  line-height: 15px;
+}
+.quix-dashboard .quix-bottom-grid .focus-requests-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding: 0 12px;
+}
+.quix-dashboard .quix-bottom-grid .focus-request-row {
+  flex: 1 1 0;
+  min-height: 36px;
+  max-height: none;
+  padding: 3px 6px;
+  gap: 8px;
+  border-bottom-color: #f0f2f3;
+}
+.quix-dashboard .quix-bottom-grid .focus-request-row:last-child { border-bottom: 0; }
+.quix-dashboard .quix-bottom-grid .focus-request-avatar {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  font-size: 11px;
+}
+.quix-dashboard .quix-bottom-grid .focus-request-detail strong {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+}
+.quix-dashboard .quix-bottom-grid .focus-request-detail small {
+  font-size: 11px;
+  line-height: 15px;
+}
+.quix-dashboard .quix-bottom-grid .focus-request-status {
+  font-size: 10px;
+  padding: 4px 7px;
+}
+.quix-dashboard .quix-bottom-grid .focus-requests-foot {
+  min-height: 20px;
+  flex: 0 0 20px;
+  padding: 2px 15px;
+  line-height: 16px;
+  font-size: 10px;
+}
+.quix-dashboard .quix-bottom-grid .hr-calendar-head {
+  flex: 0 0 43px;
+  min-height: 43px;
+  padding: 10px 12px 7px;
+  margin: 0;
+}
+.quix-dashboard .quix-bottom-grid .hr-calendar-weekdays {
+  flex: 0 0 20px;
+  min-height: 20px;
+  margin: 0 9px;
+  padding-inline: 7px;
+}
+.quix-dashboard .quix-bottom-grid .hr-calendar-days {
+  min-height: 0;
+  flex: 1 1 auto;
+  margin: 0 9px 2px;
+  padding-inline: 7px;
+  grid-auto-rows: minmax(16px, 1fr);
+}
+.quix-dashboard .quix-bottom-grid .hr-calendar-day {
+  width: min(100%, 30px);
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+  font-size: 11px;
+  border-radius: 7px;
+}
+.quix-dashboard .quix-bottom-grid .hr-calendar-footer {
+  flex: 0 0 34px;
+  min-height: 34px;
+  padding: 5px 9px;
+  margin-top: 0;
+}
+.quix-dashboard .quix-bottom-grid .hr-calendar-footer a,
+.quix-dashboard .quix-bottom-grid .hr-selected-date {
+  font-size: 10px;
+}
+
+/* Vista de escritorio compacta. El scroll sigue disponible para ventanas pequeñas
+ * o cuando el usuario amplía zoom, sin recortar contenido funcional. */
+@media (min-width: 1000px) and (min-height: 690px) {
+  .app-root .app-body.is-dashboard .app-main {
+    display: flex !important;
+    flex: 1 1 0;
+    height: auto !important;
+    min-height: 0;
+    overflow: hidden !important;
+  }
+  .app-root .app-body.is-dashboard .app-main > .page.page-dashboard.dashboard-hr.dashboard-focus.quix-dashboard {
+    display: flex !important;
+    flex: 1 1 auto;
+    flex-direction: column;
+    height: 100% !important;
+    max-height: 100% !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+  .quix-dashboard .quix-dashboard-inner {
+    display: grid;
+    grid-template-rows: auto auto minmax(0, .99fr) minmax(0, 1.01fr);
+    gap: clamp(8px, 1.15vh, 12px);
+    height: 100%;
+    max-height: 100%;
+    min-height: 0;
+  }
+  .quix-dashboard .quix-overview-grid,
+  .quix-dashboard .quix-bottom-grid { height: 100%; }
+}
+@media (min-width: 1000px) and (min-height: 690px) and (max-height: 800px) {
+  .app-root .app-body.is-dashboard .app-main > .page.page-dashboard.dashboard-hr.dashboard-focus.quix-dashboard {
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+  }
+  .quix-dashboard .quix-welcome p { display: none; }
+  .quix-dashboard .quix-date-pill, .quix-dashboard .quix-action-pill { min-height: 32px; }
+  .quix-dashboard .quix-panel { padding: 11px 12px; }
+  .quix-dashboard .quix-activity { padding: 12px 13px 8px; }
+  .quix-dashboard .quix-small-stat { min-height: 50px; }
+  .quix-dashboard .quix-chart-topline { margin-bottom: 1px; }
+  .quix-dashboard .quix-chart-foot { margin-top: 3px; padding-top: 3px; }
+  .quix-dashboard .quix-bottom-grid .focus-card-heading { padding-top: 9px; padding-bottom: 5px; }
+  .quix-dashboard .quix-bottom-grid .focus-request-row { min-height: 32px; }
+  .quix-dashboard .quix-bottom-grid .focus-request-avatar { width: 27px; height: 27px; flex-basis: 27px; }
+  .quix-dashboard .quix-bottom-grid .hr-calendar-head { flex-basis: 38px; min-height: 38px; padding-top: 7px; }
+  .quix-dashboard .quix-bottom-grid .hr-calendar-footer { flex-basis: 31px; min-height: 31px; }
+}
+/* Ancho tablet: mantener navegación y scroll normal para no ocultar registros. */
+@media (max-width: 999px), (max-height: 689px) {
+  .app-root .app-body.is-dashboard .app-main { overflow-y: auto !important; height: auto !important; }
+  .app-root .app-body.is-dashboard .app-main > .page.page-dashboard.dashboard-hr.dashboard-focus.quix-dashboard {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  .quix-dashboard .quix-overview-stack { height: auto; min-height: 0; }
+  .quix-dashboard .quix-overview-grid { height: auto; }
+  .quix-dashboard .quix-bottom-grid > .focus-card,
+  .quix-dashboard .quix-bottom-grid > .focus-calendar { height: auto; min-height: 275px !important; }
+  .quix-dashboard .quix-bottom-grid .focus-requests-list { overflow: visible; }
+}
