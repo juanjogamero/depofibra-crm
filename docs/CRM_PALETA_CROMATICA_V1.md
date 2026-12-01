@@ -55,7 +55,7 @@ Los estados usan **fondo suave + texto oscuro**, borde fino opcional y siempre u
 
 1. **Predominio de neutros**: aproximadamente 80% fondo/panel, 15% azules de marca y 5% acentos funcionales; orientación de diseño, no cálculo técnico.
 2. Una acción primaria por vista/bloque. Azul profundo principalmente en navegación, no banners enormes y oscuros.
-3. No introducir gradientes amplios, sombras marcadas, bordes gruesos, chips decorativos redundantes ni texto excesivamente pálido.
+3. Evitar gradientes **amplios de alto contraste o decorativos**, sombras marcadas, bordes gruesos, chips decorativos redundantes y texto excesivamente pálido. Por instrucción más reciente de Dirección (01/12/2026), se permiten y se solicitan gradientes **amplios pero muy suaves** para el fondo general y, opcionalmente, un bloque destacado; ver [retícula, márgenes y gradientes v1.0](CRM_RETICULA_ESPACIADO_GRADIENTES_V1.md).
 4. Si el espacio falta, disminuir contenido visible o agrupar campos, nunca reducir contraste o letra para encajar todo.
 5. Contraste WCAG AA mínimo 4,5:1 para texto normal. Comprobación calculada de los pares de texto/fondo anteriores: **nueva ~6,54; contactada ~5,45; presupuesto pendiente ~6,01; presupuestada ~6,72; ganada ~6,31; perdida ~6,17; seguimiento ~6,73; vencida ~5,97**. Esto verifica los pares **propuestos**, no el contraste real una vez el CSS se aplique a otros fondos.
 6. Foco de teclado visible y errores con texto/icono, nunca exclusivamente por color. Mantener contrastes en impresión y responsive.
@@ -67,3 +67,8 @@ Crear tokens globales para marca, superficies, texto y cada estado (--crm-status
 **Relación con diseño anterior:** mantener la identidad #01488E / #002D59 / #EAF2FB; la norma tipográfica fue definida por separado y todavía no se ha aplicado de forma homogénea. **No se ha hecho despliegue de esta nueva paleta a GitHub Pages o al VPS**, ni se ha modificado la web comercial.
 
 **Estados:** PROPUESTO (criterio cromático), IMPLEMENTACIÓN PENDIENTE y PUBLICACIÓN PENDIENTE. La aprobación del usuario cambiará esta clasificación y se registrará en Drive y GitHub.
+
+
+### Complemento posterior: gradientes y geometría (01/12/2026)
+
+**APROBADO como criterio por instrucción expresa:** el CRM debe emplear patrones de márgenes y alineación coherentes, y utilizar gradientes en fondos/puntos adecuados. La medida exacta de la retícula y las paradas de gradiente están PROPUESTAS para QA en la [guía transversal de espaciado y gradientes](CRM_RETICULA_ESPACIADO_GRADIENTES_V1.md), fuente canónica [Drive](https://docs.google.com/document/d/1GkGmDPEZO7GHwOry7T_mkWABSFN2iy6Ojjj8sCOZT-4/edit). Los chips y estados continúan en colores planos. Esta aclaración NO equivale a aprobación de todos los hex cromáticos anteriores ni a aplicación CSS o despliegue V22/VPS.
