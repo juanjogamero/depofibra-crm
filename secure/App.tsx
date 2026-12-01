@@ -85,7 +85,7 @@ export default function App(){
  const login=async(event:FormEvent<HTMLFormElement>)=>{
   event.preventDefault();setError('');setLoginBusy(true);
   try{
-   await request('/api/login',{method:'POST',body:JSON.stringify({username,password})});
+   await request('/api/login',{method:'POST',body:JSON.stringify({identifier:username,password})});
    const user=await request<Identity>('/api/me');
    setIdentity(user);setPassword('');setPhase('ready');
   }catch(e){setError(errorText(e));setPassword('');}
@@ -124,9 +124,9 @@ export default function App(){
     <div className="eyebrow">Acceso restringido</div><h1 id="login-title">Entrar al CRM</h1>
     <p>Accede con tu usuario autorizado. La identidad y los permisos se verifican en el servidor.</p>
     <form onSubmit={login}>
-     <label htmlFor="username">Usuario</label>
+     <label htmlFor="username">Correo electrónico o usuario</label>
      <input id="username" value={username} autoComplete="username" required minLength={3} maxLength={64}
-      pattern="[a-z0-9_.-]+" onChange={e=>setUsername(e.target.value)} placeholder="Usuario"/>
+      onChange={e=>setUsername(e.target.value)} placeholder="Usuario"/>
      <label htmlFor="password">Contraseña</label>
      <input id="password" type="password" value={password} required autoComplete="current-password"
       onChange={e=>setPassword(e.target.value)} placeholder="Contraseña"/>
