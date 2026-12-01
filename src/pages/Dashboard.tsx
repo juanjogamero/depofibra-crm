@@ -300,7 +300,7 @@ export default function Dashboard(){
               <span className="quix-brand-stat-caption">oportunidades abiertas</span>
               <span className="quix-brand-stat-symbol" aria-hidden="true">D</span>
             </Link>
-            <div className="quix-card-meta"><span><i/> {newCount} nuevas</span><span>{followUps} por seguimiento</span></div>
+            <div className="quix-card-meta"><span><i/> {newCount} {newCount===1?"nueva":"nuevas"}</span><span>{followUps} {followUps===1?"seguimiento":"seguimientos"}</span></div>
           </section>
           <Link to="/oportunidades" className="quix-panel quix-small-stat">
             <span><small>Por presupuestar</small><strong>{toQuote}</strong></span>
