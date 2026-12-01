@@ -678,7 +678,7 @@ export function OrderDetail(){
    </Panel>
    {role==='direccion'&&<Panel title="Control económico privado"><div className="money-summary"><span>Importe de operación</span><strong>{money(o.amount)}</strong></div>
     <div className="summary-line"><span>Ingreso inicial comprobado</span><strong>{money(o.advanceReceived)}</strong></div>
-    <div className="summary-line"><span>Comisión</span><strong>{payable?money(balance)+' · pendiente de cobro':'No exigible hasta la entrega'}</strong></div>
+    <div className="summary-line"><span>Comisión</span><strong>{o.commission<=0?'Sin comisión acordada':payable?money(balance)+' · pendiente de cobro':'No exigible hasta la entrega'}</strong></div>
    </Panel>}</div>
   </div>}
   {selected==='Formalización'&&<div className="detail-grid">
@@ -730,11 +730,11 @@ export function OrderDetail(){
   </div>}
   {selected==='Comisiones'&&role==='direccion'&&<div className="detail-grid">
    <Panel title="Liquidación comercial"><div className="big-balance">{money(balance)}
-     <span>{payable?'pendiente de liquidar tras la entrega':'no exigible hasta la entrega'}</span></div>
+     <span>{o.commission<=0?'sin comisión acordada':payable?'pendiente de liquidar tras la entrega':'no exigible hasta la entrega'}</span></div>
      <div className="summary-line"><span>Comisión acordada</span><strong>{money(o.commission)}</strong></div>
      <div className="summary-line"><span>Comisión registrada como cobrada</span><strong>{money(o.commissionPaid)}</strong></div>
      <div className="commission-meter"><span style={{width:(o.commission?100*o.commissionPaid/o.commission:0)+'%'}}/></div>
-     <Pill tone={balance<=0?'green':payable?'amber':'neutral'}>{balance<=0?'Pagada':payable?'Pendiente de cobro':'Esperando entrega'}</Pill>
+     <Pill tone={o.commission<=0?'neutral':balance<=0?'green':payable?'amber':'neutral'}>{o.commission<=0?'Sin comisión':balance<=0?'Pagada':payable?'Pendiente de cobro':'Esperando entrega'}</Pill>
    </Panel>
    <Panel title="Registrar cobro de comisión">
     {payable?<div className="form-stack"><p className="muted">Registra únicamente comisiones cobradas después de confirmar la entrega.</p>
@@ -783,7 +783,7 @@ export function Commissions(){
    status==='Todas'
    ||(status==='Pendientes'&&o.factory==='Entregado'&&o.commissionPaid===0&&o.commission>0)
    ||(status==='Parciales'&&o.factory==='Entregado'&&o.commissionPaid>0&&o.commissionPaid<o.commission)
-   ||(status==='Pagadas'&&o.commissionPaid>=o.commission)
+   ||(status==='Pagadas'&&o.commission>0&&o.commissionPaid>=o.commission)
    ||(status==='Por entregar'&&o.factory!=='Entregado'&&o.commission>o.commissionPaid);
  const tabs=['Pendientes','Parciales','Pagadas','Por entregar','Todas'];
  const term=search.trim().toLocaleLowerCase('es-ES');
@@ -850,8 +850,8 @@ export function Commissions(){
          </tr></thead>
          <tbody>{list.map(o=>{
            const balance=o.commission-o.commissionPaid;
-           const state=o.commissionPaid>=o.commission?'Pagada':o.factory!=='Entregado'?'No exigible':o.commissionPaid===0?'Pendiente de cobro':'Cobro parcial';
-           const tone=state==='Pendiente de cobro'?'is-due':state==='Pagada'?'is-paid':'is-partial';
+           const state=o.commission<=0?'Sin comisión':o.commissionPaid>=o.commission?'Pagada':o.factory!=='Entregado'?'No exigible':o.commissionPaid===0?'Pendiente de cobro':'Cobro parcial';
+           const tone=state==='Sin comisión'?'':state==='Pendiente de cobro'?'is-due':state==='Pagada'?'is-paid':'is-partial';
            const orderUrl='/pedidos/'+o.id+'?tab=Comisiones';
            const customerUrl='/clientes/'+o.customerId;
            return <tr key={o.id} className="op-clickable-row" onClick={()=>navigate(orderUrl)}>
