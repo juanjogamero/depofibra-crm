@@ -121,14 +121,9 @@ function Sidebar({ mobileOpen, onClose, collapsed, onToggle, onSignOut }: { mobi
       ]}
     ];
 
-  // La columna de iconos reutiliza rutas y permisos existentes; es un segundo
-  // acceso visual, no una sección nueva ni una copia de los datos.
-  const railGroups: Group[] = role==='fabrica' ? groups : [
-    { caption:'TRABAJO', links:groups[0].links },
-    { caption:'GESTIÓN', links:groups.flatMap(g=>g.links).filter(n=>
-      ['/pedidos','/agenda','/resultados','/catalogo'].includes(n.path)
-    ) }
-  ];
+  // El rail se muestra solo al contraer la navegación. Mantiene TODAS las
+  // rutas del menú, también para perfiles con permisos limitados.
+  const railGroups: Group[] = groups;
   return <>
     <button
       type="button"
