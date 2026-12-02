@@ -1,0 +1,121 @@
+/* REG-CRM-V22-RECORD-DETAILS-0212 · Fichas comerciales, referencia visual de Dirección.
+   Alcance exclusivo a cuatro fichas; no modifica reglas de negocio ni listados. */
+.app-root .app-main > .page.page-crm-record.crm-record-v22 {
+ box-sizing:border-box;display:flex;flex-direction:column;gap:0;min-width:0;
+ width:auto;max-width:none;margin:8px 24px 20px;padding:24px;
+ background:#fff;border:1px solid #e8edf1;border-radius:24px;
+ color:#354d62;font:400 14px/21px Inter,sans-serif;
+ box-shadow:0 4px 16px rgba(0,45,89,.035);
+}
+.app-root .app-main .page.crm-record-v22 .crm-record-top {flex:0 0 auto;min-width:0;}
+.app-root .app-main .page.crm-record-v22 .back-link {
+ display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;color:#52697d;font:600 12px/18px Inter,sans-serif;
+}
+.app-root .app-main .page.crm-record-v22 .back-link:hover {color:#01488e;}
+.app-root .app-main .page.crm-record-v22 .record-hero {
+ display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;
+ min-height:0;margin:0;padding:0 0 16px;border:0;border-radius:0;background:#fff;box-shadow:none;
+}
+.app-root .app-main .page.crm-record-v22 .record-hero > div:first-child {min-width:0;flex:1 1 240px;}
+.app-root .app-main .page.crm-record-v22 .record-hero .record-identity {display:flex;align-items:center;gap:16px;}
+.app-root .app-main .page.crm-record-v22 .record-identity > div {min-width:0;}
+.app-root .app-main .page.crm-record-v22 .record-identity > .initials {flex:0 0 48px;width:48px;height:48px;border-radius:12px;background:#eaf2fb;color:#01488e;font:700 16px/24px "Plus Jakarta Sans",sans-serif;}
+.app-root .app-main .page.crm-record-v22 .record-hero h1 {
+ margin:4px 0;color:#172f46;font:700 26px/32px "Plus Jakarta Sans",sans-serif;letter-spacing:-.025em;overflow-wrap:anywhere;
+}
+.app-root .app-main .page.crm-record-v22 .record-hero :is(.eyebrow,p,.record-meta) {color:#52697d;font:400 12px/18px Inter,sans-serif;margin:0;text-transform:none;letter-spacing:0;}
+.app-root .app-main .page.crm-record-v22 .record-meta {display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
+.app-root .app-main .page.crm-record-v22 .crm-record-actions {display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;}
+.app-root .app-main .page.crm-record-v22 :is(.btn,.crm-record-secondary,.crm-record-danger,.crm-office-primary,.crm-office-link) {min-height:40px;border-radius:12px;font:600 13px/20px Inter,sans-serif;box-shadow:none;}
+.app-root .app-main .page.crm-record-v22 .crm-record-secondary {background:#fff;border:1px solid #e1e7ed;color:#354d62;}
+.app-root .app-main .page.crm-record-v22 .crm-record-danger {background:#fff;border:1px solid #ecdce0;color:#a02e3e;}
+.app-root .app-main .page.crm-record-v22 :is(.btn-primary,.crm-office-primary):not(:disabled) {background:#01488e;color:#fff;}
+.app-root .app-main .page.crm-record-v22 .detail-tabs {display:flex;gap:24px;min-width:0;margin:0 0 16px;padding:0;border:0;border-bottom:1px solid #e6eaed;border-radius:0;background:#fff;overflow-x:auto;box-shadow:none;}
+.app-root .app-main .page.crm-record-v22 .detail-tabs button {flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 4px 10px;margin:0;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:#52697d;font:500 13px/20px Inter,sans-serif;box-shadow:none;white-space:nowrap;}
+.app-root .app-main .page.crm-record-v22 .detail-tabs button.selected {color:#01488e;font-weight:600;border-bottom-color:#01488e;background:transparent;}
+.app-root .app-main .page.crm-record-v22 .detail-tabs button:hover {color:#01488e;}
+.app-root .app-main .page.crm-record-v22 .tab-count {background:#eaf2fb;color:#01488e;border-radius:6px;padding:0 5px;font:600 12px/18px Inter,sans-serif;}
+.app-root .app-main .page.crm-record-v22 .crm-record-body-frame {display:grid;grid-template-columns:minmax(0,1fr);flex:1 1 auto;min-height:0;min-width:0;gap:6px;}
+.app-root .app-main .page.crm-record-v22 .crm-record-body-frame.has-overflow {grid-template-columns:minmax(0,1fr) 12px;}
+.app-root .app-main .page.crm-record-v22 .crm-record-body-scroll {min-width:0;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none;}
+.app-root .app-main .page.crm-record-v22 .crm-record-body-scroll::-webkit-scrollbar {width:0;height:0;}
+.app-root .app-main .page.crm-record-v22 .crm-record-body-content {display:flex;flex-direction:column;gap:16px;min-width:0;padding-bottom:4px;}
+.app-root .app-main .page.crm-record-v22 .crm-record-scroll-rail {position:relative;min-height:0;width:12px;background:#e9edf0;border-radius:8px;cursor:pointer;touch-action:none;user-select:none;}
+.app-root .app-main .page.crm-record-v22 .crm-record-scroll-rail > span {position:absolute;left:2px;right:2px;border-radius:6px;background:#8195a5;pointer-events:none;}
+.app-root .app-main .page.crm-record-v22 .crm-record-scroll-rail:hover > span {background:#01488e;}
+.app-root .app-main .page.crm-record-v22 :is(.detail-grid,.crm-order-overview-grid) {display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:start;gap:16px;margin:0;height:auto;min-width:0;max-height:none;}
+.app-root .app-main .page.crm-record-v22 .crm-record-single {grid-template-columns:minmax(0,1fr);}
+.app-root .app-main .page.crm-record-v22 :is(.crm-record-stack,.right-stack,.crm-order-overview-primary) {display:flex;flex-direction:column;gap:16px;min-width:0;}
+.app-root .app-main .page.crm-record-v22 .panel {box-sizing:border-box;min-width:0;height:auto;margin:0;padding:20px;border:1px solid #e2e8ed;border-radius:14px;background:#fff;box-shadow:none;}
+.app-root .app-main .page.crm-record-v22 .panel-head {display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px;padding:0;border:0;background:transparent;}
+.app-root .app-main .page.crm-record-v22 .panel-head h3 {margin:0;color:#172f46;font:700 15px/22px "Plus Jakarta Sans",sans-serif;letter-spacing:-.01em;}
+.app-root .app-main .page.crm-record-v22 .minor-title {color:#172f46;font:600 14px/20px "Plus Jakarta Sans",sans-serif;margin:16px 0 8px;}
+.app-root .app-main .page.crm-record-v22 :is(.info-grid,.crm-quote-summary) {display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:0;}
+.app-root .app-main .page.crm-record-v22 :is(.info-item,.crm-quote-summary>div) {display:grid;grid-template-columns:minmax(104px,.8fr) minmax(0,1.2fr);align-items:start;gap:12px;min-height:34px;padding:8px 0;border:0;border-bottom:1px solid #edf0f2;border-radius:0;background:transparent;box-shadow:none;}
+.app-root .app-main .page.crm-record-v22 :is(.info-item,.crm-quote-summary>div)>span {color:#52697d;font:400 13px/20px Inter,sans-serif;}
+.app-root .app-main .page.crm-record-v22 :is(.info-item,.crm-quote-summary>div)>strong {width:auto;text-align:left;color:#253746;font:600 13px/20px Inter,sans-serif;white-space:normal;overflow-wrap:anywhere;}
+.app-root .app-main .page.crm-record-v22 .note-area {margin:0;padding:12px;border:0;border-radius:10px;background:#f7f9fb;color:#354d62;font:400 14px/21px Inter,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;}
+.app-root .app-main .page.crm-record-v22 .ux-detail-disclosure {margin-top:12px;border:0;background:transparent;}
+.app-root .app-main .page.crm-record-v22 .ux-detail-disclosure summary {color:#01488e;font:600 13px/20px Inter,sans-serif;}
+.app-root .app-main .page.crm-record-v22 .form-stack {gap:12px;}
+.app-root .app-main .page.crm-record-v22 .field-label {color:#354d62;font:600 12px/18px Inter,sans-serif;}
+.app-root .app-main .page.crm-record-v22 .form-field :is(input:not([type=checkbox]):not([type=radio]),select,textarea) {min-width:0;min-height:42px;padding:10px 12px;border:1px solid #dce5eb;border-radius:12px;background:#fff;color:#354d62;font:400 14px/21px Inter,sans-serif;box-shadow:none;}
+.app-root .app-main .page.crm-record-v22 :is(button,a,input,select,textarea,[tabindex]):focus-visible {outline:2px solid #2f80b7;outline-offset:2px;}
+.app-root .app-main .page.crm-record-v22 :is(.summary-line,.timeline-event,.simple-item) {padding-block:10px;border-bottom:1px solid #edf0f2;}
+.app-root .app-main .page.crm-record-v22 .timeline-event strong {color:#253746;font:600 13px/20px Inter,sans-serif;overflow-wrap:anywhere;}
+.app-root .app-main .page.crm-record-v22 :is(.timeline-event span,.simple-item small,.muted,.crm-inline-help) {color:#52697d;font:400 12px/18px Inter,sans-serif;}
+.app-root .app-main .page.crm-record-v22 .timeline-event i {background:#01488e;border-color:#eaf2fb;}
+.app-root .app-main .page.crm-record-v22 .pill {font:600 12px/18px Inter,sans-serif;border-radius:6px;max-width:100%;white-space:normal;}
+.app-root .app-main .page.crm-record-v22 .crm-record-related-scroll {overflow-x:auto;}
+.app-root .app-main .page.crm-record-v22 .crm-record-related-table {width:100%;min-width:580px;border-collapse:separate;border-spacing:0;font:400 13px/20px Inter,sans-serif;text-align:left;}
+.app-root .app-main .page.crm-record-v22 .crm-record-related-table th {padding:10px 12px;background:#f1f3f5;color:#566570;font:600 12px/18px Inter,sans-serif;text-transform:uppercase;white-space:nowrap;}
+.app-root .app-main .page.crm-record-v22 .crm-record-related-table th:first-child {border-radius:7px 0 0 7px;}
+.app-root .app-main .page.crm-record-v22 .crm-record-related-table th:last-child {border-radius:0 7px 7px 0;}
+.app-root .app-main .page.crm-record-v22 .crm-record-related-table td {padding:12px;border-bottom:1px solid #edf0f2;color:#354d62;overflow-wrap:anywhere;}
+.app-root .app-main .page.crm-record-v22 .crm-record-related-table a {color:#01488e;font-weight:600;}
+.app-root .app-main .page.crm-record-v22 .crm-record-related-table td:last-child a {display:flex;align-items:center;justify-content:center;min-width:32px;min-height:32px;}
+.app-root .app-main .page.crm-record-v22 .crm-record-metrics {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px;}
+.app-root .app-main .page.crm-record-v22 .crm-record-metrics>div {display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:10px;background:#f2f6fa;color:#354d62;}
+.app-root .app-main .page.crm-record-v22 .crm-record-metrics strong {color:#01488e;font:700 23px/29px "Plus Jakarta Sans",sans-serif;}
+.app-root .app-main .page.crm-record-v22 .crm-record-metrics span {font:400 12px/18px Inter,sans-serif;overflow-wrap:anywhere;}
+.app-root .app-main .page.crm-record-v22 .crm-record-stages {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));list-style:none;padding:0;margin:0;}
+.app-root .app-main .page.crm-record-v22 .crm-record-stages li {position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;min-width:0;color:#52697d;}
+.app-root .app-main .page.crm-record-v22 .crm-record-stages li:not(:last-child)::after {content:"";position:absolute;top:12px;left:50%;width:100%;height:2px;background:#dce5eb;z-index:0;}
+.app-root .app-main .page.crm-record-v22 .crm-record-stages li.is-done::after {background:#01488e;}
+.app-root .app-main .page.crm-record-v22 .crm-record-stages li>span {position:relative;z-index:1;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff;border:1px solid #c9d5de;font:600 12px/18px Inter,sans-serif;}
+.app-root .app-main .page.crm-record-v22 .crm-record-stages li.is-done>span {background:#01488e;color:#fff;border-color:#01488e;}
+.app-root .app-main .page.crm-record-v22 .crm-record-stages li.is-current>span {border:2px solid #01488e;background:#eaf2fb;color:#01488e;}
+.app-root .app-main .page.crm-record-v22 .crm-record-stages small {font:500 12px/18px Inter,sans-serif;overflow-wrap:anywhere;}
+.app-root .app-main .page.crm-record-v22 .crm-record-stages li.is-current small {color:#01488e;font-weight:600;}
+@media(min-width:841px) and (min-height:560px){
+ .app-root .app-main:has(> .page.crm-record-v22) {display:flex;flex-direction:column;min-height:0;overflow:hidden!important;}
+ .app-root .app-main > .page.page-crm-record.crm-record-v22 {flex:1 1 0;min-height:0;overflow:hidden;}
+ .app-root .app-main .page.crm-record-v22 .crm-record-body-frame {flex:1 1 0;grid-template-rows:minmax(0,1fr);}
+}
+@media(min-width:841px) and (max-width:1180px){
+ .app-root .app-main > .page.page-crm-record.crm-record-v22 {margin-inline:16px;padding:20px;}
+ .app-root .app-main .page.crm-record-v22 .panel {padding:16px;}
+ .app-root .app-main .page.crm-record-v22 .crm-record-stages {grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px;}
+ .app-root .app-main .page.crm-record-v22 .crm-record-stages li:nth-child(3)::after {display:none;}
+}
+@media(max-width:840px), (max-height:559px){
+ .app-root .app-main > .page.page-crm-record.crm-record-v22 {margin:8px 12px 24px;padding:16px;overflow:visible;}
+ .app-root .app-main .page.crm-record-v22 .crm-record-body-frame {display:block;}
+ .app-root .app-main .page.crm-record-v22 .crm-record-body-scroll {overflow:visible;}
+ .app-root .app-main .page.crm-record-v22 .crm-record-scroll-rail {display:none;}
+ .app-root .app-main .page.crm-record-v22 :is(.detail-grid,.crm-order-overview-grid) {grid-template-columns:minmax(0,1fr);}
+ .app-root .app-main .page.crm-record-v22 .crm-record-actions {justify-content:flex-start;}
+ .app-root .app-main .page.crm-record-v22 .panel {padding:16px;}
+ .app-root .app-main .page.crm-record-v22 .detail-tabs {gap:16px;}
+}
+@media(max-width:600px){
+ .app-root .app-main .page.crm-record-v22 .record-hero h1 {font-size:23px;line-height:29px;}
+ .app-root .app-main .page.crm-record-v22 .form-field :is(input:not([type=checkbox]):not([type=radio]),select,textarea) {font-size:16px;}
+ .app-root .app-main .page.crm-record-v22 .crm-record-stages {grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px;}
+ .app-root .app-main .page.crm-record-v22 .crm-record-stages li:nth-child(3)::after {display:none;}
+}
+@media print{
+ .app-root .app-main:has(> .page.crm-record-v22),.app-root .app-main > .page.page-crm-record.crm-record-v22,.app-root .app-main .page.crm-record-v22 .crm-record-body-scroll {display:block;height:auto!important;max-height:none!important;overflow:visible!important;}
+ .app-root .app-main .page.crm-record-v22 .crm-record-body-frame {display:block;}
+ .app-root .app-main .page.crm-record-v22 .crm-record-scroll-rail {display:none;}
+}
