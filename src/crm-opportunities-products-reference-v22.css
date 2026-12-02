@@ -1187,3 +1187,23 @@
   align-items:center;
   gap:12px;
 }
+
+
+/* V22 · 02/12/2026 · Papelera a la derecha de la nota de Presupuestos. */
+.app-root .app-body.is-opportunities .page.op-reference-related .op-table-footer:has(.quote-footer-note) .quote-footer-note {
+  flex:1 1 200px;
+  min-width:0;
+  text-align:right;
+}
+.app-root .app-body.is-opportunities .page.op-reference-related .op-table-footer:has(.quote-footer-note) .crm-trash-link {
+  flex:0 0 auto;
+  margin-left:0;
+}
+@media(max-width:760px) {
+  .app-root .app-body.is-opportunities .page.op-reference-related .op-table-footer:has(.quote-footer-note) .quote-footer-note {
+    order:3;
+    flex-basis:100%;
+    text-align:left;
+  }
+  .app-root .app-body.is-opportunities .page.op-reference-related .op-table-footer:has(.quote-footer-note) .crm-trash-link {margin-left:auto;}
+}

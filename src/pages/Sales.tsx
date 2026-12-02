@@ -561,8 +561,8 @@ export function Quotes(){
      </div>
      <footer className="op-table-footer">
        <span>Mostrando <strong>{quotes.length}</strong> de <strong>{data.quotes.filter(q=>Boolean(q.archivedAt)===showTrash).length}</strong> presupuestos</span>
-       <button type="button" className={'crm-trash-link'+(!showTrash?' is-trash':'')} onClick={()=>{setShowTrash(v=>!v);clearFilters()}}>{showTrash?'Volver a activos':'Papelera ('+data.quotes.filter(q=>q.archivedAt).length+')'} <Archive size={15}/></button>
        <span className="quote-footer-note">Los registros archivados se conservan íntegros</span>
+       <button type="button" className={'crm-trash-link'+(!showTrash?' is-trash':'')} onClick={()=>{setShowTrash(v=>!v);clearFilters()}}>{showTrash?'Volver a activos':'Papelera ('+data.quotes.filter(q=>q.archivedAt).length+')'} <Archive size={15}/></button>
      </footer>
    </section>
   </div>
