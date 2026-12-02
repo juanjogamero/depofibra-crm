@@ -1,11 +1,11 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard, Inbox, FileText, UsersRound, PackageCheck, Wallet,
   CalendarDays, BarChart3, ChartPie, Boxes, Settings2, Truck,
   ChevronDown, Menu, X, Factory,
   HelpCircle, ChevronsLeft, ChevronsRight,
-  Plus, Search
+  Plus
 } from 'lucide-react';
 import { useCrm } from './store';
 import { AppRoutes } from './views';
@@ -26,11 +26,9 @@ function Brand() {
 function Sidebar({ mobileOpen, onClose, collapsed, onToggle }: { mobileOpen: boolean; onClose: () => void; collapsed: boolean; onToggle: () => void }) {
   const { role, data } = useCrm();
   const location = useLocation();
-  const navigate = useNavigate();
   const navRef = useRef<HTMLDivElement>(null);
   const [activePosition, setActivePosition] = useState<{ y: number; height: number; x: number; width: number; nested: boolean } | null>(null);
   const [resultsExpanded,setResultsExpanded] = useState(location.pathname.startsWith('/resultados'));
-  const [searchRequested,setSearchRequested] = useState(false);
   const lastPath=useRef(location.pathname);
   useEffect(()=>{
     const isResults=location.pathname.startsWith('/resultados');
@@ -48,20 +46,6 @@ function Sidebar({ mobileOpen, onClose, collapsed, onToggle }: { mobileOpen: boo
     document.addEventListener('pointerdown',closeOnOutside);
     return ()=>document.removeEventListener('pointerdown',closeOnOutside);
   },[resultsExpanded]);
-  useEffect(()=>{
-    if(!searchRequested||location.pathname!=='/')return;
-    const frame=window.requestAnimationFrame(()=>{
-      window.dispatchEvent(new Event('depofibra:focus-dashboard-search'));
-      setSearchRequested(false);
-    });
-    return ()=>window.cancelAnimationFrame(frame);
-  },[location.pathname,searchRequested]);
-  const openSidebarSearch=()=>{
-    if(location.pathname==='/')window.dispatchEvent(new Event('depofibra:focus-dashboard-search'));
-    else{setSearchRequested(true);navigate('/');}
-    onClose();
-  };
-
   // Medimos la opción seleccionada y movemos una única pastilla entre enlaces.
   // Esto evita el parpadeo de dos fondos al cambiar de página.
   useLayoutEffect(() => {
@@ -165,11 +149,6 @@ function Sidebar({ mobileOpen, onClose, collapsed, onToggle }: { mobileOpen: boo
             <n.icon size={18} strokeWidth={1.9}/><span>{n.label}</span>
             {n.badge !== undefined && n.badge>0 && <span className="nav-count">{n.badge}</span>}
           </NavLink>)}
-          {role==='direccion'&&g.caption==='ESPACIO DE TRABAJO'&&<div className="sidebar-utility-group">
-            {role==='direccion'&&<button type="button" className="nav-link sidebar-search-action" onClick={openSidebarSearch} aria-label="Buscar en el CRM" title="Buscar en el CRM">
-              <Search size={18} strokeWidth={1.9}/><span>Buscar en CRM</span>
-            </button>}
-          </div>}
         </div>)}
       </div>
     </aside>

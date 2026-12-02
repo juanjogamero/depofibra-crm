@@ -42,6 +42,8 @@ function OpportunityRowActions({id,name,onArchive}:{id:string;name:string;onArch
  </>;
 }
 
+const OPPORTUNITIES_PAGE_SIZE=5;
+
 export function Opportunities(){
  const {data,addOpportunity,restoreOpportunity,deleteOpportunity}=useCrm();
  const nav=useNavigate();
@@ -58,7 +60,7 @@ export function Opportunities(){
  const [modal,setModal]=useState(false);
  const [showDeleted,setShowDeleted]=useState(false);
  const [viewMode,setViewMode]=useState<'table'|'cards'>('table');
- const [visibleCount,setVisibleCount]=useState(9);
+ const [visibleCount,setVisibleCount]=useState(OPPORTUNITIES_PAGE_SIZE);
  const [form,setForm]=useState({name:'',channel:'WhatsApp' as Channel,originChannel:'' as Channel|'',contact:'',alias:'',conversation:'',product:'Depósito vertical base plana',capacity:'',destination:'',message:'',nextDate:today()});
  const [quickCategoryId,setQuickCategoryId]=useState('');
  const [quickAnswers,setQuickAnswers]=useState<Record<string,string>>({});
@@ -137,7 +139,7 @@ export function Opportunities(){
        <div className="op-phase-tabs" role="group" aria-label="Filtro rápido de oportunidades">
          {groups.slice(0,3).map(g=><button type="button" key={g.id}
            className={'op-phase-tab op-phase-'+g.tone+(quick===g.id?' is-active':'')}
-           aria-pressed={quick===g.id} onClick={()=>{setQuick(g.id);setStatus('Todos los estados');setVisibleCount(9);}}>
+           aria-pressed={quick===g.id} onClick={()=>{setQuick(g.id);setStatus('Todos los estados');setVisibleCount(OPPORTUNITIES_PAGE_SIZE);}}>
            <span>{g.label}</span>
            <strong>{data.opportunities.filter(o=>Boolean(o.deletedAt)===showDeleted&&quickMatch(o.status,g.id)).length}</strong>
          </button>)}
@@ -145,7 +147,7 @@ export function Opportunities(){
        <label className="op-reference-state-select">
          <span className="sr-only">Otros estados</span>
          <select aria-label="Más filtros de estado" value={groups.slice(3).some(g=>g.id===quick)?quick:''}
-           onChange={e=>{setQuick((e.target.value||'Todas') as OpportunityQuickFilter);setStatus('Todos los estados');setVisibleCount(9);}}>
+           onChange={e=>{setQuick((e.target.value||'Todas') as OpportunityQuickFilter);setStatus('Todos los estados');setVisibleCount(OPPORTUNITIES_PAGE_SIZE);}}>
            <option value="">Más estados</option>
            {groups.slice(3).map(g=><option key={g.id} value={g.id}>{g.label}</option>)}
          </select>
@@ -156,7 +158,7 @@ export function Opportunities(){
        <label className="op-search">
          <Search size={17} aria-hidden="true"/>
          <input type="search" value={search} aria-label="Buscar por cliente, producto, localidad o número"
-           onChange={e=>{setSearch(e.target.value);setVisibleCount(9);}} placeholder="Buscar oportunidades"/>
+           onChange={e=>{setSearch(e.target.value);setVisibleCount(OPPORTUNITIES_PAGE_SIZE);}} placeholder="Buscar oportunidades"/>
          {search&&<button type="button" aria-label="Borrar búsqueda" onClick={()=>setSearch('')}><X size={15}/></button>}
        </label>
        <div className="op-searchbar-actions">
@@ -168,8 +170,8 @@ export function Opportunities(){
            {datesOpen&&<div className="op-date-popover" id="op-date-range-panel" role="group" aria-label="Filtrar solicitudes por fecha de entrada">
              <strong>Fecha de entrada</strong>
              <div className="op-date-fields">
-               <label><span>Desde</span><input type="date" aria-label="Entrada desde" value={dateFrom} max={dateTo||undefined} onChange={e=>{setDateFrom(e.target.value);setVisibleCount(9);}}/></label>
-               <label><span>Hasta</span><input type="date" aria-label="Entrada hasta" value={dateTo} min={dateFrom||undefined} onChange={e=>{setDateTo(e.target.value);setVisibleCount(9);}}/></label>
+               <label><span>Desde</span><input type="date" aria-label="Entrada desde" value={dateFrom} max={dateTo||undefined} onChange={e=>{setDateFrom(e.target.value);setVisibleCount(OPPORTUNITIES_PAGE_SIZE);}}/></label>
+               <label><span>Hasta</span><input type="date" aria-label="Entrada hasta" value={dateTo} min={dateFrom||undefined} onChange={e=>{setDateTo(e.target.value);setVisibleCount(OPPORTUNITIES_PAGE_SIZE);}}/></label>
              </div>
              <div className="op-date-buttons">
                <button type="button" onClick={()=>{setDateFrom('');setDateTo('');}}>Borrar fechas</button>
@@ -189,7 +191,7 @@ export function Opportunities(){
            <button type="button" className={viewMode==='cards'?'is-current':''}
              aria-pressed={viewMode==='cards'} aria-label="Vista de tarjetas" title="Vista de tarjetas" onClick={()=>setViewMode('cards')}><LayoutGrid size={18}/></button>
          </div>
-         {hasFilters&&<button type="button" className="op-reset-filters" onClick={()=>{clearFilters();setVisibleCount(9);}}>Limpiar</button>}
+         {hasFilters&&<button type="button" className="op-reset-filters" onClick={()=>{clearFilters();setVisibleCount(OPPORTUNITIES_PAGE_SIZE);}}>Limpiar</button>}
        </div>
      </div>
    </div>
@@ -252,8 +254,8 @@ export function Opportunities(){
      </div>
      <footer className="op-table-footer">
        <span>Mostrando <strong>{visibleList.length}</strong> de <strong>{list.length}</strong> oportunidades filtradas</span>
-       {visibleList.length<list.length&&<button type="button" className="op-reference-load-more" onClick={()=>setVisibleCount(c=>c+9)}>Cargar más <ChevronDown size={15}/></button>}
-       <button className={'crm-trash-link'+(!showDeleted?' is-trash':'')} type="button" onClick={()=>{setShowDeleted(!showDeleted);clearFilters();setQuick('Todas');setVisibleCount(9);}}>{showDeleted?'Volver a oportunidades':'Apartadas ('+data.opportunities.filter(o=>o.deletedAt).length+')'} {showDeleted?<RotateCcw size={15}/>:<Trash2 size={15}/>} </button>
+       {visibleList.length<list.length&&<button type="button" className="op-reference-load-more" onClick={()=>setVisibleCount(c=>c+OPPORTUNITIES_PAGE_SIZE)}>Cargar más <ChevronDown size={15}/></button>}
+       <button className={'crm-trash-link'+(!showDeleted?' is-trash':'')} type="button" onClick={()=>{setShowDeleted(!showDeleted);clearFilters();setQuick('Todas');setVisibleCount(OPPORTUNITIES_PAGE_SIZE);}}>{showDeleted?'Volver a oportunidades':'Apartadas ('+data.opportunities.filter(o=>o.deletedAt).length+')'} {showDeleted?<RotateCcw size={15}/>:<Trash2 size={15}/>} </button>
      </footer>
    </section>
   </div>

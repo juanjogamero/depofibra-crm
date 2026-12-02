@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const read=(path)=>readFileSync(new URL('../../'+path,import.meta.url),'utf8');
 
-test('Alta y búsqueda permanecen en el lateral; avisos y perfil pasan junto a la fecha',()=>{
+test('Alta permanece en el lateral; búsqueda lateral retirada; avisos y perfil junto a la fecha',()=>{
   const app=read('src/App.tsx'),dash=read('src/pages/Dashboard.tsx'),top=read('src/CrmTopActions.tsx');
   assert.match(app,/className="sidebar-quick-create"/);
   assert.match(app,/to="\/oportunidades\/nueva"/);
-  assert.match(app,/className="nav-link sidebar-search-action"/);
+  assert.doesNotMatch(app,/className="nav-link sidebar-search-action"|Buscar en CRM/);
   assert.doesNotMatch(app,/<SidebarNotifications|className="sidebar-account-trigger"/);
   assert.match(app,/dashboardActions={<CrmTopActions/);
   assert.match(app,/className="crm-global-utility"/);
@@ -31,6 +31,6 @@ test('El centro superior conserva los avisos reales y el marcado como leído',()
 test('Se conservan los roles y la búsqueda original',()=>{
   const app=read('src/App.tsx'),dash=read('src/pages/Dashboard.tsx');
   assert.match(app,/role==='direccion'&&<NavLink to="\/oportunidades\/nueva"/);
-  assert.match(app,/depofibra:focus-dashboard-search/);
+  assert.doesNotMatch(app,/openSidebarSearch|searchRequested/);
   assert.match(dash,/searchRef\.current\?\.focus/);
 });
