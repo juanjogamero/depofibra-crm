@@ -1146,8 +1146,8 @@
 }
 
 
-/* V22 · 02/12/2026 · Cinco oportunidades por bloque, con más aire.
-   No se elimina ninguna oportunidad: el resto se abre con Cargar más. */
+/* V22 · 02/12/2026 · Filas de oportunidades con más aire.
+   Todos los registros están disponibles en el área de desplazamiento. */
 @media (min-width:841px) {
   .app-root .app-body.is-opportunities .page.op-products-reference-v22:not(.op-reference-related) .op-data-table tbody tr,
   .app-root .app-body.is-opportunities .page.op-products-reference-v22:not(.op-reference-related) .op-data-table tbody td {height:72px;}
@@ -1163,4 +1163,27 @@
   .app-root .app-body.is-opportunities .page.op-products-reference-v22:not(.op-reference-related) .op-data-table tbody tr,
   .app-root .app-body.is-opportunities .page.op-products-reference-v22:not(.op-reference-related) .op-data-table tbody td {height:66px;}
   .app-root .app-body.is-opportunities .page.op-products-reference-v22:not(.op-reference-related) .op-data-table tbody td {padding-block:10px;}
+}
+
+
+/* V22 · Scroll directo: todas las oportunidades se renderizan desde el inicio.
+   El área de la tabla conserva aproximadamente cinco filas visibles, sin paginación. */
+@media (min-width:841px) and (min-height:500px) {
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22:not(.op-reference-related) .op-table-scroll:has(> .op-data-table) {
+    --op-visible-row-height:72px;
+    max-height:calc(40px + 5 * var(--op-visible-row-height)) !important;
+    overflow-y:auto !important;
+    scrollbar-gutter:stable;
+  }
+}
+@media (min-width:841px) and (min-height:500px) and (max-height:760px) {
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22:not(.op-reference-related) .op-table-scroll:has(> .op-data-table) {
+    --op-visible-row-height:66px;
+  }
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22:not(.op-reference-related) .op-table-footer {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
 }
