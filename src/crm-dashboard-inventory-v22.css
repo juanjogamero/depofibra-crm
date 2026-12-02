@@ -838,3 +838,419 @@
   .inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-summary-card,
   .inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-arrow {transition:none !important;}
 }
+
+
+/* REG-CRM-V22-CHART-TABLE-FIT-0212 · Secciones 2 y 3 · 02/12/2026
+ * Réplica de la referencia Inventory: plot de línea/área lima, tooltip oscuro,
+ * selector de periodo inferior y tabla con pestañas de filtrado.
+ * Prioriza una pantalla de portátil; no esconde registros: si la lista excede
+ * la altura disponible, desplaza solo dentro de la tabla. En pantallas realmente
+ * pequeñas se permite scroll de la página en vez de comprimir o cortar datos.
+ */
+.inventory-dashboard .inventory-main-grid {
+  grid-template-columns: minmax(0,1.08fr) minmax(0,1fr);
+  gap:clamp(11px,1.1vw,15px);
+}
+.inventory-dashboard .inventory-main-grid > .inventory-chart-refined,
+.inventory-dashboard .inventory-main-grid > .inventory-latest-refined {
+  padding:clamp(13px,1.3vw,18px);
+  border:1px solid #e8ebea;
+  border-radius:17px;
+  box-shadow:0 2px 9px rgba(27,39,45,.027);
+  background:#fff;
+  overflow:hidden;
+}
+.inventory-dashboard .inventory-main-grid .inventory-panel-heading {
+  gap:10px;
+  flex:0 0 auto;
+  min-height:36px;
+  margin:0 0 8px;
+  align-items:flex-start;
+}
+.inventory-dashboard .inventory-main-grid .inventory-title-line {
+  color:#263332;
+  gap:7px;
+}
+.inventory-dashboard .inventory-main-grid .inventory-title-line h2 {
+  font:700 clamp(13.5px,1.25vw,16px)/1.35 "Plus Jakarta Sans",Inter,sans-serif;
+  letter-spacing:-.02em;
+  color:#1e2929;
+}
+.inventory-dashboard .inventory-main-grid .inventory-panel-heading p {
+  margin:3px 0 0;
+  color:#8d9897;
+  font:400 11.5px/17px Inter,sans-serif;
+}
+.inventory-dashboard .inventory-chart-legend {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding-top:2px;
+  white-space:nowrap;
+  color:#617b67;
+  font:500 11.5px/17px Inter,sans-serif;
+}
+.inventory-dashboard .inventory-legend-dot {
+  width:9px;height:9px;
+  flex:0 0 9px;
+  border-radius:50%;
+  background:#bfd975;
+  box-shadow:0 0 0 3px #f4f8e9;
+}
+.inventory-dashboard .inventory-chart-refined .inventory-plot {
+  display:flex;
+  flex:1 1 0;
+  flex-direction:column;
+  min-height:0;
+  padding-top:5px;
+  position:relative;
+  overflow:hidden;
+}
+.inventory-dashboard .inventory-chart-refined .inventory-plot svg {
+  display:block;
+  width:100%;
+  flex:1 1 0;
+  min-height:95px;
+  max-height:380px;
+  overflow:visible;
+}
+.inventory-dashboard .inventory-chart-refined .inventory-plot svg .inventory-line-path {
+  stroke-dasharray:1600;
+  animation:inventory-line-enter .95s ease-out backwards;
+}
+.inventory-dashboard .inventory-chart-refined .inventory-plot svg g[role="button"] {
+  cursor:crosshair;
+  outline:none;
+}
+.inventory-dashboard .inventory-chart-refined .inventory-plot svg g[role="button"]:focus-visible circle {
+  stroke:#263e31;
+  stroke-width:3;
+}
+.inventory-dashboard .inventory-chart-refined .inventory-graph-targets {
+  display:grid;
+  min-height:24px;
+  flex:0 0 24px;
+  align-items:center;
+  gap:2px;
+  padding:0 2px;
+  margin:0;
+}
+.inventory-dashboard .inventory-chart-refined .inventory-graph-targets button {
+  min-height:22px;
+  padding:2px 0;
+  color:#82918b;
+  background:transparent;
+  border-radius:4px;
+  white-space:nowrap;
+  font:500 10.5px/18px Inter,sans-serif;
+}
+.inventory-dashboard .inventory-chart-refined .inventory-graph-targets button.is-active {
+  color:#2d4d36;
+  background:transparent;
+  font-weight:700;
+}
+.inventory-dashboard .inventory-chart-refined .inventory-chart-controls {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex:0 0 auto;
+  min-height:35px;
+  gap:8px;
+  padding:7px 0 0;
+  margin-top:5px;
+  border-top:1px solid #f0f2ed;
+}
+.inventory-dashboard .inventory-chart-refined .inventory-periods {
+  display:flex;
+  flex:0 1 auto;
+  align-items:center;
+  justify-content:flex-start;
+  gap:5px;
+  min-width:0;
+  padding:0;
+  margin:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+.inventory-dashboard .inventory-chart-refined .inventory-periods button {
+  min-height:28px;
+  padding:5px 10px;
+  border:1px solid transparent;
+  border-radius:999px;
+  color:#717f7a;
+  background:transparent;
+  font:600 11px/17px Inter,sans-serif;
+  transition:background-color .2s ease,color .2s ease;
+}
+.inventory-dashboard .inventory-chart-refined .inventory-periods button.is-current {
+  color:#fff;
+  border-color:#303635;
+  background:#303635;
+  box-shadow:0 2px 5px rgba(24,30,30,.12);
+}
+.inventory-dashboard .inventory-chart-refined .inventory-chart-more {
+  display:inline-flex;align-items:center;gap:4px;
+  flex:0 0 auto;
+  white-space:nowrap;
+  color:#285c72;
+  font:600 11px/17px Inter,sans-serif;
+}
+.inventory-dashboard .inventory-chart-refined .inventory-chart-more:hover {text-decoration:underline;}
+/* Zona derecha: pestañas al estilo de la referencia, filas blancas y separadores suaves. */
+.inventory-dashboard .inventory-latest-refined .inventory-panel-heading {
+  margin-bottom:10px;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-view-all {
+  flex:0 0 auto;
+  padding-top:3px;
+  color:#245873;
+  font:600 11px/17px Inter,sans-serif;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-table-filters {
+  display:flex;
+  align-items:center;
+  flex:0 0 auto;
+  gap:4px;
+  margin:0 0 10px;
+  padding:0 0 1px;
+  min-height:28px;
+  width:100%;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-table-filters::-webkit-scrollbar {display:none;}
+.inventory-dashboard .inventory-latest-refined .inventory-table-filters button {
+  flex:0 0 auto;
+  min-height:28px;
+  padding:5px 9px;
+  border:1px solid #edf0ef;
+  border-radius:7px;
+  background:#fafafa;
+  color:#71807d;
+  font:500 10.5px/16px Inter,sans-serif;
+  cursor:pointer;
+  transition:background-color .18s ease,color .18s ease,border-color .18s ease;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-table-filters button.is-active {
+  color:#fff;
+  border-color:#282d2c;
+  background:#282d2c;
+  font-weight:600;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-table-wrap {
+  display:flex;
+  flex:1 1 0;
+  flex-direction:column;
+  min-height:0;
+  padding:4px 0 0;
+  background:#fff;
+  border:0;
+  border-radius:0;
+  overflow:hidden;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-list-head {
+  display:grid;
+  flex:0 0 30px;
+  grid-template-columns:minmax(0,1.28fr) minmax(0,1.1fr) minmax(0,.82fr) minmax(50px,.48fr);
+  align-items:center;
+  gap:7px;
+  min-height:30px;
+  padding:4px 5px 8px;
+  margin-bottom:1px;
+  border-bottom:1px solid #e9edec;
+  color:#718180;
+  font:600 11px/17px Inter,sans-serif;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-list-rows {
+  flex:1 1 0;
+  min-height:0;
+  overflow-y:auto;
+  scrollbar-width:thin;
+  scrollbar-color:#ccd8d4 transparent;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-opportunity-row {
+  display:grid;
+  grid-template-columns:minmax(0,1.28fr) minmax(0,1.1fr) minmax(0,.82fr) minmax(50px,.48fr);
+  gap:7px;
+  min-height:45px;
+  padding:6px 5px;
+  background:#fff;
+  border-bottom:1px solid #eef0ef;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-contact-cell {gap:8px;}
+.inventory-dashboard .inventory-latest-refined .inventory-contact-avatar {
+  flex:0 0 29px;
+  width:29px;height:29px;
+  color:#4b6c66;
+  background:#e9f1ee;
+  font:700 10.5px/14px Inter,sans-serif;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-contact-name strong {
+  color:#263934;
+  font:600 11.5px/16px Inter,sans-serif;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-contact-name small {
+  color:#a0aeaa;
+  font:400 10.5px/14px Inter,sans-serif;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-product-cell {
+  color:#5f726e;
+  font:400 11px/16px Inter,sans-serif;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-stage {
+  padding:4px 6px;
+  border-radius:6px;
+  font:600 10px/15px Inter,sans-serif;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-date-cell {
+  color:#748482;
+  font:500 10.5px/15px Inter,sans-serif;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-list-foot {
+  min-height:23px;
+  padding:7px 0 0;
+  margin:4px 0 0;
+  border-top:1px solid #eef1ef;
+  font:400 11px/17px Inter,sans-serif;
+  color:#7e8d88;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-list-foot a {
+  font:600 11px/17px Inter,sans-serif;
+  color:#245873;
+}
+/* Retícula una pantalla: sin scroll GENERAL en portátiles suficientemente
+   altos, texto >= 11px y lista interna con scroll si excede. */
+@media(min-width:1100px) and (min-height:640px) {
+  .app-root .app-body.is-dashboard,
+  .app-root .app-body.is-dashboard .app-main {
+    min-height:0;
+    height:100%;
+    overflow:hidden !important;
+  }
+  .app-root .app-body.is-dashboard .app-main {
+    display:flex !important;
+    flex:1 1 0;
+    height:auto !important;
+  }
+  .app-root .app-body.is-dashboard .app-main > .page.page-dashboard.inventory-dashboard {
+    display:flex !important;
+    flex:1 1 auto;
+    flex-direction:column;
+    height:100% !important;
+    max-height:100% !important;
+    overflow:hidden !important;
+    padding-top:clamp(11px,1.9vh,18px) !important;
+    padding-bottom:clamp(10px,1.6vh,18px) !important;
+  }
+  .inventory-dashboard .inventory-dashboard-inner {
+    display:grid;
+    grid-template-rows:auto auto minmax(0,1fr);
+    gap:clamp(10px,1.4vh,14px);
+    height:100%;
+    max-height:100%;
+    min-height:0;
+  }
+  .inventory-dashboard .inventory-dashboard-header {
+    min-height:clamp(46px,6.8vh,59px);
+  }
+  .inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-summary-card {
+    height:clamp(142px,19.5vh,173px);
+    min-height:0;
+    padding:clamp(11px,1.6vh,15px) clamp(11px,1.2vw,17px);
+  }
+  .inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-top {
+    height:33px;
+  }
+  .inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-gauge {
+    top:clamp(55px,7.6vh,66px);
+  }
+  .inventory-dashboard .inventory-main-grid {
+    min-height:0;
+    height:100%;
+    grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+  }
+  .inventory-dashboard .inventory-main-grid > .inventory-chart-refined,
+  .inventory-dashboard .inventory-main-grid > .inventory-latest-refined {
+    height:100%;
+    min-height:0;
+    max-height:100%;
+  }
+}
+@media(min-width:1100px) and (min-height:640px) and (max-height:750px) {
+  .inventory-dashboard .inventory-main-grid > .inventory-chart-refined,
+  .inventory-dashboard .inventory-main-grid > .inventory-latest-refined {
+    padding:12px 14px;
+  }
+  .inventory-dashboard .inventory-latest-refined .inventory-panel-heading {margin-bottom:5px;min-height:33px;}
+  .inventory-dashboard .inventory-latest-refined .inventory-table-filters {margin-bottom:6px;min-height:25px;}
+  .inventory-dashboard .inventory-latest-refined .inventory-table-filters button {min-height:25px;padding:4px 7px;font-size:10px;}
+  .inventory-dashboard .inventory-latest-refined .inventory-opportunity-row {min-height:42px;padding:5px 4px;}
+  .inventory-dashboard .inventory-chart-refined .inventory-chart-controls {min-height:31px;}
+  .inventory-dashboard .inventory-chart-refined .inventory-plot svg {min-height:84px;}
+}
+@media (max-width:1099px), (max-height:639px) {
+  .app-root .app-body.is-dashboard .app-main {
+    display:block;
+    overflow-y:auto !important;
+    height:auto !important;
+  }
+  .app-root .app-body.is-dashboard .app-main > .page.page-dashboard.inventory-dashboard {
+    height:auto !important;
+    max-height:none !important;
+    overflow:visible !important;
+  }
+  .inventory-dashboard .inventory-main-grid {min-height:365px;}
+  .inventory-dashboard .inventory-main-grid > .inventory-chart-refined,
+  .inventory-dashboard .inventory-main-grid > .inventory-latest-refined {min-height:340px;}
+}
+@media (max-width:1280px) and (min-width:1100px) {
+  .inventory-dashboard .inventory-main-grid {
+    grid-template-columns:minmax(0,1.03fr) minmax(0,1fr);
+  }
+  .inventory-dashboard .inventory-latest-refined .inventory-list-head,
+  .inventory-dashboard .inventory-latest-refined .inventory-opportunity-row {
+    grid-template-columns:minmax(0,1.22fr) minmax(0,1fr) minmax(0,.78fr);
+  }
+  .inventory-dashboard .inventory-latest-refined .inventory-list-head > :nth-child(4),
+  .inventory-dashboard .inventory-latest-refined .inventory-opportunity-row > :nth-child(4) {display:none;}
+  .inventory-dashboard .inventory-latest-refined .inventory-table-filters button {padding-inline:6px;}
+}
+@media(max-width:1060px) {
+  .inventory-dashboard .inventory-main-grid {
+    grid-template-columns:minmax(0,1fr);
+    height:auto;
+  }
+  .inventory-dashboard .inventory-main-grid > .inventory-chart-refined {min-height:340px;}
+  .inventory-dashboard .inventory-main-grid > .inventory-latest-refined {min-height:330px;}
+  .inventory-dashboard .inventory-chart-refined .inventory-plot svg {min-height:190px;}
+}
+@media(max-width:700px) {
+  .inventory-dashboard .inventory-main-grid .inventory-panel-heading {gap:9px;min-height:35px;}
+  .inventory-dashboard .inventory-chart-refined .inventory-chart-legend {font-size:11px;}
+  .inventory-dashboard .inventory-latest-refined .inventory-table-filters {flex-wrap:nowrap;}
+  .inventory-dashboard .inventory-latest-refined .inventory-list-head,
+  .inventory-dashboard .inventory-latest-refined .inventory-opportunity-row {
+    grid-template-columns:minmax(0,1.1fr) minmax(0,.85fr);
+  }
+  .inventory-dashboard .inventory-latest-refined .inventory-list-head > :nth-child(3),
+  .inventory-dashboard .inventory-latest-refined .inventory-opportunity-row > :nth-child(3),
+  .inventory-dashboard .inventory-latest-refined .inventory-list-head > :nth-child(4),
+  .inventory-dashboard .inventory-latest-refined .inventory-opportunity-row > :nth-child(4) {display:none;}
+  .inventory-dashboard .inventory-latest-refined .inventory-chart-controls {flex-wrap:wrap;}
+  .inventory-dashboard .inventory-chart-refined .inventory-periods button {padding-inline:7px;}
+}
+@media(hover:hover) and (pointer:fine) {
+  .inventory-dashboard .inventory-latest-refined .inventory-table-filters button:hover:not(.is-active) {
+    background:#e9eee9;color:#3a5a46;
+  }
+  .inventory-dashboard .inventory-chart-refined .inventory-periods button:hover:not(.is-current) {
+    color:#284b39;background:#eef3e8;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .inventory-dashboard .inventory-chart-refined .inventory-plot svg .inventory-line-path {animation:none !important;}
+  .inventory-dashboard .inventory-chart-refined .inventory-periods button,
+  .inventory-dashboard .inventory-latest-refined .inventory-table-filters button {transition:none !important;}
+}
