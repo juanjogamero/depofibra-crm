@@ -282,3 +282,84 @@
  .app-root .app-body .app-main .page.crm-order-steps-v22 .crm-order-general .info-grid {grid-template-columns:minmax(0,1fr);}
 }
 @media print{.app-root .app-body .app-main .page.crm-order-steps-v22 .crm-record-scroll-hint {display:none;}}
+
+/* REG-CRM-V22-OPPORTUNITY-PROFILE-0212 · Réplica de composición de referencia.
+   Solo la ruta de oportunidad entra en foco; el estado del menú se conserva. */
+.app-root.crm-opportunity-focus>.sidebar,
+.app-root.crm-opportunity-focus>.nav-backdrop,
+.app-root.crm-opportunity-focus>.bottom-bar,
+.app-root.crm-opportunity-focus .dashboard-mobile-menu {display:none!important;}
+.app-root.crm-opportunity-focus>.app-body {width:100%!important;max-width:none!important;margin:0!important;flex:1 1 100%;min-width:0;}
+.app-root.crm-opportunity-focus .app-main {display:block!important;overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:auto;scrollbar-color:#8195a5 #eef4f8;min-height:0;}
+.app-root.crm-opportunity-focus .app-main > .page.page-crm-record.crm-record-v22.crm-opportunity-profile-v22 {
+ display:grid!important;grid-template-columns:minmax(280px,30%) minmax(0,1fr);align-items:stretch;gap:0;
+ margin:8px var(--record-inset) 20px!important;padding:0!important;min-height:0!important;height:auto!important;max-height:none!important;
+ overflow:visible!important;background:#f4f7f9!important;border:1px solid #e1e7ed;border-radius:12px;box-shadow:none;
+}
+.app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-profile {
+ display:flex;flex-direction:column;min-width:0;padding:24px;background:#fff;border-right:1px solid #e1e7ed;border-radius:12px 0 0 12px;
+}
+.app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-profile .back-link {align-self:flex-start;margin:0 0 24px;color:#01488e!important;}
+.app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-profile-identity {display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;margin-bottom:20px;min-width:0;}
+.app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-profile-identity>.initials {display:grid;place-items:center;flex:none;width:88px;height:88px;border-radius:50%;background:#eaf2fb;color:#01488e;font:700 26px/32px "Plus Jakarta Sans",sans-serif;}
+.app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-profile-identity h1 {margin:4px 0 0;color:#172f46;font:700 26px/32px "Plus Jakarta Sans",sans-serif;letter-spacing:-.03em;overflow-wrap:anywhere;max-width:100%;}
+.app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-profile-identity p {margin:0;color:#52697d;font:400 13px/20px Inter,sans-serif;overflow-wrap:anywhere;}
+.app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-profile-meta {display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;color:#52697d;font:400 12px/18px Inter,sans-serif;}
+.app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-profile-actions {display:flex;justify-content:center;align-items:stretch;gap:8px;margin-bottom:16px;flex-wrap:wrap;}
+.app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-profile-actions :is(button,a) {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:56px;padding:4px 0;border:0;background:transparent;color:#354d62;font:500 12px/18px Inter,sans-serif;text-decoration:none;cursor:pointer;}
+.app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-profile-actions :is(button,a)>span {display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid #e1e7ed;background:#f7f9fb;color:#01488e;}
+.app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-profile-actions :is(button,a):hover>span {background:#eaf2fb;border-color:#cddff0;}
+.app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-profile-primary {width:100%;display:flex;justify-content:center;align-items:center;gap:8px;border-radius:8px;min-height:44px;background:#01488e;color:#fff;text-decoration:none;box-sizing:border-box;}
+.app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-profile-registration {display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 20px;color:#52697d;font:400 12px/18px Inter,sans-serif;}
+.app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-profile-tabs {display:flex;border-bottom:1px solid #e1e7ed;gap:8px;margin:0 0 8px;}
+.app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-profile-tabs button {flex:1 1 0;min-width:0;padding:12px 4px;border:0;border-bottom:2px solid transparent;background:transparent;color:#52697d;font:500 13px/20px Inter,sans-serif;cursor:pointer;}
+.app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-profile-tabs button.selected {color:#01488e;font-weight:600;border-bottom-color:#01488e;}
+.app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-profile-fields .info-item {display:flex;flex-direction:column;gap:4px;padding:12px 0;border-bottom:1px solid #edf0f2;min-height:0;}
+.app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-profile-fields .info-item>span {font:400 12px/18px Inter,sans-serif;}
+.app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-profile-fields .info-item>strong {font:500 14px/21px Inter,sans-serif;}
+.app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-workspace {display:flex;flex-direction:column;min-width:0;padding:24px;gap:0;background:#f4f7f9;border-radius:0 12px 12px 0;}
+.app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-workspace-header {display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 20px;min-width:0;}
+.app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-workspace-kicker,.app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-workspace-ref {color:#52697d;font:400 12px/18px Inter,sans-serif;}
+.app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-workspace-header h2 {margin:4px 0 0;color:#172f46;font:700 20px/28px "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;}
+.app-root.crm-opportunity-focus .app-main .page.crm-opportunity-profile-v22 .detail-tabs {display:flex;gap:4px!important;padding:4px!important;margin:0 0 20px!important;background:#e8eef3;border:0;border-radius:8px;overflow-x:auto;}
+.app-root.crm-opportunity-focus .app-main .page.crm-opportunity-profile-v22 .detail-tabs button {flex:1 0 auto;justify-content:center;min-height:40px;padding:8px 12px;margin:0;border:1px solid transparent;border-radius:6px;color:#52697d;font:500 13px/20px Inter,sans-serif;}
+.app-root.crm-opportunity-focus .app-main .page.crm-opportunity-profile-v22 .detail-tabs button.selected {background:#fff;border-color:#e1e7ed;color:#01488e;font-weight:600;box-shadow:0 1px 3px #002d5910;}
+.app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-record-body-frame {display:block!important;flex:none!important;min-height:0;max-height:none;}
+.app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-record-body-scroll {overflow:visible!important;height:auto!important;max-height:none!important;overscroll-behavior:auto;}
+.app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-record-scroll-rail {display:none!important;}
+.app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-record-body-content {gap:16px;padding:0;}
+.app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-section-heading {display:flex;justify-content:space-between;align-items:center;gap:12px;}
+.app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-section-heading h2 {margin:0;color:#172f46;font:700 15px/22px "Plus Jakarta Sans",sans-serif;}
+.app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-section-heading>span {color:#52697d;font:400 12px/18px Inter,sans-serif;}
+.app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-workspace .panel {width:100%;height:auto;max-height:none;padding:20px;border:1px solid #e1e7ed;border-radius:8px;background:#fff;box-shadow:none;}
+.app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-workspace .panel-head {margin-bottom:16px;}
+.app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-workspace .panel:first-of-type .form-stack {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-workspace .panel:first-of-type .form-stack>.form-field:nth-last-child(2) {grid-column:1/-1;}
+.app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-note-panel .form-stack {display:flex!important;flex-direction:column;}
+.app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-note-actions {display:flex;justify-content:flex-end;}
+.app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-history-panel .timeline-event {padding:16px 0;}
+.app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-summary-fields {grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;}
+.app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-summary-fields .info-item {display:flex;flex-direction:column;gap:4px;}
+@media(min-width:1440px){
+ .app-root.crm-opportunity-focus .app-main > .page.page-crm-record.crm-record-v22.crm-opportunity-profile-v22 {grid-template-columns:minmax(320px,28%) minmax(0,1fr);}
+ .app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-workspace {padding:32px;}
+}
+@media(max-width:1023px){
+ .app-root.crm-opportunity-focus .crm-opportunity-profile-v22 :is(.crm-op-profile,.crm-op-workspace) {padding:20px;}
+}
+@media(max-width:767px){
+ .app-root.crm-opportunity-focus .app-main > .page.page-crm-record.crm-record-v22.crm-opportunity-profile-v22 {grid-template-columns:minmax(0,1fr);}
+ .app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-profile {padding:16px;border-right:0;border-bottom:1px solid #e1e7ed;border-radius:12px 12px 0 0;}
+ .app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-workspace {padding:16px;border-radius:0 0 12px 12px;}
+ .app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-profile-identity h1 {font-size:23px;line-height:29px;}
+ .app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-profile-identity>.initials {width:72px;height:72px;}
+ .app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-workspace .panel {padding:16px;}
+}
+@media(max-width:480px){
+ .app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-workspace .panel:first-of-type .form-stack,
+ .app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-summary-fields {grid-template-columns:minmax(0,1fr);}
+}
+@media print{
+ .app-root.crm-opportunity-focus .app-main > .page.page-crm-record.crm-record-v22.crm-opportunity-profile-v22 {display:block!important;background:#fff!important;}
+ .app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-profile {border:0;}
+}

@@ -53,3 +53,14 @@ test('Pedidos muestra aviso accionable de contenido adicional y conserva la info
  assert.ok(ops.includes('phase===\'Preparado\'?shipping'));
  assert.ok(ops.includes('Consultar configuración de los productos'));
 });
+
+test('Oportunidad V22 adopta perfil de referencia y foco de ruta sin alterar acciones comerciales',()=>{
+ const sales=read('src/pages/Sales.tsx'),app=read('src/App.tsx'),css=read('src/crm-record-detail-v22.css');
+ const detail=sales.slice(sales.indexOf('export function OpportunityDetail'),sales.indexOf('type QuoteListFilter'));
+ for(const marker of ['crm-op-profile','crm-op-workspace','crm-op-profile-tabs','Volver a oportunidades','Preparar presupuesto','beginEdit','deleteOpportunity(o.id)','restoreOpportunity(o.id)','addActivity(o.id,note.trim())','updateOpportunity(o.id,{status:next})','<RelatedRecords title="Historial relacionado"','<RecordBody resetKey={o.id+tab}>','Editar oportunidad','Requisitos técnicos','Necesidad del comprador'])assert.ok(detail.includes(marker),marker);
+ assert.ok(app.includes('onOpportunityDetail'));
+ assert.ok(app.includes('crm-opportunity-focus'));
+ assert.ok(css.includes('.app-root.crm-opportunity-focus>.sidebar'));
+ assert.ok(css.includes('overflow-y:auto!important'));
+ assert.ok(css.includes('.crm-opportunity-profile-v22'));
+});

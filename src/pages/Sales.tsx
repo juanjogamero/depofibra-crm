@@ -324,7 +324,8 @@ export function OpportunityNew(){
 
 export function OpportunityDetail(){
  const {id}=useParams();const {data,updateOpportunity,deleteOpportunity,restoreOpportunity,addActivity}=useCrm();const nav=useNavigate();const o=data.opportunities.find(x=>x.id===id);
- const [tab,setTab]=useState('Resumen'),[note,setNote]=useState('');
+ const [tab,setTab]=useState('Actividad'),[note,setNote]=useState('');
+ const [profileTab,setProfileTab]=useState<'Contacto'|'Consulta'>('Contacto');
  const [editing,setEditing]=useState(false);
  const [draft,setDraft]=useState({
    name:'',contact:'',alias:'',channel:'Web' as Channel,originChannel:'' as Channel|'',
@@ -343,25 +344,42 @@ export function OpportunityDetail(){
  };
  if(!o)return <Missing to="/oportunidades"/>;
  const quotes=data.quotes.filter(q=>q.opportunityId===o.id);
- return <div className="page page-crm-record crm-opportunity-detail crm-record-v22"><div className="crm-record-top"><Back to="/oportunidades" label="Volver a oportunidades"/><div className="record-hero"><div className="record-identity"><Initials name={o.name}/><div><div className="eyebrow">Oportunidad · {o.id}</div><h1>{o.name}</h1><div className="record-meta"><MapPin size={14}/>{o.destination||'Por confirmar'}<span>·</span><Status value={o.status}/></div></div></div><div className="crm-record-actions">
- {o.deletedAt?<button type="button" className="crm-record-secondary" onClick={()=>restoreOpportunity(o.id)}><RotateCcw size={16}/>Recuperar</button>:
- <><button type="button" className="crm-record-secondary" onClick={beginEdit}><Pencil size={16}/>Editar datos</button>
- <button type="button" className="crm-record-danger" onClick={()=>{
-  if(window.confirm('¿Apartar esta oportunidad? No se borrarán los presupuestos ni pedidos relacionados y podrás recuperarla.')){
-    deleteOpportunity(o.id);nav('/oportunidades');
-  }
- }}><Trash2 size={16}/>Apartar</button>
- <Link className="btn btn-primary" to={'/presupuestos/nuevo?op='+o.id}><Plus size={16}/>Preparar presupuesto</Link></>}
- </div></div>
- <RecordTabs tabs={['Resumen','Presupuestos','Actividad']} selected={tab} onSelect={setTab} counts={{Presupuestos:quotes.length}}/>
- </div>
- <RecordBody resetKey={o.id+tab}>
- {tab==='Resumen'&&<><div className="detail-grid"><div className="crm-record-stack"><Panel title="Datos de la consulta"><div className="info-grid"><Info label="Producto" value={o.product}/><Info label="Capacidad" value={o.capacity||'Sin concretar'}/><Info label="Localidad" value={o.destination||'Pendiente'}/><Info label="Contacto" value={o.contact||'Sin datos'}/><Info label="Origen de captación" value={o.originChannel||'No identificado'}/><Info label="Alias" value={o.alias||'No disponible'}/><Info label="Registrado" value={dateText(o.createdAt)}/></div><details className="ux-detail-disclosure"><summary>Información adicional</summary><div className="info-grid"><Info label="Canal de contacto" value={o.channel}/><Info label="Referencia" value={o.id}/></div></details></Panel>
- {Boolean(o.attributeAnswers?.length)&&<Panel title="Requisitos técnicos">
-  <div className="info-grid">{o.attributeAnswers?.map(a=><Info key={a.attributeId} label={a.label} value={a.value}/>)}</div>
- </Panel>}
- <Panel title="Necesidad del comprador"><div className="note-area">{o.message||'No hay notas todavía.'}</div>{o.conversation&&/^https?:\/\//.test(o.conversation)&&<a className="link-action" target="_blank" rel="noopener noreferrer" href={o.conversation}>Abrir conversación <ExternalLink size={14}/></a>}</Panel></div>
- <div className="right-stack"><Panel title="Seguimiento comercial"><div className="form-stack"><Field label="Estado comercial"><select disabled={Boolean(o.deletedAt)} value={o.status} onChange={e=>{
+ const hasConversation=Boolean(o.conversation&&/^https?:\/\//.test(o.conversation));
+ return <div className="page page-crm-record crm-opportunity-detail crm-record-v22 crm-opportunity-profile-v22">
+  <aside className="crm-op-profile" aria-label="Datos de la oportunidad">
+   <Back to="/oportunidades" label="Volver a oportunidades"/>
+   <div className="crm-op-profile-identity">
+    <Initials name={o.name}/>
+    <h1>{o.name}</h1>
+    <p>{o.product}{o.capacity?' · '+o.capacity:''}</p>
+    <div className="crm-op-profile-meta"><Status value={o.status}/><span>{o.id}</span></div>
+   </div>
+   <div className="crm-op-profile-actions" aria-label="Acciones de la oportunidad">
+    {o.deletedAt?<button type="button" onClick={()=>restoreOpportunity(o.id)}><span><RotateCcw size={19}/></span>Recuperar</button>:<>
+     <button type="button" onClick={beginEdit}><span><Pencil size={19}/></span>Editar</button>
+     <button type="button" onClick={()=>setTab('Actividad')}><span><Plus size={19}/></span>Nota</button>
+     {hasConversation&&<a href={o.conversation} target="_blank" rel="noopener noreferrer"><span><ExternalLink size={19}/></span>Conversación</a>}
+     <button type="button" className="crm-op-profile-archive" onClick={()=>{if(window.confirm('¿Apartar esta oportunidad? No se borrarán los presupuestos ni pedidos relacionados y podrás recuperarla.')){deleteOpportunity(o.id);nav('/oportunidades');}}}><span><Archive size={19}/></span>Apartar</button>
+    </>}
+   </div>
+   {!o.deletedAt&&<Link className="btn btn-primary crm-op-profile-primary" to={'/presupuestos/nuevo?op='+o.id}><Plus size={16}/>Preparar presupuesto</Link>}
+   <div className="crm-op-profile-registration"><CalendarDays size={15}/><span>Registrada el {dateText(o.createdAt)}</span></div>
+   <div className="crm-op-profile-tabs" role="group" aria-label="Información del perfil">{(['Contacto','Consulta'] as const).map(t=><button type="button" key={t} aria-pressed={profileTab===t} className={profileTab===t?'selected':''} onClick={()=>setProfileTab(t)}>{t==='Contacto'?'Datos de contacto':'Datos de consulta'}</button>)}</div>
+   <div className="crm-op-profile-fields">
+    {profileTab==='Contacto'?<div className="info-grid">
+     <Info label="Contacto" value={o.contact||'Sin datos'}/><Info label="Localidad" value={o.destination||'Pendiente'}/><Info label="Alias" value={o.alias||'No disponible'}/><Info label="Origen de captación" value={o.originChannel||'No identificado'}/><Info label="Canal de contacto" value={o.channel}/>
+    </div>:<div className="info-grid">
+     <Info label="Producto" value={o.product}/><Info label="Capacidad" value={o.capacity||'Sin concretar'}/><Info label="Localidad" value={o.destination||'Pendiente'}/><Info label="Referencia" value={o.id}/><Info label="Registrado" value={dateText(o.createdAt)}/>
+    </div>}
+   </div>
+  </aside>
+  <section className="crm-op-workspace" aria-label="Seguimiento de la oportunidad">
+   <header className="crm-op-workspace-header"><div><span className="crm-op-workspace-kicker">Gestión comercial</span><h2>Oportunidad</h2></div><span className="crm-op-workspace-ref">{o.id}</span></header>
+   <RecordTabs tabs={['Actividad','Resumen','Presupuestos']} selected={tab} onSelect={setTab} counts={{Presupuestos:quotes.length}}/>
+   <RecordBody resetKey={o.id+tab}>
+    {tab==='Actividad'&&<>
+     <div className="crm-op-section-heading"><h2>Próximo seguimiento</h2></div>
+     <Panel title="Seguimiento comercial"><div className="form-stack"><Field label="Estado comercial"><select disabled={Boolean(o.deletedAt)} value={o.status} onChange={e=>{
      const next=e.target.value as OpportunityStatus;
      if(next==='Perdida'){
        if(!window.confirm('¿Marcar esta oportunidad como perdida y enviarla directamente a la papelera recuperable?'))return;
@@ -370,11 +388,24 @@ export function OpportunityDetail(){
        updateOpportunity(o.id,{status:'Perdida',lostReason:reason.trim()||'No indicado'});
        nav('/oportunidades');
      }else updateOpportunity(o.id,{status:next});
-    }}>{statuses.map(s=><option key={s}>{s}</option>)}</select></Field>{o.status==='Perdida'&&<Field label="Motivo de pérdida"><select value={o.lostReason||''} onChange={e=>updateOpportunity(o.id,{lostReason:e.target.value})}><option value="">Seleccionar motivo</option>{['Precio','Transporte','Plazo','Competencia','Producto no adecuado','Sin respuesta','Otro'].map(s=><option key={s}>{s}</option>)}</select></Field>}<Field label="Próxima acción"><input value={o.nextAction} onChange={e=>updateOpportunity(o.id,{nextAction:e.target.value})}/></Field><Field label="Fecha"><input type="date" value={o.nextDate} onChange={e=>updateOpportunity(o.id,{nextDate:e.target.value})}/></Field></div></Panel><Panel title="Actividad reciente" extra={<button type="button" className="crm-text-link" onClick={()=>setTab('Actividad')}>Ver todo <ArrowRight size={15}/></button>}><Timeline items={o.activity.slice(0,3)}/></Panel></div></div>
- <RelatedRecords title="Historial relacionado" rows={[...quotes.map(q=>({kind:"Presupuesto",id:q.id,description:q.product,status:q.status,date:q.createdAt,to:"/presupuestos/"+q.id})),...data.orders.filter(order=>quotes.some(q=>q.id===order.quoteId)).map(order=>({kind:"Pedido",id:order.id,description:order.product,status:order.factory,date:order.createdAt,to:"/pedidos/"+order.id}))]}/></>}
- {tab==='Presupuestos'&&<Panel title="Presupuestos asociados" extra={<ActionLink to={'/presupuestos/nuevo?op='+o.id}>Nuevo presupuesto</ActionLink>}><div className="simple-list">{quotes.map(q=><Link className="simple-item" to={'/presupuestos/'+q.id} key={q.id}><FileText size={20}/><div><strong>{q.product}</strong><small>{q.id} · {dateText(q.createdAt)}</small></div><b>{money(q.amount)}</b><Status value={q.status}/><ChevronRight size={16}/></Link>)}{!quotes.length&&<Empty title="Sin presupuestos" body="Prepara el primer presupuesto para esta consulta."/>}</div></Panel>}
- {tab==='Actividad'&&<div className="detail-grid"><Panel title="Historial de interacciones"><Timeline items={o.activity}/></Panel><Panel title="Registrar seguimiento"><form onSubmit={e=>{e.preventDefault();if(note.trim()){addActivity(o.id,note.trim());setNote('')}}} className="form-stack"><Field label="Nota de la conversación"><textarea value={note} onChange={e=>setNote(e.target.value)} rows={5} placeholder="Llamada, respuesta, comentario..."/></Field><Button type="submit"><Plus size={16}/>Añadir nota</Button></form></Panel></div>}
- </RecordBody>
+    }}>{statuses.map(s=><option key={s}>{s}</option>)}</select></Field>{o.status==='Perdida'&&<Field label="Motivo de pérdida"><select value={o.lostReason||''} onChange={e=>updateOpportunity(o.id,{lostReason:e.target.value})}><option value="">Seleccionar motivo</option>{['Precio','Transporte','Plazo','Competencia','Producto no adecuado','Sin respuesta','Otro'].map(s=><option key={s}>{s}</option>)}</select></Field>}<Field label="Próxima acción"><input value={o.nextAction} onChange={e=>updateOpportunity(o.id,{nextAction:e.target.value})}/></Field><Field label="Fecha"><input type="date" value={o.nextDate} onChange={e=>updateOpportunity(o.id,{nextDate:e.target.value})}/></Field></div></Panel>
+     <div className="crm-op-section-heading"><h2>Actividad registrada</h2><span>{o.activity.length} {o.activity.length===1?'interacción':'interacciones'}</span></div>
+     <Panel title="Registrar seguimiento" className="crm-op-note-panel"><form onSubmit={e=>{e.preventDefault();if(note.trim()){addActivity(o.id,note.trim());setNote('')}}} className="form-stack"><Field label="Nota de la conversación"><textarea value={note} onChange={e=>setNote(e.target.value)} rows={3} placeholder="Llamada, respuesta, comentario..."/></Field><div className="crm-op-note-actions"><Button type="submit" disabled={!note.trim()}><Plus size={16}/>Añadir nota</Button></div></form></Panel>
+     <Panel title="Historial de interacciones" className="crm-op-history-panel"><Timeline items={o.activity}/></Panel>
+    </>}
+    {tab==='Resumen'&&<>
+     <div className="crm-op-section-heading"><h2>Información de la consulta</h2></div>
+     <Panel title="Datos de la consulta"><div className="info-grid crm-op-summary-fields"><Info label="Producto" value={o.product}/><Info label="Capacidad" value={o.capacity||'Sin concretar'}/><Info label="Localidad" value={o.destination||'Pendiente'}/><Info label="Origen de captación" value={o.originChannel||'No identificado'}/></div></Panel>
+     {Boolean(o.attributeAnswers?.length)&&<Panel title="Requisitos técnicos">
+  <div className="info-grid">{o.attributeAnswers?.map(a=><Info key={a.attributeId} label={a.label} value={a.value}/>)}</div>
+ </Panel>}
+ <Panel title="Necesidad del comprador"><div className="note-area">{o.message||'No hay notas todavía.'}</div>{o.conversation&&/^https?:\/\//.test(o.conversation)&&<a className="link-action" target="_blank" rel="noopener noreferrer" href={o.conversation}>Abrir conversación <ExternalLink size={14}/></a>}</Panel>
+     <RelatedRecords title="Historial relacionado" rows={[...quotes.map(q=>({kind:"Presupuesto",id:q.id,description:q.product,status:q.status,date:q.createdAt,to:"/presupuestos/"+q.id})),...data.orders.filter(order=>quotes.some(q=>q.id===order.quoteId)).map(order=>({kind:"Pedido",id:order.id,description:order.product,status:order.factory,date:order.createdAt,to:"/pedidos/"+order.id}))]}/>
+    </>}
+    {tab==='Presupuestos'&&<Panel title="Presupuestos asociados" extra={<ActionLink to={'/presupuestos/nuevo?op='+o.id}>Nuevo presupuesto</ActionLink>}><div className="simple-list">{quotes.map(q=><Link className="simple-item" to={'/presupuestos/'+q.id} key={q.id}><FileText size={20}/><div><strong>{q.product}</strong><small>{q.id} · {dateText(q.createdAt)}</small></div><b>{money(q.amount)}</b><Status value={q.status}/><ChevronRight size={16}/></Link>)}{!quotes.length&&<Empty title="Sin presupuestos" body="Prepara el primer presupuesto para esta consulta."/>}</div></Panel>}
+
+   </RecordBody>
+  </section>
  {editing&&<Modal title="Editar oportunidad" subtitle={'Ficha '+o.id} onClose={()=>setEditing(false)}>
  <form className="modal-form crm-edit-opportunity" onSubmit={saveEdit}>
   <div className="form-grid">
