@@ -249,12 +249,12 @@ export default function ResultsInsights(){
   const selectedReport=sections.find(section=>section.id===view)||sections[0];
   const currentReportIndex=sections.findIndex(section=>section.id===view);
   const goToReport=(id:string)=>navigate(id==='overview'?'/resultados':'/resultados/'+id);
-  return <div className="page page-opportunities page-results page-results-insights ri-gsc">
+  return <div className="page page-opportunities page-results page-results-insights ri-gsc crm-results-minimal-v22">
     <header className="ri-header">
       <div className="ri-header-copy">
-        <h1>Rendimiento</h1>
-        <p>Indicadores comerciales organizados por áreas.</p>
+        <h1>Resultados</h1>
       </div>
+      <div className="ri-data-context"><span className="ri-status-dot"/> Demo local · Fuentes web sin conectar</div>
     </header>
     <div className="ri-toolbar ri-toolbar-workspace">
       <div className="ri-toolbar-actions">
@@ -263,7 +263,7 @@ export default function ResultsInsights(){
             ['30','30 días'],['90','3 meses'],['365','12 meses'],['all','Histórico']
           ] as const).map(([id,label])=><button type="button" key={id}
             aria-pressed={period===id} className={period===id?'is-active':''}
-            onClick={()=>setPeriod(id)}>{period===id?'✓ ':''}{label}</button>)}
+            onClick={()=>setPeriod(id)}>{label}</button>)}
         </div>
         <label className="ri-report-selector"><span>Ver informe</span>
           <select aria-label="Seleccionar subapartado de Resultados" value={view} onChange={e=>goToReport(e.target.value)}>
@@ -279,7 +279,6 @@ export default function ResultsInsights(){
         className={'ri-reports-nav-item'+(view===section.id?' is-active':'')}
         aria-current={view===section.id?'page':undefined}>{section.label}</Link>)}
     </nav>
-    <div className="ri-data-context"><span className="ri-status-dot"/> Datos de demostración de este navegador · Sin conexión a Analytics ni Search Console</div>
     <div className="ri-report-context" aria-label="Informe actual">
       <div className="ri-report-context-copy">
         <span>INFORME {currentReportIndex+1} DE {sections.length}</span>
@@ -293,7 +292,7 @@ export default function ResultsInsights(){
           onClick={()=>goToReport(sections[Math.min(sections.length-1,currentReportIndex+1)].id)}>Siguiente <ChevronRight size={17}/></button>
       </div>
     </div>
-    <div className="ri-active-content" ref={reportContentRef}>
+    <div className="ri-active-content" ref={reportContentRef} role="region" aria-label="Contenido del informe" tabIndex={0}>
 
     {view==='overview'&&<>
       <ResultsExecutiveOverview data={data} period={period} summary={insights} mode="summary"/>
@@ -310,7 +309,8 @@ export default function ResultsInsights(){
     </>}
     {view==='products'&&<>
       <ProductsResearch data={data} leads={insights.leads} quotes={insights.quotes} orders={insights.orders}/>
-      <div className="ri-view-section-label"><h2>Gráficos de productos y capacidades</h2><p>Selección interactiva por ranking y distribución.</p></div>
+      <details className="ri-results-secondary">
+      <summary>Gráficos de productos y capacidades</summary>
       <div className="ri-product-card-grid">
         <ProductRankCard title="Productos más consultados" subtitle="Tipos solicitados en las oportunidades"
           items={insights.familyDemand} kind="consultas" to="/oportunidades"/>
@@ -323,6 +323,7 @@ export default function ResultsInsights(){
         <DistributionCard items={insights.orderStatuses} kind="estados" title="Situación de los pedidos"
           subtitle="Último estado de gestión registrado" to="/pedidos"/>
       </div>
+      </details>
     </>}
 
     {view==='channels'&&<>
@@ -360,11 +361,11 @@ export default function ResultsInsights(){
     </>}
     {view==='orders'&&<>
       <OrdersResearch data={data} leads={insights.leads} quotes={insights.quotes} orders={insights.orders}/>
-      <div className="ri-view-section-label"><h2>Distribución de estados</h2></div>
+      <details className="ri-results-secondary"><summary>Distribución gráfica de estados</summary>
       <DistributionCard items={insights.orderStatuses} kind="estados" title="Situación de los pedidos" subtitle="Último estado registrado en el CRM" to="/pedidos"/>
+      </details>
     </>}
     {view==='conversion'&&<>
-      <div className="ri-view-section-label"><h2>Conversión y seguimiento</h2><p>Vínculos comerciales, pérdidas y acciones pendientes.</p></div>
       <div className="ri-grid-three">
         <Panel title="De la consulta al pedido" subtitle="Etapas con vínculos de CRM comprobables" extra={<CheckCircle2 size={21}/>}>
           <FunnelExplorer stages={insights.stageCounts}/>
@@ -386,9 +387,9 @@ export default function ResultsInsights(){
       </div>
     </>}
     {view==='sources'&&<>
-      <div className="ri-view-section-label"><h2>Fuentes digitales</h2><p>Estructura de consulta preparada para incorporar datos reales una vez verificadas las conexiones.</p></div>
       <ResultsExternalSources/>
-      <section className="ri-integration-panel">
+      <details className="ri-results-secondary ri-integration-panel">
+        <summary>Estado de conexiones y privacidad</summary>
         <div className="ri-integration-note"><CircleAlert size={18}/><span>Estas fuentes <strong>no están sincronizadas</strong> con el CRM actual. Por ahora no existen aquí datos de sesiones, campañas, edades ni búsquedas de Google.</span></div>
         <div className="ri-sources">
           <SourceCard icon={<BarChart3 size={19}/>} name="Google Analytics 4" status="Sin conectar" details="Sesiones, procedencia, campañas, conversiones y, si está disponible legalmente, demografía agregada."/>
@@ -399,7 +400,7 @@ export default function ResultsInsights(){
           <div><Users size={20}/><strong>Edades de la audiencia</strong><span>Sin datos disponibles</span></div>
           <p>El CRM no registra edades. GA4 podría aportar tramos agregados con configuración y consentimiento adecuados, sujetos a umbrales de privacidad. No se debe deducir la edad de un comprador a partir de su nombre o ubicación.</p>
         </div>
-      </section>
+      </details>
     </>}
     </div>
     <footer className="ri-footer ri-workspace-footer">Datos del navegador, sin conciliación contable. Antes de tomar decisiones sobre campañas o inversión, comprueba la calidad de las consultas, los cierres, el coste de captación y la rentabilidad real.</footer>

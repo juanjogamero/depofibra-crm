@@ -141,7 +141,7 @@ export function QuotesResearch({data,leads,quotes}:Dataset){
   return {status,count:arr.length,amount:arr.reduce((s,q)=>s+(Number(q.amount)||0),0)};
  });
  return <section className="ri-study-section">
-  <Head title="Informe de presupuestos" subtitle="Estados comerciales, importes propuestos y tiempos entre registros" extra={<RowLink to="/presupuestos">Presupuestos</RowLink>}/>
+  <Head title="Informe de presupuestos" subtitle="Estados comerciales, importes propuestos y tiempos entre registros" extra={<RowLink to="/oportunidades">Ver oportunidades</RowLink>}/>
   <Strip items={[
    {label:'Presupuestos creados',value:n(total)},
    {label:'Presupuestos aceptados',value:n(accepted),hint:pct(accepted,total)+' sobre presupuestos'},
