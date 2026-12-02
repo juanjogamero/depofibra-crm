@@ -8,7 +8,7 @@ test('Dashboard inventario tiene SOLO cuatro indicadores, gráfica y últimas op
   const css=read('src/crm-dashboard-inventory-v22.css');
   assert.match(src,/inventory-dashboard/);
   assert.match(src,/Oportunidades nuevas/);
-  assert.match(src,/En estado «Nueva»/);
+  assert.match(src,/newOpportunities=validOpportunities\.filter\(o=>o\.status==='Nueva'\)/);
   for(const name of ['Presupuestos','Clientes','Pedidos'])assert.ok(src.includes(name));
   assert.match(src,/<ActivityLine opportunities=\{validOpportunities\}\/>/);
   assert.match(src,/<LatestOpportunities opportunities=\{validOpportunities\}\/>/);
