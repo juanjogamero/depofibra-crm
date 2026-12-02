@@ -129,8 +129,8 @@ function ActivityLine({opportunities}:{opportunities:Opportunity[]}) {
   });
   const max=Math.max(1,...bins.map(b=>b.count));
   const coords=bins.map((b,i)=>({
-    x:36+i*(728/Math.max(1,bins.length-1)),
-    y:190-(b.count/max)*122
+    x:42+i*(717/Math.max(1,bins.length-1)),
+    y:192-(b.count/max)*123
   }));
   const graphPath=coords.reduce((path,p,i)=>{
     if(i===0)return 'M '+p.x+' '+p.y;
@@ -138,48 +138,52 @@ function ActivityLine({opportunities}:{opportunities:Opportunity[]}) {
     const mx=(prev.x+p.x)/2;
     return path+' C '+mx+' '+prev.y+', '+mx+' '+p.y+', '+p.x+' '+p.y;
   },'');
-  const areaPath=graphPath+' L '+coords[coords.length-1].x+' 190 L '+coords[0].x+' 190 Z';
-  const selected=hover!==null?hover:bins.length-1;
+  const areaPath=graphPath+' L '+coords[coords.length-1].x+' 192 L '+coords[0].x+' 192 Z';
+  const selected=hover!==null?hover:Math.max(0,bins.length-2);
   const selectedPoint=coords[selected], selectedBin=bins[selected];
   const sum=bins.reduce((n,b)=>n+b.count,0);
-  return <section className="inventory-chart-panel" aria-labelledby="inventory-chart-heading">
+  const tooltipX=Math.max(85,Math.min(715,selectedPoint.x));
+  const tooltipY=Math.max(40,selectedPoint.y-15);
+  return <section className="inventory-chart-panel inventory-chart-refined" aria-labelledby="inventory-chart-heading">
     <div className="inventory-panel-heading">
       <div>
-        <div className="inventory-title-line"><BarChart3 size={18}/><h2 id="inventory-chart-heading">Evolución de oportunidades</h2></div>
-        <p>Solicitudes recibidas en el CRM</p>
+        <div className="inventory-title-line"><h2 id="inventory-chart-heading">Evolución de oportunidades</h2></div>
+        <p>Solicitudes recibidas por periodo</p>
       </div>
-      <div className="inventory-periods" role="group" aria-label="Periodo de la gráfica">
-        <button type="button" className={period==='weeks'?'is-current':''} aria-pressed={period==='weeks'}
-          onClick={()=>{setPeriod('weeks');setHover(null);}}>8 semanas</button>
-        <button type="button" className={period==='days'?'is-current':''} aria-pressed={period==='days'}
-          onClick={()=>{setPeriod('days');setHover(null);}}>30 días</button>
-        <button type="button" className={period==='months'?'is-current':''} aria-pressed={period==='months'}
-          onClick={()=>{setPeriod('months');setHover(null);}}>6 meses</button>
+      <div className="inventory-chart-legend" aria-label={sum+' oportunidades recibidas en el periodo'}>
+        <span className="inventory-legend-dot"/>
+        <span>Entradas registradas</span>
       </div>
     </div>
-    <div className="inventory-chart-summary"><strong>{sum}</strong><span>entradas en el periodo</span></div>
-    <div className="inventory-line-figure">
-      <svg viewBox="0 0 800 238" preserveAspectRatio="none" role="img"
+    <div className="inventory-plot">
+      <svg viewBox="0 0 800 226" preserveAspectRatio="none" role="img"
         aria-label={'Evolución de oportunidades: '+bins.map(b=>b.detail+', '+b.count).join('; ')}>
         <defs>
           <linearGradient id="inventory-line-area" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0%" stopColor="#b6cb9f" stopOpacity=".36"/>
-            <stop offset="100%" stopColor="#c5d5b5" stopOpacity=".025"/>
+            <stop offset="0%" stopColor="#dceda7" stopOpacity=".40"/>
+            <stop offset="100%" stopColor="#e9f4bd" stopOpacity=".02"/>
           </linearGradient>
         </defs>
-        {[68,129,190].map((y,i)=><g key={y}>
-          <line x1="36" x2="764" y1={y} y2={y} stroke="#dde5e2" strokeDasharray="3 7"/>
-          <text x="7" y={y+4} fill="#81908b" fontSize="12">{i===0?max:i===1?Math.round(max/2):0}</text>
+        {[69,131,192].map((y,i)=><g key={y} aria-hidden="true">
+          <line x1="42" x2="759" y1={y} y2={y} stroke="#e9eee7" strokeDasharray="3 8"/>
+          <text x="8" y={y+4} fill="#81908b" fontSize="12">{i===0?max:i===1?Math.round(max/2):0}</text>
         </g>)}
         <path d={areaPath} fill="url(#inventory-line-area)"/>
-        <path d={graphPath} fill="none" stroke="#90a97b" strokeWidth="3" vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="round"/>
-        {coords.map((p,i)=><circle key={bins[i].id} cx={p.x} cy={p.y} r={i===selected?5.5:3.2}
-          fill={i===selected?'#335e35':'#91ae82'} stroke="#fff" strokeWidth="2"
-          vectorEffect="non-scaling-stroke"/>)}
-        <line x1={selectedPoint.x} x2={selectedPoint.x} y1={selectedPoint.y} y2="190" stroke="#96b28c" strokeDasharray="4 5"/>
-        <g transform={'translate('+Math.max(68,Math.min(700,selectedPoint.x))+','+Math.max(14,selectedPoint.y-30)+')'}>
-          <rect x="-45" y="-25" width="90" height="27" rx="8" fill="#243a32"/>
-          <text x="0" y="-7" fill="#fff" fontSize="12" fontWeight="600" textAnchor="middle">{selectedBin.count} {selectedBin.count===1?'entrada':'entradas'}</text>
+        <path className="inventory-line-path" d={graphPath} fill="none" stroke="#b6cb7e" strokeWidth="2.7" vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="round"/>
+        <line x1={selectedPoint.x} x2={selectedPoint.x} y1={selectedPoint.y} y2="192" stroke="#b7c989" strokeDasharray="4 5" strokeWidth="1.25" vectorEffect="non-scaling-stroke"/>
+        {coords.map((p,i)=><g key={bins[i].id}
+          tabIndex={0} role="button" aria-label={bins[i].detail+': '+bins[i].count+' entradas'}
+          onMouseEnter={()=>setHover(i)} onMouseLeave={()=>setHover(null)}
+          onFocus={()=>setHover(i)} onBlur={()=>setHover(null)}>
+          <rect x={p.x-22} y={Math.max(35,p.y-22)} width="44" height="44" fill="transparent"/>
+          <circle cx={p.x} cy={p.y} r={i===selected?5.5:3.3}
+            fill={i===selected?'#a6bd6d':'#c5d897'} stroke="#fff" strokeWidth="2"
+            vectorEffect="non-scaling-stroke" pointerEvents="none"/>
+        </g>)}
+        <g transform={'translate('+tooltipX+','+tooltipY+')'} className="inventory-graph-tooltip" aria-hidden="true">
+          <rect x="-72" y="-39" width="144" height="34" rx="8" fill="#222826"/>
+          <path d="M -5 -5 L 0 1 L 5 -5 Z" fill="#222826"/>
+          <text x="0" y="-17" fill="#d5ef91" fontSize="16" fontWeight="700" textAnchor="middle">{selectedBin.count} {selectedBin.count===1?'entrada':'entradas'}</text>
         </g>
       </svg>
       <div className="inventory-graph-targets" style={{gridTemplateColumns:"repeat("+bins.length+", minmax(0,1fr))"}}>
@@ -192,27 +196,54 @@ function ActivityLine({opportunities}:{opportunities:Opportunity[]}) {
         </button>)}
       </div>
     </div>
-    <div className="inventory-chart-foot">
-      <span>{selectedBin.detail} · {selectedBin.count} {selectedBin.count===1?'solicitud':'solicitudes'}</span>
-      <Link to="/oportunidades">Ver todas <ArrowRight size={15}/></Link>
+    <div className="inventory-chart-controls">
+      <div className="inventory-periods" role="group" aria-label="Periodo de la gráfica">
+        <button type="button" className={period==='weeks'?'is-current':''} aria-pressed={period==='weeks'}
+          onClick={()=>{setPeriod('weeks');setHover(null);}}>8 semanas</button>
+        <button type="button" className={period==='days'?'is-current':''} aria-pressed={period==='days'}
+          onClick={()=>{setPeriod('days');setHover(null);}}>30 días</button>
+        <button type="button" className={period==='months'?'is-current':''} aria-pressed={period==='months'}
+          onClick={()=>{setPeriod('months');setHover(null);}}>6 meses</button>
+      </div>
+      <Link to="/oportunidades" className="inventory-chart-more">Ver oportunidades <ArrowRight size={14}/></Link>
     </div>
   </section>;
 }
+type OpportunityFilter='all'|'new'|'quote'|'followup'|'closed';
 function LatestOpportunities({opportunities}:{opportunities:Opportunity[]}) {
-  const latest=[...opportunities].sort((a,b)=>
+  const [filter,setFilter]=useState<OpportunityFilter>('all');
+  const sorted=[...opportunities].sort((a,b)=>
     (b.receivedAt||b.createdAt).localeCompare(a.receivedAt||a.createdAt)||b.id.localeCompare(a.id)
-  ).slice(0,7);
-  return <section className="inventory-latest-panel" aria-labelledby="inventory-latest-heading">
+  );
+  const filtered=sorted.filter(o=>
+    filter==='all'?true:
+    filter==='new'?o.status==='Nueva':
+    filter==='quote'?o.status==='Por presupuestar':
+    filter==='followup'?o.status==='Seguimiento'||o.status==='Cualificación'||o.status==='Presupuesto enviado':
+    o.status==='Aceptada'||o.status==='Perdida'
+  );
+  const latest=filtered.slice(0,7);
+  const filters:{key:OpportunityFilter;label:string}[]=[
+    {key:'all',label:'Todas'},{key:'new',label:'Nuevas'},
+    {key:'quote',label:'Por presupuestar'},{key:'followup',label:'Seguimiento'},
+    {key:'closed',label:'Cerradas'}
+  ];
+  return <section className="inventory-latest-panel inventory-latest-refined" aria-labelledby="inventory-latest-heading">
     <div className="inventory-panel-heading">
       <div>
-        <div className="inventory-title-line"><Target size={18}/><h2 id="inventory-latest-heading">Últimas oportunidades</h2></div>
-        <p>Entradas más recientes, ordenadas por fecha</p>
+        <div className="inventory-title-line"><h2 id="inventory-latest-heading">Últimas oportunidades</h2></div>
+        <p>Contactos recientes y situación comercial</p>
       </div>
       <Link className="inventory-view-all" to="/oportunidades">Ver todas <ArrowRight size={15}/></Link>
     </div>
+    <div className="inventory-table-filters" role="group" aria-label="Filtrar oportunidades por estado">
+      {filters.map(item=><button type="button" key={item.key}
+        className={filter===item.key?'is-active':''} aria-pressed={filter===item.key}
+        onClick={()=>setFilter(item.key)}>{item.label}</button>)}
+    </div>
     <div className="inventory-table-wrap">
       <div className="inventory-list-head"><span>Contacto</span><span>Producto</span><span>Estado</span><span>Entrada</span></div>
-      <div className="inventory-list-rows">
+      <div className="inventory-list-rows" aria-live="polite">
         {latest.map(o=>{
           const date=receivedDate(o);
           return <Link key={o.id} to={'/oportunidades/'+o.id} className="inventory-opportunity-row">
@@ -225,10 +256,15 @@ function LatestOpportunities({opportunities}:{opportunities:Opportunity[]}) {
             <span className="inventory-date-cell" title={date.label+(date.hour?', '+date.hour:'')}>{date.date}{date.hour?<small>{date.hour}</small>:null}</span>
           </Link>;
         })}
-        {!latest.length&&<div className="inventory-empty">Todavía no hay oportunidades registradas.</div>}
+        {!latest.length&&<div className="inventory-empty">
+          {filter==='all'?'Todavía no hay oportunidades registradas.':'No hay oportunidades en este estado.'}
+        </div>}
       </div>
     </div>
-    <div className="inventory-list-foot"><span>Hasta {latest.length} registros recientes</span><Link to="/oportunidades">Abrir oportunidades <ArrowRight size={15}/></Link></div>
+    <div className="inventory-list-foot">
+      <span>{filtered.length} {filtered.length===1?'oportunidad':'oportunidades'} en este filtro</span>
+      <Link to="/oportunidades">Abrir listado <ArrowRight size={15}/></Link>
+    </div>
   </section>;
 }
 export default function Dashboard(){
