@@ -198,7 +198,10 @@ export default function App({ onSecureLogout }: { onSecureLogout?: () => Promise
   const onOpportunities = location.pathname === '/oportunidades';
   const onOpportunityDetail = /^\/oportunidades\/(?!nueva(?:\/|$))[^/]+\/?$/.test(location.pathname);
   const onQuoteDetail = /^\/presupuestos\/(?!nuevo(?:\/|$))[^/]+\/?$/.test(location.pathname);
-  const onFocusedRecord=onOpportunityDetail||onQuoteDetail;
+  const onClientDetail = /^\/clientes\/[^/]+\/?$/.test(location.pathname);
+  const onOrderDetail = /^\/pedidos\/[^/]+\/?$/.test(location.pathname);
+  const onProfileDetail=onOpportunityDetail||onClientDetail||onOrderDetail;
+  const onFocusedRecord=onOpportunityDetail||onQuoteDetail||onClientDetail||onOrderDetail;
   useEffect(()=>{setDetailExpanded(false);if(onFocusedRecord)setOpen(false);},[location.pathname,onFocusedRecord]);
   const onQuotesList = location.pathname === '/presupuestos';
   const onClientsList = location.pathname === '/clientes';
@@ -218,7 +221,7 @@ export default function App({ onSecureLogout }: { onSecureLogout?: () => Promise
     <p>El CRM está oculto en esta pestaña. El cierre seguro de sesiones estará disponible cuando se active el acceso con usuarios y contraseñas.</p>
     <button type="button" onClick={returnToCrm}>Volver al CRM</button>
   </main></div>;
-  return <div className={'app-root'+(onOpportunityDetail?' crm-opportunity-focus':'')}>
+  return <div className={'app-root'+(onProfileDetail?' crm-opportunity-focus':'')}>
     <Sidebar mobileOpen={open} onClose={()=>setOpen(false)} collapsed={onFocusedRecord?!detailExpanded:collapsed} onToggle={()=>onFocusedRecord?setDetailExpanded(x=>!x):setCollapsed(x=>!x)}/>
     <div className={'app-body' + (onDashboard ? ' is-dashboard' : '') + (isCompactList ? ' is-opportunities' : '') + (onQuotesList ? ' is-quotes' : '') + (onClientsList ? ' is-clients' : '') + (onOrdersList ? ' is-orders' : '') + (onCommissionsList ? ' is-commissions' : '') + (onAgendaList ? ' is-agenda' : '') + (onResultsList ? ' is-results' : '') + (onFinance ? ' is-finance' : '') + (onCatalog ? ' is-catalog' : '') + (onConfiguration ? ' is-configuration' : '') + (onTransport ? ' is-transport' : '') + (onFactory ? ' is-factory' : '')}>
       <button type="button" className="dashboard-mobile-menu" aria-label="Abrir menú lateral" onClick={()=>setOpen(true)}><Menu size={21}/></button>

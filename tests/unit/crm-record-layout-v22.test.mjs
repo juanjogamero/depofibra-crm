@@ -24,8 +24,8 @@ test('Pedido V22 conserva las acciones y separa navegación por pasos de estados
  const order=ops.slice(ops.indexOf('export function OrderDetail'),ops.indexOf('export function Commissions'));
  assert.ok(order.includes('crm-order-steps-v22'));
  assert.ok(order.includes('<RecordTabs tabs={tabs} selected={selected} onSelect={setTab}/>'));
- assert.ok(order.includes('onClick={()=>setTab(tabs[stepIndex-1])}'));
- assert.ok(order.includes('onClick={()=>setTab(tabs[stepIndex+1])}'));
+ assert.ok(order.includes('crm-order-profile-v22'));
+ assert.ok(!order.includes('crm-order-step-footer'));
  assert.ok(order.includes('onClick={()=>setTab(workflowTab)}'));
  assert.ok(order.includes('verifyPayment(o.id,payMode,paymentAmount'));
  assert.ok(order.includes('addCommissionPayment(o.id,Number(commission))'));
@@ -39,8 +39,8 @@ test('Pedido V22 conserva las acciones y separa navegación por pasos de estados
 test('Pedidos muestra aviso accionable de contenido adicional y conserva la información secundaria',()=>{
  const ops=read('src/pages/Operations.tsx'),layout=read('src/pages/RecordLayoutV22.tsx'),css=read('src/crm-record-detail-v22.css');
  const order=ops.slice(ops.indexOf('export function OrderDetail'),ops.indexOf('export function Commissions'));
- assert.ok(order.includes('resetKey={o.id+selected} showScrollHint'));
- for(const title of ['Ver anotaciones del pedido','Ver productos y conceptos del presupuesto','Ver actividad reciente','Ver historial relacionado'])assert.ok(order.includes(title));
+ assert.ok(order.includes('resetKey={o.id+selected}'));
+ for(const title of ['Ver anotaciones del pedido','Productos y conceptos del pedido','Ver actividad reciente','Ver historial relacionado'])assert.ok(order.includes(title));
  assert.ok(order.includes('<QuoteLineItems items={o.items}'));
  assert.ok(order.includes('<RelatedRecords title="Historial relacionado"'));
  assert.ok(layout.includes('showScrollHint&&overflow'));
@@ -147,4 +147,19 @@ test('Presupuesto integrado muestra solo conceptos y un total, sin inventar el d
  assert.ok(items.includes('IVA sin confirmar'));
  assert.ok(items.includes('quoteItemTotal(item)'));
  assert.ok(css.includes('REG-CRM-V22-QUOTE-MINIMAL-0212'));
+});
+
+test('Clientes y pedidos comparten perfil, pestañas y scroll de oportunidades',()=>{
+ const ops=read('src/pages/Operations.tsx'),app=read('src/App.tsx'),css=read('src/crm-record-detail-v22.css');
+ const client=ops.slice(ops.indexOf('export function ClientDetail'),ops.indexOf('type OrderListGroup'));
+ const order=ops.slice(ops.indexOf('export function OrderDetail'),ops.indexOf('export function Commissions'));
+ for(const detail of [client,order]) {
+  for(const marker of ['crm-opportunity-profile-v22','crm-op-profile','crm-op-workspace','crm-op-profile-fields','crm-op-profile-primary','<RecordTabs','<RecordBody'])assert.ok(detail.includes(marker),marker);
+  assert.ok(!detail.includes('showScrollHint'));
+ }
+ assert.ok(client.includes("tabs={['Resumen','Pedidos','Documentos']}"));
+ assert.ok(order.includes("role==='fabrica'?['Resumen','Formalización','Fabricación','Actividad']"));
+ assert.ok(order.includes("selected==='Comisiones'&&role==='direccion'"));
+ assert.ok(app.includes('onProfileDetail=onOpportunityDetail||onClientDetail||onOrderDetail'));
+ assert.ok(css.includes('REG-CRM-V22-UNIFIED-PROFILES-0212'));
 });

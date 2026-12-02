@@ -615,3 +615,21 @@
 .app-root .app-body .app-main .page.crm-opportunity-profile-v22 .crm-quote-embedded-v22 .crm-quote-breakdown-compact tfoot td {background:#eaf2fb;color:#01488e;font-weight:600;}
 .app-root .app-body .app-main .page.crm-opportunity-profile-v22 .crm-quote-embedded-v22 .crm-quote-breakdown-compact tfoot td:last-child {font:700 20px/28px "Plus Jakarta Sans",sans-serif;}
 .crm-quote-compact-note {display:block;margin-top:2px;color:#52697d;font:400 12px/18px Inter,sans-serif;}
+
+/* REG-CRM-V22-UNIFIED-PROFILES-0212 · Reutiliza la retícula, el perfil y
+   el desplazamiento de Oportunidades en Clientes y Pedidos. */
+.app-root.crm-opportunity-focus .app-body .app-main .page.crm-opportunity-profile-v22:is(.crm-client-profile-v22,.crm-order-profile-v22) .crm-op-profile-fields {margin-top:4px;}
+.app-root.crm-opportunity-focus .app-body .app-main .page.crm-opportunity-profile-v22:is(.crm-client-profile-v22,.crm-order-profile-v22) .crm-op-profile-primary {white-space:normal;text-align:center;}
+.app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .detail-tabs {display:flex;gap:24px!important;padding:0!important;margin:0 0 var(--record-gap)!important;border:0;border-bottom:1px solid #e6eaed;border-radius:0;background:transparent;overflow-x:auto;}
+.app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .detail-tabs button {flex:0 0 auto;min-height:42px;padding:8px 4px 10px;margin:0;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;box-shadow:none;font:500 13px/20px Inter,sans-serif;color:#52697d;}
+.app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .detail-tabs button::before {content:none;display:none;}
+.app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .detail-tabs button.selected {color:#01488e;font-weight:600;background:transparent;border-bottom-color:#01488e;}
+.app-root.crm-opportunity-focus .app-body .app-main .page.crm-opportunity-profile-v22:is(.crm-client-profile-v22,.crm-order-profile-v22) .crm-op-workspace .detail-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--record-gap);}
+.app-root.crm-opportunity-focus .app-body .app-main .page.crm-client-profile-v22 .crm-record-metrics {grid-template-columns:repeat(3,minmax(0,1fr));}
+.app-root.crm-opportunity-focus .app-body .app-main .page.crm-client-profile-v22 .crm-record-metrics strong {overflow-wrap:anywhere;}
+@media(max-width:1250px){
+ .app-root.crm-opportunity-focus .app-body .app-main .page.crm-opportunity-profile-v22:is(.crm-client-profile-v22,.crm-order-profile-v22) .crm-op-workspace .detail-grid {grid-template-columns:minmax(0,1fr);}
+}
+@media(max-width:600px){
+ .app-root.crm-opportunity-focus .app-body .app-main .page.crm-client-profile-v22 .crm-record-metrics {grid-template-columns:minmax(0,1fr);}
+}
