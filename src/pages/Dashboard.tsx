@@ -139,11 +139,15 @@ function ActivityLine({opportunities}:{opportunities:Opportunity[]}) {
     return path+' C '+mx+' '+prev.y+', '+mx+' '+p.y+', '+p.x+' '+p.y;
   },'');
   const areaPath=graphPath+' L '+coords[coords.length-1].x+' 192 L '+coords[0].x+' 192 Z';
-  const selected=hover!==null?hover:Math.max(0,bins.length-2);
-  const selectedPoint=coords[selected], selectedBin=bins[selected];
   const sum=bins.reduce((n,b)=>n+b.count,0);
-  const tooltipX=Math.max(85,Math.min(715,selectedPoint.x));
-  const tooltipY=Math.max(40,selectedPoint.y-15);
+  const selectedPoint=hover===null?null:coords[hover];
+  const selectedBin=hover===null?null:bins[hover];
+  const moveOnPlot=(clientX:number,left:number,width:number)=>{
+    if(width<=0)return;
+    const fraction=Math.max(0,Math.min(1,(clientX-left)/width));
+    const selectedIndex=Math.round(Math.max(0,Math.min(1,(fraction-42/800)/(717/800)))*(bins.length-1));
+    setHover(selectedIndex);
+  };
   return <section className="inventory-chart-panel inventory-chart-refined" aria-labelledby="inventory-chart-heading">
     <div className="inventory-panel-heading">
       <div>
@@ -152,47 +156,50 @@ function ActivityLine({opportunities}:{opportunities:Opportunity[]}) {
       </div>
       <div className="inventory-chart-legend" aria-label={sum+' oportunidades recibidas en el periodo'}>
         <span className="inventory-legend-dot"/>
-        <span>Entradas registradas</span>
+        <span>{sum} registradas</span>
       </div>
     </div>
     <div className="inventory-plot">
-      <svg viewBox="0 0 800 226" preserveAspectRatio="none" role="img"
-        aria-label={'Evolución de oportunidades: '+bins.map(b=>b.detail+', '+b.count).join('; ')}>
-        <defs>
-          <linearGradient id="inventory-line-area" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0%" stopColor="#dceda7" stopOpacity=".40"/>
-            <stop offset="100%" stopColor="#e9f4bd" stopOpacity=".02"/>
-          </linearGradient>
-        </defs>
-        {[69,131,192].map((y,i)=><g key={y} aria-hidden="true">
-          <line x1="42" x2="759" y1={y} y2={y} stroke="#e9eee7" strokeDasharray="3 8"/>
-          <text x="8" y={y+4} fill="#81908b" fontSize="12">{i===0?max:i===1?Math.round(max/2):0}</text>
-        </g>)}
-        <path d={areaPath} fill="url(#inventory-line-area)"/>
-        <path className="inventory-line-path" d={graphPath} fill="none" stroke="#b6cb7e" strokeWidth="2.7" vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="round"/>
-        <line x1={selectedPoint.x} x2={selectedPoint.x} y1={selectedPoint.y} y2="192" stroke="#b7c989" strokeDasharray="4 5" strokeWidth="1.25" vectorEffect="non-scaling-stroke"/>
-        {coords.map((p,i)=><g key={bins[i].id}
-          tabIndex={0} role="button" aria-label={bins[i].detail+': '+bins[i].count+' entradas'}
-          onMouseEnter={()=>setHover(i)} onMouseLeave={()=>setHover(null)}
-          onFocus={()=>setHover(i)} onBlur={()=>setHover(null)}>
-          <rect x={p.x-22} y={Math.max(35,p.y-22)} width="44" height="44" fill="transparent"/>
-          <circle cx={p.x} cy={p.y} r={i===selected?5.5:3.3}
-            fill={i===selected?'#a6bd6d':'#c5d897'} stroke="#fff" strokeWidth="2"
-            vectorEffect="non-scaling-stroke" pointerEvents="none"/>
-        </g>)}
-        <g transform={'translate('+tooltipX+','+tooltipY+')'} className="inventory-graph-tooltip" aria-hidden="true">
-          <rect x="-72" y="-39" width="144" height="34" rx="8" fill="#222826"/>
-          <path d="M -5 -5 L 0 1 L 5 -5 Z" fill="#222826"/>
-          <text x="0" y="-17" fill="#d5ef91" fontSize="16" fontWeight="700" textAnchor="middle">{selectedBin.count} {selectedBin.count===1?'entrada':'entradas'}</text>
-        </g>
-      </svg>
+      <div className="inventory-chart-stage"
+        onMouseMove={event=>{
+          const rect=event.currentTarget.getBoundingClientRect();
+          moveOnPlot(event.clientX,rect.left,rect.width);
+        }}
+        onMouseLeave={()=>setHover(null)}>
+        <svg viewBox="0 0 800 226" preserveAspectRatio="none" role="img"
+          aria-label={'Evolución de oportunidades: '+bins.map(b=>b.detail+', '+b.count).join('; ')}>
+          <defs>
+            <linearGradient id="inventory-line-area" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stopColor="#b6d2c2" stopOpacity=".40"/>
+              <stop offset="100%" stopColor="#dcece3" stopOpacity=".02"/>
+            </linearGradient>
+          </defs>
+          {[70,131,192].map(y=><line key={y} x1="42" x2="759" y1={y} y2={y} stroke="#dbe4e0" strokeDasharray="3 7" vectorEffect="non-scaling-stroke"/>)}
+          <path d={areaPath} fill="url(#inventory-line-area)"/>
+          <path className="inventory-line-path" d={graphPath} fill="none" stroke="#528b79" strokeWidth="2.7" vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="round"/>
+          {selectedPoint&&<>
+            <line x1={selectedPoint.x} x2={selectedPoint.x} y1="32" y2="192"
+              stroke="#537e70" strokeDasharray="4 5" strokeWidth="1.2" vectorEffect="non-scaling-stroke"/>
+            <circle cx={selectedPoint.x} cy={selectedPoint.y} r="5.6" fill="#326d5b" stroke="#fff" strokeWidth="3" vectorEffect="non-scaling-stroke"/>
+          </>}
+        </svg>
+        <div className="inventory-axis-scale" aria-hidden="true">
+          <span>{max}</span><span>{Math.round(max/2)}</span><span>0</span>
+        </div>
+        {selectedPoint&&selectedBin&&<div className="inventory-floating-tooltip"
+          style={{left:(selectedPoint.x/800*100)+'%',top:(selectedPoint.y/226*100)+'%'}}
+          aria-hidden="true">
+          <strong>{selectedBin.count} {selectedBin.count===1?'oportunidad':'oportunidades'}</strong>
+          <small>{selectedBin.detail}</small>
+        </div>}
+      </div>
       <div className="inventory-graph-targets" style={{gridTemplateColumns:"repeat("+bins.length+", minmax(0,1fr))"}}>
-        {bins.map((b,i)=><button type="button" key={b.id}
-          aria-label={b.detail+': '+b.count+(b.count===1?' oportunidad':' oportunidades')}
-          className={i===selected?'is-active':''}
+        {bins.map((bin,i)=><button type="button" key={bin.id}
+          aria-label={bin.detail+': '+bin.count+(bin.count===1?' oportunidad':' oportunidades')}
+          className={hover===i?'is-active':''}
           onMouseEnter={()=>setHover(i)} onMouseLeave={()=>setHover(null)}
           onFocus={()=>setHover(i)} onBlur={()=>setHover(null)}>
-          <span>{b.label}</span>
+          <span>{bin.label}</span>
         </button>)}
       </div>
     </div>
@@ -222,7 +229,7 @@ function LatestOpportunities({opportunities}:{opportunities:Opportunity[]}) {
     filter==='followup'?o.status==='Seguimiento'||o.status==='Cualificación'||o.status==='Presupuesto enviado':
     o.status==='Aceptada'||o.status==='Perdida'
   );
-  const latest=filtered.slice(0,7);
+  const latest=filtered.slice(0,20);
   const filters:{key:OpportunityFilter;label:string}[]=[
     {key:'all',label:'Todas'},{key:'new',label:'Nuevas'},
     {key:'quote',label:'Por presupuestar'},{key:'followup',label:'Seguimiento'},
@@ -249,7 +256,7 @@ function LatestOpportunities({opportunities}:{opportunities:Opportunity[]}) {
           return <Link key={o.id} to={'/oportunidades/'+o.id} className="inventory-opportunity-row">
             <span className="inventory-contact-cell">
               <span className="inventory-contact-avatar">{initials(o.name)}</span>
-              <span className="inventory-contact-name"><strong title={o.name}>{o.name}</strong><small>{o.id}</small></span>
+              <span className="inventory-contact-name"><strong title={o.name}>{o.name}</strong></span>
             </span>
             <span className="inventory-product-cell" title={o.product+' · '+o.capacity}>{o.product}{o.capacity?' · '+o.capacity:''}</span>
             <span className={'inventory-stage inventory-stage-'+opportunityTone(o.status)}>{o.status}</span>
@@ -291,7 +298,7 @@ export default function Dashboard(){
   return <div className="page page-dashboard dashboard-hr dashboard-focus inventory-dashboard">
     <div className="inventory-dashboard-inner">
       <div className="inventory-dashboard-header">
-        <div><h1>{greeting}, <span>{profile}</span></h1><p>Tu actividad comercial, de un vistazo.</p></div>
+        <div><h1>{greeting}, <span>{profile}</span></h1></div>
         <div className="inventory-date-time">
           <time dateTime={makeKey(now.getFullYear(),now.getMonth(),now.getDate())}>{dateLabel}</time>
           <time dateTime={timeLabel}>{timeLabel}</time>
