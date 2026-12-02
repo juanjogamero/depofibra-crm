@@ -24,5 +24,5 @@ test('Las últimas oportunidades se ordenan por fecha y abren su expediente',()=
   assert.match(src,/\(b\.receivedAt\|\|b\.createdAt\)\.localeCompare\(a\.receivedAt\|\|a\.createdAt\)/);
   assert.match(src,/\/oportunidades\/'\+o\.id/);
   assert.match(src,/opportunityTone\(o\.status\)/);
-  assert.match(src,/slice\(0,7\)/);
+  assert.match(src,/slice\(0,20\)/);
 });
