@@ -491,171 +491,56 @@
  .app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-record-scroll-rail,.app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-record-scroll-hint {display:none!important;}
 }
 
-/* REG-CRM-V22-QUOTE-INVOICE-0212 · Réplica compositiva de la referencia de Dirección.
-   Se reutilizan paneles, tabs, controles, tokens de separación y RecordBody. */
-.app-root .app-body .app-main>.page.page-crm-record.crm-record-v22.crm-quote-invoice-v22 {
- background:transparent!important;border:0;box-shadow:none;padding:0!important;
+/* REG-CRM-V22-QUOTE-DOCUMENT-0212 · Ficha de consulta, una superficie sin pestañas.
+   Se conservan acciones y datos internos en un diálogo secundario. */
+.app-root .app-body .app-main>.page.page-crm-record.crm-record-v22.crm-quote-document-v22 {
+ background:transparent!important;box-shadow:none;border:0;padding:0!important;
+ --record-gap:12px;--record-panel-inset:20px;
 }
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-nav-v22 {background:transparent;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-nav-v22 .back-link {margin-bottom:8px;}
-.app-root .app-main .page.crm-quote-invoice-v22 .detail-tabs {background:transparent;}
-.app-root .app-body .app-main .page.crm-quote-invoice-v22 .crm-quote-invoice-layout {
- display:grid;grid-template-columns:minmax(0,2.2fr) minmax(280px,1fr);align-items:start;gap:var(--record-gap,16px);min-width:0;
+.app-root .app-body .app-main .page.crm-quote-document-v22 .crm-quote-document-top {background:transparent;margin:0 0 12px;}
+.app-root .app-body .app-main .page.crm-quote-document-v22 .crm-quote-document-top .back-link {margin:0 0 8px;}
+.app-root .app-body .app-main .page.crm-quote-document-v22 .crm-quote-document-heading {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.app-root .app-body .app-main .page.crm-quote-document-v22 .crm-quote-document-title {display:flex;align-items:center;flex-wrap:wrap;gap:12px;}
+.app-root .app-body .app-main .page.crm-quote-document-v22 .crm-quote-document-title h1 {margin:0;color:#172f46;font:700 26px/32px "Plus Jakarta Sans",sans-serif;letter-spacing:-.025em;}
+.app-root .app-body .app-main .page.crm-quote-document-v22 .crm-quote-document-heading p {margin:4px 0 0;color:#52697d;font:400 14px/21px Inter,sans-serif;overflow-wrap:anywhere;}
+.app-root .app-body .app-main .page.crm-quote-document-v22 .crm-quote-reject {color:#a02e3e;border-color:#ecdce0;}
+.app-root .app-body .app-main .page.crm-quote-document-v22 .crm-quote-document-sheet {min-height:0!important;height:auto!important;margin:0!important;padding:var(--record-panel-inset)!important;}
+.app-root .app-body .app-main .page.crm-quote-document-v22 .crm-record-body-content {padding-bottom:8px;gap:12px;}
+.app-root .app-body .app-main .page.crm-quote-document-v22 .crm-quote-document-meta {display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,25%);gap:24px;align-items:start;padding-bottom:16px;border-bottom:1px solid #e6eaed;}
+.app-root .app-body .app-main .page.crm-quote-document-v22 .crm-quote-document-fields {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 20px;min-width:0;}
+.app-root .app-body .app-main .page.crm-quote-document-v22 .crm-quote-document-fields>.info-item {display:flex;flex-direction:column;gap:4px;min-height:0;padding:0;border:0;}
+.app-root .app-body .app-main .page.crm-quote-document-v22 .crm-quote-document-fields>.info-item>span {font:400 12px/18px Inter,sans-serif;}
+.app-root .app-body .app-main .page.crm-quote-document-v22 .crm-quote-document-fields>.info-item>strong {font:600 13px/20px Inter,sans-serif;overflow-wrap:anywhere;}
+.app-root .app-body .app-main .page.crm-quote-document-v22 .crm-quote-document-amount {display:flex;flex-direction:column;gap:4px;align-items:flex-end;text-align:right;padding-left:16px;border-left:1px solid #e6eaed;}
+.app-root .app-body .app-main .page.crm-quote-document-v22 .crm-quote-document-amount span,.app-root .app-body .app-main .page.crm-quote-document-v22 .crm-quote-document-amount small {font:400 12px/18px Inter,sans-serif;color:#52697d;}
+.app-root .app-body .app-main .page.crm-quote-document-v22 .crm-quote-document-amount strong {color:#01488e;font:700 26px/32px "Plus Jakarta Sans",sans-serif;overflow-wrap:anywhere;}
+.app-root .app-body .app-main .page.crm-quote-document-v22 .crm-quote-document-lines {padding-top:16px;}
+.app-root .app-body .app-main .page.crm-quote-document-v22 :is(.crm-quote-document-lines,.crm-quote-document-conditions) h2 {margin:0 0 8px;color:#172f46;font:700 15px/22px "Plus Jakarta Sans",sans-serif;}
+.app-root .app-body .app-main .page.crm-quote-document-v22 .crm-quote-breakdown table {min-width:460px;font:400 13px/20px Inter,sans-serif;color:#354d62;}
+.app-root .app-body .app-main .page.crm-quote-document-v22 .crm-quote-breakdown thead th {background:#f1f3f5;color:#52697d;font:600 12px/18px Inter,sans-serif;padding:8px 12px;}
+.app-root .app-body .app-main .page.crm-quote-document-v22 .crm-quote-breakdown td {padding:8px 12px;}
+.app-root .app-body .app-main .page.crm-quote-document-v22 .crm-quote-breakdown td:first-child strong {margin:0;font:600 13px/20px Inter,sans-serif;}
+.app-root .app-body .app-main .page.crm-quote-document-v22 .crm-quote-breakdown .crm-quote-kind {font:400 12px/18px Inter,sans-serif;color:#52697d;}
+.app-root .app-body .app-main .page.crm-quote-document-v22 .crm-quote-breakdown tfoot td {background:#eaf2fb;color:#01488e;font:600 13px/20px Inter,sans-serif;}
+.app-root .app-body .app-main .page.crm-quote-document-v22 .crm-quote-document-conditions {margin-top:16px;padding-top:12px;border-top:1px solid #e6eaed;}
+.app-root .app-body .app-main .page.crm-quote-document-v22 .crm-quote-document-conditions p {margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:#354d62;font:400 13px/20px Inter,sans-serif;}
+.app-root .app-body .app-main .page.crm-quote-document-v22 .crm-quote-document-links {display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;padding-top:8px;border-top:1px solid #e6eaed;}
+.app-root .app-body .app-main .page.crm-quote-document-v22 .crm-quote-document-links a {display:inline-flex;align-items:center;gap:4px;color:#01488e;font:600 13px/20px Inter,sans-serif;}
+.crm-quote-document-options {min-width:0;}
+.crm-quote-document-options .crm-record-related-scroll {overflow-x:auto;}
+.crm-quote-document-options .crm-record-related-table {min-width:520px;width:100%;}
+@media(max-width:1050px){
+ .app-root .app-body .app-main .page.crm-quote-document-v22 .crm-quote-document-fields {grid-template-columns:repeat(2,minmax(0,1fr));}
 }
-.app-root .app-main .page.crm-quote-invoice-v22 :is(.crm-quote-invoice-main,.crm-quote-invoice-side) {
- display:flex;flex-direction:column;gap:var(--record-gap,16px);min-width:0;
+@media(max-width:767px){
+ .app-root .app-body .app-main>.page.page-crm-record.crm-record-v22.crm-quote-document-v22 {--record-panel-inset:16px;}
+ .app-root .app-body .app-main .page.crm-quote-document-v22 .crm-quote-document-meta {grid-template-columns:minmax(0,1fr);gap:12px;}
+ .app-root .app-body .app-main .page.crm-quote-document-v22 .crm-quote-document-amount {align-items:flex-start;text-align:left;border-left:0;border-top:1px solid #e6eaed;padding:12px 0 0;}
+ .app-root .app-body .app-main .page.crm-quote-document-v22 .crm-quote-document-title h1 {font-size:23px;line-height:29px;}
 }
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-invoice-header {padding:0!important;overflow:hidden;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-invoice-title {
- display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:var(--record-panel-inset,20px);flex-wrap:wrap;
-}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-title-line {display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-title-line h1 {margin:0;color:#172f46;font:700 26px/32px "Plus Jakarta Sans",sans-serif;letter-spacing:-.025em;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-invoice-title p {margin:8px 0 0;color:#52697d;font:400 13px/20px Inter,sans-serif;overflow-wrap:anywhere;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-invoice-facts {
- display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px var(--record-panel-inset,20px);background:#f4f7f9;border-top:1px solid #e6eaed;
-}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-invoice-facts>div {
- display:flex;flex-direction:column;gap:4px;padding:12px;min-width:0;background:#fff;border:1px solid #e2e8ed;border-radius:8px;
-}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-invoice-facts span {font:400 12px/18px Inter,sans-serif;color:#52697d;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-invoice-facts strong {font:600 13px/20px Inter,sans-serif;color:#172f46;overflow-wrap:anywhere;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-section-title {margin:0;color:#172f46;font:700 15px/22px "Plus Jakarta Sans",sans-serif;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-invoice-items .panel-head {margin:0 0 8px;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-invoice-items>.crm-inline-help {margin:0 0 12px;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-invoice-items>.crm-inline-help:last-child {margin:12px 0 0;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-breakdown table {min-width:460px;font:400 13px/20px Inter,sans-serif;color:#354d62;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-breakdown thead th {background:#f1f3f5;color:#52697d;font:600 12px/18px Inter,sans-serif;padding:10px 12px;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-breakdown td {padding:10px 12px;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-breakdown td:first-child {min-width:140px;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-breakdown td:first-child strong {margin:0;font:600 13px/20px Inter,sans-serif;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-breakdown .crm-quote-kind {font:400 12px/18px Inter,sans-serif;color:#52697d;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-breakdown:has(.crm-quote-group-heading) .crm-quote-kind {display:none;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-group-heading th {padding:12px;color:#52697d;background:#fff;font:600 12px/18px Inter,sans-serif;text-align:left;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-group-subtotal td {background:#f4f7f9;color:#354d62;font-weight:600;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-breakdown tfoot td {background:#eaf2fb;color:#01488e;font:700 13px/20px Inter,sans-serif;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-breakdown tfoot .align-right {font:700 15px/22px "Plus Jakarta Sans",sans-serif;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-invoice-total {display:flex;flex-direction:column;gap:8px;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-invoice-total>span {color:#52697d;font:500 13px/20px Inter,sans-serif;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-invoice-total>strong {color:#01488e;font:700 26px/32px "Plus Jakarta Sans",sans-serif;overflow-wrap:anywhere;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-invoice-total>small {color:#52697d;font:400 12px/18px Inter,sans-serif;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-buyer {display:flex;align-items:center;gap:12px;padding:0 0 12px;margin-bottom:8px;border-bottom:1px solid #edf0f2;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-buyer>.initials {flex:0 0 40px;width:40px;height:40px;border-radius:50%;background:#eaf2fb;color:#01488e;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-buyer>div {display:flex;flex-direction:column;gap:4px;min-width:0;overflow-wrap:anywhere;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-buyer strong {color:#172f46;font:600 14px/21px Inter,sans-serif;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-buyer span:not(.initials) {color:#52697d;font:400 12px/18px Inter,sans-serif;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-invoice-side .crm-text-link {display:flex;align-items:center;gap:8px;margin-top:12px;color:#01488e;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-invoice-side .info-item {grid-template-columns:minmax(90px,.85fr) minmax(0,1.15fr);}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-invoice-side .crm-quote-validity-control {display:flex;flex-direction:column;align-items:stretch;gap:8px;}
-@media(max-width:1180px){
- .app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-invoice-facts {grid-template-columns:repeat(2,minmax(0,1fr));}
-}
-@media(max-width:900px){
- .app-root .app-body .app-main .page.crm-quote-invoice-v22 .crm-quote-invoice-layout {grid-template-columns:minmax(0,1fr);}
-}
-@media(max-width:480px){
- .app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-title-line h1 {font-size:23px;line-height:29px;}
- .app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-invoice-facts {grid-template-columns:minmax(0,1fr);}
+@media(max-width:420px){
+ .app-root .app-body .app-main .page.crm-quote-document-v22 .crm-quote-document-fields {grid-template-columns:minmax(0,1fr);}
 }
 @media print{
- .app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-invoice-layout {display:block!important;}
-}
-
-/* REG-CRM-V22-QUOTE-COMPACT-0212 · Resumen de consulta, no duplicación de secciones.
-   Mantener la escala tipográfica; reducir contenedores y espacio repetido. */
-.app-root .app-body .app-main>.page.page-crm-record.crm-record-v22.crm-quote-invoice-v22 {
- --quote-local-gap:12px;
-}
-.app-root .app-body .app-main .page.crm-quote-invoice-v22 .crm-quote-invoice-layout,
-.app-root .app-body .app-main .page.crm-quote-invoice-v22 :is(.crm-quote-invoice-main,.crm-quote-invoice-side) {gap:var(--quote-local-gap);}
-.app-root .app-body .app-main .page.crm-quote-invoice-v22 .crm-quote-invoice-layout {grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr);}
-.app-root .app-body .app-main .page.crm-quote-invoice-v22 .crm-quote-invoice-layout .panel {padding:16px;}
-.app-root .app-body .app-main .page.crm-quote-invoice-v22 .crm-quote-invoice-title {padding:16px;gap:8px;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-invoice-title p {margin:4px 0 0;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-invoice-facts {
- grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));padding:12px 16px;gap:12px;background:#f7f9fb;
-}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-invoice-facts>div {
- gap:4px;padding:0;border:0;border-radius:0;background:transparent;
-}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-invoice-facts>div+div {border-left:1px solid #e2e8ed;padding-left:12px;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-invoice-items>.crm-inline-help {margin:0 0 8px;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-invoice-items .crm-quote-breakdown :is(th,td) {padding:8px;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-invoice-items .crm-quote-breakdown td:first-child strong {margin:0;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-compact-link,
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-compact-shortcut {
- display:inline-flex;align-items:center;gap:8px;color:#01488e;background:transparent;border:0;cursor:pointer;font:600 13px/20px Inter,sans-serif;text-align:left;
-}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-compact-link {padding:4px 0;white-space:nowrap;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-compact-shortcut {justify-content:flex-start;background:#fff;border:1px solid #e2e8ed;border-radius:8px;padding:12px 16px;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-compact-shortcut svg:last-child {margin-left:auto;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-compact-link:hover,
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-compact-shortcut:hover {text-decoration:underline;text-underline-offset:2px;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-invoice-total {gap:4px;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-invoice-total .btn {margin-top:8px;width:100%;justify-content:center;white-space:normal;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-context-panel .crm-quote-buyer {padding:0 0 8px;margin:0;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-context-panel .crm-quote-buyer>.initials {flex-basis:32px;width:32px;height:32px;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-context-panel .info-item {
- padding:6px 0;min-height:0;gap:8px;grid-template-columns:minmax(96px,.85fr) minmax(0,1.15fr);
-}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-context-panel .minor-title {margin:12px 0 4px;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-context-links {display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-context-links .crm-text-link {margin:0;padding:4px 0;}
-@media(min-width:1050px){
- .app-root .app-body .app-main .page.crm-quote-invoice-v22 .crm-quote-nav-v22 {display:flex;align-items:center;justify-content:space-between;gap:24px;margin:0 0 12px;}
- .app-root .app-body .app-main .page.crm-quote-invoice-v22 .crm-quote-nav-v22 .back-link {margin:0!important;flex:0 0 auto;}
- .app-root .app-body .app-main .page.crm-quote-invoice-v22 .crm-quote-nav-v22 .detail-tabs {flex:0 1 auto;width:auto!important;min-width:0;margin:0!important;gap:16px;}
-}
-@media(max-width:1180px){
- .app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-invoice-facts {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;}
- .app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-invoice-facts>div:nth-child(odd) {border-left:0;padding-left:0;}
-}
-@media(max-width:900px){
- .app-root .app-body .app-main .page.crm-quote-invoice-v22 .crm-quote-invoice-layout {grid-template-columns:minmax(0,1fr);}
-}
-@media(max-width:480px){
- .app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-invoice-facts {grid-template-columns:minmax(0,1fr);}
- .app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-invoice-facts>div+div {border-left:0;padding-left:0;}
-}
-
-/* REG-CRM-V22-QUOTE-VIEWPORT-0212 · Resumen de altura acotada por contenido real.
-   No limitar el número de partidas del documento: agrupar la consulta inicial. */
-.app-root .app-body .app-main>.page.page-crm-record.crm-record-v22.crm-quote-invoice-v22 {
- --quote-local-gap:12px;--record-gap:12px;--record-panel-inset:16px;
-}
-.app-root .app-body .app-main .page.page-crm-record.crm-record-v22.crm-quote-invoice-v22 .crm-record-top {margin:0 0 8px;}
-.app-root .app-body .app-main .page.page-crm-record.crm-record-v22.crm-quote-invoice-v22 .detail-tabs {margin-bottom:8px!important;gap:12px;}
-.app-root .app-body .app-main .page.page-crm-record.crm-record-v22.crm-quote-invoice-v22 .detail-tabs button {min-height:36px;padding:4px 4px 6px;}
-.app-root .app-body .app-main .page.page-crm-record.crm-record-v22.crm-quote-invoice-v22 .crm-record-body-content {padding-bottom:8px;gap:12px;}
-.app-root .app-body .app-main .page.page-crm-record.crm-record-v22.crm-quote-invoice-v22 .crm-quote-invoice-layout {grid-template-columns:minmax(0,1.9fr) minmax(280px,1fr);align-content:start;align-items:start;}
-.app-root .app-body .app-main .page.page-crm-record.crm-record-v22.crm-quote-invoice-v22 :is(.crm-quote-invoice-main,.crm-quote-invoice-side) {min-height:0;height:auto!important;align-self:start;}
-.app-root .app-body .app-main .page.page-crm-record.crm-record-v22.crm-quote-invoice-v22 .panel {min-height:0!important;height:auto!important;margin:0!important;padding:16px!important;align-self:stretch;}
-.app-root .app-body .app-main .page.page-crm-record.crm-record-v22.crm-quote-invoice-v22 .crm-quote-invoice-header {padding:0!important;}
-.app-root .app-body .app-main .page.page-crm-record.crm-record-v22.crm-quote-invoice-v22 .crm-quote-invoice-title {padding:12px 16px;gap:8px;}
-.app-root .app-body .app-main .page.page-crm-record.crm-record-v22.crm-quote-invoice-v22 .crm-quote-invoice-facts {
- grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;padding:8px 16px 12px;
-}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-invoice-facts>.crm-quote-product-fact {grid-column:1/-1;display:flex;flex-direction:row;align-items:baseline;gap:8px;border:0;padding:0;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-invoice-facts>div:not(.crm-quote-product-fact) {border:0;padding:0;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-summary-lines {min-width:0;overflow-x:auto;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-summary-lines table {width:100%;border-collapse:collapse;font:400 13px/20px Inter,sans-serif;color:#354d62;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-summary-lines :is(th,td) {padding:6px 8px;text-align:left;border-bottom:1px solid #e6eaed;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-summary-lines th {background:#f1f3f5;font:600 12px/18px Inter,sans-serif;color:#52697d;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-summary-lines :is(th,td):not(:first-child) {text-align:right;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-summary-lines tfoot td {background:#eaf2fb;color:#01488e;font-weight:600;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-summary-lines tfoot td:last-child {white-space:nowrap;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-summary-group {border:0;background:transparent;padding:0;color:#01488e;font:600 13px/20px Inter,sans-serif;cursor:pointer;text-align:left;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-summary-group:hover {text-decoration:underline;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-legacy-brief {margin:0;color:#52697d;font:400 13px/20px Inter,sans-serif;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-context-panel .crm-quote-buyer {padding-bottom:8px;}
-.app-root .app-main .page.crm-quote-invoice-v22 .crm-quote-context-panel .info-item {padding:4px 0;}
-@media(min-width:1050px){
- .app-root .app-body .app-main .page.page-crm-record.crm-record-v22.crm-quote-invoice-v22 .crm-quote-nav-v22 {gap:12px;}
- .app-root .app-body .app-main .page.page-crm-record.crm-record-v22.crm-quote-invoice-v22 .crm-quote-nav-v22 .detail-tabs {margin:0!important;}
-}
-@media(max-width:900px){
- .app-root .app-body .app-main .page.page-crm-record.crm-record-v22.crm-quote-invoice-v22 .crm-quote-invoice-layout {grid-template-columns:minmax(0,1fr);}
-}
-@media(max-width:480px){
- .app-root .app-body .app-main .page.page-crm-record.crm-record-v22.crm-quote-invoice-v22 .crm-quote-invoice-facts {grid-template-columns:minmax(0,1fr);}
+ .app-root .app-body .app-main .page.crm-quote-document-v22 :is(.crm-record-actions,.crm-quote-document-links,.back-link){display:none!important;}
 }

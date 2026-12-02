@@ -95,42 +95,22 @@ test('Oportunidad mantiene perfil fijo y seguimiento desplazable con los compone
  assert.ok(scoped.includes('contain:none;overflow:visible'));
 });
 
-test('Presupuesto V22 replica ficha económica de dos columnas y conserva la formalización',()=>{
+
+test('Presupuesto V22 es una ficha informativa sin pestañas y con decisión explícita',()=>{
  const sales=read('src/pages/Sales.tsx'),app=read('src/App.tsx'),items=read('src/QuoteLineItems.tsx'),css=read('src/crm-record-detail-v22.css');
  const quote=sales.slice(sales.indexOf('export function QuoteDetail'),sales.indexOf('function Missing'));
- for(const marker of ['crm-quote-invoice-layout','crm-quote-invoice-total','Datos del cliente','Datos de entrega','<QuoteLineItems items={q.items} total={q.amount} legacyProduct={q.product} grouped={quoteTab===\'Conceptos\'}/>','acceptQuote(q.id)','archiveQuote(q.id)','restoreQuote(q.id)','updateQuote(q.id,{validUntil:editValidUntil||undefined})','updateQuote(q.id,{status:currentStatus})','Documentación oficial','Historial relacionado','Comisión interna (aparte)','Porte interno orientativo (no suma)'])assert.ok(quote.includes(marker),marker);
+ for(const marker of ['crm-quote-document-sheet','crm-quote-document-amount','<QuoteLineItems items={q.items} total={q.amount} legacyProduct={q.product}/>','acceptQuote(q.id)','archiveQuote(q.id)','restoreQuote(q.id)','updateQuote(q.id,{validUntil:editValidUntil||undefined})','updateQuote(q.id,{status:target})','Documentación oficial','Historial relacionado','Comisión interna (aparte)','Porte interno orientativo (no suma)','Características y condiciones anotadas','Más opciones','canDecide=!q.archivedAt&&!linked','window.confirm','<RecordBody resetKey={q.id}>'])assert.ok(quote.includes(marker),marker);
+ assert.ok(quote.includes("saveStatus('Aceptado')"));
+ assert.ok(quote.includes("saveStatus('Rechazado')"));
+ assert.ok(quote.includes("target==='Rechazado'&&!window.confirm"));
+ assert.ok(quote.includes('optionsOpen&&createPortal(<Modal'));
+ assert.ok(!quote.includes('<RecordTabs'));
+ assert.ok(!quote.includes('showScrollHint'));
  assert.ok(app.includes('onFocusedRecord=onOpportunityDetail||onQuoteDetail'));
  assert.ok(items.includes('quoteItemsSubtotal(group.lines)'));
  assert.ok(items.includes('grouped=false'));
  assert.ok(items.includes('difference'));
- assert.ok(css.includes('REG-CRM-V22-QUOTE-INVOICE-0212'));
- assert.ok(css.includes('grid-template-columns:minmax(0,2.2fr) minmax(280px,1fr)'));
-});
-
-test('Resumen compacto de presupuesto sin duplicar gestión ni documentación',()=>{
- const sales=read('src/pages/Sales.tsx'),css=read('src/crm-record-detail-v22.css');
- const quote=sales.slice(sales.indexOf('export function QuoteDetail'),sales.indexOf('function Missing'));
- assert.ok(quote.includes("quoteTab==='Estado y formalización'&&formalization"));
- assert.ok(quote.includes("quoteTab==='Documentación'&&documentation"));
- assert.ok(quote.includes("quoteTab==='Historial'&&<RelatedRecords"));
- assert.ok(quote.includes("quoteTab==='Conceptos'&&q.details"));
- assert.ok(!quote.includes('{formalization}{documentation}'));
- assert.ok(quote.includes("grouped={quoteTab==='Conceptos'}"));
- assert.ok(quote.includes('Gestionar estado y validez'));
- assert.ok(quote.includes('crm-quote-context-panel'));
- assert.ok(css.includes('REG-CRM-V22-QUOTE-COMPACT-0212'));
- assert.ok(css.includes('--quote-local-gap:12px'));
-});
-
-test('Resumen de presupuesto limita altura sin ocultar partidas ni modificar importes',()=>{
- const sales=read('src/pages/Sales.tsx'),css=read('src/crm-record-detail-v22.css');
- const quote=sales.slice(sales.indexOf('export function QuoteDetail'),sales.indexOf('function Missing'));
- assert.ok(quote.includes('summaryGroups.map(group=>'));
- assert.ok(quote.includes('quoteItemsSubtotal(group.lines)'));
- assert.ok(quote.includes('summaryMismatch'));
- assert.ok(quote.includes("quoteTab==='Conceptos'&&<Panel"));
- assert.ok(quote.includes("quoteTab==='Cliente y entrega'&&<Panel"));
- assert.ok(quote.includes('Presupuesto histórico sin partidas detalladas'));
- assert.ok(css.includes('REG-CRM-V22-QUOTE-VIEWPORT-0212'));
- assert.ok(css.includes('min-height:0!important;height:auto!important'));
+ assert.ok(items.includes('Este registro anterior no incluye precios por partida'));
+ assert.ok(css.includes('REG-CRM-V22-QUOTE-DOCUMENT-0212'));
+ assert.ok(css.includes('grid-template-columns:repeat(3,minmax(0,1fr))'));
 });

@@ -772,114 +772,84 @@ export function QuoteDetail(){
  const {data,updateQuote,acceptQuote,archiveQuote,restoreQuote}=useCrm();
  const nav=useNavigate();
  const q=data.quotes.find(x=>x.id===id);
- const [quoteTab,setQuoteTab]=useState('Resumen');
+ const [optionsOpen,setOptionsOpen]=useState(false);
  const [pendingStatus,setPendingStatus]=useState<QuoteStatus|''>('');
  const [editValidUntil,setEditValidUntil]=useState(q?.validUntil||'');
  if(!q)return <Missing to="/presupuestos"/>;
  const linked=data.orders.find(o=>o.quoteId===q.id);
+ const opportunity=data.opportunities.find(o=>o.id===q.opportunityId);
+ const customer=data.customers.find(c=>linked?.customerId===c.id);
  const currentStatus=pendingStatus||q.status;
  const changed=currentStatus!==q.status;
  const needsAcceptance=currentStatus==='Aceptado'&&!linked;
- const saveStatus=()=>{
-   if(!changed&&!needsAcceptance)return;
-   if(currentStatus==='Aceptado'){
-     if(linked)return;
+ const canDecide=!q.archivedAt&&!linked;
+ const saveStatus=(target:QuoteStatus)=>{
+   if(!canDecide)return;
+   if(target===q.status&&target!=='Aceptado')return;
+   if(target==='Aceptado'){
      if(!window.confirm('¿Confirmar que el cliente ha aceptado este presupuesto? Se creará su ficha y un pedido pendiente de formalización, sin registrar ningún cobro.'))return;
      acceptQuote(q.id);
      nav('/clientes');
      return;
    }
-   if(linked){window.alert('El presupuesto tiene un pedido vinculado. No se puede revertir su aceptación desde esta pantalla.');return;}
-   updateQuote(q.id,{status:currentStatus});setPendingStatus('');
+   if(target==='Rechazado'&&!window.confirm('¿Confirmar que el cliente ha rechazado este presupuesto?'))return;
+   updateQuote(q.id,{status:target});setPendingStatus('');
  };
- const opportunity=data.opportunities.find(o=>o.id===q.opportunityId);
- const customer=data.customers.find(c=>linked?.customerId===c.id);
- const summaryKinds:{kind:QuoteItemKind;label:string}[]=[{kind:'product',label:'Productos'},{kind:'shipping',label:'Transporte'},{kind:'service',label:'Servicios'},{kind:'other',label:'Otros conceptos'}];
- const summaryGroups=summaryKinds.map(group=>({...group,lines:(q.items||[]).filter(item=>item.kind===group.kind)})).filter(group=>group.lines.length);
- const summarySubtotal=quoteItemsSubtotal(q.items||[]);
- const summaryMismatch=Boolean(q.items?.length)&&Math.abs(summarySubtotal-q.amount)>0.009;
- const formalization=<Panel title="Estado y formalización">
-         <div className="summary-line"><span>{q.items?.length?'Total sin IVA':'Importe global'}</span><strong>{decimal(q.amount)}</strong></div>
-         <div className="summary-line"><span>Comisión interna (aparte)</span><strong>{decimal(q.commission)}</strong></div>
-         <div className="summary-line"><span>Porte interno orientativo (no suma)</span><strong>{decimal(q.transport)}</strong></div>
-         <div className="crm-quote-status-control">
-           {!q.archivedAt&&!linked&&<div className="crm-quote-validity-control">
-             <Field label="Validez de la oferta (opcional)"><input type="date" min={today()} value={editValidUntil} onChange={e=>setEditValidUntil(e.target.value)}/></Field>
-             <button type="button" className="crm-record-secondary" disabled={editValidUntil===(q.validUntil||'')||(Boolean(editValidUntil)&&editValidUntil<today())}
-               onClick={()=>updateQuote(q.id,{validUntil:editValidUntil||undefined})}>Guardar validez</button>
-           </div>}
-           <Field label="Estado del presupuesto">
-             <select value={currentStatus} disabled={Boolean(q.archivedAt||linked)} onChange={e=>setPendingStatus(e.target.value as QuoteStatus)}>
-               {quoteStatuses.map(s=><option key={s} value={s}>{s}</option>)}
-             </select>
-           </Field>
-           {(changed||needsAcceptance)&&!q.archivedAt&&!linked&&<div className="crm-quote-save-row">
-             <Button onClick={saveStatus}><Check size={16}/>{currentStatus==='Aceptado'?'Guardar aceptación':'Guardar estado'}</Button>
-             <button type="button" className="crm-record-secondary" onClick={()=>setPendingStatus('')}>Cancelar</button>
-           </div>}
-           {currentStatus==='Aceptado'&&!linked&&!q.archivedAt&&<p className="crm-inline-help">Al guardar se creará el cliente y su pedido. El pago quedará pendiente de verificación.</p>}
-           {!changed&&!linked&&!needsAcceptance&&<p className="crm-inline-help">Elige otro estado y pulsa «Guardar» para confirmar el cambio.</p>}
-           {linked&&<Link className="crm-record-secondary crm-quote-order-link" to={'/pedidos/'+linked.id}>Abrir pedido {linked.id} <ArrowRight size={16}/></Link>}
-         </div>
-       </Panel>;
- const documentation=<Panel title="Documentación oficial"><p className="crm-inline-help"><CircleAlert size={16}/> Proformas y facturas se gestionan con la oficina del fabricante. No se generan automáticamente desde el CRM.</p></Panel>;
- return <div className="page page-crm-record crm-quote-detail crm-record-v22 crm-quote-invoice-v22">
-  <div className="crm-record-top crm-quote-nav-v22">
+ const openOptions=()=>{setPendingStatus('');setEditValidUntil(q.validUntil||'');setOptionsOpen(true);};
+ return <div className="page page-crm-record crm-quote-detail crm-record-v22 crm-quote-document-v22">
+  <div className="crm-record-top crm-quote-document-top">
    <Back to="/presupuestos" label="Volver a presupuestos"/>
-   <RecordTabs tabs={['Resumen','Conceptos','Estado y formalización','Cliente y entrega','Documentación','Historial']} selected={quoteTab} onSelect={setQuoteTab}/>
-  </div>
-  <RecordBody resetKey={q.id+quoteTab}>
-   {q.archivedAt&&<div className="crm-trash-notice"><Archive size={17}/> Presupuesto en papelera desde {dateText(q.archivedAt)}. Recupéralo para continuar gestionándolo.</div>}
-   <div className={'crm-quote-invoice-layout'+(quoteTab==='Resumen'?' is-summary':'')}>
-    <div className="crm-quote-invoice-main">
-     <section className="crm-quote-invoice-header panel" aria-label="Detalles del presupuesto">
-      <div className="crm-quote-invoice-title"><div><div className="crm-quote-title-line"><h1>Detalles del presupuesto</h1><Status value={q.status}/></div><p>{q.id} · {q.name}</p></div><div className="crm-record-actions">{!q.archivedAt&&!linked&&q.status!=='Aceptado'&&<button type="button" className="crm-record-secondary" onClick={()=>{
-         if(window.confirm('¿Mover este presupuesto a la papelera recuperable?')){archiveQuote(q.id);nav('/presupuestos');}
-       }}><Archive size={16}/>Archivar</button>}
-       {q.archivedAt&&<button type="button" className="crm-record-secondary" onClick={()=>restoreQuote(q.id)}><RotateCcw size={16}/>Recuperar</button>}
-</div></div>
-      <div className="crm-quote-invoice-facts">
-       <div className="crm-quote-product-fact"><span>Producto</span><strong>{q.product}</strong></div>
-       <div><span>{linked?'Capacidad del pedido':'Capacidad solicitada'}</span><strong>{linked?.capacity||opportunity?.capacity||'Sin concretar'}</strong></div>
-       <div><span>Fecha de registro</span><strong>{dateText(q.createdAt)}</strong></div>
-       <div><span>Validez comercial</span><strong>{q.validUntil?dateText(q.validUntil):'No confirmada'}</strong></div>
-      </div>
-     </section>
-     {quoteTab==='Resumen'&&<Panel title="Conceptos incluidos" className="crm-quote-invoice-items" extra={<button type="button" className="crm-text-link crm-quote-compact-link" onClick={()=>setQuoteTab('Conceptos')}>Ver desglose <ArrowRight size={14}/></button>}>
-      {q.items?.length?<div className="crm-quote-summary-lines"><table><thead><tr><th>Concepto</th><th>Partidas</th><th>Importe sin IVA</th></tr></thead><tbody>{summaryGroups.map(group=><tr key={group.kind}><td><button type="button" className="crm-quote-summary-group" onClick={()=>setQuoteTab('Conceptos')}>{group.label}</button></td><td>{group.lines.length}</td><td>{decimal(quoteItemsSubtotal(group.lines))}</td></tr>)}</tbody><tfoot><tr><td colSpan={2}>Total sin IVA</td><td>{decimal(summarySubtotal)}</td></tr></tfoot></table>{summaryMismatch&&<p className="crm-inline-help" role="alert">La suma de partidas no coincide con el importe registrado. Revisar desglose.</p>}</div>:<p className="crm-quote-legacy-brief">Presupuesto histórico sin partidas detalladas. El importe registrado figura a la derecha; IVA no acreditado.</p>}
-     </Panel>}
-     {quoteTab==='Conceptos'&&<Panel title="Conceptos incluidos" className="crm-quote-invoice-items">
-      {q.items?.length?<p className="crm-inline-help">Precios de venta sin IVA.</p>:null}
-      <QuoteLineItems items={q.items} total={q.amount} legacyProduct={q.product} grouped={quoteTab==='Conceptos'}/>
-      <p className="crm-inline-help">Los mensajes comerciales se redactan fuera del CRM. Aquí se conserva exclusivamente el control del presupuesto.</p>
-     </Panel>}
-     {quoteTab==='Resumen'&&q.details&&<button type="button" className="crm-quote-compact-shortcut" onClick={()=>setQuoteTab('Conceptos')}><FileText size={17}/> Consultar características y condiciones <ArrowRight size={15}/></button>}
-     {quoteTab==='Conceptos'&&q.details&&<Panel title="Características y condiciones anotadas"><div className="note-area">{q.details}</div></Panel>}
-     {quoteTab==='Historial'&&<RelatedRecords title="Historial relacionado" rows={[...data.opportunities.filter(o=>o.id===q.opportunityId).map(o=>({kind:"Oportunidad",id:o.id,description:o.product,status:o.status,date:o.createdAt,to:"/oportunidades/"+o.id})),...(linked?[{kind:"Pedido",id:linked.id,description:linked.product,status:linked.factory,date:linked.createdAt,to:"/pedidos/"+linked.id}]:[]),...data.customers.filter(c=>linked?.customerId===c.id).map(c=>({kind:"Cliente",id:c.id,description:c.name,status:"Comprador",date:c.createdAt,to:"/clientes/"+c.id}))]}/>
-     }
-     {quoteTab==='Estado y formalización'&&formalization}
-     {quoteTab==='Documentación'&&documentation}
-     {quoteTab==='Cliente y entrega'&&<Panel title="Datos de entrega"><div className="info-grid"><Info label="Destino" value={customer?.destination||opportunity?.destination||'Por confirmar'}/><Info label="Entrega prevista" value={linked?.deliveryDate?dateText(linked.deliveryDate):'Sin fecha confirmada'}/><Info label="Pedido" value={linked?.id||'Sin pedido vinculado'}/></div>{linked&&<Link className="crm-text-link" to={'/pedidos/'+linked.id}>Abrir pedido <ArrowRight size={14}/></Link>}</Panel>}
+   <div className="crm-quote-document-heading">
+    <div><div className="crm-quote-document-title"><h1>Presupuesto {q.id}</h1><Status value={q.status}/></div><p>{q.name}</p></div>
+    <div className="crm-record-actions">
+     <Button variant="outline" onClick={openOptions}><MoreHorizontal size={17}/> Más opciones</Button>
+     {q.archivedAt?<Button onClick={()=>restoreQuote(q.id)}><RotateCcw size={16}/> Recuperar</Button>:linked?<Link className="btn btn-primary" to={'/pedidos/'+linked.id}>Ver pedido <ArrowRight size={16}/></Link>:<>
+      {q.status!=='Rechazado'&&<Button variant="outline" className="crm-quote-reject" onClick={()=>saveStatus('Rechazado')}><X size={16}/> Rechazar</Button>}
+      <Button onClick={()=>saveStatus('Aceptado')}><Check size={16}/> {q.status==='Aceptado'?'Formalizar aceptación':'Aceptar'}</Button>
+     </>}
     </div>
-    <aside className="crm-quote-invoice-side" aria-label="Resumen económico y comprador">
-     <section className="panel crm-quote-invoice-total"><span>{q.items?.length?'Total sin IVA':'Importe ofertado registrado'}</span><strong>{decimal(q.amount)}</strong>{!q.items?.length&&<small>Registro histórico sin desglose confirmado</small>}
-      {quoteTab!=='Estado y formalización'&&<Button onClick={()=>setQuoteTab('Estado y formalización')}>{linked?'Consultar formalización':'Gestionar estado y validez'} <ArrowRight size={16}/></Button>}
-     </section>
-     <Panel title="Datos del cliente" className="crm-quote-context-panel" extra={quoteTab==='Cliente y entrega'?undefined:<button type="button" className="crm-text-link crm-quote-compact-link" onClick={()=>setQuoteTab('Cliente y entrega')}>Ver datos <ArrowRight size={14}/></button>}>
-      <div className="crm-quote-buyer"><Initials name={q.name}/><div><strong>{q.name}</strong></div></div>
-      <div className="info-grid"><Info label="Contacto" value={customer?.contact||opportunity?.contact||'Sin datos'}/><Info label="Destino" value={customer?.destination||opportunity?.destination||'Por confirmar'}/>
-      {quoteTab==='Cliente y entrega'&&<><Info label="Canal" value={opportunity?.channel||'No identificado'}/><Info label="Origen de captación" value={opportunity?.originChannel||'No identificado'}/></>}
-      </div>
-      
-      {quoteTab==='Cliente y entrega'&&(q.opportunityId||customer||linked)&&<div className="crm-quote-context-links">
-       {q.opportunityId&&<Link className="crm-text-link" to={'/oportunidades/'+q.opportunityId}>Ver oportunidad <ArrowRight size={14}/></Link>}
-       {customer&&<Link className="crm-text-link" to={'/clientes/'+customer.id}>Ver cliente <ArrowRight size={14}/></Link>}
-       {linked&&<Link className="crm-text-link" to={'/pedidos/'+linked.id}>Ver pedido <ArrowRight size={14}/></Link>}
-      </div>}
-     </Panel>
-    </aside>
    </div>
+  </div>
+  <RecordBody resetKey={q.id}>
+   {q.archivedAt&&<div className="crm-trash-notice"><Archive size={17}/> Presupuesto en papelera desde {dateText(q.archivedAt)}. Recupéralo para continuar gestionándolo.</div>}
+   <section className="crm-quote-document-sheet panel" aria-label="Datos del presupuesto">
+    <div className="crm-quote-document-meta">
+     <div className="crm-quote-document-fields">
+      <Info label="Producto" value={q.product}/>
+      <Info label="Contacto" value={customer?.contact||opportunity?.contact||'Sin datos'}/>
+      <Info label="Destino" value={customer?.destination||opportunity?.destination||'Por confirmar'}/>
+      <Info label="Fecha de registro" value={dateText(q.createdAt)}/>
+      <Info label="Validez comercial" value={q.validUntil?dateText(q.validUntil):'No confirmada'}/>
+      {linked?.capacity?<Info label="Capacidad del pedido" value={linked.capacity}/>:opportunity?.capacity?<Info label="Capacidad solicitada" value={opportunity.capacity}/>:null}
+     </div>
+     <div className="crm-quote-document-amount"><span>{q.items?.length?'Total sin IVA':'Importe ofertado registrado'}</span><strong>{decimal(q.amount)}</strong>{!q.items?.length&&<small>Sin desglose fiscal confirmado</small>}</div>
+    </div>
+    <div className="crm-quote-document-lines">
+     <h2>Conceptos incluidos</h2>
+     <QuoteLineItems items={q.items} total={q.amount} legacyProduct={q.product}/>
+    </div>
+    {q.details&&<div className="crm-quote-document-conditions"><h2>Características y condiciones anotadas</h2><p>{q.details}</p></div>}
+    {(opportunity||linked||customer)&&<div className="crm-quote-document-links">
+     {opportunity&&<Link className="crm-text-link" to={'/oportunidades/'+opportunity.id}>Ver oportunidad <ArrowRight size={14}/></Link>}
+     {linked&&<Link className="crm-text-link" to={'/pedidos/'+linked.id}>Ver pedido <ArrowRight size={14}/></Link>}
+     {customer&&<Link className="crm-text-link" to={'/clientes/'+customer.id}>Ver cliente <ArrowRight size={14}/></Link>}
+    </div>}
+   </section>
   </RecordBody>
+  {optionsOpen&&createPortal(<Modal title="Opciones del presupuesto" subtitle={q.id} onClose={()=>setOptionsOpen(false)}>
+   <div className="crm-quote-document-options form-stack">
+    <div className="info-grid"><Info label="Comisión interna (aparte)" value={decimal(q.commission)}/><Info label="Porte interno orientativo (no suma)" value={decimal(q.transport)}/><Info label="Canal" value={opportunity?.channel||'No identificado'}/><Info label="Origen de captación" value={opportunity?.originChannel||'No identificado'}/><Info label="Entrega prevista" value={linked?.deliveryDate?dateText(linked.deliveryDate):'Sin fecha confirmada'}/></div>
+    {canDecide&&<>
+     <Field label="Validez de la oferta (opcional)"><input type="date" min={today()} value={editValidUntil} onChange={e=>setEditValidUntil(e.target.value)}/></Field>
+     <Button variant="outline" disabled={editValidUntil===(q.validUntil||'')||(Boolean(editValidUntil)&&editValidUntil<today())} onClick={()=>updateQuote(q.id,{validUntil:editValidUntil||undefined})}>Guardar validez</Button>
+     <Field label="Estado del presupuesto"><select value={currentStatus} onChange={e=>setPendingStatus(e.target.value as QuoteStatus)}>{quoteStatuses.map(s=><option key={s} value={s}>{s}</option>)}</select></Field>
+     {(changed||needsAcceptance)&&<Button onClick={()=>saveStatus(currentStatus)}>Guardar estado</Button>}
+    </>}
+    <RelatedRecords title="Historial relacionado" rows={[...data.opportunities.filter(o=>o.id===q.opportunityId).map(o=>({kind:"Oportunidad",id:o.id,description:o.product,status:o.status,date:o.createdAt,to:"/oportunidades/"+o.id})),...(linked?[{kind:"Pedido",id:linked.id,description:linked.product,status:linked.factory,date:linked.createdAt,to:"/pedidos/"+linked.id}]:[]),...data.customers.filter(c=>linked?.customerId===c.id).map(c=>({kind:"Cliente",id:c.id,description:c.name,status:"Comprador",date:c.createdAt,to:"/clientes/"+c.id}))]}/>
+    <Panel title="Documentación oficial"><p className="crm-inline-help">Proformas y facturas se gestionan con la oficina del fabricante. No se generan automáticamente desde el CRM.</p></Panel>
+    {!q.archivedAt&&!linked&&q.status!=='Aceptado'&&<Button variant="outline" onClick={()=>{if(window.confirm('¿Mover este presupuesto a la papelera recuperable?')){archiveQuote(q.id);nav('/presupuestos');}}}><Archive size={16}/> Archivar presupuesto</Button>}
+   </div>
+  </Modal>,document.body)}
  </div>;
 }
 
