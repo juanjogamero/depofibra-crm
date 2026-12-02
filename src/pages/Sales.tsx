@@ -554,7 +554,7 @@ export function Quotes(){
              <td className="quote-col-amount"><strong className="quote-amount">{decimal(q.amount)}</strong></td>
              <td className="op-col-date"><time dateTime={q.createdAt}>{dateText(q.createdAt)}</time></td>
              <td className="op-col-status"><span className={'op-status-pill is-'+tone}>{q.status}</span></td>
-             <td className="op-col-open">{showTrash?<button type="button" className="crm-trash-restore" aria-label={'Recuperar presupuesto '+q.id} title="Recuperar presupuesto" onClick={e=>{e.stopPropagation();restoreQuote(q.id)}}><RotateCcw size={17}/></button>:<Link className="op-row-open" to={'/presupuestos/'+q.id} onClick={e=>e.stopPropagation()} aria-label={'Abrir presupuesto '+q.id}><MoreHorizontal size={20}/></Link>}</td>
+             <td className="op-col-open">{showTrash?<button type="button" className="crm-trash-restore" aria-label={'Recuperar presupuesto '+q.id} title="Recuperar presupuesto" onClick={e=>{e.stopPropagation();restoreQuote(q.id)}}><RotateCcw size={17}/></button>:<Link className="op-row-open" to={'/presupuestos/'+q.id} onClick={e=>e.stopPropagation()} aria-label={'Abrir presupuesto '+q.id}><ChevronRight size={17}/></Link>}</td>
            </tr>;
          })}</tbody>
        </table>
