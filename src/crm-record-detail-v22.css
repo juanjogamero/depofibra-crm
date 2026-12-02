@@ -200,3 +200,39 @@
   margin:0!important;padding:0!important;border:0;box-shadow:none;
  }
 }
+
+/* Pedido V22: recorrido de consulta por pasos, independiente de la fase real. */
+.app-root .app-body .app-main .page.crm-order-steps-v22 .record-hero {padding-bottom:12px!important;}
+.app-root .app-body .app-main .page.crm-order-steps-v22 .crm-order-step-nav {min-width:0;}
+.app-root .app-body .app-main .page.crm-order-steps-v22 .detail-tabs {counter-reset:order-step;display:flex;gap:8px;margin:0 0 12px!important;padding:4px 0 8px!important;border-bottom:1px solid #e6eaed;overflow-x:auto;scrollbar-width:thin;}
+.app-root .app-body .app-main .page.crm-order-steps-v22 .detail-tabs button {counter-increment:order-step;flex:1 0 auto;justify-content:center;gap:8px;min-height:44px;padding:8px 12px;margin:0;border:1px solid transparent;border-radius:8px;color:#52697d;font:600 13px/20px Inter,sans-serif;}
+.app-root .app-body .app-main .page.crm-order-steps-v22 .detail-tabs button::before {content:counter(order-step);display:grid;place-items:center;flex:0 0 24px;width:24px;height:24px;border:1px solid #dce5eb;border-radius:50%;background:#fff;color:#52697d;font:600 12px/18px Inter,sans-serif;}
+.app-root .app-body .app-main .page.crm-order-steps-v22 .detail-tabs button.selected {color:#01488e;background:#eaf2fb;border-color:#cddff0;}
+.app-root .app-body .app-main .page.crm-order-steps-v22 .detail-tabs button.selected::before {background:#01488e;border-color:#01488e;color:white;}
+.app-root .app-body .app-main .page.crm-order-steps-v22 .crm-order-step-heading {display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:0;}
+.app-root .app-body .app-main .page.crm-order-steps-v22 .crm-order-step-heading>span {color:#172f46;font:700 15px/22px "Plus Jakarta Sans",sans-serif;}
+.app-root .app-body .app-main .page.crm-order-steps-v22 .crm-order-step-heading>p {margin:0;color:#52697d;font:400 12px/18px Inter,sans-serif;}
+.app-root .app-body .app-main .page.crm-order-steps-v22 .crm-order-summary-v22 {display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);grid-auto-rows:auto;align-items:start;gap:var(--record-gap,16px);width:100%;height:auto;min-height:0;}
+.app-root .app-body .app-main .page.crm-order-steps-v22 .crm-order-summary-v22 > :is(.crm-order-overview-primary,.crm-order-summary-aside) {display:flex!important;flex-direction:column;gap:var(--record-gap,16px);grid-column:auto!important;grid-row:auto!important;min-width:0;width:100%;height:auto;max-height:none;align-self:start;}
+.app-root .app-body .app-main .page.crm-order-steps-v22 .crm-order-summary-v22 > * > :is(.panel,.crm-order-itemized-panel) {grid-column:auto!important;grid-row:auto!important;min-width:0;width:100%;height:auto;max-height:none;overflow:visible;}
+.app-root .app-body .app-main .page.crm-order-steps-v22 .crm-order-summary-aside>.panel:nth-child(2) {order:-1;border-color:#cddff0;}
+.app-root .app-body .app-main .page.crm-order-steps-v22 .crm-order-summary-aside .crm-record-stages {grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px;}
+.app-root .app-body .app-main .page.crm-order-steps-v22 .crm-order-summary-aside .crm-record-stages li:nth-child(3)::after {display:none;}
+.app-root .app-body .app-main .page.crm-order-steps-v22 .crm-order-step-footer {flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #e6eaed;padding-top:12px;margin-top:8px;background:#fff;}
+.app-root .app-body .app-main .page.crm-order-steps-v22 .crm-order-step-footer>span {color:#52697d;font:500 12px/18px Inter,sans-serif;text-align:center;}
+.app-root .app-body .app-main .page.crm-order-steps-v22 .crm-order-step-footer button {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 16px;border:1px solid #dce5eb;border-radius:8px;background:#fff;color:#01488e;font:600 13px/20px Inter,sans-serif;cursor:pointer;}
+.app-root .app-body .app-main .page.crm-order-steps-v22 .crm-order-step-footer .crm-order-step-next {background:#01488e;color:#fff;border-color:#01488e;}
+.app-root .app-body .app-main .page.crm-order-steps-v22 .crm-order-step-footer button:disabled {opacity:.45;cursor:default;}
+.app-root .app-body .app-main .page.crm-order-steps-v22 .crm-order-step-footer button:not(:disabled):hover {filter:brightness(.95);}
+@media(min-width:841px) and (max-width:1180px){.app-root .app-body .app-main .page.crm-order-steps-v22 .detail-tabs button {padding-inline:8px;}}
+@media(max-width:840px){
+ .app-root .app-body .app-main .page.crm-order-steps-v22 .crm-order-summary-v22 {grid-template-columns:minmax(0,1fr);}
+ .app-root .app-body .app-main .page.crm-order-steps-v22 .crm-order-summary-v22>.crm-order-summary-aside {grid-row:1!important;}
+ .app-root .app-body .app-main .page.crm-order-steps-v22 .detail-tabs button {flex:0 0 auto;}
+}
+@media(max-width:600px){
+ .app-root .app-body .app-main .page.crm-order-steps-v22 .crm-order-step-footer {flex-wrap:wrap;}
+ .app-root .app-body .app-main .page.crm-order-steps-v22 .crm-order-step-footer>span {order:-1;width:100%;}
+ .app-root .app-body .app-main .page.crm-order-steps-v22 .crm-order-step-footer button {flex:1;}
+}
+@media print{.app-root .app-body .app-main .page.crm-order-steps-v22 .crm-order-step-footer{display:none;}}

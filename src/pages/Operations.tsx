@@ -675,23 +675,28 @@ export function OrderDetail(){
    &&paymentAmount>0;
  const tabs=role==='fabrica'?['Resumen','Formalización','Fabricación','Actividad']:['Resumen','Formalización','Fabricación','Comisiones','Actividad'];
  const selected=tabs.includes(tab)?tab:'Resumen';
+ const stepIndex=tabs.indexOf(selected);
+ const workflowTab=!paid?'Formalización':!payable?'Fabricación':role==='direccion'&&balance>0?'Comisiones':'Actividad';
+ const nextLabel=!paid?'Comprobar primer pago':!payable?'Gestionar '+(o.factory==='Preparado'?'transporte':o.factory==='En tránsito'?'entrega':'fabricación'):role==='direccion'&&balance>0?'Revisar comisión':'Ver actividad';
+ const sectionDescriptions:Record<string,string>={Resumen:'Datos y siguiente acción',Formalización:'Pago y documentación',Fabricación:'Configuración, fábrica y entrega',Comisiones:'Liquidación comercial',Actividad:'Historial y posventa'};
  const confirmPayment=()=>{
    if(!canVerify)return;
    if(!window.confirm('¿Has comprobado realmente el ingreso de '+money(paymentAmount)+' y quieres dejar constancia?'))return;
    verifyPayment(o.id,payMode,paymentAmount,role==='fabrica'?'Oficina':'Dirección');
    setPaymentError('');setPaymentChecked(false);setPayment('');
  };
- return <div className="page page-crm-record crm-order-office crm-record-v22"><div className="crm-record-top">
+ return <div className="page page-crm-record crm-order-office crm-record-v22 crm-order-steps-v22"><div className="crm-record-top">
   <Back to="/pedidos" label="Volver a pedidos"/>
   <div className="record-hero"><div><div className="eyebrow">Pedido · {o.id} · {dateText(o.createdAt)}</div>
    <h1>{o.buyerName}</h1><p>{o.product} · {o.capacity}</p>
    <div className="record-meta"><Status value={o.factory}/><span>·</span>
      <span className={'crm-order-payment-chip'+(paid?' is-paid':'')}>{paid?<CheckCircle2 size={14}/>:<Clock3 size={14}/>} {paid?'Primer pago verificado':'Primer pago pendiente'}</span>
-   </div></div><div className="crm-record-actions"><Pill>{role==='fabrica'?'Gestión de oficina':'Ficha de pedido'}</Pill><Button onClick={()=>setTab(!paid?'Formalización':'Fabricación')}>Continuar pedido <ChevronRight size={16}/></Button></div>
+   </div></div><div className="crm-record-actions"><Pill>{role==='fabrica'?'Gestión de oficina':'Ficha de pedido'}</Pill><Button onClick={()=>setTab(workflowTab)}>{nextLabel} <ChevronRight size={16}/></Button></div>
   </div>
-  <RecordTabs tabs={tabs} selected={selected} onSelect={setTab}/></div>
+  <div className="crm-order-step-nav" aria-label="Recorrido de la ficha"><RecordTabs tabs={tabs} selected={selected} onSelect={setTab}/></div></div>
   <RecordBody resetKey={o.id+selected}>
-  {selected==='Resumen'&&<><div className="crm-order-overview-grid"><div className="crm-order-overview-primary"><Panel title="Información general"><div className="info-grid">
+  <div className="crm-order-step-heading"><span>Paso {stepIndex+1} de {tabs.length} · {selected}</span><p>{sectionDescriptions[selected]}</p></div>
+  {selected==='Resumen'&&<><div className="crm-order-overview-grid crm-order-summary-v22"><div className="crm-order-overview-primary"><Panel title="Información general"><div className="info-grid">
     <Info label="Referencia" value={o.id}/><Info label="Producto" value={o.product}/>
     <Info label="Capacidad" value={o.capacity}/><Info label="Fase" value={o.factory}/>
     <Info label="Cliente" value={o.buyerName}/><Info label="Entrega prevista" value={dateText(o.deliveryDate)}/>
@@ -700,7 +705,7 @@ export function OrderDetail(){
     <QuoteLineItems items={o.items} total={o.amount} legacyProduct={o.product}/>
     <p className="crm-quote-private-notice">La comisión de Dirección se gestiona aparte y nunca forma parte del total comercial sin IVA.</p>
   </Panel></div></div>
-   <div className="right-stack"><Panel title="Estado operativo"><ol className="crm-record-stages">{stages.map((stage,index)=><li key={stage} className={index===stages.indexOf(o.factory)?'is-current':index<stages.indexOf(o.factory)?'is-done':''} aria-current={index===stages.indexOf(o.factory)?'step':undefined}><span aria-hidden="true">{index<stages.indexOf(o.factory)?<Check size={13}/>:index+1}</span><small>{stage}</small></li>)}</ol></Panel><Panel title="Siguiente paso">
+   <div className="crm-order-summary-aside"><Panel title="Estado operativo"><ol className="crm-record-stages">{stages.map((stage,index)=><li key={stage} className={index===stages.indexOf(o.factory)?'is-current':index<stages.indexOf(o.factory)?'is-done':''} aria-current={index===stages.indexOf(o.factory)?'step':undefined}><span aria-hidden="true">{index<stages.indexOf(o.factory)?<Check size={13}/>:index+1}</span><small>{stage}</small></li>)}</ol></Panel><Panel title="Siguiente paso">
      <div className="crm-office-summary-status"><span className={paid?'is-paid':'is-pending'}>{paid?<CheckCircle2 size={18}/>:<Clock3 size={18}/>}</span>
       <div><strong>{paid?'Primer pago comprobado':'Pendiente de comprobar pago'}</strong>
        <p>{!paid?'La oficina o Dirección debe confirmar el ingreso antes de definir el depósito.'
@@ -709,7 +714,7 @@ export function OrderDetail(){
          :o.factory==='Preparado'?'Coordinar y confirmar el transportista.'
          :o.factory==='En fabricación'?'Esperar confirmación de fabricación terminada.'
          :'Hablar con el cliente y fijar características y fecha estimada.'}</p></div></div>
-     <button type="button" className="crm-office-link" onClick={()=>setTab(!paid?'Formalización':'Fabricación')}>Continuar pedido <ChevronRight size={16}/></button>
+     <button type="button" className="crm-office-link" onClick={()=>setTab(workflowTab)}>{nextLabel} <ChevronRight size={16}/></button>
    </Panel>
    {role==='direccion'&&<Panel title="Control económico privado"><div className="money-summary"><span>Importe de operación</span><strong>{money(o.amount)}</strong></div>
     <div className="summary-line"><span>Ingreso inicial comprobado</span><strong>{money(o.advanceReceived)}</strong></div>
@@ -785,6 +790,7 @@ export function OrderDetail(){
      <Link to="/agenda" className="btn btn-outline"><CalendarPlus size={16}/>Abrir agenda</Link></Panel>
   </div>}
  </RecordBody>
+ <footer className="crm-order-step-footer" aria-label="Navegación por pasos"><button type="button" className="crm-order-step-back" disabled={stepIndex===0} onClick={()=>setTab(tabs[stepIndex-1])}>← Anterior</button><span>{stepIndex+1} de {tabs.length} · {selected}</span>{stepIndex<tabs.length-1?<button type="button" className="crm-order-step-next" onClick={()=>setTab(tabs[stepIndex+1])}>Siguiente: {tabs[stepIndex+1]} <ChevronRight size={16}/></button>:<button type="button" className="crm-order-step-next" onClick={()=>setTab('Resumen')}>Volver al resumen <ChevronRight size={16}/></button>}</footer>
  </div>;
 }
 
