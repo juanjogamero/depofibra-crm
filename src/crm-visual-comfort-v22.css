@@ -1,0 +1,106 @@
+/* REG-CRM-V22-VISUAL-COMFORT-0212 · Jerarquía de superficies y una sola barra nativa.
+   Criterios: Carbon Design System (capas), Atlassian Elevation (separación y sombras).
+   Mantener identidad, semántica de estados, tipografía y reglas de negocio. Solo demo V22. */
+:root {
+ --crm-v22-canvas:#dfe6ed;
+ --crm-v22-workspace:#e9eef3;
+ --crm-v22-surface:#f8fafc;
+ --crm-v22-table-head:#e3eaf1;
+ --crm-v22-line:#c8d3df;
+ --crm-v22-field-line:#acbbc9;
+ --crm-v22-muted:#486075;
+ --crm-v22-elevation:0 1px 3px rgba(23,47,70,.09),0 7px 22px rgba(23,47,70,.09);
+ --crm-v22-panel-elevation:0 1px 3px rgba(23,47,70,.07);
+}
+#root .app-root>.app-body {background:var(--crm-v22-canvas)!important;background-image:none!important;}
+#root .app-root>.app-body>.app-main,
+#root .app-root>.app-body>.crm-global-utility {background:var(--crm-v22-canvas)!important;background-image:none!important;}
+#root .app-root>.app-body>.crm-global-utility {border-bottom:1px solid var(--crm-v22-line);}
+#root .app-root .app-body .app-main>.page.page-opportunities.op-products-reference-v22 {background:transparent!important;background-image:none!important;}
+#root .app-root .app-main .page :is(.op-reference-canvas,.agenda-min-surface) {
+ background:var(--crm-v22-surface)!important;border-color:var(--crm-v22-line)!important;box-shadow:var(--crm-v22-elevation)!important;
+}
+#root .app-root .app-main>.page.crm-record-v22 {
+ border-color:var(--crm-v22-line)!important;box-shadow:var(--crm-v22-elevation)!important;
+}
+#root .app-root .app-main>.page.crm-opportunity-profile-v22 {
+ background:var(--crm-v22-workspace)!important;
+}
+#root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-profile {
+ background:var(--crm-v22-surface)!important;border-color:var(--crm-v22-line)!important;
+}
+#root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-workspace {
+ background:var(--crm-v22-workspace)!important;
+}
+#root .app-root .app-main .page.crm-record-v22 :is(.detail-tabs,.crm-op-workspace-header,.crm-op-profile-tabs) {
+ background:transparent!important;border-color:var(--crm-v22-line)!important;
+}
+#root .app-root .app-main .page :is(.panel,.focus-card,.settings-panel,.fin-panel,.inventory-chart-panel,.inventory-latest-panel,.inventory-summary-card,.agenda-pro-calendar,.agenda-pro-tasks,.agenda-pro-notes,.ri-panel,.ri-study-section,.ri-focus-overview) {
+ background-color:var(--crm-v22-surface)!important;border-color:var(--crm-v22-line)!important;box-shadow:var(--crm-v22-panel-elevation)!important;
+}
+#root .app-root .app-main .page :is(.crm-commission-metric) {background:var(--crm-v22-surface)!important;border-color:var(--crm-v22-line)!important;}
+#root .app-root .app-main .page .crm-commission-metric.is-primary {background:#e5eff9!important;}
+#root .app-root .app-main .page .crm-commission-metric[aria-pressed=true] {border-color:#01488e!important;}
+#root .app-root .app-main .page :is(.op-data-table,.crm-record-related-table,.crm-quote-breakdown table,.data-table) thead th,
+#root .app-root .app-main .inventory-dashboard .inventory-list-head {
+ background:var(--crm-v22-table-head)!important;color:#354d62!important;border-color:var(--crm-v22-line)!important;
+}
+#root .app-root .app-main .page :is(.op-data-table,.crm-record-related-table,.data-table) tbody td,
+#root .app-root .app-main .inventory-dashboard .inventory-opportunity-row {background:var(--crm-v22-surface)!important;border-bottom-color:var(--crm-v22-line)!important;}
+#root .app-root .app-main .page :is(.op-data-table,.crm-record-related-table,.data-table) tbody tr:nth-child(even) td,
+#root .app-root .app-main .inventory-dashboard .inventory-opportunity-row:nth-child(even) {background:#f0f4f8!important;}
+#root .app-root .app-main .page :is(.op-data-table,.crm-record-related-table,.data-table) tbody tr:hover td,
+#root .app-root .app-main .inventory-dashboard .inventory-opportunity-row:hover {background:#e2edf7!important;}
+#root .app-root .app-main .page :is(.info-item,.op-reference-nav,.agenda-min-tabs,.agenda-pro-task-row,.agenda-pro-note,.crm-order-profile-progress) {border-color:var(--crm-v22-line)!important;}
+#root .app-root .app-main .page :is(.muted,.op-client-sub,.op-product-sub,.record-meta,.crm-op-profile-registration,.crm-op-workspace-kicker,.crm-op-workspace-ref) {color:var(--crm-v22-muted)!important;}
+#root .app-root .app-main .page .info-item>span {color:var(--crm-v22-muted)!important;}
+#root .app-root .app-main .page :is(.form-field input:not([type=checkbox]):not([type=radio]),.form-field select,.form-field textarea,.op-search,.agenda-pro-task-search,.agenda-pro-notes-search) {
+ border-color:var(--crm-v22-field-line)!important;
+}
+#root .app-root .app-main .page :is(.form-field input:not([type=checkbox]):not([type=radio]),.form-field select,.form-field textarea) {
+ background:#fff!important;color:#253746!important;
+}
+#root .app-root .app-main .page :is(.form-field input,.form-field textarea)::placeholder {color:var(--crm-v22-muted)!important;}
+/* No second custom scroll track. Browser native scrolling supports keyboard, wheel and drag. */
+#root .app-root .app-main .page :is(.op-table-scroll,.crm-record-body-scroll,.inventory-list-rows,.agenda-pro-task-rows,.agenda-pro-note-list) {
+ scrollbar-width:thin!important;scrollbar-color:#879bb0 transparent!important;scrollbar-gutter:auto!important;
+}
+#root .app-root .app-main .page :is(.op-table-scroll,.crm-record-body-scroll,.inventory-list-rows,.agenda-pro-task-rows,.agenda-pro-note-list)::-webkit-scrollbar {width:6px!important;height:6px!important;}
+#root .app-root .app-main .page :is(.op-table-scroll,.crm-record-body-scroll,.inventory-list-rows,.agenda-pro-task-rows,.agenda-pro-note-list)::-webkit-scrollbar-thumb {background:#879bb0;border-radius:6px;}
+#root .app-root .app-main .page :is(.op-table-scroll,.crm-record-body-scroll,.inventory-list-rows,.agenda-pro-task-rows,.agenda-pro-note-list)::-webkit-scrollbar-track {background:transparent;}
+#root .app-root .app-main .page .crm-record-body-frame {grid-template-columns:minmax(0,1fr)!important;gap:0;}
+#root .app-root .app-main .inventory-dashboard .inventory-table-wrap {grid-template-columns:minmax(0,1fr)!important;padding-right:0!important;}
+#root .app-root .app-main .inventory-dashboard .inventory-list-head {padding-right:14px;}
+/* Compactar navegación sin ocultar opciones. Desbordamiento de seguridad solo
+   para alturas extremas, ampliación de texto o informes desplegados. */
+#root .app-root>.sidebar.sidebar-reference .nav-scroll {
+ min-height:0;overflow-y:auto!important;scrollbar-width:none!important;scrollbar-gutter:auto!important;
+}
+#root .app-root>.sidebar.sidebar-reference .nav-scroll::-webkit-scrollbar {display:none!important;}
+@media (min-width:841px) and (max-height:900px) {
+ #root .app-root>.sidebar.sidebar-reference:not(.is-collapsed) .sidebar-top {min-height:70px!important;height:auto!important;padding:22px 16px 8px!important;flex:0 0 auto;}
+ #root .app-root>.sidebar.sidebar-reference.is-collapsed .sidebar-top {min-height:72px!important;height:auto!important;padding:24px 10px 6px!important;flex:0 0 auto;}
+ #root .app-root>.sidebar.sidebar-reference .sidebar-quick-create {min-height:38px!important;margin-block:2px 6px!important;}
+ #root .app-root>.sidebar.sidebar-reference .nav-scroll {padding-top:6px!important;padding-bottom:8px!important;}
+ #root .app-root>.sidebar.sidebar-reference .nav-group {margin-block:0!important;padding-block:0!important;}
+ #root .app-root>.sidebar.sidebar-reference .nav-group+.nav-group {margin-top:8px!important;padding-top:8px!important;}
+ #root .app-root>.sidebar.sidebar-reference .nav-caption {margin-block:4px 5px!important;line-height:14px;}
+ #root .app-root>.sidebar.sidebar-reference .nav-link {min-height:36px!important;height:auto!important;margin-block:1px!important;padding-block:5px!important;}
+ #root .app-root>.sidebar.sidebar-reference .ri-sidebar-sublink {min-height:30px!important;padding-block:4px!important;}
+}
+@media(min-width:841px) and (max-height:690px) {
+ #root .app-root>.sidebar.sidebar-reference:not(.is-collapsed) .sidebar-top {min-height:60px!important;padding-block:17px 5px!important;}
+ #root .app-root>.sidebar.sidebar-reference .nav-link {min-height:32px!important;padding-block:3px!important;}
+ #root .app-root>.sidebar.sidebar-reference .nav-group+.nav-group {margin-top:5px!important;padding-top:5px!important;}
+ #root .app-root>.sidebar.sidebar-reference .nav-caption {margin-block:2px 3px!important;}
+}
+@media screen and (min-width:841px) and (min-height:650px){
+ #root .app-root .app-body.is-opportunities .app-main>.page.op-products-reference-v22:not(.op-reference-related) .op-table-scroll {max-height:100%!important;flex:1 1 auto;min-height:0!important;}
+ #root .app-root .app-body.is-opportunities .app-main>.page.op-products-reference-v22:not(.op-reference-related) .op-scroll-frame {flex:1 1 auto;min-height:0;}
+}
+@media(forced-colors:active){
+ #root .app-root .app-main .page :is(.op-table-scroll,.crm-record-body-scroll,.inventory-list-rows,.agenda-pro-task-rows,.agenda-pro-note-list) {scrollbar-color:auto!important;}
+}
+@media print{
+ #root .app-root .app-main .page :is(.panel,.op-reference-canvas,.agenda-min-surface) {box-shadow:none!important;}
+}

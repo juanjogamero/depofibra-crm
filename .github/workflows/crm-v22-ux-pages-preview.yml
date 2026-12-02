@@ -39,7 +39,14 @@ jobs:
       - name: Dependencias y pruebas V22 (solo demo)
         working-directory: proposal
         run: |
-          npm install --ignore-scripts --no-audit --no-fund
+          npm install --ignore-scripts --include=optional --no-audit --no-fund
+          # Rollup puede quedar sin su binario opcional de Linux por npm/cli#4828.
+          # Instalar exactamente la versión del Rollup resuelto, sin cambiar el lockfile.
+          if ! node -e "require('@rollup/rollup-linux-x64-gnu')" >/dev/null 2>&1; then
+            ROLLUP_VERSION="$(node -p "require('./node_modules/rollup/package.json').version")"
+            npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund "@rollup/rollup-linux-x64-gnu@${ROLLUP_VERSION}"
+          fi
+          node -e "require('@rollup/rollup-linux-x64-gnu')"
           npm run check
           npm run test:unit
           VITE_BASE_PATH=/depofibra-crm/ux-v22/ npm run build
@@ -49,7 +56,14 @@ jobs:
       - name: Reconstruir la web principal sin cambiar su código
         working-directory: existing
         run: |
-          npm install --ignore-scripts --no-audit --no-fund
+          npm install --ignore-scripts --include=optional --no-audit --no-fund
+          # Rollup puede quedar sin su binario opcional de Linux por npm/cli#4828.
+          # Instalar exactamente la versión del Rollup resuelto, sin cambiar el lockfile.
+          if ! node -e "require('@rollup/rollup-linux-x64-gnu')" >/dev/null 2>&1; then
+            ROLLUP_VERSION="$(node -p "require('./node_modules/rollup/package.json').version")"
+            npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund "@rollup/rollup-linux-x64-gnu@${ROLLUP_VERSION}"
+          fi
+          node -e "require('@rollup/rollup-linux-x64-gnu')"
           npm run build
           test -s dist/index.html
 

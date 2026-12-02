@@ -17,15 +17,4 @@ test('Oportunidades permite desplazarse por todos los registros sin pulsar Carga
  assert.match(css,/overflow-y:auto !important/);
 });
 
-test('Barra lateral persistente solo cuando hay desplazamiento, sincronizada y accesible',()=>{
- const source=read('src/pages/Sales.tsx');
- const css=read('src/crm-opportunities-products-reference-v22.css');
- assert.match(source,/const hasListOverflow=scrollMax>1/);
- assert.match(source,/\{hasListOverflow&&<div className="op-scroll-rail" role="scrollbar"/);
- assert.match(source,/onScroll=\{syncListScroll\}/);
- assert.match(source,/setPointerCapture\(event.pointerId\)/);
- assert.match(source,/onKeyDown=\{onScrollRailKey\}/);
- assert.match(source,/new ResizeObserver\(syncListScroll\)/);
- assert.match(css,/\.op-scroll-rail \{[\s\S]*?background:#e9edf0/);
- assert.match(css,/\.op-scroll-thumb \{[\s\S]*?background:#879bab/);
-});
+test('Oportunidades usa una única barra nativa',()=>{const source=read('src/pages/Sales.tsx');assert.ok(!source.includes('className="op-scroll-rail"'));assert.ok(source.includes('ref={listScrollRef} className="op-table-scroll"'));});

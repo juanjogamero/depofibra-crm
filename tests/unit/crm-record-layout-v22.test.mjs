@@ -12,7 +12,7 @@ test('Cuatro fichas comparten cabecera, navegación y scroll sin cambiar accione
  assert.ok(ops.includes('verifyPayment(o.id,payMode,paymentAmount'));
  assert.ok(ops.includes("selected==='Comisiones'&&role==='direccion'"));
  assert.ok(ops.includes('addDocumentName(c.id,selectedPdf.name)'));
- assert.ok(layout.includes('role="scrollbar"'));
+ assert.ok(!layout.includes('role="scrollbar"'));
  assert.ok(layout.includes('new ResizeObserver(sync)'));
  assert.ok(layout.includes('aria-pressed={selected===t}'));
  assert.ok(css.includes('REG-CRM-V22-RECORD-DETAILS-0212'));

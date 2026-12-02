@@ -53,26 +53,4 @@ test('Escritorio con una pantalla, sin esconder datos; móvil scroll permitido',
 });
 
 
-test('Últimas oportunidades tiene un indicador visible, proporcional y arrastrable solo con desbordamiento',()=>{
-  const src=read('src/pages/Dashboard.tsx'),css=read('src/crm-dashboard-inventory-v22.css');
-  assert.match(src,/const hasOverflow=scrollMetrics.height>0&&maxScroll>1/);
-  assert.match(src,/\{hasOverflow&&<div className="inventory-list-scroll-rail" role="scrollbar"/);
-  assert.match(src,/onScroll=\{syncRows\}/);
-  assert.match(src,/new ResizeObserver\(syncRows\)/);
-  assert.match(src,/setPointerCapture\(event.pointerId\)/);
-  assert.match(src,/onKeyDown=\{scrollKey\}/);
-  assert.match(css,/\.inventory-table-wrap\.has-rows-overflow/);
-  assert.match(css,/\.inventory-list-scroll-thumb/);
-});
-
-
-test('La tabla de Inicio comparte diseño comercial y reserva espacio real a la barra',()=>{
- const src=read('src/pages/Dashboard.tsx'),css=read('src/crm-dashboard-inventory-v22.css');
- const style=css.slice(css.indexOf('REG-CRM-V22-DASHBOARD-COMMERCIAL-TABLE-0212'));
- assert.match(style,/grid-template-columns:minmax\(0,1fr\) 12px/);
- assert.match(style,/grid-column:2;grid-row:2/);
- assert.match(style,/background:#f1f3f5/);
- assert.match(style,/min-height:64px/);
- assert.match(src,/className="inventory-product-cell"[^\n]*<strong>\{o.product\}<\/strong>/);
- assert.doesNotMatch(src,/scrollMetrics\.offset/);
-});
+test('Inicio conserva tabla y desplazamiento nativo',()=>{const src=read('src/pages/Dashboard.tsx');assert.ok(!src.includes('className="inventory-list-scroll-rail"'));assert.ok(src.includes('id="inventory-latest-rows"'));assert.ok(src.includes('ref={rowsRef}'));});

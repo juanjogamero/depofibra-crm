@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode, type PointerEvent as ReactPointerEvent, type KeyboardEvent as ReactKeyboardEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, FileText, PackageCheck, Search, Target, UsersRound, X } from 'lucide-react';
 import { useCrm } from '../store';
@@ -231,54 +231,7 @@ function LatestOpportunities({opportunities}:{opportunities:Opportunity[]}) {
   );
   const latest=filtered.slice(0,20);
   const rowsRef=useRef<HTMLDivElement>(null);
-  const wrapRef=useRef<HTMLDivElement>(null);
-  const dragOffset=useRef(0);
-  const [scrollMetrics,setScrollMetrics]=useState({height:0,total:0,top:0});
-  const syncRows=()=>{
-    const el=rowsRef.current,wrap=wrapRef.current;
-    if(!el||!wrap)return;
-    const next={height:el.clientHeight,total:el.scrollHeight,top:el.scrollTop};
-    setScrollMetrics(old=>old.height===next.height&&old.total===next.total&&old.top===next.top?old:next);
-  };
-  const maxScroll=Math.max(0,scrollMetrics.total-scrollMetrics.height);
-  const hasOverflow=scrollMetrics.height>0&&maxScroll>1;
-  const thumbRatio=hasOverflow?Math.min(1,Math.max(.09,scrollMetrics.height/scrollMetrics.total)):1;
-  const progress=hasOverflow?Math.max(0,Math.min(1,scrollMetrics.top/maxScroll)):0;
-  useEffect(()=>{
-    if(rowsRef.current)rowsRef.current.scrollTop=0;
-    syncRows();
-  },[filter]);
-  useEffect(()=>{
-    const el=rowsRef.current,wrap=wrapRef.current;
-    if(!el||!wrap)return;
-    syncRows();
-    const observer=new ResizeObserver(syncRows);
-    observer.observe(el);observer.observe(wrap);
-    Array.from(el.children).forEach(child=>observer.observe(child));
-    return()=>observer.disconnect();
-  },[filter,opportunities]);
-  const moveScroll=(event:ReactPointerEvent<HTMLDivElement>)=>{
-    const el=rowsRef.current;if(!el)return;
-    const bounds=event.currentTarget.getBoundingClientRect();
-    const travel=bounds.height*(1-thumbRatio);if(travel<=0)return;
-    el.scrollTop=Math.max(0,Math.min(1,(event.clientY-bounds.top-dragOffset.current)/travel))*maxScroll;
-  };
-  const startScroll=(event:ReactPointerEvent<HTMLDivElement>)=>{
-    if(event.button!==0)return;
-    event.preventDefault();
-    const bounds=event.currentTarget.getBoundingClientRect();
-    const height=bounds.height*thumbRatio,top=bounds.height*(1-thumbRatio)*progress,y=event.clientY-bounds.top;
-    dragOffset.current=y>=top&&y<=top+height?y-top:height/2;
-    event.currentTarget.focus({preventScroll:true});
-    event.currentTarget.setPointerCapture(event.pointerId);
-    moveScroll(event);
-  };
-  const scrollKey=(event:ReactKeyboardEvent<HTMLDivElement>)=>{
-    const el=rowsRef.current;if(!el)return;
-    const offsets:Record<string,number>={ArrowDown:40,ArrowUp:-40,PageDown:el.clientHeight,PageUp:-el.clientHeight,Home:-el.scrollHeight,End:el.scrollHeight};
-    if(!(event.key in offsets))return;
-    event.preventDefault();el.scrollTop+=offsets[event.key];
-  };
+  useEffect(()=>{if(rowsRef.current)rowsRef.current.scrollTop=0;},[filter]);
   const filters:{key:OpportunityFilter;label:string}[]=[
     {key:'all',label:'Todas'},{key:'new',label:'Nuevas'},
     {key:'quote',label:'Por presupuestar'},{key:'followup',label:'Seguimiento'},
@@ -297,9 +250,9 @@ function LatestOpportunities({opportunities}:{opportunities:Opportunity[]}) {
         className={filter===item.key?'is-active':''} aria-pressed={filter===item.key}
         onClick={()=>setFilter(item.key)}>{item.label}</button>)}
     </div>
-    <div ref={wrapRef} className={'inventory-table-wrap'+(hasOverflow?' has-rows-overflow':'')}>
+    <div className="inventory-table-wrap">
       <div className="inventory-list-head"><span>Contacto</span><span>Producto</span><span>Estado</span><span>Entrada</span></div>
-      <div className="inventory-list-rows" id="inventory-latest-rows" ref={rowsRef} onScroll={syncRows} tabIndex={0} role="region" aria-label="Listado desplazable de últimas oportunidades" aria-live="polite">
+      <div className="inventory-list-rows" id="inventory-latest-rows" ref={rowsRef} tabIndex={0} role="region" aria-label="Listado desplazable de últimas oportunidades" aria-live="polite">
         {latest.map(o=>{
           const date=receivedDate(o);
           return <Link key={o.id} to={'/oportunidades/'+o.id} className="inventory-opportunity-row">
@@ -316,10 +269,6 @@ function LatestOpportunities({opportunities}:{opportunities:Opportunity[]}) {
           {filter==='all'?'Todavía no hay oportunidades registradas.':'No hay oportunidades en este estado.'}
         </div>}
       </div>
-      {hasOverflow&&<div className="inventory-list-scroll-rail" role="scrollbar" tabIndex={0} aria-label="Desplazar últimas oportunidades" aria-controls="inventory-latest-rows" aria-orientation="vertical" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress*100)}
-        onPointerDown={startScroll} onPointerMove={event=>{if(event.currentTarget.hasPointerCapture(event.pointerId))moveScroll(event);}} onKeyDown={scrollKey}>
-        <span className="inventory-list-scroll-thumb" aria-hidden="true" style={{height:(thumbRatio*100)+'%',top:((1-thumbRatio)*progress*100)+'%'}}/>
-      </div>}
     </div>
     <div className="inventory-list-foot">
       <span>{filtered.length} {filtered.length===1?'oportunidad':'oportunidades'} en este filtro</span>

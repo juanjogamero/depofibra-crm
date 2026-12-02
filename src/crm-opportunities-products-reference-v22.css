@@ -1209,59 +1209,6 @@
 }
 
 
-/* V22 · 02/12/2026 · Barra de scroll persistente y proporcional.
-   Independiente de la configuración de barras superpuestas del navegador. */
-.app-root .app-body.is-opportunities .page.op-products-reference-v22:not(.op-reference-related) .op-scroll-frame {
-  display:flex;
-  align-items:stretch;
-  flex:0 1 auto;
-  min-height:0;
-  min-width:0;
-  max-height:100%;
-  width:100%;
-  gap:4px;
-}
-.app-root .app-body.is-opportunities .page.op-products-reference-v22:not(.op-reference-related) .op-scroll-frame > .op-table-scroll {
-  flex:0 1 auto;
-  min-width:0;
-}
-.app-root .app-body.is-opportunities .page.op-products-reference-v22:not(.op-reference-related) .op-scroll-rail {display:none;}
-@media (min-width:841px) and (min-height:500px) {
-  .app-root .app-body.is-opportunities .page.op-products-reference-v22:not(.op-reference-related) .op-scroll-frame.has-list-overflow > .op-table-scroll {
-    flex:1 1 0;
-    scrollbar-width:none;
-    scrollbar-gutter:auto;
-  }
-  .app-root .app-body.is-opportunities .page.op-products-reference-v22:not(.op-reference-related) .op-scroll-frame.has-list-overflow > .op-table-scroll::-webkit-scrollbar {width:0;height:0;}
-  .app-root .app-body.is-opportunities .page.op-products-reference-v22:not(.op-reference-related) .op-scroll-rail {
-    display:block;
-    position:relative;
-    flex:0 0 12px;
-    min-height:0;
-    border-radius:8px;
-    background:#e9edf0;
-    cursor:pointer;
-    touch-action:none;
-    user-select:none;
-  }
-  .app-root .app-body.is-opportunities .page.op-products-reference-v22:not(.op-reference-related) .op-scroll-thumb {
-    position:absolute;
-    left:3px;
-    right:3px;
-    border-radius:6px;
-    background:#879bab;
-    pointer-events:none;
-  }
-  .app-root .app-body.is-opportunities .page.op-products-reference-v22:not(.op-reference-related) .op-scroll-rail:hover .op-scroll-thumb,
-  .app-root .app-body.is-opportunities .page.op-products-reference-v22:not(.op-reference-related) .op-scroll-rail:focus-visible .op-scroll-thumb {background:#01488e;}
-  .app-root .app-body.is-opportunities .page.op-products-reference-v22:not(.op-reference-related) .op-scroll-rail:focus-visible {outline:2px solid #01488e;outline-offset:2px;}
-}
-@media (forced-colors:active) {
-  .app-root .app-body.is-opportunities .page.op-products-reference-v22:not(.op-reference-related) .op-scroll-rail {background:Canvas;border:1px solid CanvasText;forced-color-adjust:none;}
-  .app-root .app-body.is-opportunities .page.op-products-reference-v22:not(.op-reference-related) .op-scroll-thumb {background:CanvasText;forced-color-adjust:none;}
-}
-
-
 /* V22 · 02/12/2026 · Buscador minimalista aprobado por Dirección.
    Componente compartido de los listados comerciales; sin cambios de funcionalidad. */
 .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-search {
@@ -1330,3 +1277,6 @@
   vertical-align:middle;
   margin:0;
 }
+
+/* Native single scrolling region; no additional rail. */
+.app-root .app-body.is-opportunities .page.op-products-reference-v22:not(.op-reference-related) .op-scroll-frame {display:flex;flex-direction:column;min-width:0;min-height:0;width:100%;flex:0 1 auto;}

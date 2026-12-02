@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, type FormEvent, type PointerEvent as ReactPointerEvent, type KeyboardEvent as ReactKeyboardEvent } from 'react';
+import { useState, useEffect, useRef, type FormEvent } from 'react';
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowRight, CalendarDays, Check, CheckCircle2, ChevronDown, ChevronRight, CircleAlert, Download, FileText, Filter, LayoutGrid, List, MoreHorizontal, MapPin, Package, Plus, Search, Shield, Truck, ExternalLink, X, Pencil, Trash2, RotateCcw, Archive, ClipboardCheck } from 'lucide-react';
 import { useCrm } from '../store';
@@ -64,46 +64,6 @@ export function Opportunities(){
  const [showDeleted,setShowDeleted]=useState(false);
  const [viewMode,setViewMode]=useState<'table'|'cards'>('table');
  const listScrollRef=useRef<HTMLDivElement>(null);
- const [scrollMetrics,setScrollMetrics]=useState({height:0,total:0,top:0});
- const scrollDragOffset=useRef(0);
- const syncListScroll=()=>{
-   const el=listScrollRef.current;
-   if(!el)return;
-   const next={height:el.clientHeight,total:el.scrollHeight,top:el.scrollTop};
-   setScrollMetrics(old=>old.height===next.height&&old.total===next.total&&old.top===next.top?old:next);
- };
- const scrollMax=Math.max(0,scrollMetrics.total-scrollMetrics.height);
- const hasListOverflow=scrollMax>1;
- const thumbRatio=hasListOverflow?Math.min(1,Math.max(.09,scrollMetrics.height/scrollMetrics.total)):1;
- const scrollProgress=hasListOverflow?Math.max(0,Math.min(1,scrollMetrics.top/scrollMax)):0;
- const setScrollFromPointer=(event:ReactPointerEvent<HTMLDivElement>)=>{
-   const el=listScrollRef.current;
-   if(!el)return;
-   const bounds=event.currentTarget.getBoundingClientRect();
-   const travel=bounds.height*(1-thumbRatio);
-   if(travel<=0)return;
-   el.scrollTop=Math.max(0,Math.min(1,(event.clientY-bounds.top-scrollDragOffset.current)/travel))*scrollMax;
- };
- const onScrollRailDown=(event:ReactPointerEvent<HTMLDivElement>)=>{
-   if(event.button!==0)return;
-   event.preventDefault();
-   const bounds=event.currentTarget.getBoundingClientRect();
-   const thumbHeight=bounds.height*thumbRatio;
-   const thumbTop=bounds.height*(1-thumbRatio)*scrollProgress;
-   const y=event.clientY-bounds.top;
-   scrollDragOffset.current=y>=thumbTop&&y<=thumbTop+thumbHeight?y-thumbTop:thumbHeight/2;
-   event.currentTarget.focus({preventScroll:true});
-   event.currentTarget.setPointerCapture(event.pointerId);
-   setScrollFromPointer(event);
- };
- const onScrollRailKey=(event:ReactKeyboardEvent<HTMLDivElement>)=>{
-   const el=listScrollRef.current;
-   if(!el)return;
-   const offsets:Record<string,number>={ArrowDown:40,ArrowUp:-40,PageDown:el.clientHeight,PageUp:-el.clientHeight,Home:-el.scrollHeight,End:el.scrollHeight};
-   if(!(event.key in offsets))return;
-   event.preventDefault();
-   el.scrollTop+=offsets[event.key];
- };
  const isClosed=(s:OpportunityStatus)=>s==='Aceptada'||s==='Perdida';
  const isOverdue=(o:{status:OpportunityStatus;nextDate:string})=>Boolean(o.nextDate&&o.nextDate<today()&&!isClosed(o.status));
  const quickMatch=(s:OpportunityStatus,k:OpportunityQuickFilter)=>k==='Todas'||(k==='En gestión'?(s==='Cualificación'||s==='Seguimiento'):s===k);
@@ -157,15 +117,6 @@ export function Opportunities(){
  const clearFilters=()=>{setSearch('');setQuick('Todas');setStatus('Todos los estados');setChannel('Todos los canales');setSort('Recientes');setOverdueOnly(false);setDateFrom('');setDateTo('')};
 
  useEffect(()=>{if(listScrollRef.current)listScrollRef.current.scrollTop=0;},[search,quick,status,channel,sort,overdueOnly,dateFrom,dateTo,showDeleted,viewMode]);
- useEffect(()=>{
-   const el=listScrollRef.current;
-   if(!el)return;
-   syncListScroll();
-   const observer=new ResizeObserver(syncListScroll);
-   observer.observe(el);
-   if(el.firstElementChild)observer.observe(el.firstElementChild);
-   return()=>observer.disconnect();
- },[viewMode,list.length,filtersOpen,showDeleted]);
  return <div className="page page-opportunities op-products-reference-v22">
   <div className="op-reference-canvas">
    <div className="op-screen-heading">
@@ -258,8 +209,8 @@ export function Opportunities(){
        aria-pressed={overdueOnly} onClick={()=>setOverdueOnly(x=>!x)}>Solo seguimientos vencidos</button>
    </div>}
    <section className="op-table-panel" aria-labelledby="op-title">
-     <div className={'op-scroll-frame'+(hasListOverflow?' has-list-overflow':'')}>
-     <div ref={listScrollRef} className="op-table-scroll" id="op-opportunities-scroll" onScroll={syncListScroll} tabIndex={0} role="region" aria-label="Lista de oportunidades; desplazar verticalmente si hay más solicitudes">
+     <div className="op-scroll-frame">
+     <div ref={listScrollRef} className="op-table-scroll" id="op-opportunities-scroll" tabIndex={0} role="region" aria-label="Lista de oportunidades; desplazar verticalmente si hay más solicitudes">
        {viewMode==='table'?<table className="op-data-table">
          <thead><tr>
            <th className="op-col-client" scope="col">Cliente / oportunidad</th>
@@ -302,10 +253,6 @@ export function Opportunities(){
        </div>}
        {!list.length&&<Empty title="No hay solicitudes" body="Prueba otra búsqueda o cambia los filtros."/>}
      </div>
-     {hasListOverflow&&<div className="op-scroll-rail" role="scrollbar" tabIndex={0} aria-label="Desplazar oportunidades" aria-controls="op-opportunities-scroll" aria-orientation="vertical" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(scrollProgress*100)}
-       onPointerDown={onScrollRailDown} onPointerMove={event=>{if(event.currentTarget.hasPointerCapture(event.pointerId))setScrollFromPointer(event)}} onKeyDown={onScrollRailKey}>
-       <span className="op-scroll-thumb" aria-hidden="true" style={{height:(thumbRatio*100)+'%',top:((1-thumbRatio)*scrollProgress*100)+'%'}}/>
-     </div>}
      </div>
      <footer className="op-table-footer">
        <span><strong>{list.length}</strong> {list.length===1?'oportunidad filtrada':'oportunidades filtradas'}</span>
