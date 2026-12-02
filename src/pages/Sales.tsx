@@ -330,8 +330,7 @@ export function OpportunityDetail(){
    <RecordTabs tabs={['Actividad','Resumen','Presupuestos']} selected={tab} onSelect={setTab} counts={{Presupuestos:quotes.length}}/>
    <RecordBody resetKey={o.id+tab+(tab==='Presupuestos'?(selectedQuote?.id||''):'')}>
     {tab==='Actividad'&&<>
-     <div className="crm-op-section-heading"><h2>Próximo seguimiento</h2></div>
-     <Panel title="Seguimiento comercial" className="crm-op-followup-panel"><div className="form-stack"><Field label="Estado comercial"><select disabled={Boolean(o.deletedAt)} value={o.status} onChange={e=>{
+     <Panel title="Próximo seguimiento" className="crm-op-followup-panel"><div className="form-stack crm-op-followup-grid"><Field label="Estado comercial"><select disabled={Boolean(o.deletedAt)} value={o.status} onChange={e=>{
      const next=e.target.value as OpportunityStatus;
      if(next==='Perdida'){
        if(!window.confirm('¿Marcar esta oportunidad como perdida y enviarla directamente a la papelera recuperable?'))return;
@@ -340,10 +339,11 @@ export function OpportunityDetail(){
        updateOpportunity(o.id,{status:'Perdida',lostReason:reason.trim()||'No indicado'});
        nav('/oportunidades');
      }else updateOpportunity(o.id,{status:next});
-    }}>{statuses.map(s=><option key={s}>{s}</option>)}</select></Field>{o.status==='Perdida'&&<Field label="Motivo de pérdida"><select value={o.lostReason||''} onChange={e=>updateOpportunity(o.id,{lostReason:e.target.value})}><option value="">Seleccionar motivo</option>{['Precio','Transporte','Plazo','Competencia','Producto no adecuado','Sin respuesta','Otro'].map(s=><option key={s}>{s}</option>)}</select></Field>}<Field label="Próxima acción"><input value={o.nextAction} onChange={e=>updateOpportunity(o.id,{nextAction:e.target.value})}/></Field><Field label="Fecha"><input type="date" value={o.nextDate} onChange={e=>updateOpportunity(o.id,{nextDate:e.target.value})}/></Field></div></Panel>
-     <div className="crm-op-section-heading"><h2>Actividad registrada</h2><span>{o.activity.length} {o.activity.length===1?'interacción':'interacciones'}</span></div>
-     <Panel title="Registrar seguimiento" className="crm-op-note-panel"><form onSubmit={e=>{e.preventDefault();if(note.trim()){addActivity(o.id,note.trim());setNote('')}}} className="form-stack"><Field label="Nota de la conversación"><textarea value={note} onChange={e=>setNote(e.target.value)} rows={3} placeholder="Llamada, respuesta, comentario..."/></Field><div className="crm-op-note-actions"><Button type="submit" disabled={!note.trim()}><Plus size={16}/>Añadir nota</Button></div></form></Panel>
-     <Panel title="Historial de interacciones" className="crm-op-history-panel"><Timeline items={o.activity}/></Panel>
+    }}>{statuses.map(s=><option key={s}>{s}</option>)}</select></Field>{o.status==='Perdida'&&<Field label="Motivo de pérdida"><select value={o.lostReason||''} onChange={e=>updateOpportunity(o.id,{lostReason:e.target.value})}><option value="">Seleccionar motivo</option>{['Precio','Transporte','Plazo','Competencia','Producto no adecuado','Sin respuesta','Otro'].map(s=><option key={s}>{s}</option>)}</select></Field>}<Field label="Fecha"><input type="date" value={o.nextDate} onChange={e=>updateOpportunity(o.id,{nextDate:e.target.value})}/></Field><Field label="Próxima acción"><input value={o.nextAction} onChange={e=>updateOpportunity(o.id,{nextAction:e.target.value})}/></Field></div></Panel>
+     <Panel title="Actividad registrada" className="crm-op-history-panel crm-op-activity-compact" extra={<span className="crm-op-activity-count">{o.activity.length} {o.activity.length===1?'interacción':'interacciones'}</span>}>
+      <form onSubmit={e=>{e.preventDefault();if(note.trim()){addActivity(o.id,note.trim());setNote('')}}} className="crm-op-note-compose"><Field label="Nota de la conversación"><textarea value={note} onChange={e=>setNote(e.target.value)} rows={2} placeholder="Llamada, respuesta, comentario..."/></Field><div className="crm-op-note-actions"><Button type="submit" disabled={!note.trim()}><Plus size={16}/>Añadir nota</Button></div></form>
+      <Timeline items={o.activity}/>
+     </Panel>
     </>}
     {tab==='Resumen'&&<>
      <div className="crm-op-section-heading"><h2>Información de la consulta</h2></div>

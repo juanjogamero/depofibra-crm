@@ -3,7 +3,7 @@
    Mantener identidad, semántica de estados, tipografía y reglas de negocio. Solo demo V22. */
 :root {
  --crm-v22-canvas:#ffffff;
- --crm-v22-workspace:#f5f9fd;
+ --crm-v22-workspace:#faf8f4;
  --crm-v22-surface:#ffffff;
  --crm-v22-table-head:#edf4fa;
  --crm-v22-line:#cddae6;
@@ -118,4 +118,46 @@
 }
 @media print{
  #root .app-root .app-main .page :is(.panel,.op-reference-canvas,.agenda-min-surface) {box-shadow:none!important;}
+}
+
+/* REG-CRM-V22-WARM-COMPACT-DETAIL-0212 · Blanco cálido en zona de trabajo,
+   perfil blanco y separación por borde. Densidad sin reducir tipografía. */
+#root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-workspace {border-left:0;}
+#root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-workspace-header {margin-bottom:12px;}
+#root .app-root .app-main .page.crm-opportunity-profile-v22 .detail-tabs {margin-bottom:14px!important;}
+#root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-record-body-content {gap:14px!important;}
+#root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-workspace .panel {
+ border-radius:12px;padding:16px 18px!important;min-height:0!important;height:auto!important;
+}
+#root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-workspace .panel-head {margin:0 0 10px!important;}
+#root .app-root .app-main .page.crm-opportunity-detail .crm-op-followup-panel {container-type:inline-size;}
+#root .app-root .app-main .page.crm-opportunity-detail .crm-op-followup-panel .crm-op-followup-grid {
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:10px 14px!important;
+}
+#root .app-root .app-main .page.crm-opportunity-detail .crm-op-followup-panel .crm-op-followup-grid>.form-field {
+ grid-column:auto!important;min-width:0;margin:0!important;width:100%!important;
+}
+#root .app-root .app-main .page.crm-opportunity-detail .crm-op-followup-panel .crm-op-followup-grid>.form-field:last-child {grid-column:1/-1!important;}
+#root .app-root .app-main .page.crm-opportunity-detail .crm-op-followup-grid :is(input,select) {
+ box-sizing:border-box;width:100%!important;max-width:none!important;min-height:40px!important;height:40px!important;
+}
+#root .app-root .app-main .page.crm-opportunity-detail .crm-op-activity-count {color:var(--crm-v22-muted);font:400 12px/18px Inter,sans-serif;}
+#root .app-root .app-main .page.crm-opportunity-detail .crm-op-note-compose {
+ display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px;min-width:0;padding:0 0 12px;border-bottom:1px solid var(--crm-v22-line);
+}
+#root .app-root .app-main .page.crm-opportunity-detail .crm-op-note-compose .form-field {min-width:0;margin:0!important;}
+#root .app-root .app-main .page.crm-opportunity-detail .crm-op-note-compose textarea {box-sizing:border-box;min-height:60px!important;width:100%;resize:vertical;}
+#root .app-root .app-main .page.crm-opportunity-detail .crm-op-note-compose .crm-op-note-actions {margin:0;padding:0;align-self:end;}
+#root .app-root .app-main .page.crm-opportunity-detail .crm-op-activity-compact .timeline-event {padding:10px 0;}
+@container (min-width:760px) {
+ #root .app-root .app-main .page.crm-opportunity-detail .crm-op-followup-panel .crm-op-followup-grid {grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1.8fr)!important;}
+ #root .app-root .app-main .page.crm-opportunity-detail .crm-op-followup-panel .crm-op-followup-grid>.form-field:last-child {grid-column:auto!important;}
+ #root .app-root .app-main .page.crm-opportunity-detail .crm-op-followup-panel .crm-op-followup-grid:has(>.form-field:nth-child(4))>.form-field:last-child {grid-column:1/-1!important;}
+}
+@container (max-width:390px) {
+ #root .app-root .app-main .page.crm-opportunity-detail .crm-op-followup-panel .crm-op-followup-grid {grid-template-columns:minmax(0,1fr)!important;}
+}
+@media(max-width:600px){
+ #root .app-root .app-main .page.crm-opportunity-detail .crm-op-note-compose {grid-template-columns:minmax(0,1fr);}
+ #root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-workspace .panel {padding:14px!important;}
 }
