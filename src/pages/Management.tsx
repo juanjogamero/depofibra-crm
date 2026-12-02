@@ -161,7 +161,7 @@ export function Agenda(){
             <p>Las notas de Dirección no están disponibles en esta vista.</p>
           </div>}
         </div>
-        <p className="agenda-pro-local-hint">Guardado en este navegador · Sin privacidad por usuario en la demo.</p>
+        <p className="agenda-pro-local-hint">{import.meta.env.VITE_APP_MODE==='real'?'Guardado sujeto a confirmación del servidor.':'Guardado en este navegador · Sin privacidad por usuario en la demo.'}</p>
       </section>:<section className="agenda-pro-tasks" aria-label="Listado de tareas">
       <div className="agenda-pro-heading agenda-pro-tasks-heading">
         <div><h2>{validDate(requestedDay)?dateText(selectedDay):'Todas las fechas'}</h2><span className="agenda-min-count">{validDate(requestedDay)?dayTasks.length+' tareas del día':'Tareas de trabajo'}</span></div>

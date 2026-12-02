@@ -49,6 +49,9 @@ jobs:
           node -e "require('@rollup/rollup-linux-x64-gnu')"
           npm run check
           npm run test:unit
+          # Verificar compilación privada sin publicarla ni conectarla a datos reales.
+          npm run build:real
+          test -s dist-real/index.html
           VITE_BASE_PATH=/depofibra-crm/ux-v22/ npm run build
           test -s dist/index.html
           grep -q 'ux-v22/assets/' dist/index.html

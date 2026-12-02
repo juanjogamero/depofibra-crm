@@ -254,7 +254,7 @@ export default function ResultsInsights(){
       <div className="ri-header-copy">
         <h1>Resultados</h1>
       </div>
-      <div className="ri-data-context"><span className="ri-status-dot"/> Demo local · Fuentes web sin conectar</div>
+      <div className="ri-data-context"><span className="ri-status-dot"/> {import.meta.env.VITE_APP_MODE==='real'?'CRM privado · Fuentes web sin conectar':'Demo local · Fuentes web sin conectar'}</div>
     </header>
     <div className="ri-toolbar ri-toolbar-workspace">
       <div className="ri-toolbar-actions">
@@ -403,6 +403,6 @@ export default function ResultsInsights(){
       </details>
     </>}
     </div>
-    <footer className="ri-footer ri-workspace-footer">Datos del navegador, sin conciliación contable. Antes de tomar decisiones sobre campañas o inversión, comprueba la calidad de las consultas, los cierres, el coste de captación y la rentabilidad real.</footer>
+    <footer className="ri-footer ri-workspace-footer">{import.meta.env.VITE_APP_MODE==='real'?'Datos comerciales del servidor, sin conciliación contable.':'Datos del navegador, sin conciliación contable.'} Antes de tomar decisiones sobre campañas o inversión, comprueba la calidad de las consultas, los cierres, el coste de captación y la rentabilidad real.</footer>
   </div>;
 }

@@ -350,7 +350,7 @@ export function Orders(){
      </div>
    </div>
    {role==='direccion'&&(data.orderAlerts||[]).some(x=>!x.readAt)&&<section className="crm-order-alerts" aria-label="Avisos de Fábrica para Dirección">
-     <div className="crm-order-alerts-heading"><Bell size={17}/><div><strong>Actualizaciones de Fábrica</strong><p>Registradas dentro de este navegador. El envío por WhatsApp o correo sigue pendiente de conexión.</p></div></div>
+     <div className="crm-order-alerts-heading"><Bell size={17}/><div><strong>Actualizaciones de Fábrica</strong><p>{import.meta.env.VITE_APP_MODE==='real'?'Actualizaciones del CRM. No se confirma envío externo.':'Registradas dentro de este navegador. El envío por WhatsApp o correo sigue pendiente de conexión.'}</p></div></div>
      <div className="crm-order-alerts-list">
        {(data.orderAlerts||[]).filter(x=>!x.readAt).slice(0,5).map(alert=><div key={alert.id} className="crm-order-alert">
          <Link to={'/pedidos/'+alert.orderId+'?tab=Actividad'}><strong>{alert.title} · {alert.orderId}</strong><small>{alert.description}</small></Link>
@@ -466,7 +466,7 @@ export function Orders(){
      </div>
      <footer className="op-table-footer">
        <span>Mostrando <strong>{list.length}</strong> de <strong>{visibleOrders.length}</strong> pedidos</span>
-       <span className="orders-footer-note">Pagos y fechas anotados en este navegador, pendientes de validación documental.</span>
+       <span className="orders-footer-note">{import.meta.env.VITE_APP_MODE==='real'?'Pagos y fechas registrados en el CRM, pendientes de validación documental.':'Pagos y fechas anotados en este navegador, pendientes de validación documental.'}</span>
        {role==='direccion'&&<button type="button" className={'crm-trash-link'+(!showArchive?' is-trash':'')} onClick={()=>{setShowArchive(v=>!v);clearFilters();setDatesOpen(false);setFiltersOpen(false)}}>{showArchive?'Volver a pedidos activos':`Papelera (${archivedOrders.length})`}</button>}
      </footer>
    </section>
@@ -659,7 +659,7 @@ function FactoryWorkflow({order,updateOrder,onPayment}:{order:Order;
    <p>El saldo de comisión, si existe, está pendiente de liquidación. El cobro no se registra automáticamente.</p></div>
   </div>}
   {notice&&<div role="status" className="crm-office-notice"><CheckCircle2 size={16}/>{notice}</div>}
-  <details className="crm-order-disclosure crm-order-demo-note"><summary>Información sobre los avisos</summary><p className="crm-office-disclaimer">Los avisos quedan anotados en este navegador. No se envían WhatsApp o correos desde esta demo.</p></details>
+  <details className="crm-order-disclosure crm-order-demo-note"><summary>Información sobre los avisos</summary><p className="crm-office-disclaimer">{import.meta.env.VITE_APP_MODE==='real'?'Los avisos quedan registrados en el CRM. No se confirma envío externo.':'Los avisos quedan anotados en este navegador. No se envían WhatsApp o correos desde esta demo.'}</p></details>
  </div>;
 }
 
@@ -763,7 +763,7 @@ export function OrderDetail(){
       <Button type="submit" disabled={!note.trim()}><Plus size={16}/>Guardar anotación</Button>
      </form>
      <div className="crm-office-lastnotes"><strong>Última anotación</strong><p>{o.notes||'No hay anotaciones.'}</p></div>
-     <div className="crm-office-disclaimer">El historial de la demo no constituye auditoría de usuarios autenticados.</div>
+     <div className="crm-office-disclaimer">{import.meta.env.VITE_APP_MODE==='real'?'El historial comercial no sustituye la auditoría del servidor.':'El historial de la demo no constituye auditoría de usuarios autenticados.'}</div>
    </OrderDisclosure>
   </div>}
   {selected==='Comisiones'&&role==='direccion'&&<div className="crm-record-stack">
