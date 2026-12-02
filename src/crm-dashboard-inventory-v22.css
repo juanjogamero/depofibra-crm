@@ -575,3 +575,266 @@
   .inventory-dashboard .inventory-opportunity-row,
   .inventory-dashboard .inventory-dashboard-search {transition:none !important;}
 }
+
+
+/* REG-CRM-V22-KPI-REFERENCE-0212 · PRIMERA SECCIÓN ÚNICAMENTE · 02/12/2026
+ * Captura de referencia ampliada: 4 tarjetas de altura uniforme, primera
+ * grafito, segunda blanca, tercera con arco lima y cuarta con arco rosa.
+ * El pie contiene magnitudes verificables del CRM, nunca porcentajes inventados.
+ * Zona gráfica 2 y tabla 3 no se tocan en esta fase.
+ */
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference {
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: clamp(10px,1vw,14px);
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-summary-card {
+  position: relative;
+  display: grid;
+  grid-template-rows: 37px minmax(0,1fr) auto;
+  align-items: stretch;
+  min-height: 184px;
+  height: 184px;
+  padding: 16px 17px 15px;
+  border-radius: 20px;
+  border: 1px solid #eceff0;
+  background: #fff;
+  box-shadow: 0 2px 9px rgba(27,36,39,.033);
+  overflow: hidden;
+  color: #24292c;
+  text-decoration: none;
+  transition: transform .18s ease, box-shadow .22s ease, border-color .2s ease;
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-summary-card.is-primary {
+  background: #262628;
+  border-color: #262628;
+  box-shadow: 0 4px 11px rgba(29,31,34,.10);
+  color: #fff;
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-top {
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  min-height:0;
+  height:37px;
+  margin:0;
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-icon {
+  display:grid;
+  place-items:center;
+  position:relative;
+  width:36px;
+  height:36px;
+  flex:0 0 36px;
+  border:0;
+  border-radius:50%;
+  color:#3e4b22;
+  background:radial-gradient(circle at 50% 50%, #e5fc6b 0%, #e7fa94 33%, rgba(232,250,151,.45) 52%, rgba(242,252,205,0) 77%);
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-summary-card.is-primary .inventory-metric-icon {
+  color:#d5f17e;
+  background:radial-gradient(circle, rgba(193,219,75,.22) 0%,rgba(193,219,75,.10) 38%, transparent 76%);
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .gauge-rose .inventory-metric-icon {
+  color:#80444f;
+  background:radial-gradient(circle at 50% 50%,#f8c7d5 0%,#f6dce4 42%,rgba(249,231,236,0) 76%);
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-arrow {
+  display:grid;
+  place-items:center;
+  flex:0 0 29px;
+  width:29px;
+  height:29px;
+  border:1px solid #f1f3f3;
+  background:#fafafa;
+  border-radius:50%;
+  color:#4b5458;
+  box-shadow:0 1px 3px rgba(28,36,38,.025);
+  transition: transform .18s ease,background-color .18s ease;
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-summary-card.is-primary .inventory-metric-arrow {
+  background:#303034;
+  border-color:#373739;
+  color:#f2f2f2;
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-arrow svg {
+  opacity: 1;
+  width:16px;
+  height:16px;
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-core {
+  display:flex;
+  flex-direction:column;
+  align-self:end;
+  justify-content:flex-end;
+  min-width:0;
+  padding:0 0 9px;
+  gap:3px;
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-label {
+  display:block;
+  margin:0;
+  color:#697077;
+  font:500 12.5px/18px Inter,sans-serif;
+  letter-spacing:0;
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-summary-card.is-primary .inventory-metric-label {
+  color:#e7e7e9;
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-core > strong {
+  display:block;
+  margin:0;
+  color:#151a20;
+  font:700 clamp(25px,2.4vw,32px)/1.17 "Plus Jakarta Sans",Inter,sans-serif;
+  letter-spacing:-.043em;
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-summary-card.is-primary .inventory-metric-core > strong {
+  color:#fff;
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-footer {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  min-width:0;
+  min-height:23px;
+  margin:0;
+  padding:0;
+  white-space:nowrap;
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-chip {
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  padding:4px 7px;
+  min-height:21px;
+  border-radius:6px;
+  background:#ebf9f0;
+  color:#287c57;
+  font:600 11px/14px Inter,sans-serif;
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-summary-card.is-primary .inventory-metric-chip {
+  background:#273e32;
+  color:#b9dfa8;
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .gauge-lime .inventory-metric-chip {
+  background:#f7fadf;
+  color:#6b6b27;
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .gauge-rose .inventory-metric-chip {
+  background:#fff0f3;
+  color:#9d4c68;
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-description {
+  flex:1 1 auto;
+  display:block;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  color:#80868b;
+  font:400 11px/18px Inter,sans-serif;
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-summary-card.is-primary .inventory-metric-description {
+  color:#c0c3c4;
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .has-gauge .inventory-metric-core {
+  max-width:49%;
+  position:relative;
+  z-index:1;
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-gauge {
+  position:absolute;
+  right:11px;
+  top:72px;
+  width:min(49%,140px);
+  height:83px;
+  pointer-events:none;
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-gauge svg {
+  display:block;
+  width:100%;
+  height:100%;
+  overflow:visible;
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-gauge > span {
+  position:absolute;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  bottom:4px;
+  left:0;
+  gap:0;
+  text-align:center;
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-gauge > span strong {
+  font:700 15px/18px "Plus Jakarta Sans",Inter,sans-serif;
+  color:#283131;
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-gauge > span small {
+  font:500 10px/13px Inter,sans-serif;
+  color:#7a8783;
+}
+/* Interacción sutil; las cuatro tarjetas mantienen la misma altura. */
+@media(hover:hover) and (pointer:fine) {
+  .inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-summary-card:hover {
+    transform:translateY(-2px);
+    border-color:#dbe4e6;
+    box-shadow:0 9px 22px rgba(30,40,44,.075);
+  }
+  .inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-summary-card.is-primary:hover {
+    background:#2b2b2e;
+    border-color:#2b2b2e;
+  }
+  .inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-summary-card:hover .inventory-metric-arrow {
+    transform:translate(1px,-1px);
+    background:#f1f5f4;
+  }
+  .inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-summary-card.is-primary:hover .inventory-metric-arrow {
+    background:#3a3b3e;
+  }
+}
+/* Tablet y móvil: conservar alturas, sin comprimir a cuatro columnas diminutas. */
+@media(max-width:1060px) {
+  .inventory-dashboard .inventory-summary-grid.inventory-summary-reference {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+@media(max-width:530px) {
+  .inventory-dashboard .inventory-summary-grid.inventory-summary-reference {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:9px;
+  }
+  .inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-summary-card {
+    height:170px;
+    min-height:170px;
+    padding:12px 10px;
+    border-radius:15px;
+  }
+  .inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-label {
+    font-size:12px;
+    line-height:17px;
+  }
+  .inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-core > strong {
+    font-size:26px;
+  }
+  .inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-icon {
+    width:32px;height:32px;flex-basis:32px;
+  }
+  .inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-gauge {
+    top:64px;
+    right:5px;
+    width:50%;
+    height:72px;
+  }
+  .inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-description {display:none;}
+  .inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-chip {
+    font-size:10px;
+    padding:3px 6px;
+  }
+  .inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-gauge > span strong {font-size:13px;}
+  .inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-gauge > span small {font-size:9.5px;}
+}
+@media (prefers-reduced-motion:reduce) {
+  .inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-summary-card,
+  .inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-arrow {transition:none !important;}
+}
