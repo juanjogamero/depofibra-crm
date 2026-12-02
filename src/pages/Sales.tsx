@@ -93,7 +93,6 @@ export function Opportunities(){
    <div className="op-screen-heading">
      <div className="op-heading-copy">
        <h1 id="op-title">Oportunidades</h1>
-       <p>Registro y seguimiento de solicitudes comerciales</p>
      </div>
      <div className="op-heading-actions">
        <button type="button" className="op-new-button" onClick={()=>setModal(true)}><Plus size={17}/>Nueva oportunidad</button>
@@ -136,7 +135,7 @@ export function Opportunities(){
        <div className="op-searchbar-actions">
          <div className="op-date-range-control">
            <button type="button" className={'op-date-range-trigger'+(dateFrom||dateTo?' has-range':'')} aria-expanded={datesOpen}
-             aria-controls="op-date-range-panel" onClick={()=>{setDatesOpen(v=>!v);setFiltersOpen(false);}}>
+             title={dateRangeLabel} aria-label={dateRangeLabel} aria-controls="op-date-range-panel" onClick={()=>{setDatesOpen(v=>!v);setFiltersOpen(false);}}>
              <CalendarDays size={16}/><span>{dateFrom||dateTo?'Fechas seleccionadas':'Fecha'}</span><ChevronDown size={14}/>
            </button>
            {datesOpen&&<div className="op-date-popover" id="op-date-range-panel" role="group" aria-label="Filtrar solicitudes por fecha de entrada">
@@ -152,7 +151,7 @@ export function Opportunities(){
            </div>}
          </div>
          <button type="button" className={'op-filter-toggle'+(filtersOpen?' is-active':'')} aria-expanded={filtersOpen}
-           aria-controls="op-advanced-filters" onClick={()=>{setFiltersOpen(v=>!v);setDatesOpen(false);}}>
+           title="Filtros avanzados" aria-label="Filtros avanzados" aria-controls="op-advanced-filters" onClick={()=>{setFiltersOpen(v=>!v);setDatesOpen(false);}}>
            <Filter size={16}/><span>Filtros</span>
          </button>
          <button type="button" className="op-export-button" onClick={exportFilteredCsv} disabled={!list.length}
@@ -188,7 +187,7 @@ export function Opportunities(){
            <th className="op-col-product" scope="col">Producto solicitado</th>
            <th className="op-col-city" scope="col">Destino</th>
            <th className="op-col-status" scope="col">Estado</th>
-           <th className="op-col-date" scope="col">Fecha entrada</th>
+           <th className="op-col-date" scope="col"><button type="button" className="op-reference-sort" title="Cambiar orden por fecha de entrada" aria-label={sort==='Antiguas'?'Ordenar por más recientes':'Ordenar por más antiguas'} onClick={()=>setSort(sort==='Antiguas'?'Recientes':'Antiguas')}>Entrada <ChevronDown size={13} className={sort==='Antiguas'?'is-ascending':''}/></button></th>
            <th className="op-col-open" scope="col"><span className="sr-only">Acciones</span></th>
          </tr></thead>
          <tbody>{visibleList.map(o=>{
@@ -198,10 +197,10 @@ export function Opportunities(){
            return <tr key={o.id} className="op-clickable-row" onClick={()=>nav('/oportunidades/'+o.id)}>
              <td className="op-col-client"><div className="op-client-cell">
                <Initials name={o.name}/>
-               <div className="op-client-copy"><Link to={'/oportunidades/'+o.id} onClick={e=>e.stopPropagation()} className="op-client-name">{o.name}</Link>
+               <div className="op-client-copy"><Link to={'/oportunidades/'+o.id} onClick={e=>e.stopPropagation()} className="op-client-name" title={o.name}>{o.name}</Link>
                  <span className="op-client-sub">{o.id} · {o.channel}</span><span className="op-client-mobile-meta">{o.destination||'Destino por concretar'} · {dateText(received)}</span></div>
              </div></td>
-             <td className="op-col-product"><div className="op-product" title={o.product}>{o.product}</div><span className="op-product-sub">{o.capacity||'Capacidad por concretar'}</span></td>
+             <td className="op-col-product"><div className="op-product" title={o.product}>{o.product}</div><span className="op-product-sub" title={o.capacity}>{o.capacity||'Capacidad por concretar'}</span></td>
              <td className="op-col-city"><span className="op-location" title={o.destination}>{o.destination||'Por concretar'}</span></td>
              <td className="op-col-status"><span className={'op-status-pill is-'+tone} title={o.status}>{badge}</span></td>
              <td className="op-col-date"><time dateTime={received}>{dateText(received)}</time></td>
