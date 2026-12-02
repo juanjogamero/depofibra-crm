@@ -633,3 +633,18 @@
 @media(max-width:600px){
  .app-root.crm-opportunity-focus .app-body .app-main .page.crm-client-profile-v22 .crm-record-metrics {grid-template-columns:minmax(0,1fr);}
 }
+
+/* REG-CRM-V22-ORDER-MINIMAL-0212 · Un dato, una ubicación; una acción principal.
+   El resumen es una ficha de consulta; cada pestaña conserva sus controles reales. */
+.app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .crm-op-profile-primary {margin-top:8px;}
+.app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .crm-order-client-link {display:flex;align-items:center;gap:6px;padding:8px 0;color:#01488e;}
+.app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .crm-record-stack {width:100%;min-width:0;gap:12px;}
+.app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .crm-order-minimal-items .crm-quote-breakdown-compact table {width:100%;min-width:420px;table-layout:auto;}
+.app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .crm-order-minimal-items .crm-quote-breakdown-compact :is(td,th) {padding:8px 10px;}
+.app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .crm-order-minimal-items .crm-quote-breakdown-compact tfoot td {background:#eaf2fb;color:#01488e;}
+.app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .crm-order-minimal-items .crm-quote-breakdown-compact tfoot td:last-child {font:700 20px/28px "Plus Jakarta Sans",sans-serif;}
+.app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .crm-office-flow {display:flex;flex-direction:column;gap:12px;border:0;background:transparent;box-shadow:none;padding:0;}
+.app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .crm-office-flow>.crm-order-disclosure {margin:0;width:100%;}
+.app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .crm-office-flow>.crm-order-demo-note {border:0;background:transparent;}
+.app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .crm-order-demo-note>summary {font-size:12px;font-weight:400;color:#52697d;min-height:28px;padding:4px 0;}
+.app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .crm-office-flow .crm-office-section-heading {margin-bottom:8px;}

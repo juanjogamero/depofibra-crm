@@ -40,7 +40,7 @@ test('Pedidos muestra aviso accionable de contenido adicional y conserva la info
  const ops=read('src/pages/Operations.tsx'),layout=read('src/pages/RecordLayoutV22.tsx'),css=read('src/crm-record-detail-v22.css');
  const order=ops.slice(ops.indexOf('export function OrderDetail'),ops.indexOf('export function Commissions'));
  assert.ok(order.includes('resetKey={o.id+selected}'));
- for(const title of ['Ver anotaciones del pedido','Productos y conceptos del pedido','Ver actividad reciente','Ver historial relacionado'])assert.ok(order.includes(title));
+ for(const title of ['Última anotación','Productos y conceptos del pedido','Añadir anotación o incidencia','Ver historial relacionado'])assert.ok(order.includes(title));
  assert.ok(order.includes('<QuoteLineItems items={o.items}'));
  assert.ok(order.includes('<RelatedRecords title="Historial relacionado"'));
  assert.ok(layout.includes('showScrollHint&&overflow'));
@@ -162,4 +162,24 @@ test('Clientes y pedidos comparten perfil, pestañas y scroll de oportunidades',
  assert.ok(order.includes("selected==='Comisiones'&&role==='direccion'"));
  assert.ok(app.includes('onProfileDetail=onOpportunityDetail||onClientDetail||onOrderDetail'));
  assert.ok(css.includes('REG-CRM-V22-UNIFIED-PROFILES-0212'));
+});
+
+test('Pedido consulta sencilla y acciones por fase sin duplicar datos ni alterar condiciones',()=>{
+ const ops=read('src/pages/Operations.tsx'),css=read('src/crm-record-detail-v22.css');
+ const order=ops.slice(ops.indexOf('export function OrderDetail'),ops.indexOf('export function Commissions'));
+ const summary=order.slice(order.indexOf("{selected==='Resumen'"),order.indexOf("{selected==='Formalización'"));
+ const workflow=ops.slice(ops.indexOf('function FactoryWorkflow'),ops.indexOf('export function OrderDetail'));
+ assert.ok(summary.includes('crm-order-minimal-items'));
+ assert.ok(!summary.includes('crm-record-stages'));
+ assert.ok(!summary.includes('Control económico privado'));
+ assert.ok(!summary.includes('Historial relacionado'));
+ assert.ok(!order.includes('crm-op-profile-actions'));
+ assert.ok(!workflow.includes('crm-office-timeline'));
+ assert.ok(workflow.includes('if(!configOk'));
+ assert.ok(workflow.includes('if(!transportOk'));
+ assert.ok(workflow.includes('if(!deliveryConfirmed'));
+ assert.ok(workflow.indexOf('className="crm-office-delivery"')<workflow.indexOf('Consultar configuración de los productos'));
+ assert.ok(order.includes('payable&&balance>0'));
+ assert.ok(order.includes('verifyPayment(o.id,payMode,paymentAmount'));
+ assert.ok(css.includes('REG-CRM-V22-ORDER-MINIMAL-0212'));
 });
