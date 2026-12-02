@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { useCrm } from './store';
 import Dashboard from './pages/Dashboard';
-import { Opportunities, OpportunityNew, OpportunityDetail, Quotes, QuoteNew, QuoteDetail } from './pages/Sales';
+import { Opportunities, OpportunityNew, OpportunityDetail, LegacyQuoteAccess, QuoteNew, QuoteDetail } from './pages/Sales';
 import { Clients, ClientDetail, Orders, OrderDetail, Commissions, FactoryHome } from './pages/Operations';
 import { Agenda, Results, Finance, Catalog, Configuration, TransportCalculator } from './pages/Management';
 
@@ -20,7 +20,7 @@ export function AppRoutes({dashboardActions}: {dashboardActions?: ReactNode} = {
     <Route path="/oportunidades" element={<Opportunities/>}/>
     <Route path="/oportunidades/nueva" element={<OpportunityNew/>}/>
     <Route path="/oportunidades/:id" element={<OpportunityDetail/>}/>
-    <Route path="/presupuestos" element={<Quotes/>}/>
+    <Route path="/presupuestos" element={<LegacyQuoteAccess/>}/>
     <Route path="/presupuestos/nuevo" element={<QuoteNew/>}/>
     <Route path="/presupuestos/:id" element={<QuoteDetail/>}/>
     <Route path="/clientes" element={<Clients/>}/>

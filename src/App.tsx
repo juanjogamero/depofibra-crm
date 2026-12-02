@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import {
-  LayoutDashboard, Inbox, FileText, UsersRound, PackageCheck, Wallet,
+  LayoutDashboard, Inbox, UsersRound, PackageCheck, Wallet,
   CalendarDays, BarChart3, ChartPie, Boxes, Settings2, Truck,
   ChevronDown, Menu, X, Factory,
   HelpCircle, ChevronsLeft, ChevronsRight,
@@ -82,8 +82,7 @@ function Sidebar({ mobileOpen, onClose, collapsed, onToggle }: { mobileOpen: boo
     : [
       { caption:'ESPACIO DE TRABAJO', links:[
         {label:'Inicio',path:'/',icon:LayoutDashboard},
-        {label:'Oportunidades',path:'/oportunidades',icon:Inbox,badge:pending},
-        {label:'Presupuestos',path:'/presupuestos',icon:FileText}
+        {label:'Oportunidades',path:'/oportunidades',icon:Inbox,badge:pending}
       ]},
       { caption:'VENTAS CONFIRMADAS', links:[
         {label:'Clientes',path:'/clientes',icon:UsersRound},
@@ -162,7 +161,6 @@ function BottomBar() {
   ]:[
     {to:'/',label:'Inicio',icon:LayoutDashboard},
     {to:'/oportunidades',label:'Consultas',icon:Inbox},
-    {to:'/presupuestos',label:'Precios',icon:FileText},
     {to:'/pedidos',label:'Pedidos',icon:PackageCheck},
     {to:'/agenda',label:'Agenda',icon:CalendarDays}
   ];

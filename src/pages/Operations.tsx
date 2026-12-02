@@ -98,7 +98,6 @@ export function Clients(){
    </div>
    <nav className="op-reference-nav" aria-label="Secciones comerciales relacionadas">
      <Link to="/oportunidades">Oportunidades</Link>
-     <Link to="/presupuestos">Presupuestos</Link>
      <span className="op-reference-nav-current" aria-current="page">Clientes</span>
      <Link to="/pedidos">Pedidos</Link>
    </nav>
@@ -330,7 +329,6 @@ export function Orders(){
          onClick={exportOrders} title="Exportar pedidos filtrados sin comisiones ni costes privados">
          <Download size={16}/>Exportar
        </button>
-       {role==='direccion'&&<Link to="/presupuestos" className="op-new-button"><FileText size={17}/>Ver presupuestos</Link>}
      </div>
    </div>
    {role==='direccion'&&(data.orderAlerts||[]).some(x=>!x.readAt)&&<section className="crm-order-alerts" aria-label="Avisos de Fábrica para Dirección">
@@ -344,7 +342,6 @@ export function Orders(){
    </section>}
    {role==='direccion'&&<>   <nav className="op-reference-nav" aria-label="Secciones comerciales relacionadas">
      <Link to="/oportunidades">Oportunidades</Link>
-     <Link to="/presupuestos">Presupuestos</Link>
      <Link to="/clientes">Clientes</Link>
      <span className="op-reference-nav-current" aria-current="page">Pedidos</span>
    </nav>
@@ -857,7 +854,6 @@ export function Commissions(){
    </div>
    <nav className="op-reference-nav" aria-label="Secciones comerciales relacionadas">
      <Link to="/oportunidades">Oportunidades</Link>
-     <Link to="/presupuestos">Presupuestos</Link>
      <Link to="/clientes">Clientes</Link>
      <Link to="/pedidos">Pedidos</Link>
      <span className="op-reference-nav-current" aria-current="page">Mis comisiones</span>

@@ -179,7 +179,7 @@ export function Opportunities(){
    {showDeleted&&<div className="crm-trash-notice"><Archive size={16}/> Oportunidades apartadas: puedes recuperarlas sin afectar sus presupuestos.</div>}
    <nav className="op-reference-nav" aria-label="Secciones comerciales relacionadas">
      <span className="op-reference-nav-current" aria-current="page">Oportunidades</span>
-     <Link to="/presupuestos">Presupuestos</Link>
+     {data.quotes.some(q=>!data.opportunities.some(o=>o.id===q.opportunityId))&&<Link to="/presupuestos">Presupuestos sin oportunidad</Link>}
      <Link to="/clientes">Clientes</Link>
      <Link to="/pedidos">Pedidos</Link>
    </nav>
@@ -324,7 +324,10 @@ export function OpportunityNew(){
 
 export function OpportunityDetail(){
  const {id}=useParams();const {data,updateOpportunity,deleteOpportunity,restoreOpportunity,addActivity}=useCrm();const nav=useNavigate();const o=data.opportunities.find(x=>x.id===id);
- const [tab,setTab]=useState('Actividad'),[note,setNote]=useState('');
+ const [params,setParams]=useSearchParams();
+ const tab=params.get('tab')==='presupuestos'?'Presupuestos':params.get('tab')==='resumen'?'Resumen':'Actividad';
+ const setTab=(next:string)=>{const copy=new URLSearchParams(params);if(next==='Actividad'){copy.delete('tab');copy.delete('quote');}else{copy.set('tab',next.toLowerCase());if(next!=='Presupuestos')copy.delete('quote');}setParams(copy,{replace:true});};
+ const [note,setNote]=useState('');
  const [profileTab,setProfileTab]=useState<'Contacto'|'Consulta'>('Contacto');
  const [editing,setEditing]=useState(false);
  const [draft,setDraft]=useState({
@@ -344,6 +347,8 @@ export function OpportunityDetail(){
  };
  if(!o)return <Missing to="/oportunidades"/>;
  const quotes=data.quotes.filter(q=>q.opportunityId===o.id);
+ const selectedQuote=quotes.find(q=>q.id===params.get('quote'))||quotes[0];
+ const selectQuote=(quoteId:string)=>{const copy=new URLSearchParams(params);copy.set('tab','presupuestos');copy.set('quote',quoteId);setParams(copy,{replace:true});};
  const hasConversation=Boolean(o.conversation&&/^https?:\/\//.test(o.conversation));
  return <div className="page page-crm-record crm-opportunity-detail crm-record-v22 crm-opportunity-profile-v22">
   <aside className="crm-op-profile" aria-label="Datos de la oportunidad">
@@ -376,7 +381,7 @@ export function OpportunityDetail(){
   <section className="crm-op-workspace" aria-label="Seguimiento de la oportunidad">
    <header className="crm-op-workspace-header"><div><span className="crm-op-workspace-kicker">Gestión comercial</span><h2>Oportunidad</h2></div><span className="crm-op-workspace-ref">{o.id}</span></header>
    <RecordTabs tabs={['Actividad','Resumen','Presupuestos']} selected={tab} onSelect={setTab} counts={{Presupuestos:quotes.length}}/>
-   <RecordBody resetKey={o.id+tab}>
+   <RecordBody resetKey={o.id+tab+(tab==='Presupuestos'?(selectedQuote?.id||''):'')}>
     {tab==='Actividad'&&<>
      <div className="crm-op-section-heading"><h2>Próximo seguimiento</h2></div>
      <Panel title="Seguimiento comercial" className="crm-op-followup-panel"><div className="form-stack"><Field label="Estado comercial"><select disabled={Boolean(o.deletedAt)} value={o.status} onChange={e=>{
@@ -400,9 +405,16 @@ export function OpportunityDetail(){
   <div className="info-grid">{o.attributeAnswers?.map(a=><Info key={a.attributeId} label={a.label} value={a.value}/>)}</div>
  </Panel>}
  <Panel title="Necesidad del comprador"><div className="note-area">{o.message||'No hay notas todavía.'}</div>{o.conversation&&/^https?:\/\//.test(o.conversation)&&<a className="link-action" target="_blank" rel="noopener noreferrer" href={o.conversation}>Abrir conversación <ExternalLink size={14}/></a>}</Panel>
-     <RelatedRecords title="Historial relacionado" rows={[...quotes.map(q=>({kind:"Presupuesto",id:q.id,description:q.product,status:q.status,date:q.createdAt,to:"/presupuestos/"+q.id})),...data.orders.filter(order=>quotes.some(q=>q.id===order.quoteId)).map(order=>({kind:"Pedido",id:order.id,description:order.product,status:order.factory,date:order.createdAt,to:"/pedidos/"+order.id}))]}/>
+     <RelatedRecords title="Historial relacionado" rows={[...quotes.map(q=>({kind:"Presupuesto",id:q.id,description:q.product,status:q.status,date:q.createdAt,to:"/oportunidades/"+o.id+"?tab=presupuestos&quote="+encodeURIComponent(q.id)})),...data.orders.filter(order=>quotes.some(q=>q.id===order.quoteId)).map(order=>({kind:"Pedido",id:order.id,description:order.product,status:order.factory,date:order.createdAt,to:"/pedidos/"+order.id}))]}/>
     </>}
-    {tab==='Presupuestos'&&<Panel title="Presupuestos asociados" extra={<ActionLink to={'/presupuestos/nuevo?op='+o.id}>Nuevo presupuesto</ActionLink>}><div className="simple-list">{quotes.map(q=><Link className="simple-item" to={'/presupuestos/'+q.id} key={q.id}><FileText size={20}/><div><strong>{q.product}</strong><small>{q.id} · {dateText(q.createdAt)}</small></div><b>{money(q.amount)}</b><Status value={q.status}/><ChevronRight size={16}/></Link>)}{!quotes.length&&<Empty title="Sin presupuestos" body="Prepara el primer presupuesto para esta consulta."/>}</div></Panel>}
+    {tab==='Presupuestos'&&<>
+     <div className="crm-op-quotes-toolbar">
+      <div><h2>Presupuestos asociados</h2><span>{quotes.length} {quotes.length===1?'presupuesto':'presupuestos'}</span></div>
+      {!o.deletedAt&&<Link className="btn btn-primary" to={'/presupuestos/nuevo?op='+encodeURIComponent(o.id)}><Plus size={16}/>Nuevo presupuesto</Link>}
+     </div>
+     {quotes.length>1&&<div className="crm-op-quote-selector"><Field label="Consultar presupuesto"><select value={selectedQuote?.id||''} onChange={e=>selectQuote(e.target.value)}>{quotes.map(q=><option key={q.id} value={q.id}>{q.id} · {dateText(q.createdAt)} · {decimal(q.amount)} · {q.status}{q.archivedAt?' · Archivado':''}</option>)}</select></Field></div>}
+     {selectedQuote?<QuoteDocument key={selectedQuote.id} quoteId={selectedQuote.id} embedded/>:<Panel title="Presupuestos"><Empty title="Sin presupuestos" body="Prepara el primer presupuesto para esta consulta."/></Panel>}
+    </>}
 
    </RecordBody>
   </section>
@@ -666,10 +678,10 @@ export function QuoteNew(){
      items:parsed,amount:subtotal,transport:roundEuros(Number(transport)),
      commission:roundEuros(Number(commission)),details:details.trim(),
      status:sent?'Enviado':'Borrador',message:'',validUntil:validUntil||undefined});
-   nav('/presupuestos');
+   nav('/oportunidades/'+encodeURIComponent(opId)+'?tab=presupuestos');
  };
  return <div className="page page-crm-form page-quote-catalog crm-quote-multi">
-  <Back to="/presupuestos" label="Volver a presupuestos"/>
+  <Back to={opId?'/oportunidades/'+encodeURIComponent(opId)+'?tab=presupuestos':'/oportunidades'} label="Volver a la oportunidad"/>
   <PageHeader eyebrow="NUEVO PRESUPUESTO" title="Preparar presupuesto"
     subtitle="Añade todos los productos y servicios. Los precios se guardan por partida y el total se calcula sin IVA."/>
   <form onSubmit={save} className="quote-builder">
@@ -767,15 +779,34 @@ export function QuoteNew(){
  </div>;
 }
 
+// Las rutas antiguas conservan los enlaces existentes y abren el presupuesto en su oportunidad.
 export function QuoteDetail(){
- const {id}=useParams();
+ const {id}=useParams();const {data}=useCrm();
+ const q=data.quotes.find(x=>x.id===id);
+ if(!q)return <Missing to="/oportunidades"/>;
+ const opportunity=data.opportunities.find(o=>o.id===q.opportunityId);
+ if(opportunity)return <Navigate replace to={'/oportunidades/'+encodeURIComponent(opportunity.id)+'?tab=presupuestos&quote='+encodeURIComponent(q.id)}/>;
+ return <div className="page page-crm-record crm-quote-detail crm-record-v22 crm-quote-document-v22">
+  <div className="crm-record-top"><Back to="/presupuestos" label="Volver a registros históricos"/></div>
+  <RecordBody resetKey={q.id}><QuoteDocument key={q.id} quoteId={q.id}/></RecordBody>
+ </div>;
+}
+// Excepción de recuperación para datos históricos sin vínculo; nunca se ofrece como sección comercial.
+export function LegacyQuoteAccess(){
+ const {data}=useCrm();
+ const orphaned=data.quotes.filter(q=>!data.opportunities.some(o=>o.id===q.opportunityId));
+ if(!orphaned.length)return <Navigate replace to="/oportunidades"/>;
+ return <div className="page"><Back to="/oportunidades" label="Volver a oportunidades"/><Panel title="Presupuestos sin oportunidad asociada"><div className="simple-list">{orphaned.map(q=><Link className="simple-item" key={q.id} to={'/presupuestos/'+encodeURIComponent(q.id)}><FileText size={18}/><div><strong>{q.name}</strong><small>{q.id} · {q.product}</small></div><b>{decimal(q.amount)}</b><Status value={q.status}/><ChevronRight size={16}/></Link>)}</div></Panel></div>;
+}
+
+function QuoteDocument({quoteId,embedded=false}:{quoteId:string;embedded?:boolean}){
  const {data,updateQuote,acceptQuote,archiveQuote,restoreQuote}=useCrm();
  const nav=useNavigate();
- const q=data.quotes.find(x=>x.id===id);
+ const q=data.quotes.find(x=>x.id===quoteId);
  const [optionsOpen,setOptionsOpen]=useState(false);
  const [pendingStatus,setPendingStatus]=useState<QuoteStatus|''>('');
  const [editValidUntil,setEditValidUntil]=useState(q?.validUntil||'');
- if(!q)return <Missing to="/presupuestos"/>;
+ if(!q)return <Empty title="Presupuesto no encontrado" body="El registro ya no está disponible."/>;
  const linked=data.orders.find(o=>o.quoteId===q.id);
  const opportunity=data.opportunities.find(o=>o.id===q.opportunityId);
  const customer=data.customers.find(c=>linked?.customerId===c.id);
@@ -789,18 +820,17 @@ export function QuoteDetail(){
    if(target==='Aceptado'){
      if(!window.confirm('¿Confirmar que el cliente ha aceptado este presupuesto? Se creará su ficha y un pedido pendiente de formalización, sin registrar ningún cobro.'))return;
      acceptQuote(q.id);
-     nav('/clientes');
+     setOptionsOpen(false);if(!embedded)nav('/clientes');
      return;
    }
    if(target==='Rechazado'&&!window.confirm('¿Confirmar que el cliente ha rechazado este presupuesto?'))return;
    updateQuote(q.id,{status:target});setPendingStatus('');
  };
  const openOptions=()=>{setPendingStatus('');setEditValidUntil(q.validUntil||'');setOptionsOpen(true);};
- return <div className="page page-crm-record crm-quote-detail crm-record-v22 crm-quote-document-v22">
-  <div className="crm-record-top crm-quote-document-top">
-   <Back to="/presupuestos" label="Volver a presupuestos"/>
+ return <div className={embedded?'crm-quote-embedded-v22':'crm-quote-standalone-v22'}>
+  <div className="crm-quote-document-top">
    <div className="crm-quote-document-heading">
-    <div><div className="crm-quote-document-title"><h1>Presupuesto {q.id}</h1><Status value={q.status}/></div><p>{q.name}</p></div>
+    <div><div className="crm-quote-document-title">{embedded?<h2>Presupuesto {q.id}</h2>:<h1>Presupuesto {q.id}</h1>}<Status value={q.status}/></div>{!embedded&&<p>{q.name}</p>}</div>
     <div className="crm-record-actions">
      <Button variant="outline" onClick={openOptions}><MoreHorizontal size={17}/> Más opciones</Button>
      {q.archivedAt?<Button onClick={()=>restoreQuote(q.id)}><RotateCcw size={16}/> Recuperar</Button>:linked?<Link className="btn btn-primary" to={'/pedidos/'+linked.id}>Ver pedido <ArrowRight size={16}/></Link>:<>
@@ -810,7 +840,6 @@ export function QuoteDetail(){
     </div>
    </div>
   </div>
-  <RecordBody resetKey={q.id}>
    {q.archivedAt&&<div className="crm-trash-notice"><Archive size={17}/> Presupuesto en papelera desde {dateText(q.archivedAt)}. Recupéralo para continuar gestionándolo.</div>}
    <section className="crm-quote-document-sheet panel" aria-label="Datos del presupuesto">
     <div className="crm-quote-document-meta">
@@ -829,13 +858,12 @@ export function QuoteDetail(){
      <QuoteLineItems items={q.items} total={q.amount} legacyProduct={q.product}/>
     </div>
     {q.details&&<div className="crm-quote-document-conditions"><h2>Características y condiciones anotadas</h2><p>{q.details}</p></div>}
-    {(opportunity||linked||customer)&&<div className="crm-quote-document-links">
-     {opportunity&&<Link className="crm-text-link" to={'/oportunidades/'+opportunity.id}>Ver oportunidad <ArrowRight size={14}/></Link>}
+    {((!embedded&&opportunity)||linked||customer)&&<div className="crm-quote-document-links">
+     {!embedded&&opportunity&&<Link className="crm-text-link" to={'/oportunidades/'+opportunity.id+'?tab=presupuestos&quote='+encodeURIComponent(q.id)}>Ver oportunidad <ArrowRight size={14}/></Link>}
      {linked&&<Link className="crm-text-link" to={'/pedidos/'+linked.id}>Ver pedido <ArrowRight size={14}/></Link>}
      {customer&&<Link className="crm-text-link" to={'/clientes/'+customer.id}>Ver cliente <ArrowRight size={14}/></Link>}
     </div>}
    </section>
-  </RecordBody>
   {optionsOpen&&createPortal(<Modal title="Opciones del presupuesto" subtitle={q.id} onClose={()=>setOptionsOpen(false)}>
    <div className="crm-quote-document-options form-stack">
     <div className="info-grid"><Info label="Comisión interna (aparte)" value={decimal(q.commission)}/><Info label="Porte interno orientativo (no suma)" value={decimal(q.transport)}/><Info label="Canal" value={opportunity?.channel||'No identificado'}/><Info label="Origen de captación" value={opportunity?.originChannel||'No identificado'}/><Info label="Entrega prevista" value={linked?.deliveryDate?dateText(linked.deliveryDate):'Sin fecha confirmada'}/></div>
@@ -847,7 +875,7 @@ export function QuoteDetail(){
     </>}
     <RelatedRecords title="Historial relacionado" rows={[...data.opportunities.filter(o=>o.id===q.opportunityId).map(o=>({kind:"Oportunidad",id:o.id,description:o.product,status:o.status,date:o.createdAt,to:"/oportunidades/"+o.id})),...(linked?[{kind:"Pedido",id:linked.id,description:linked.product,status:linked.factory,date:linked.createdAt,to:"/pedidos/"+linked.id}]:[]),...data.customers.filter(c=>linked?.customerId===c.id).map(c=>({kind:"Cliente",id:c.id,description:c.name,status:"Comprador",date:c.createdAt,to:"/clientes/"+c.id}))]}/>
     <Panel title="Documentación oficial"><p className="crm-inline-help">Proformas y facturas se gestionan con la oficina del fabricante. No se generan automáticamente desde el CRM.</p></Panel>
-    {!q.archivedAt&&!linked&&q.status!=='Aceptado'&&<Button variant="outline" onClick={()=>{if(window.confirm('¿Mover este presupuesto a la papelera recuperable?')){archiveQuote(q.id);nav('/presupuestos');}}}><Archive size={16}/> Archivar presupuesto</Button>}
+    {!q.archivedAt&&!linked&&q.status!=='Aceptado'&&<Button variant="outline" onClick={()=>{if(window.confirm('¿Mover este presupuesto a la papelera recuperable?')){archiveQuote(q.id);setOptionsOpen(false);}}}><Archive size={16}/> Archivar presupuesto</Button>}
    </div>
   </Modal>,document.body)}
  </div>;

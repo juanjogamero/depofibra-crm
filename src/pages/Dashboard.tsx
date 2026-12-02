@@ -378,7 +378,7 @@ export default function Dashboard({headerActions}: {headerActions?: ReactNode} =
             <span className="inventory-metric-description">Entradas registradas</span>
           </div>
         </Link>
-        <Link to="/presupuestos" className="inventory-summary-card">
+        <Link to="/resultados/quotes" className="inventory-summary-card">
           <div className="inventory-metric-top">
             <span className="inventory-metric-icon"><FileText size={19} strokeWidth={2}/></span>
             <span className="inventory-metric-arrow" aria-hidden="true"><ArrowUpRight size={16}/></span>

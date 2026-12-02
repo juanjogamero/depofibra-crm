@@ -57,7 +57,7 @@ test('Pedidos muestra aviso accionable de contenido adicional y conserva la info
 test('Oportunidad V22 adopta perfil de referencia y foco de ruta sin alterar acciones comerciales',()=>{
  const sales=read('src/pages/Sales.tsx'),app=read('src/App.tsx'),css=read('src/crm-record-detail-v22.css');
  const detail=sales.slice(sales.indexOf('export function OpportunityDetail'),sales.indexOf('type QuoteListFilter'));
- for(const marker of ['crm-op-profile','crm-op-workspace','crm-op-profile-tabs','Volver a oportunidades','Preparar presupuesto','beginEdit','deleteOpportunity(o.id)','restoreOpportunity(o.id)','addActivity(o.id,note.trim())','updateOpportunity(o.id,{status:next})','<RelatedRecords title="Historial relacionado"','<RecordBody resetKey={o.id+tab}>','Editar oportunidad','Requisitos técnicos','Necesidad del comprador'])assert.ok(detail.includes(marker),marker);
+ for(const marker of ['crm-op-profile','crm-op-workspace','crm-op-profile-tabs','Volver a oportunidades','Preparar presupuesto','beginEdit','deleteOpportunity(o.id)','restoreOpportunity(o.id)','addActivity(o.id,note.trim())','updateOpportunity(o.id,{status:next})','<RelatedRecords title="Historial relacionado"','<RecordBody resetKey={o.id+tab+(tab===\'Presupuestos\'?(selectedQuote?.id||\'\'):\'\')}>','Editar oportunidad','Requisitos técnicos','Necesidad del comprador'])assert.ok(detail.includes(marker),marker);
  assert.ok(app.includes('onOpportunityDetail'));
  assert.ok(app.includes('crm-opportunity-focus'));
  assert.ok(app.includes('collapsed={onFocusedRecord?!detailExpanded:collapsed}'));
@@ -82,7 +82,7 @@ test('Oportunidad mantiene perfil fijo y seguimiento desplazable con los compone
  const sales=read('src/pages/Sales.tsx'),css=read('src/crm-record-detail-v22.css');
  const detail=sales.slice(sales.indexOf('export function OpportunityDetail'),sales.indexOf('type QuoteListFilter'));
  assert.ok(detail.includes('crm-op-profile-identity-copy'));
- assert.ok(detail.includes('<RecordBody resetKey={o.id+tab}>'));
+ assert.ok(detail.includes('<RecordBody resetKey={o.id+tab+(tab===\'Presupuestos\'?(selectedQuote?.id||\'\'):\'\')}>'));
  assert.ok(!detail.includes('showScrollHint'));
  assert.ok(detail.includes('className="crm-op-followup-panel"'));
  const scoped=css.slice(css.indexOf('REG-CRM-V22-OPPORTUNITY-FIXED-PROFILE-0212'));
@@ -96,21 +96,25 @@ test('Oportunidad mantiene perfil fijo y seguimiento desplazable con los compone
 });
 
 
-test('Presupuesto V22 es una ficha informativa sin pestañas y con decisión explícita',()=>{
- const sales=read('src/pages/Sales.tsx'),app=read('src/App.tsx'),items=read('src/QuoteLineItems.tsx'),css=read('src/crm-record-detail-v22.css');
+
+test('Presupuesto integrado en oportunidad sin perder acciones y con rutas antiguas compatibles',()=>{
+ const sales=read('src/pages/Sales.tsx'),app=read('src/App.tsx'),views=read('src/views.tsx'),items=read('src/QuoteLineItems.tsx'),css=read('src/crm-record-detail-v22.css');
  const quote=sales.slice(sales.indexOf('export function QuoteDetail'),sales.indexOf('function Missing'));
+ const opportunity=sales.slice(sales.indexOf('export function OpportunityDetail'),sales.indexOf('type QuoteListFilter'));
  for(const marker of ['crm-quote-document-sheet','crm-quote-document-amount','<QuoteLineItems items={q.items} total={q.amount} legacyProduct={q.product}/>','acceptQuote(q.id)','archiveQuote(q.id)','restoreQuote(q.id)','updateQuote(q.id,{validUntil:editValidUntil||undefined})','updateQuote(q.id,{status:target})','Documentación oficial','Historial relacionado','Comisión interna (aparte)','Porte interno orientativo (no suma)','Características y condiciones anotadas','Más opciones','canDecide=!q.archivedAt&&!linked','window.confirm','<RecordBody resetKey={q.id}>'])assert.ok(quote.includes(marker),marker);
  assert.ok(quote.includes("saveStatus('Aceptado')"));
  assert.ok(quote.includes("saveStatus('Rechazado')"));
  assert.ok(quote.includes("target==='Rechazado'&&!window.confirm"));
  assert.ok(quote.includes('optionsOpen&&createPortal(<Modal'));
- assert.ok(!quote.includes('<RecordTabs'));
- assert.ok(!quote.includes('showScrollHint'));
- assert.ok(app.includes('onFocusedRecord=onOpportunityDetail||onQuoteDetail'));
- assert.ok(items.includes('quoteItemsSubtotal(group.lines)'));
- assert.ok(items.includes('grouped=false'));
+ assert.ok(quote.includes('if(!embedded)nav'));
+ assert.ok(quote.includes('if(opportunity)return <Navigate replace'));
+ assert.ok(opportunity.includes('<QuoteDocument key={selectedQuote.id} quoteId={selectedQuote.id} embedded/>'));
+ assert.ok(opportunity.includes('quotes.length>1'));
+ assert.ok(opportunity.includes("params.get('quote')"));
+ assert.ok(!app.includes("label:'Presupuestos',path:'/presupuestos'"));
+ assert.ok(!app.includes("to:'/presupuestos',label:'Precios'"));
+ assert.ok(views.includes('path="/presupuestos" element={<LegacyQuoteAccess/>}'));
  assert.ok(items.includes('difference'));
  assert.ok(items.includes('Este registro anterior no incluye precios por partida'));
- assert.ok(css.includes('REG-CRM-V22-QUOTE-DOCUMENT-0212'));
- assert.ok(css.includes('grid-template-columns:repeat(3,minmax(0,1fr))'));
+ assert.ok(css.includes('REG-CRM-V22-QUOTE-IN-OPPORTUNITY-0212'));
 });
