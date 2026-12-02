@@ -408,10 +408,9 @@ export function OpportunityDetail(){
      <RelatedRecords title="Historial relacionado" rows={[...quotes.map(q=>({kind:"Presupuesto",id:q.id,description:q.product,status:q.status,date:q.createdAt,to:"/oportunidades/"+o.id+"?tab=presupuestos&quote="+encodeURIComponent(q.id)})),...data.orders.filter(order=>quotes.some(q=>q.id===order.quoteId)).map(order=>({kind:"Pedido",id:order.id,description:order.product,status:order.factory,date:order.createdAt,to:"/pedidos/"+order.id}))]}/>
     </>}
     {tab==='Presupuestos'&&<>
-     <div className="crm-op-quotes-toolbar">
-      <div><h2>Presupuestos asociados</h2><span>{quotes.length} {quotes.length===1?'presupuesto':'presupuestos'}</span></div>
+     {!o.deletedAt&&<div className="crm-op-quotes-toolbar">
       {!o.deletedAt&&<Link className="btn btn-primary" to={'/presupuestos/nuevo?op='+encodeURIComponent(o.id)}><Plus size={16}/>Nuevo presupuesto</Link>}
-     </div>
+     </div>}
      {quotes.length>1&&<div className="crm-op-quote-selector"><Field label="Consultar presupuesto"><select value={selectedQuote?.id||''} onChange={e=>selectQuote(e.target.value)}>{quotes.map(q=><option key={q.id} value={q.id}>{q.id} · {dateText(q.createdAt)} · {decimal(q.amount)} · {q.status}{q.archivedAt?' · Archivado':''}</option>)}</select></Field></div>}
      {selectedQuote?<QuoteDocument key={selectedQuote.id} quoteId={selectedQuote.id} embedded/>:<Panel title="Presupuestos"><Empty title="Sin presupuestos" body="Prepara el primer presupuesto para esta consulta."/></Panel>}
     </>}
@@ -842,7 +841,7 @@ function QuoteDocument({quoteId,embedded=false}:{quoteId:string;embedded?:boolea
   </div>
    {q.archivedAt&&<div className="crm-trash-notice"><Archive size={17}/> Presupuesto en papelera desde {dateText(q.archivedAt)}. Recupéralo para continuar gestionándolo.</div>}
    <section className="crm-quote-document-sheet panel" aria-label="Datos del presupuesto">
-    <div className="crm-quote-document-meta">
+    {!embedded&&<div className="crm-quote-document-meta">
      <div className="crm-quote-document-fields">
       <Info label="Producto" value={q.product}/>
       <Info label="Contacto" value={customer?.contact||opportunity?.contact||'Sin datos'}/>
@@ -852,13 +851,13 @@ function QuoteDocument({quoteId,embedded=false}:{quoteId:string;embedded?:boolea
       {linked?.capacity?<Info label="Capacidad del pedido" value={linked.capacity}/>:opportunity?.capacity?<Info label="Capacidad solicitada" value={opportunity.capacity}/>:null}
      </div>
      <div className="crm-quote-document-amount"><span>{q.items?.length?'Total sin IVA':'Importe ofertado registrado'}</span><strong>{decimal(q.amount)}</strong>{!q.items?.length&&<small>Sin desglose fiscal confirmado</small>}</div>
-    </div>
+    </div>}
     <div className="crm-quote-document-lines">
-     <h2>Conceptos incluidos</h2>
-     <QuoteLineItems items={q.items} total={q.amount} legacyProduct={q.product}/>
+     {!embedded&&<h2>Conceptos incluidos</h2>}
+     <QuoteLineItems items={q.items} total={q.amount} legacyProduct={q.product} compact={embedded}/>
     </div>
-    {q.details&&<div className="crm-quote-document-conditions"><h2>Características y condiciones anotadas</h2><p>{q.details}</p></div>}
-    {((!embedded&&opportunity)||linked||customer)&&<div className="crm-quote-document-links">
+    {!embedded&&q.details&&<div className="crm-quote-document-conditions"><h2>Características y condiciones anotadas</h2><p>{q.details}</p></div>}
+    {!embedded&&(opportunity||linked||customer)&&<div className="crm-quote-document-links">
      {!embedded&&opportunity&&<Link className="crm-text-link" to={'/oportunidades/'+opportunity.id+'?tab=presupuestos&quote='+encodeURIComponent(q.id)}>Ver oportunidad <ArrowRight size={14}/></Link>}
      {linked&&<Link className="crm-text-link" to={'/pedidos/'+linked.id}>Ver pedido <ArrowRight size={14}/></Link>}
      {customer&&<Link className="crm-text-link" to={'/clientes/'+customer.id}>Ver cliente <ArrowRight size={14}/></Link>}
@@ -866,6 +865,7 @@ function QuoteDocument({quoteId,embedded=false}:{quoteId:string;embedded?:boolea
    </section>
   {optionsOpen&&createPortal(<Modal title="Opciones del presupuesto" subtitle={q.id} onClose={()=>setOptionsOpen(false)}>
    <div className="crm-quote-document-options form-stack">
+    {embedded&&<><div className="info-grid"><Info label="Fecha de registro" value={dateText(q.createdAt)}/><Info label="Validez comercial" value={q.validUntil?dateText(q.validUntil):'No confirmada'}/></div>{q.details&&<Panel title="Características y condiciones anotadas"><div className="note-area">{q.details}</div></Panel>}</>}
     <div className="info-grid"><Info label="Comisión interna (aparte)" value={decimal(q.commission)}/><Info label="Porte interno orientativo (no suma)" value={decimal(q.transport)}/><Info label="Canal" value={opportunity?.channel||'No identificado'}/><Info label="Origen de captación" value={opportunity?.originChannel||'No identificado'}/><Info label="Entrega prevista" value={linked?.deliveryDate?dateText(linked.deliveryDate):'Sin fecha confirmada'}/></div>
     {canDecide&&<>
      <Field label="Validez de la oferta (opcional)"><input type="date" min={today()} value={editValidUntil} onChange={e=>setEditValidUntil(e.target.value)}/></Field>

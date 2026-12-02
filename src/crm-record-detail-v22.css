@@ -602,3 +602,16 @@
  .app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-workspace-header {margin-bottom:8px;}
  .app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .detail-tabs {margin-bottom:8px!important;}
 }
+
+/* REG-CRM-V22-QUOTE-MINIMAL-0212 · Dentro de la oportunidad no repetir datos,
+   ni presentar notas históricas como otro bloque informativo. Una tabla y un total. */
+.app-root .app-body .app-main .page.crm-opportunity-profile-v22 .crm-op-quotes-toolbar {justify-content:flex-end;gap:8px;}
+.app-root .app-body .app-main .page.crm-opportunity-profile-v22 .crm-quote-embedded-v22 .crm-quote-document-sheet {padding:12px 16px!important;}
+.app-root .app-body .app-main .page.crm-opportunity-profile-v22 .crm-quote-embedded-v22 .crm-quote-document-lines {padding:0;}
+.app-root .app-body .app-main .page.crm-opportunity-profile-v22 .crm-quote-embedded-v22 .crm-quote-breakdown-compact table {width:100%;min-width:420px;table-layout:auto;}
+.app-root .app-body .app-main .page.crm-opportunity-profile-v22 .crm-quote-embedded-v22 .crm-quote-breakdown-compact :is(td,th) {padding:8px 10px;}
+.app-root .app-body .app-main .page.crm-opportunity-profile-v22 .crm-quote-embedded-v22 .crm-quote-breakdown-compact td:first-child {min-width:140px;}
+.app-root .app-body .app-main .page.crm-opportunity-profile-v22 .crm-quote-embedded-v22 .crm-quote-breakdown-compact .crm-quote-kind {font:400 12px/18px Inter,sans-serif;color:#52697d;}
+.app-root .app-body .app-main .page.crm-opportunity-profile-v22 .crm-quote-embedded-v22 .crm-quote-breakdown-compact tfoot td {background:#eaf2fb;color:#01488e;font-weight:600;}
+.app-root .app-body .app-main .page.crm-opportunity-profile-v22 .crm-quote-embedded-v22 .crm-quote-breakdown-compact tfoot td:last-child {font:700 20px/28px "Plus Jakarta Sans",sans-serif;}
+.crm-quote-compact-note {display:block;margin-top:2px;color:#52697d;font:400 12px/18px Inter,sans-serif;}

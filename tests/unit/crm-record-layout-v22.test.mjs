@@ -101,7 +101,7 @@ test('Presupuesto integrado en oportunidad sin perder acciones y con rutas antig
  const sales=read('src/pages/Sales.tsx'),app=read('src/App.tsx'),views=read('src/views.tsx'),items=read('src/QuoteLineItems.tsx'),css=read('src/crm-record-detail-v22.css');
  const quote=sales.slice(sales.indexOf('export function QuoteDetail'),sales.indexOf('function Missing'));
  const opportunity=sales.slice(sales.indexOf('export function OpportunityDetail'),sales.indexOf('type QuoteListFilter'));
- for(const marker of ['crm-quote-document-sheet','crm-quote-document-amount','<QuoteLineItems items={q.items} total={q.amount} legacyProduct={q.product}/>','acceptQuote(q.id)','archiveQuote(q.id)','restoreQuote(q.id)','updateQuote(q.id,{validUntil:editValidUntil||undefined})','updateQuote(q.id,{status:target})','Documentación oficial','Historial relacionado','Comisión interna (aparte)','Porte interno orientativo (no suma)','Características y condiciones anotadas','Más opciones','canDecide=!q.archivedAt&&!linked','window.confirm','<RecordBody resetKey={q.id}>'])assert.ok(quote.includes(marker),marker);
+ for(const marker of ['crm-quote-document-sheet','crm-quote-document-amount','<QuoteLineItems items={q.items} total={q.amount} legacyProduct={q.product} compact={embedded}/>','acceptQuote(q.id)','archiveQuote(q.id)','restoreQuote(q.id)','updateQuote(q.id,{validUntil:editValidUntil||undefined})','updateQuote(q.id,{status:target})','Documentación oficial','Historial relacionado','Comisión interna (aparte)','Porte interno orientativo (no suma)','Características y condiciones anotadas','Más opciones','canDecide=!q.archivedAt&&!linked','window.confirm','<RecordBody resetKey={q.id}>'])assert.ok(quote.includes(marker),marker);
  assert.ok(quote.includes("saveStatus('Aceptado')"));
  assert.ok(quote.includes("saveStatus('Rechazado')"));
  assert.ok(quote.includes("target==='Rechazado'&&!window.confirm"));
@@ -130,4 +130,21 @@ test('Fichas con carril fino y oportunidad con carcasa fija en escritorio',()=>{
  assert.ok(css.includes('inset:0 2px;background:#e1e9ef'));
  assert.ok(css.includes('flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden'));
  assert.ok(sales.includes('className="crm-op-profile-fields" tabIndex={0} role="region"'));
+});
+
+test('Presupuesto integrado muestra solo conceptos y un total, sin inventar el desglose histórico',()=>{
+ const sales=read('src/pages/Sales.tsx'),items=read('src/QuoteLineItems.tsx'),css=read('src/crm-record-detail-v22.css');
+ const q=sales.slice(sales.indexOf('function QuoteDocument'),sales.indexOf('function Missing'));
+ assert.ok(q.includes('{!embedded&&<div className="crm-quote-document-meta">'));
+ assert.ok(q.includes('{!embedded&&<h2>Conceptos incluidos</h2>}'));
+ assert.ok(q.includes('{!embedded&&q.details&&'));
+ assert.ok(q.includes('compact={embedded}'));
+ assert.ok(q.includes("saveStatus('Aceptado')"));
+ assert.ok(q.includes("saveStatus('Rechazado')"));
+ assert.ok(items.includes('if(!items?.length&&compact)'));
+ assert.ok(items.includes('TOTAL REGISTRADO'));
+ assert.ok(items.includes('Sin desglose por partida'));
+ assert.ok(items.includes('IVA sin confirmar'));
+ assert.ok(items.includes('quoteItemTotal(item)'));
+ assert.ok(css.includes('REG-CRM-V22-QUOTE-MINIMAL-0212'));
 });
