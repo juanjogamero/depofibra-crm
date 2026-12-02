@@ -1,8 +1,9 @@
 import { useState, useEffect, useRef, type FormEvent, type PointerEvent as ReactPointerEvent, type KeyboardEvent as ReactKeyboardEvent } from 'react';
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowRight, CalendarDays, Check, CheckCircle2, ChevronDown, ChevronRight, CircleAlert, Download, FileText, Filter, LayoutGrid, List, MoreHorizontal, MapPin, Package, Plus, Search, Shield, Truck, ExternalLink, X, Pencil, Trash2, RotateCcw, Archive, ClipboardCheck } from 'lucide-react';
 import { useCrm } from '../store';
 import OpportunityAttributeFields from './OpportunityAttributeFields';
+import OpportunityWizard from './OpportunityWizard';
 import QuoteLineItems from '../QuoteLineItems';
 import { createPortal } from 'react-dom';
 import { CHANNELS, sourceChannel, type OpportunityStatus, type Channel, type QuoteStatus, type QuoteItemKind, type QuoteLineItem, quoteItemsSubtotal, quoteItemTotal, roundEuros, uid, decimal, money, dateText, today } from '../domain';
@@ -43,7 +44,7 @@ function OpportunityRowActions({id,name,onArchive}:{id:string;name:string;onArch
 }
 
 export function Opportunities(){
- const {data,addOpportunity,restoreOpportunity,deleteOpportunity}=useCrm();
+ const {data,restoreOpportunity,deleteOpportunity}=useCrm();
  const nav=useNavigate();
  const [search,setSearch]=useState('');
  const [quick,setQuick]=useState<OpportunityQuickFilter>('Todas');
@@ -55,7 +56,10 @@ export function Opportunities(){
  const [dateTo,setDateTo]=useState('');
  const [filtersOpen,setFiltersOpen]=useState(false);
  const [datesOpen,setDatesOpen]=useState(false);
- const [modal,setModal]=useState(false);
+ const [createParams,setCreateParams]=useSearchParams();
+ const modal=createParams.get('nueva')==='1';
+ const openCreate=()=>setCreateParams(old=>{const next=new URLSearchParams(old);next.set('nueva','1');return next;});
+ const closeCreate=()=>setCreateParams(old=>{const next=new URLSearchParams(old);next.delete('nueva');return next;},{replace:true});
  const [showDeleted,setShowDeleted]=useState(false);
  const [viewMode,setViewMode]=useState<'table'|'cards'>('table');
  const listScrollRef=useRef<HTMLDivElement>(null);
@@ -99,9 +103,6 @@ export function Opportunities(){
    event.preventDefault();
    el.scrollTop+=offsets[event.key];
  };
- const [form,setForm]=useState({name:'',channel:'WhatsApp' as Channel,originChannel:'' as Channel|'',contact:'',alias:'',conversation:'',product:'Depósito vertical base plana',capacity:'',destination:'',message:'',nextDate:today()});
- const [quickCategoryId,setQuickCategoryId]=useState('');
- const [quickAnswers,setQuickAnswers]=useState<Record<string,string>>({});
  const isClosed=(s:OpportunityStatus)=>s==='Aceptada'||s==='Perdida';
  const isOverdue=(o:{status:OpportunityStatus;nextDate:string})=>Boolean(o.nextDate&&o.nextDate<today()&&!isClosed(o.status));
  const quickMatch=(s:OpportunityStatus,k:OpportunityQuickFilter)=>k==='Todas'||(k==='En gestión'?(s==='Cualificación'||s==='Seguimiento'):s===k);
@@ -153,7 +154,7 @@ export function Opportunities(){
    setTimeout(()=>URL.revokeObjectURL(url),1000);
  };
  const clearFilters=()=>{setSearch('');setQuick('Todas');setStatus('Todos los estados');setChannel('Todos los canales');setSort('Recientes');setOverdueOnly(false);setDateFrom('');setDateTo('')};
- const save=(e:FormEvent)=>{e.preventDefault();if(!form.name.trim()||!form.product.trim())return;const cat=data.productCategories?.find(c=>c.id===quickCategoryId);addOpportunity({...form,originChannel:form.originChannel||undefined,name:form.name.trim(),status:'Nueva',nextAction:'Responder consulta inicial',categoryId:cat?.id,attributeAnswers:cat?.attributes.filter(a=>a.responseType&&!a.hidden&&quickAnswers[a.id]?.trim()).map(a=>({attributeId:a.id,label:a.label,value:quickAnswers[a.id]}))});setModal(false);setQuickCategoryId('');setQuickAnswers({});setForm({...form,name:'',contact:'',alias:'',capacity:'',destination:'',message:''})};
+
  useEffect(()=>{if(listScrollRef.current)listScrollRef.current.scrollTop=0;},[search,quick,status,channel,sort,overdueOnly,dateFrom,dateTo,showDeleted,viewMode]);
  useEffect(()=>{
    const el=listScrollRef.current;
@@ -171,7 +172,7 @@ export function Opportunities(){
        <h1 id="op-title">Oportunidades</h1>
      </div>
      <div className="op-heading-actions">
-       <button type="button" className="op-new-button" onClick={()=>setModal(true)}><Plus size={17}/>Nueva oportunidad</button>
+       <button type="button" className="op-new-button" onClick={openCreate}><Plus size={17}/>Nueva oportunidad</button>
      </div>
    </div>
    {showDeleted&&<div className="crm-trash-notice"><Archive size={16}/> Oportunidades apartadas: puedes recuperarlas sin afectar sus presupuestos.</div>}
@@ -311,65 +312,13 @@ export function Opportunities(){
      </footer>
    </section>
   </div>
- {modal&&<Modal title="Registrar solicitud" subtitle="Se guarda en este navegador; no introduzcas información sensible" onClose={()=>setModal(false)}><form className="modal-form" onSubmit={save}>
-   <div className="form-grid"><Field label="Nombre o identificador *"><input required value={form.name} onChange={e=>setForm({...form,name:e.target.value})} placeholder="Ej. Empresa o referencia de consulta"/></Field><Field label="Canal de contacto"><select value={form.channel} onChange={e=>setForm({...form,channel:e.target.value as Channel})}>{channels.map(c=><option key={c}>{c}</option>)}</select></Field><Field label="Origen de captación"><select value={form.originChannel} onChange={e=>setForm({...form,originChannel:e.target.value as Channel|''})}><option value="">No identificado · usar canal de contacto</option>{channels.map(c=><option key={c}>{c}</option>)}</select></Field>
-   <Field label="Contacto"><input value={form.contact} onChange={e=>setForm({...form,contact:e.target.value})} placeholder="Identificador de ejemplo"/></Field><Field label="Alias"><input value={form.alias} onChange={e=>setForm({...form,alias:e.target.value})} placeholder="@alias"/></Field>
-   <Field label="Categoría (opcional)"><select value={quickCategoryId} onChange={e=>{
-    const id=e.target.value;const cat=data.productCategories?.find(c=>c.id===id);
-    setQuickCategoryId(id);setQuickAnswers({});
-    if(cat)setForm(old=>({...old,product:cat.name,capacity:''}));
-   }}><option value="">Sin categoría · producto manual</option>
-    {(data.productCategories||[]).map(c=><option key={c.id} value={c.id}>{c.name}</option>)}
-   </select></Field>
-   <Field label="Producto *"><input required value={form.product} onChange={e=>setForm({...form,product:e.target.value})}/></Field><Field label="Capacidad"><input value={form.capacity} onChange={e=>setForm({...form,capacity:e.target.value})} placeholder="Ej. 10.000 L"/></Field>
-   <Field label="Localidad de destino"><input value={form.destination} onChange={e=>setForm({...form,destination:e.target.value})}/></Field><Field label="Fecha de seguimiento"><input type="date" value={form.nextDate} onChange={e=>setForm({...form,nextDate:e.target.value})}/></Field></div>
-   <OpportunityAttributeFields category={data.productCategories?.find(c=>c.id===quickCategoryId)}
-     values={quickAnswers} onChange={(id,value)=>setQuickAnswers(old=>({...old,[id]:value}))}/>
-   <Field label="Enlace a la conversación"><input value={form.conversation} onChange={e=>setForm({...form,conversation:e.target.value})} placeholder="https://... (opcional)"/></Field><Field label="Necesidad del comprador"><textarea rows={3} value={form.message} onChange={e=>setForm({...form,message:e.target.value})}/></Field>
-   <div className="modal-actions"><Button variant="outline" onClick={()=>setModal(false)}>Cancelar</Button><Button type="submit"><Check size={16}/>Guardar solicitud</Button></div><NoteDemo/>
- </form></Modal>}
-
+ {modal&&<OpportunityWizard onClose={closeCreate} onSaved={()=>{clearFilters();setShowDeleted(false);closeCreate();}}/>}
  </div>;
 }
 
+/** Compatibilidad con enlaces antiguos: el alta siempre sucede sobre Oportunidades. */
 export function OpportunityNew(){
- const nav=useNavigate();const {data,addOpportunity}=useCrm();
- const [name,setName]=useState(''),[product,setProduct]=useState('Depósito vertical base plana');
- const [channel,setChannel]=useState<Channel>('WhatsApp'),[originChannel,setOriginChannel]=useState<Channel|''>(''),[cap,setCap]=useState(''),[dest,setDest]=useState('');
- const [categoryId,setCategoryId]=useState(''),[answers,setAnswers]=useState<Record<string,string>>({});
- const category=data.productCategories?.find(c=>c.id===categoryId);
- return <div className="page page-crm-form">
-  <Back to="/oportunidades" label="Volver a oportunidades"/>
-  <PageHeader title="Nueva solicitud" subtitle="Registra una consulta manual en el CRM de este navegador."/>
-  <Panel title="Datos iniciales" className="limited-panel">
-   <form className="form-stack" onSubmit={e=>{
-     e.preventDefault();if(!name.trim()||!product.trim())return;
-     addOpportunity({name:name.trim(),channel,originChannel:originChannel||undefined,contact:'',alias:'',conversation:'',product,capacity:cap,
-       destination:dest,status:'Nueva',nextAction:'Responder consulta inicial',nextDate:today(),message:'',
-       categoryId:category?.id,
-       attributeAnswers:category?.attributes.filter(a=>a.responseType&&!a.hidden&&answers[a.id]?.trim())
-        .map(a=>({attributeId:a.id,label:a.label,value:answers[a.id]}))
-     });nav('/oportunidades');
-   }}>
-    <Field label="Nombre o identificador"><input required value={name} onChange={e=>setName(e.target.value)} placeholder="Nombre de la empresa o referencia"/></Field>
-    <div className="form-grid">
-     <Field label="Canal de contacto"><select value={channel} onChange={e=>setChannel(e.target.value as Channel)}>{channels.map(c=><option key={c}>{c}</option>)}</select></Field><Field label="Origen de captación"><select value={originChannel} onChange={e=>setOriginChannel(e.target.value as Channel|'')}><option value="">No identificado · usar canal de contacto</option>{channels.map(c=><option key={c}>{c}</option>)}</select></Field>
-     <Field label="Categoría (opcional)"><select value={categoryId} onChange={e=>{
-      const c=data.productCategories?.find(x=>x.id===e.target.value);
-      setCategoryId(e.target.value);setAnswers({});
-      if(c){setProduct(c.name);setCap('');}
-     }}><option value="">Sin categoría</option>
-      {(data.productCategories||[]).map(c=><option key={c.id} value={c.id}>{c.name}</option>)}
-     </select></Field>
-     <Field label="Producto"><input required value={product} onChange={e=>setProduct(e.target.value)}/></Field>
-     <Field label="Capacidad"><input value={cap} onChange={e=>setCap(e.target.value)}/></Field>
-     <Field label="Localidad"><input value={dest} onChange={e=>setDest(e.target.value)}/></Field>
-    </div>
-    <OpportunityAttributeFields category={category} values={answers} onChange={(id,value)=>setAnswers(old=>({...old,[id]:value}))}/>
-    <Button type="submit"><Plus size={17}/>Registrar solicitud</Button><NoteDemo/>
-   </form>
-  </Panel>
- </div>;
+ return <Navigate replace to="/oportunidades?nueva=1"/>;
 }
 
 export function OpportunityDetail(){

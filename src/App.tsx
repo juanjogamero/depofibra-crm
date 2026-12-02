@@ -109,7 +109,7 @@ function Sidebar({ mobileOpen, onClose, collapsed, onToggle }: { mobileOpen: boo
     />
     <aside className={'sidebar sidebar-reference '+(mobileOpen?'is-open ':'')+(collapsed?'is-collapsed':'')}>
       <div className="sidebar-top"><Brand/><button type="button" className="sidebar-toggle" aria-label={collapsed?'Expandir menú lateral':'Contraer menú lateral'} title={collapsed?'Expandir menú':'Contraer menú'} onClick={onToggle}>{collapsed?<ChevronsRight size={17}/>:<ChevronsLeft size={17}/>}</button><button type="button" className="sidebar-close" aria-label="Cerrar menú" onClick={onClose}><X size={19}/></button></div>
-      {role==='direccion'&&<NavLink to="/oportunidades/nueva" onClick={onClose} className="sidebar-quick-create" title="Nueva oportunidad" aria-label="Nueva oportunidad">
+      {role==='direccion'&&<NavLink to="/oportunidades?nueva=1" onClick={onClose} className="sidebar-quick-create" title="Nueva oportunidad" aria-label="Nueva oportunidad">
         <Plus size={19} strokeWidth={2.25}/><span>Nueva oportunidad</span>
       </NavLink>}
       <div ref={navRef} className={'nav-scroll '+(activePosition?'has-active-indicator':'')+(activePosition?.nested?' has-nested-active':'')}>
