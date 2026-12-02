@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { Bell, CalendarDays, CalendarPlus, Check, CheckCircle2, ChevronDown, ChevronRight, Clock3, CreditCard, Download, Factory, FileText, Filter, MapPin, Package, Plus, Search, Shield, Truck, UploadCloud, Wallet, X } from 'lucide-react';
+import { Bell, CalendarDays, CalendarPlus, Check, CheckCircle2, ChevronDown, ChevronRight, Clock3, CreditCard, Download, Factory, FileText, Filter, MapPin, MoreHorizontal, Package, Plus, Search, Shield, Truck, UploadCloud, Wallet, X } from 'lucide-react';
 import { useCrm } from '../store';
 import QuoteLineItems from '../QuoteLineItems';
 import { type FactoryStatus, type ProductConfiguration, type Order, dateText, money, today } from '../domain';
@@ -77,11 +77,11 @@ export function Clients(){
    document.body.appendChild(a);a.click();a.remove();
    setTimeout(()=>URL.revokeObjectURL(url),1000);
  };
- return <div className="page page-opportunities page-clients">
+ return <div className="page page-opportunities page-clients op-products-reference-v22 op-reference-related">
+  <div className="op-reference-canvas">
    <div className="op-screen-heading">
      <div className="op-heading-copy">
        <h1 id="clients-title">Clientes</h1>
-       <p>Compradores registrados. Consulta sus datos, historial y seguimiento de clientes.</p>
      </div>
      <div className="op-heading-actions">
        <button type="button" className="op-export-button" onClick={exportClients} disabled={!list.length}
@@ -91,6 +91,13 @@ export function Clients(){
        <Link to="/pedidos" className="op-new-button"><Package size={16}/>Ver pedidos</Link>
      </div>
    </div>
+   <nav className="op-reference-nav" aria-label="Secciones comerciales relacionadas">
+     <Link to="/oportunidades">Oportunidades</Link>
+     <Link to="/presupuestos">Presupuestos</Link>
+     <span className="op-reference-nav-current" aria-current="page">Clientes</span>
+     <Link to="/pedidos">Pedidos</Link>
+   </nav>
+   <div className="op-reference-toolbar op-related-toolbar">
    <nav className="op-phase-tabs" aria-label="Filtrar clientes">
      {groups.map(g=><button key={g.id} type="button" className={'op-phase-tab'+(group===g.id?' is-active':'')}
        aria-pressed={group===g.id} onClick={()=>setGroup(g.id)}>
@@ -133,6 +140,7 @@ export function Clients(){
        {activeFilters&&<button type="button" className="op-reset-filters" onClick={clearFilters}>Limpiar</button>}
      </div>
    </div>
+   </div>
    {filtersOpen&&<div className="op-advanced-filters" id="clients-advanced-filters">
      <label><span>Localidad</span><select aria-label="Filtrar clientes por localidad" value={destination}
        onChange={e=>setDestination(e.target.value)}>
@@ -173,17 +181,18 @@ export function Clients(){
              <td className="clients-col-docs"><span className={'clients-count is-docs'+(c.documentNames.length?' has-items':'')}>{c.documentNames.length} {c.documentNames.length===1?'referencia':'referencias'}</span></td>
              <td className="clients-col-date"><time dateTime={c.createdAt}>{dateText(c.createdAt)}</time></td>
              <td className="op-col-open"><Link className="op-row-open" to={'/clientes/'+c.id}
-               onClick={e=>e.stopPropagation()} aria-label={'Abrir ficha de '+c.name}><ChevronRight size={17}/></Link></td>
+               onClick={e=>e.stopPropagation()} aria-label={'Abrir ficha de '+c.name}><MoreHorizontal size={20}/></Link></td>
            </tr>;
          })}</tbody>
        </table>
        {!list.length&&<Empty title="No hay clientes" body="Prueba otra búsqueda o modifica los filtros."/>}
      </div>
      <footer className="op-table-footer">
-       Mostrando <strong>{list.length}</strong> de <strong>{data.customers.length}</strong> clientes
+       <span>Mostrando <strong>{list.length}</strong> de <strong>{data.customers.length}</strong> clientes</span>
        <span className="clients-footer-note">Solo se han anotado nombres de documentos; los archivos no están almacenados.</span>
      </footer>
    </section>
+  </div>
  </div>;
 }
 
@@ -296,18 +305,18 @@ export function Orders(){
    document.body.appendChild(a);a.click();a.remove();
    setTimeout(()=>URL.revokeObjectURL(url),1000);
  };
- return <div className="page page-opportunities page-orders">
+ return <div className="page page-opportunities page-orders op-products-reference-v22 op-reference-related">
+  <div className="op-reference-canvas">
    <div className="op-screen-heading">
      <div className="op-heading-copy">
        <h1 id="orders-title">Pedidos</h1>
-       <p>Seguimiento de pedidos registrados: preparación, estado de pago y entrega.</p>
      </div>
      <div className="op-heading-actions">
        <button type="button" className="op-export-button" disabled={!list.length}
          onClick={exportOrders} title="Exportar pedidos filtrados sin comisiones ni costes privados">
          <Download size={16}/>Exportar
        </button>
-       <Link to="/presupuestos" className="op-new-button"><FileText size={17}/>Ver presupuestos</Link>
+       {role==='direccion'&&<Link to="/presupuestos" className="op-new-button"><FileText size={17}/>Ver presupuestos</Link>}
      </div>
    </div>
    {role==='direccion'&&(data.orderAlerts||[]).some(x=>!x.readAt)&&<section className="crm-order-alerts" aria-label="Avisos de Fábrica para Dirección">
@@ -319,6 +328,14 @@ export function Orders(){
        </div>)}
      </div>
    </section>}
+   {role==='direccion'&&<>   <nav className="op-reference-nav" aria-label="Secciones comerciales relacionadas">
+     <Link to="/oportunidades">Oportunidades</Link>
+     <Link to="/presupuestos">Presupuestos</Link>
+     <Link to="/clientes">Clientes</Link>
+     <span className="op-reference-nav-current" aria-current="page">Pedidos</span>
+   </nav>
+</>}
+   <div className="op-reference-toolbar op-related-toolbar">
    <nav className="op-phase-tabs" aria-label="Filtrar pedidos por fase de preparación">
      {groups.map(g=><button type="button" key={g.id}
        className={'op-phase-tab'+(group===g.id?' is-active':'')}
@@ -361,6 +378,7 @@ export function Orders(){
        </button>
        {activeFilters&&<button type="button" className="op-reset-filters" onClick={clearFilters}>Limpiar</button>}
      </div>
+   </div>
    </div>
    {filtersOpen&&<div className="op-advanced-filters" id="orders-advanced-filters">
      <label><span>Fase exacta</span><select aria-label="Filtrar por fase logística"
@@ -410,16 +428,18 @@ export function Orders(){
                <span className="orders-delivery">{o.deliveryDate?'Entrega indicada: '+dateText(o.deliveryDate):'Entrega por confirmar'}</span></td>
              <td className="orders-col-date"><time dateTime={o.createdAt}>{dateText(o.createdAt)}</time></td>
              <td className="op-col-open"><Link className="op-row-open" to={'/pedidos/'+o.id}
-               onClick={e=>e.stopPropagation()} aria-label={'Abrir pedido '+o.id}><ChevronRight size={17}/></Link></td>
+               onClick={e=>e.stopPropagation()} aria-label={'Abrir pedido '+o.id}><MoreHorizontal size={20}/></Link></td>
            </tr>;
          })}</tbody>
        </table>
        {!list.length&&<Empty title="No hay pedidos" body="Prueba otra búsqueda o modifica los filtros."/>}
      </div>
-     <footer className="op-table-footer">Mostrando <strong>{list.length}</strong> de <strong>{data.orders.length}</strong> pedidos
+     <footer className="op-table-footer">
+       <span>Mostrando <strong>{list.length}</strong> de <strong>{data.orders.length}</strong> pedidos</span>
        <span className="orders-footer-note">Pagos y fechas anotados en este navegador, pendientes de validación documental.</span>
      </footer>
    </section>
+  </div>
  </div>;
 }
 
@@ -793,17 +813,24 @@ export function Commissions(){
  const paid=data.orders.reduce((a,o)=>a+o.commissionPaid,0);
  const dueNow=data.orders.filter(o=>o.factory==='Entregado').reduce((a,o)=>a+Math.max(0,o.commission-o.commissionPaid),0);
  const notYetDue=data.orders.filter(o=>o.factory!=='Entregado').reduce((a,o)=>a+Math.max(0,o.commission-o.commissionPaid),0);
- return <div className="page page-opportunities page-commissions">
+ return <div className="page page-opportunities page-commissions op-products-reference-v22 op-reference-related">
+  <div className="op-reference-canvas">
    <div className="op-screen-heading">
      <div className="op-heading-copy">
        <h1 id="commissions-title">Mis comisiones</h1>
-       <p>Control privado de las comisiones acordadas, cobradas y pendientes de liquidar.</p>
      </div>
      <div className="op-heading-actions">
        <button type="button" className="op-new-button" onClick={openQuick}><Plus size={17}/>Registrar comisión</button>
        <Link to="/pedidos" className="op-export-button"><Package size={16}/>Ver pedidos</Link>
      </div>
    </div>
+   <nav className="op-reference-nav" aria-label="Secciones comerciales relacionadas">
+     <Link to="/oportunidades">Oportunidades</Link>
+     <Link to="/presupuestos">Presupuestos</Link>
+     <Link to="/clientes">Clientes</Link>
+     <Link to="/pedidos">Pedidos</Link>
+     <span className="op-reference-nav-current" aria-current="page">Mis comisiones</span>
+   </nav>
    <section className="commission-banners" aria-label="Resumen de comisiones">
      <article className="commission-banner is-generated">
        <div className="commission-banner-heading"><span>Comisiones acordadas</span><span className="commission-banner-icon"><Wallet size={19}/></span></div>
@@ -821,6 +848,7 @@ export function Commissions(){
        <span className="commission-banner-caption">Pedidos entregados · {money(notYetDue)} aún no exigibles</span>
      </article>
    </section>
+   <div className="op-reference-toolbar op-related-toolbar">
    <nav className="op-phase-tabs commission-tabs" aria-label="Filtrar por estado de comisión">
      {tabs.map(tab=><button key={tab} type="button" className={'op-phase-tab'+(filter===tab?' is-active':'')}
        aria-pressed={filter===tab} onClick={()=>setFilter(tab)}>
@@ -836,6 +864,7 @@ export function Commissions(){
        {search&&<button type="button" aria-label="Borrar búsqueda" onClick={()=>setSearch('')}><X size={15}/></button>}
      </label>
      <span className="commission-toolbar-meta">{list.length} {list.length===1?'registro':'registros'}</span>
+   </div>
    </div>
    <section className="op-table-panel commissions-table-panel" aria-labelledby="commissions-title">
      <div className="op-table-scroll" role="region" tabIndex={0} aria-label="Comisiones con desplazamiento vertical">
@@ -868,17 +897,18 @@ export function Commissions(){
              <td className="commission-col-due"><strong className={'commission-amount'+(balance>0?' has-balance':'')}>{money(balance)}</strong></td>
              <td className="commission-col-status"><span className={'commission-state '+tone}>{state}</span></td>
              <td className="commission-col-open"><Link to={orderUrl} className="op-row-open"
-               aria-label={'Abrir comisiones del pedido '+o.id} onClick={e=>e.stopPropagation()}><ChevronRight size={18}/></Link></td>
+               aria-label={'Abrir comisiones del pedido '+o.id} onClick={e=>e.stopPropagation()}><MoreHorizontal size={20}/></Link></td>
            </tr>;
          })}</tbody>
        </table>
        {!list.length&&<Empty title="Sin registros" body="Prueba otra pestaña o modifica la búsqueda."/>}
      </div>
      <footer className="op-table-footer">
-       Mostrando <strong>{list.length}</strong> de <strong>{data.orders.length}</strong> pedidos
+       <span>Mostrando <strong>{list.length}</strong> de <strong>{data.orders.length}</strong> pedidos</span>
        <span className="commission-footer-note">Comisiones anotadas · Confirmar los cobros con sus justificantes</span>
      </footer>
    </section>
+  </div>
    {quickModal&&<Modal title="Registrar comisión de un pedido" onClose={()=>setQuickModal(false)}>
      <form className="modal-form commission-quick-form" onSubmit={saveQuick}>
        <Field label="Operación"><select required value={selectedOrder} onChange={e=>{setSelectedOrder(e.target.value);setQuickAmount('');setQuickError('')}}>
