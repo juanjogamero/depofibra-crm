@@ -1897,3 +1897,347 @@
     color:#01488e;
   }
 }
+
+
+/* REG-CRM-V22-SPACING-SYSTEM-20261202 · Ajuste integral de legibilidad y aire.
+ * Corrección Dirección: NO comprimir contenido ni superponer medidores y cifras.
+ * Una única distribución vertical predecible de la tarjeta:
+ * icono/flecha -> contenido con medidor en flujo -> pie separado.
+ * Mantener las familias azul Depofibra y el scroll solo dentro del listado
+ * cuando la pantalla de escritorio ofrece espacio suficiente.
+ */
+.app-root .app-body.is-dashboard .app-main > .page.page-dashboard.inventory-dashboard {
+  padding:clamp(21px,2.6vh,32px) clamp(26px,2.65vw,42px)
+          clamp(18px,2.3vh,30px) !important;
+}
+.inventory-dashboard .inventory-dashboard-inner {
+  gap:clamp(19px,2.65vh,28px);
+}
+.inventory-dashboard .inventory-dashboard-header {
+  min-height:66px !important;
+  padding:8px 4px 12px;
+}
+.inventory-dashboard .inventory-dashboard-header h1 {
+  font-size:clamp(23px,2vw,29px);
+  line-height:1.28;
+}
+.inventory-dashboard .inventory-date-time {
+  padding:7px 10px;
+}
+.inventory-dashboard .inventory-date-panel {padding:5px 10px;gap:12px;}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference {
+  gap:clamp(16px,1.55vw,24px);
+  align-items:stretch;
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-summary-card {
+  display:flex;
+  flex-direction:column;
+  justify-content:stretch;
+  gap:0;
+  min-height:0;
+  height:clamp(178px,21.5vh,203px);
+  padding:clamp(15px,1.55vw,20px) clamp(16px,1.4vw,22px);
+  overflow:hidden;
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-top {
+  display:flex;
+  flex:0 0 34px;
+  min-height:34px;
+  height:34px;
+  margin:0 0 9px;
+  align-items:flex-start;
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-body {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex:1 1 0;
+  min-height:0;
+  gap:8px;
+  margin:0;
+  padding:0 0 8px;
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-core {
+  display:flex;
+  flex:1 1 0;
+  flex-direction:column;
+  align-items:flex-start;
+  align-self:center;
+  justify-content:center;
+  min-width:0;
+  max-width:none;
+  padding:0;
+  margin:0;
+  gap:6px;
+  position:static;
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .has-gauge .inventory-metric-core {
+  position:static;
+  max-width:none;
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-label {
+  display:block;
+  color:#4e6d89;
+  font:500 12.5px/18px Inter,sans-serif;
+  letter-spacing:0;
+  margin:0;
+  overflow-wrap:normal;
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-core > strong {
+  display:block;
+  margin:0;
+  line-height:1.08;
+  font-size:clamp(28px,2.5vw,35px);
+  letter-spacing:-.04em;
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-gauge {
+  position:relative;
+  inset:auto;
+  flex:0 0 min(47%,118px);
+  width:min(47%,118px);
+  max-width:118px;
+  height:76px;
+  margin:0;
+  align-self:center;
+  pointer-events:none;
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-gauge svg {
+  display:block;
+  width:100%;
+  height:100%;
+  overflow:visible;
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-gauge > span {
+  position:absolute;
+  bottom:2px;
+  left:0;
+  width:100%;
+  gap:1px;
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-gauge > span strong {
+  color:#002d59;
+  font:700 14px/19px "Plus Jakarta Sans",Inter,sans-serif;
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-gauge > span small {
+  color:#607f9b;
+  font:500 10px/13px Inter,sans-serif;
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-footer {
+  display:flex;
+  align-items:center;
+  flex:0 0 auto;
+  gap:8px;
+  width:100%;
+  min-width:0;
+  min-height:30px;
+  margin:0;
+  padding:10px 0 0;
+  border-top:1px solid rgba(126,161,190,.18);
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-summary-card.is-primary .inventory-metric-footer {
+  border-top-color:rgba(222,239,252,.16);
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-chip {
+  flex:0 0 auto;
+  padding:5px 8px;
+  min-height:22px;
+  font:600 11px/14px Inter,sans-serif;
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-description {
+  flex:1 1 auto;
+  min-width:0;
+  color:#587590;
+  font:400 11px/16px Inter,sans-serif;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+/* Mantener una jerarquía clara en los dos módulos inferiores. */
+.inventory-dashboard .inventory-main-grid {
+  gap:clamp(18px,1.7vw,26px);
+}
+.inventory-dashboard .inventory-main-grid > .inventory-chart-refined,
+.inventory-dashboard .inventory-main-grid > .inventory-latest-refined {
+  padding:clamp(20px,1.8vw,26px);
+}
+.inventory-dashboard .inventory-main-grid .inventory-panel-heading {
+  min-height:44px;
+  margin-bottom:16px;
+  gap:18px;
+}
+.inventory-dashboard .inventory-main-grid .inventory-panel-heading p {
+  margin-top:5px;
+  font-size:12px;
+  line-height:18px;
+}
+.inventory-dashboard .inventory-main-grid .inventory-title-line h2 {
+  font-size:clamp(15px,1.24vw,17px);
+  line-height:1.4;
+}
+.inventory-dashboard .inventory-chart-refined .inventory-plot {min-height:0;}
+.inventory-dashboard .inventory-chart-refined .inventory-chart-controls {
+  padding-top:12px;
+  margin-top:9px;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-table-filters {
+  gap:8px;
+  margin-bottom:14px;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-table-filters button {
+  min-height:30px;
+  padding:6px 10px;
+  font-size:11.2px;
+  line-height:17px;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-list-head {
+  min-height:34px;
+  padding:6px 9px 10px;
+  font-size:11.5px;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-opportunity-row {
+  flex:1 0 51px;
+  min-height:51px;
+  padding:9px;
+  gap:9px;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-contact-name strong {
+  font-size:12px;
+  line-height:18px;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-list-foot {
+  min-height:27px;
+  padding-top:12px;
+}
+/* El scroll de página se evita solo si la ventana puede alojar el contenido.
+ * En zoom/portátiles bajos se prefiere scroll a reducir la letra o solapar.
+ */
+@media(min-width:1200px) and (min-height:600px) {
+  .inventory-dashboard .inventory-dashboard-inner {
+    display:grid;
+    grid-template-rows:minmax(62px,9.5vh) auto minmax(0,1fr);
+    gap:clamp(16px,2.35vh,24px);
+    height:100%;
+    max-height:100%;
+    min-height:0;
+  }
+  .inventory-dashboard .inventory-dashboard-header {
+    min-height:0 !important;
+    height:auto !important;
+    padding:6px 4px;
+  }
+  .inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-summary-card {
+    height:clamp(174px,21vh,196px);
+    min-height:0;
+  }
+  .inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-gauge {
+    top:auto;
+    height:72px;
+  }
+  .inventory-dashboard .inventory-main-grid,
+  .inventory-dashboard .inventory-main-grid > .inventory-chart-refined,
+  .inventory-dashboard .inventory-main-grid > .inventory-latest-refined {
+    min-height:0;
+    height:100%;
+  }
+}
+@media(min-width:1200px) and (min-height:600px) and (max-height:715px) {
+  .app-root .app-body.is-dashboard .app-main > .page.page-dashboard.inventory-dashboard {
+    padding-top:16px !important;
+    padding-bottom:14px !important;
+  }
+  .inventory-dashboard .inventory-dashboard-inner {
+    grid-template-rows:57px auto minmax(0,1fr);
+    gap:16px;
+  }
+  .inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-summary-card {
+    height:170px;
+    padding:14px 15px;
+  }
+  .inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-top {
+    margin-bottom:6px;
+  }
+  .inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-gauge {
+    height:68px;
+  }
+  .inventory-dashboard .inventory-main-grid > .inventory-chart-refined,
+  .inventory-dashboard .inventory-main-grid > .inventory-latest-refined {padding:17px 19px;}
+  .inventory-dashboard .inventory-main-grid .inventory-panel-heading {min-height:35px;margin-bottom:9px;}
+  .inventory-dashboard .inventory-latest-refined .inventory-table-filters {margin-bottom:8px;}
+  .inventory-dashboard .inventory-latest-refined .inventory-opportunity-row {min-height:48px;flex-basis:48px;}
+}
+/* Si no caben cuatro KPI con lectura cómoda, distribuirlos en dos columnas.
+ * La página puede desplazarse en lugar de comprimir o cortar datos. */
+@media(max-width:1199px) {
+  .app-root .app-body.is-dashboard .app-main {
+    display:block !important;
+    height:auto !important;
+    overflow-y:auto !important;
+  }
+  .app-root .app-body.is-dashboard .app-main > .page.page-dashboard.inventory-dashboard {
+    display:block !important;
+    height:auto !important;
+    max-height:none !important;
+    overflow:visible !important;
+  }
+  .inventory-dashboard .inventory-dashboard-inner {
+    display:flex;
+    flex-direction:column;
+    height:auto;
+    max-height:none;
+    gap:19px;
+  }
+  .inventory-dashboard .inventory-summary-grid.inventory-summary-reference {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-summary-card {
+    height:182px;
+  }
+  .inventory-dashboard .inventory-main-grid {
+    height:auto;
+    min-height:355px;
+  }
+  .inventory-dashboard .inventory-main-grid > .inventory-chart-refined,
+  .inventory-dashboard .inventory-main-grid > .inventory-latest-refined {
+    height:auto;
+    min-height:355px;
+  }
+  .inventory-dashboard .inventory-latest-refined .inventory-list-rows {
+    max-height:260px !important;
+    height:auto;
+  }
+}
+@media(max-width:620px) {
+  .app-root .app-body.is-dashboard .app-main > .page.page-dashboard.inventory-dashboard {
+    padding:18px 16px 25px !important;
+  }
+  .inventory-dashboard .inventory-summary-grid.inventory-summary-reference {
+    grid-template-columns:minmax(0,1fr);
+    gap:15px;
+  }
+  .inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-summary-card {
+    min-height:181px;
+    height:181px;
+    padding:16px 18px;
+  }
+  .inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-gauge {
+    flex-basis:118px;
+    width:118px;
+  }
+  .inventory-dashboard .inventory-main-grid > .inventory-chart-refined,
+  .inventory-dashboard .inventory-main-grid > .inventory-latest-refined {
+    padding:18px;
+  }
+}
+@media(hover:hover) and (pointer:fine) {
+  .inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-summary-card:hover {
+    transform:translateY(-2px);
+    box-shadow:0 10px 25px rgba(0,45,89,.13);
+  }
+  .inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-summary-card.is-primary:hover {
+    background:#083866;
+    box-shadow:0 12px 27px rgba(0,45,89,.23);
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-summary-card {transition:none;}
+}
