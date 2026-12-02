@@ -21,6 +21,7 @@ export function Agenda(){
   const selectedDay=validDate(requestedDay)?requestedDay:today();
   const [month,setMonth]=useState(()=>new Date(selectedDay+'T12:00:00'));
   const [filter,setFilter]=useState('Pendientes');
+  const [workspace,setWorkspace]=useState<'tasks'|'notes'>('tasks');
   const [search,setSearch]=useState('');
   const [modal,setModal]=useState(()=>searchParams.get('nueva')==='1');
   const [title,setTitle]=useState('');
@@ -52,7 +53,7 @@ export function Agenda(){
   const dayTasks=data.tasks.filter(t=>t.due===selectedDay);
   const matchesTab=(done:boolean,tab:string)=>tab==='Todas'||(tab==='Pendientes'?!done:done);
   const query=search.trim().toLocaleLowerCase('es-ES');
-  const tasks=data.tasks.filter(t=>(!requestedDay||t.due===selectedDay)
+  const tasks=data.tasks.filter(t=>(!validDate(requestedDay)||t.due===selectedDay)
     &&matchesTab(t.done,filter)
     &&(t.title+' '+t.context+' '+t.due).toLocaleLowerCase('es-ES').includes(query))
     .sort((a,b)=>a.due.localeCompare(b.due)||(a.atTime||'').localeCompare(b.atTime||''));
@@ -62,8 +63,8 @@ export function Agenda(){
   const monthLabel=month.toLocaleDateString('es-ES',{month:'long',year:'numeric'});
   const dayKey=(day:number)=>month.getFullYear()+'-'+String(month.getMonth()+1).padStart(2,'0')+'-'+String(day).padStart(2,'0');
   const moveMonth=(delta:number)=>setMonth(new Date(month.getFullYear(),month.getMonth()+delta,1));
-  const selectDay=(date:string)=>{setSearchParams({fecha:date});setDue(date)};
-  const openTask=()=>{setDue(selectedDay);setModal(true)};
+  const selectDay=(date:string)=>{setSearchParams({fecha:date});setDue(date);setWorkspace('tasks')};
+  const openTask=()=>{setDue(selectedDay);setWorkspace('tasks');setModal(true)};
   const closeTask=()=>{
     setModal(false);
     if(searchParams.get('nueva')==='1')setSearchParams({fecha:selectedDay},{replace:true});
@@ -80,7 +81,7 @@ export function Agenda(){
   };
   const beginNote=(id?:string)=>{
     const current=notes.find(n=>n.id===id);
-    setNoteId(current?.id||'');setNoteTitle(current?.title||'');
+    setWorkspace('notes');setNoteId(current?.id||'');setNoteTitle(current?.title||'');
     setNoteBody(current?.body||'');setNoteCategory(current?.category||'General');setNoteModal(true);
   };
   const saveNote=(e:FormEvent)=>{
@@ -94,23 +95,17 @@ export function Agenda(){
   const shownNotes=notes.filter(n=>(n.title+' '+n.body+' '+n.category).toLocaleLowerCase('es-ES').includes(noteSearch.toLocaleLowerCase('es-ES')))
     .sort((a,b)=>Number(b.pinned)-Number(a.pinned)||b.updatedAt.localeCompare(a.updatedAt));
   const categories=['General','Técnica','Proveedores','Comercial','Logística'];
-  return <div className="page page-opportunities page-agenda agenda-pro">
-    <header className="op-screen-heading">
-      <div className="op-heading-copy">
-        <h1>Agenda y notas</h1><p>Planifica tareas, consulta los avisos y conserva información de trabajo.</p>
-      </div>
-      <div className="op-heading-actions">
-        <button type="button" className="op-new-button" onClick={openTask}><Plus size={17}/>Nueva tarea</button>
-      </div>
-    </header>
-    {dueReminders.length>0&&<div className="agenda-pro-alert" role="status">
-      <Bell size={17}/><span><strong>{dueReminders.length} {dueReminders.length===1?'aviso pendiente':'avisos pendientes'}</strong> · Se muestran al abrir el CRM. No se envían mensajes externos.</span>
-      <button type="button" onClick={()=>{setFilter('Pendientes');setSearch('')}}>Ver tareas</button>
-    </div>}
-    <div className="agenda-pro-layout">
-      <section className="agenda-pro-calendar" aria-labelledby="agenda-pro-month-title">
+  return <div className="page page-opportunities page-agenda agenda-pro crm-agenda-minimal-v22">
+    <div className="agenda-min-surface">
+      <header className="op-screen-heading">
+        <div className="op-heading-copy"><h1>Agenda y notas</h1></div>
+        <div className="op-heading-actions"><button type="button" className="op-new-button" onClick={openTask}><Plus size={17}/>Nueva tarea</button></div>
+      </header>
+      {dueReminders.length>0&&<div className="agenda-pro-alert" role="status"><Bell size={16}/><span><strong>{dueReminders.length} {dueReminders.length===1?'aviso pendiente':'avisos pendientes'}</strong> · Avisos dentro del CRM</span><button type="button" onClick={()=>{setFilter('Pendientes');setSearch('');setSearchParams({});setWorkspace('tasks')}}>Ver tareas</button></div>}
+      <div className="agenda-pro-layout agenda-min-grid">
+        <section className="agenda-pro-calendar" aria-labelledby="agenda-pro-month-title">
         <div className="agenda-pro-heading">
-          <div><h2 id="agenda-pro-month-title">Calendario</h2><p>Selecciona un día para ver las tareas debajo.</p></div>
+          <div><h2 id="agenda-pro-month-title">Calendario</h2></div>
           <div className="agenda-pro-month">
             <button type="button" onClick={()=>moveMonth(-1)} aria-label="Mes anterior"><ChevronLeft size={17}/></button>
             <strong>{monthLabel}</strong>
@@ -133,28 +128,24 @@ export function Agenda(){
             </button>;
           })}
         </div>
-        <div className="agenda-pro-day-details">
-          <div className="agenda-pro-day-heading">
-            <div><strong>{dateText(selectedDay)}</strong><span>{dayTasks.length} {dayTasks.length===1?'tarea':'tareas'}</span></div>
-            <button type="button" onClick={openTask}><Plus size={15}/>Añadir</button>
-          </div>
-          {dayTasks.length?<ul className="agenda-pro-day-list">{dayTasks.slice(0,3).map(t=><li key={t.id}>
-            <span className={'agenda-pro-event-dot'+(t.done?' is-done':'')}/>
-            <span><strong>{t.title}</strong>{t.atTime&&<small>{t.atTime}</small>}</span>
-          </li>)}</ul>:<p className="agenda-pro-day-empty">Sin tareas para este día.</p>}
-          {dayTasks.length>3&&<p className="agenda-pro-day-more">Y {dayTasks.length-3} más en el listado</p>}
-          {requestedDay&&<button type="button" className="agenda-pro-all" onClick={()=>setSearchParams({})}>Mostrar todas las fechas</button>}
-        </div>
-      </section>
-      <section className="agenda-pro-notes" aria-labelledby="agenda-pro-notes-title">
+        <div className="agenda-min-calendar-footer">
+ <button type="button" className="agenda-min-link" onClick={()=>selectDay(today())}>Hoy</button>
+ <button type="button" className="agenda-min-link" onClick={()=>{setSearchParams({});setWorkspace('tasks')}}>Todas las fechas</button>
+</div></section>
+        <section className="agenda-min-workspace" aria-label="Agenda y notas">
+          <nav className="agenda-min-tabs" aria-label="Vista de trabajo">
+            <button type="button" aria-pressed={workspace==='tasks'} onClick={()=>setWorkspace('tasks')}><CalendarDays size={16}/>Tareas</button>
+            {role==='direccion'&&<button type="button" aria-pressed={workspace==='notes'} onClick={()=>setWorkspace('notes')}><BookOpen size={16}/>Notas <span>{notes.length}</span></button>}
+          </nav>
+          {workspace==='notes'&&role==='direccion'?<section className="agenda-pro-notes" aria-labelledby="agenda-pro-notes-title">
         <div className="agenda-pro-heading">
-          <div><h2 id="agenda-pro-notes-title">Notas internas</h2><p>Condiciones y referencias que necesitas consultar.</p></div>
+          <div><h2 id="agenda-pro-notes-title">Notas internas</h2><span className="agenda-min-count">{shownNotes.length} notas</span></div>
           {role==='direccion'&&<button type="button" className="agenda-pro-note-add" onClick={()=>beginNote()}><Plus size={16}/>Nueva nota</button>}
         </div>
         <label className="agenda-pro-notes-search"><Search size={16}/>
           <input aria-label="Buscar notas internas" value={noteSearch} onChange={e=>setNoteSearch(e.target.value)} placeholder="Buscar en tus notas"/>
         </label>
-        <div className="agenda-pro-note-list">
+        <div className="agenda-pro-note-list" role="region" tabIndex={0} aria-label="Listado de notas internas">
           {role==='direccion'?(shownNotes.length?shownNotes.map(n=><article key={n.id} className="agenda-pro-note">
             <div className="agenda-pro-note-top"><span>{n.category}</span>
               <div><button type="button" aria-label={n.pinned?'Desfijar '+n.title:'Fijar '+n.title} title={n.pinned?'Desfijar':'Fijar arriba'} onClick={()=>updateInternalNote(n.id,{pinned:!n.pinned})}><Pin size={15} fill={n.pinned?'currentColor':'none'}/></button>
@@ -164,18 +155,16 @@ export function Agenda(){
             </div>
             <h3>{n.title}</h3><p>{n.body}</p>
           </article>):<div className="agenda-pro-note-empty"><BookOpen size={23}/>
-            <strong>Tu espacio de consulta</strong><p>Anota aquí información técnica, condiciones comunicadas por proveedores o recordatorios comerciales. Comprueba su vigencia antes de aplicarlas.</p>
+            <strong>Sin notas</strong><p>{noteSearch?'Prueba otra búsqueda.':'Guarda aquí tus referencias de trabajo.'}</p>
             <button type="button" onClick={()=>beginNote()}>Crear primera nota</button>
           </div>):<div className="agenda-pro-note-empty"><BookOpen size={23}/>
             <p>Las notas de Dirección no están disponibles en esta vista.</p>
           </div>}
         </div>
-        <p className="agenda-pro-local-hint">Las notas se guardan en este navegador. La privacidad por usuario se activará con el acceso del servidor.</p>
-      </section>
-    </div>
-    <section className="agenda-pro-tasks" aria-label="Listado de tareas">
+        <p className="agenda-pro-local-hint">Guardado en este navegador · Sin privacidad por usuario en la demo.</p>
+      </section>:<section className="agenda-pro-tasks" aria-label="Listado de tareas">
       <div className="agenda-pro-heading agenda-pro-tasks-heading">
-        <div><h2>Tareas de trabajo</h2><p>Consulta lo pendiente y marca las tareas completadas.</p></div>
+        <div><h2>{validDate(requestedDay)?dateText(selectedDay):'Todas las fechas'}</h2><span className="agenda-min-count">{validDate(requestedDay)?dayTasks.length+' tareas del día':'Tareas de trabajo'}</span></div>
         <span>{tasks.length} {tasks.length===1?'resultado':'resultados'}</span>
       </div>
       <div className="agenda-pro-tasks-tools">
@@ -183,7 +172,7 @@ export function Agenda(){
           onClick={()=>setFilter(tab)} className={filter===tab?'is-active':''}>{tab}</button>)}</div>
         <label className="agenda-pro-task-search"><Search size={16}/><input type="search" aria-label="Buscar tareas" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Buscar tarea o contexto"/></label>
       </div>
-      <div className="agenda-pro-task-rows">
+      <div className="agenda-pro-task-rows" role="region" tabIndex={0} aria-label="Tareas de trabajo">
         {tasks.map(t=><label key={t.id} className={'agenda-pro-task-row'+(t.done?' is-done':'')}>
           <input type="checkbox" checked={t.done} onChange={()=>toggleTask(t.id)} aria-label={(t.done?'Marcar pendiente ':'Completar ')+t.title}/>
           <span className="agenda-pro-task-text"><strong>{t.title}</strong><small>{t.context||'Sin contexto'}</small></span>
@@ -192,7 +181,10 @@ export function Agenda(){
         </label>)}
         {!tasks.length&&<p className="agenda-pro-empty">No hay tareas que coincidan con estos filtros.</p>}
       </div>
-    </section>
+    </section>}
+        </section>
+      </div>
+    </div>
     {modal&&<Modal title="Nueva tarea" onClose={closeTask}>
       <form className="modal-form agenda-pro-modal" onSubmit={saveTask}>
         <Field label="Tarea"><input required value={title} onChange={e=>setTitle(e.target.value)} placeholder="Ej. Revisar presupuesto de un cliente"/></Field>

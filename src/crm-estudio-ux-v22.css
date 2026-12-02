@@ -772,3 +772,88 @@
  .app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .commission-toolbar .op-search {max-width:none;}
  .app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .op-table-scroll {overflow-x:auto;}
 }
+
+/* REG-CRM-V22-AGENDA-MINIMAL-0212 · Calendario y espacio de trabajo único. */
+.app-root.crm-agenda-focus .app-body.is-agenda .app-main>.page.page-agenda.agenda-pro.crm-agenda-minimal-v22 {
+ box-sizing:border-box;display:flex!important;flex-direction:column;max-width:none!important;width:100%;margin:0!important;
+ padding:clamp(16px,2.1vw,28px)!important;background:transparent!important;
+}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-min-surface {
+ display:flex;flex-direction:column;flex:1 1 auto;min-height:0;min-width:0;width:100%;max-width:1600px;margin:0 auto;
+ padding:clamp(18px,2vw,28px);box-sizing:border-box;background:#fff;border:1px solid #e8ebee;border-radius:20px;box-shadow:none;
+}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .op-screen-heading {flex:0 0 auto;min-height:0;margin:0 0 20px;align-items:center;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .op-heading-copy h1 {font:700 clamp(23px,2.2vw,28px)/1.22 "Plus Jakarta Sans",Inter,sans-serif;color:#172f46;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .op-new-button {border-radius:999px;background:#01488e;border-color:#01488e;color:white;min-height:40px;padding:8px 16px;font:600 13px/20px Inter,sans-serif;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-alert {flex:0 0 auto;margin:0 0 12px;padding:8px 12px;border-radius:8px;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-min-grid {
+ display:grid!important;grid-template-columns:minmax(265px,.75fr) minmax(0,1.65fr);gap:20px;align-items:start;
+ flex:1 1 auto;min-height:0;min-width:0;margin:0;overflow:visible;
+}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-calendar {
+ width:100%;max-width:none;min-width:0;box-sizing:border-box;background:#fff;border:1px solid #e2e8ed;border-radius:12px;box-shadow:none;
+}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-calendar .agenda-pro-heading {padding:16px 16px 10px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-calendar .agenda-pro-heading>div:first-child {display:block;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-heading h2 {margin:0;color:#172f46;font:700 15px/22px "Plus Jakarta Sans",Inter,sans-serif;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-month strong {min-width:0;font:600 13px/20px Inter,sans-serif;text-transform:capitalize;color:#354d62;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-month button {width:30px;height:30px;min-height:30px;border:0;background:transparent;color:#01488e;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 :is(.agenda-pro-weekdays,.agenda-pro-days) {margin-inline:12px;gap:3px;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-weekdays span {font:500 12px/18px Inter,sans-serif;color:#607588;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 :is(.agenda-pro-day,.agenda-pro-blank) {height:clamp(34px,3vw,44px);min-height:34px;border-radius:8px;font:500 13px/20px Inter,sans-serif;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-day {border:1px solid transparent;background:transparent;color:#354d62;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-day.is-today {border-color:#bdd3e5;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-day.is-selected {background:#01488e;color:#fff;border-color:#01488e;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-day.is-selected small {background:#fff;color:#01488e;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-min-calendar-footer {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;border-top:1px solid #e6eaed;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-min-link {border:0;background:transparent;color:#01488e;cursor:pointer;font:600 13px/20px Inter,sans-serif;padding:4px 0;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-min-workspace {display:flex;flex-direction:column;min-width:0;min-height:140px;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-min-tabs {display:flex;flex:0 0 auto;gap:24px;border-bottom:1px solid #e6eaed;margin:0 0 12px;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-min-tabs button {display:flex;align-items:center;gap:8px;padding:8px 4px 10px;border:0;border-bottom:2px solid transparent;background:transparent;color:#607588;cursor:pointer;font:500 13px/20px Inter,sans-serif;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-min-tabs button[aria-pressed=true] {border-bottom-color:#01488e;color:#01488e;font-weight:600;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-min-tabs button span {font-size:12px;color:#607588;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 :is(.agenda-pro-tasks,.agenda-pro-notes) {display:flex!important;flex-direction:column;min-width:0;min-height:140px;max-height:none;width:100%;margin:0;border:1px solid #e2e8ed;border-radius:12px;background:#fff;box-shadow:none;overflow:hidden;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-heading {flex:0 0 auto;padding:16px;min-height:0;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-min-count {display:block;margin-top:3px;color:#607588;font:400 12px/18px Inter,sans-serif;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-tasks-tools {flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:0 16px 12px;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 :is(.agenda-pro-task-search,.agenda-pro-notes-search) {border:1px solid #e1e7ed;border-radius:999px;background:#fff;box-shadow:none;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-notes-search {flex:0 0 auto;margin:0 16px 12px;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 :is(.agenda-pro-task-search,.agenda-pro-notes-search) input {font:400 13px/20px Inter,sans-serif;min-height:36px;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-pills button {font:500 12px/18px Inter,sans-serif;min-height:34px;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 :is(.agenda-pro-task-rows,.agenda-pro-note-list) {min-height:90px;max-height:none;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#9bb2c4 transparent;overscroll-behavior:contain;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 :is(.agenda-pro-task-rows,.agenda-pro-note-list)::-webkit-scrollbar {width:5px;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 :is(.agenda-pro-task-rows,.agenda-pro-note-list)::-webkit-scrollbar-thumb {background:#9bb2c4;border-radius:5px;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-task-row {min-height:56px;padding:12px 16px;gap:12px;border-bottom:1px solid #e6eaed;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 :is(.agenda-pro-task-text strong,.agenda-pro-note h3) {font:600 14px/21px Inter,sans-serif;color:#172f46;white-space:normal;overflow-wrap:anywhere;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-task-row.is-done .agenda-pro-task-text strong {color:#607588;text-decoration:line-through;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 :is(.agenda-pro-task-text small,.agenda-pro-task-row time,.agenda-pro-note-top>span) {font:400 12px/18px Inter,sans-serif;color:#607588;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-note-list {padding:0 16px;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-note {padding:12px 0;border:0;border-bottom:1px solid #e6eaed;border-radius:0;background:transparent;box-shadow:none;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-note p {font:400 13px/20px Inter,sans-serif;color:#354d62;white-space:pre-wrap;overflow-wrap:anywhere;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-local-hint {flex:0 0 auto;padding:10px 16px;margin:0;font:400 12px/18px Inter,sans-serif;color:#607588;}
+@media screen and (min-width:1100px) and (min-height:650px){
+ .app-root.crm-agenda-focus {height:100vh!important;height:100dvh!important;min-height:0!important;overflow:hidden!important;}
+ .app-root.crm-agenda-focus>.app-body.is-agenda {display:flex;flex-direction:column;flex:1 1 0%;min-width:0;min-height:0!important;height:100%!important;max-height:100%!important;overflow:hidden!important;}
+ .app-root.crm-agenda-focus>.app-body.is-agenda>.crm-global-utility {flex:0 0 auto;}
+ .app-root.crm-agenda-focus>.app-body.is-agenda>.app-main {display:flex!important;flex-direction:column;flex:1 1 0%;min-height:0!important;height:auto!important;max-height:none!important;overflow:hidden!important;}
+ .app-root.crm-agenda-focus .app-body.is-agenda .app-main>.page.page-agenda.agenda-pro.crm-agenda-minimal-v22 {flex:1 1 0%;min-height:0!important;height:auto!important;max-height:none!important;overflow:hidden!important;}
+ .app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-min-surface {height:100%;overflow:hidden;}
+ .app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-min-grid {grid-template-rows:minmax(0,1fr);align-items:stretch;}
+ .app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-calendar {align-self:start;}
+ .app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-min-workspace {min-height:0;overflow:hidden;}
+ .app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 :is(.agenda-pro-tasks,.agenda-pro-notes) {flex:1 1 auto;min-height:140px;align-self:stretch;}
+ .app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 :is(.agenda-pro-task-rows,.agenda-pro-note-list) {flex:1 1 auto;}
+}
+@media screen and (max-width:1099px),screen and (max-height:649px){
+ .app-root.crm-agenda-focus>.app-body.is-agenda>.app-main {height:auto!important;max-height:none!important;overflow-y:auto!important;}
+ .app-root.crm-agenda-focus .app-body.is-agenda .app-main>.page.page-agenda.agenda-pro.crm-agenda-minimal-v22 {height:auto!important;max-height:none!important;overflow:visible!important;}
+ .app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-min-grid {grid-template-columns:minmax(0,1fr);}
+ .app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-calendar {max-width:420px;}
+ .app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 :is(.agenda-pro-task-rows,.agenda-pro-note-list) {max-height:460px;flex:0 0 auto;}
+}
+@media(max-width:600px){
+ .app-root.crm-agenda-focus .app-body.is-agenda .app-main>.page.page-agenda.agenda-pro.crm-agenda-minimal-v22 {padding:12px 12px 78px!important;}
+ .app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-min-surface {padding:14px;}
+ .app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-min-grid {gap:16px;}
+ .app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-task-row {flex-wrap:wrap;}
+}
