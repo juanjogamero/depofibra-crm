@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, BarChart3, FileText, PackageCheck, Search, Target, UsersRound, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, CalendarDays, Clock3, FileText, PackageCheck, Search, Target, UsersRound, X } from 'lucide-react';
 import { useCrm } from '../store';
 import { dateText, today, type Opportunity } from '../domain';
 
@@ -170,17 +170,17 @@ function ActivityLine({opportunities}:{opportunities:Opportunity[]}) {
           aria-label={'Evolución de oportunidades: '+bins.map(b=>b.detail+', '+b.count).join('; ')}>
           <defs>
             <linearGradient id="inventory-line-area" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0%" stopColor="#b6d2c2" stopOpacity=".40"/>
-              <stop offset="100%" stopColor="#dcece3" stopOpacity=".02"/>
+              <stop offset="0%" stopColor="#88b7e5" stopOpacity=".38"/>
+              <stop offset="100%" stopColor="#eaf2fb" stopOpacity=".03"/>
             </linearGradient>
           </defs>
-          {[70,131,192].map(y=><line key={y} x1="42" x2="759" y1={y} y2={y} stroke="#dbe4e0" strokeDasharray="3 7" vectorEffect="non-scaling-stroke"/>)}
+          {[70,131,192].map(y=><line key={y} x1="42" x2="759" y1={y} y2={y} stroke="#d6e5f1" strokeDasharray="3 7" vectorEffect="non-scaling-stroke"/>)}
           <path d={areaPath} fill="url(#inventory-line-area)"/>
-          <path className="inventory-line-path" d={graphPath} fill="none" stroke="#528b79" strokeWidth="2.7" vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="round"/>
+          <path className="inventory-line-path" d={graphPath} fill="none" stroke="#166eb4" strokeWidth="2.7" vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="round"/>
           {selectedPoint&&<>
             <line x1={selectedPoint.x} x2={selectedPoint.x} y1="32" y2="192"
-              stroke="#537e70" strokeDasharray="4 5" strokeWidth="1.2" vectorEffect="non-scaling-stroke"/>
-            <circle cx={selectedPoint.x} cy={selectedPoint.y} r="5.6" fill="#326d5b" stroke="#fff" strokeWidth="3" vectorEffect="non-scaling-stroke"/>
+              stroke="#5c95c1" strokeDasharray="4 5" strokeWidth="1.2" vectorEffect="non-scaling-stroke"/>
+            <circle cx={selectedPoint.x} cy={selectedPoint.y} r="5.6" fill="#01488e" stroke="#fff" strokeWidth="3" vectorEffect="non-scaling-stroke"/>
           </>}
         </svg>
         <div className="inventory-axis-scale" aria-hidden="true">
@@ -283,7 +283,7 @@ export default function Dashboard(){
   },[]);
   const greeting=now.getHours()<12?'Buenos días':now.getHours()<20?'Buenas tardes':'Buenas noches';
   const profile=role==='fabrica'?'Oficina de Fábrica':'Dirección';
-  const dateLabel=now.toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'long',year:'numeric'}).replace('.','');
+  const dateLabel=now.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   const timeLabel=now.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
   const validOpportunities=data.opportunities.filter(o=>!o.deletedAt);
   const newOpportunities=validOpportunities.filter(o=>o.status==='Nueva').length;
@@ -299,9 +299,22 @@ export default function Dashboard(){
     <div className="inventory-dashboard-inner">
       <div className="inventory-dashboard-header">
         <div><h1>{greeting}, <span>{profile}</span></h1></div>
-        <div className="inventory-date-time">
-          <time dateTime={makeKey(now.getFullYear(),now.getMonth(),now.getDate())}>{dateLabel}</time>
-          <time dateTime={timeLabel}>{timeLabel}</time>
+        <div className="inventory-date-time" aria-label="Fecha y hora actuales">
+          <div className="inventory-date-panel">
+            <span className="inventory-clock-icon"><CalendarDays size={18} strokeWidth={1.8} aria-hidden="true"/></span>
+            <span className="inventory-time-copy">
+              <small>Fecha de hoy</small>
+              <time dateTime={makeKey(now.getFullYear(),now.getMonth(),now.getDate())}>{dateLabel}</time>
+            </span>
+          </div>
+          <span className="inventory-date-divider" aria-hidden="true"/>
+          <div className="inventory-date-panel inventory-hour-panel">
+            <span className="inventory-clock-icon"><Clock3 size={18} strokeWidth={1.8} aria-hidden="true"/></span>
+            <span className="inventory-time-copy">
+              <small>Hora actual</small>
+              <time dateTime={timeLabel}>{timeLabel}</time>
+            </span>
+          </div>
         </div>
       </div>
       <div className="inventory-summary-grid inventory-summary-reference" aria-label="Indicadores del CRM">
@@ -345,8 +358,8 @@ export default function Dashboard(){
           <div className="inventory-metric-gauge" role="img"
                aria-label={customerOrderPercent+' por ciento de clientes con pedido vinculado'}>
             <svg viewBox="0 0 150 88" aria-hidden="true" focusable="false">
-              <path d="M 13 74 A 62 62 0 0 1 137 74" fill="none" stroke="#eef1eb" strokeWidth="12" strokeLinecap="round"/>
-              <path d="M 13 74 A 62 62 0 0 1 137 74" fill="none" stroke="#c7ed43" strokeWidth="12" strokeLinecap="round"
+              <path d="M 13 74 A 62 62 0 0 1 137 74" fill="none" stroke="#e1eaf2" strokeWidth="12" strokeLinecap="round"/>
+              <path d="M 13 74 A 62 62 0 0 1 137 74" fill="none" stroke="#397fba" strokeWidth="12" strokeLinecap="round"
                 pathLength={100} strokeDasharray={customerOrderPercent+' 100'}/>
             </svg>
             <span><strong>{customerOrderPercent}%</strong><small>Con pedido</small></span>
@@ -368,8 +381,8 @@ export default function Dashboard(){
           <div className="inventory-metric-gauge" role="img"
                aria-label={deliveredPercent+' por ciento de pedidos entregados'}>
             <svg viewBox="0 0 150 88" aria-hidden="true" focusable="false">
-              <path d="M 13 74 A 62 62 0 0 1 137 74" fill="none" stroke="#f3edf0" strokeWidth="12" strokeLinecap="round"/>
-              <path d="M 13 74 A 62 62 0 0 1 137 74" fill="none" stroke="#e98aa5" strokeWidth="12" strokeLinecap="round"
+              <path d="M 13 74 A 62 62 0 0 1 137 74" fill="none" stroke="#e0eaf4" strokeWidth="12" strokeLinecap="round"/>
+              <path d="M 13 74 A 62 62 0 0 1 137 74" fill="none" stroke="#8db5df" strokeWidth="12" strokeLinecap="round"
                 pathLength={100} strokeDasharray={deliveredPercent+' 100'}/>
             </svg>
             <span><strong>{deliveredPercent}%</strong><small>Entregados</small></span>
