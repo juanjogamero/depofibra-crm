@@ -1017,3 +1017,85 @@
   .app-root .app-body.is-opportunities .page.op-reference-related .commission-banners {grid-template-columns:1fr;gap:10px;}
   .app-root .app-body.is-opportunities .page.op-reference-related .commission-toolbar {flex-wrap:wrap;justify-content:flex-start;}
 }
+
+
+/* V22 · 02/12/2026 · Ajuste solicitado por Dirección: solo Oportunidades.
+   En escritorio/portátil, el lienzo no crece por el número de filas.
+   En móviles y viewports excepcionalmente bajos se conserva el flujo natural. */
+.app-root .app-body.is-opportunities .page.op-products-reference-v22:not(.op-reference-related) .op-table-footer .crm-trash-link.is-trash {
+  color:#b33d42 !important;
+  background:transparent !important;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  padding:4px 0;
+  text-decoration:none;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22:not(.op-reference-related) .op-table-footer .crm-trash-link.is-trash svg {display:none;}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22:not(.op-reference-related) .op-table-footer .crm-trash-link.is-trash:hover {
+  color:#922e33 !important;
+  background:transparent !important;
+  text-decoration:underline;
+}
+@media (min-width:841px) and (min-height:500px) {
+  .app-root .app-body.is-opportunities:has(> .app-main > .page.op-products-reference-v22:not(.op-reference-related)) {
+    min-height:0;
+  }
+  .app-root .app-body.is-opportunities .app-main:has(> .page.op-products-reference-v22:not(.op-reference-related)) {
+    flex:1 1 0;
+    height:auto !important;
+    min-height:0;
+    overflow:hidden !important;
+    overscroll-behavior:none;
+  }
+  .app-root .app-body.is-opportunities .app-main > .page.page-opportunities.op-products-reference-v22:not(.op-reference-related) {
+    display:flex !important;
+    flex-direction:column;
+    height:100% !important;
+    min-height:0 !important;
+    max-height:100% !important;
+    padding-top:8px !important;
+    padding-bottom:12px !important;
+    overflow:hidden !important;
+  }
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22:not(.op-reference-related) .op-reference-canvas {
+    flex:0 1 auto;
+    min-height:0 !important;
+    max-height:100% !important;
+    padding-top:20px;
+    padding-bottom:14px;
+    box-sizing:border-box;
+  }
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22:not(.op-reference-related) .op-screen-heading {margin-bottom:10px;}
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22:not(.op-reference-related) .op-reference-nav {margin-bottom:12px;}
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22:not(.op-reference-related) .op-reference-toolbar {margin-bottom:12px;}
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22:not(.op-reference-related) .op-table-panel {
+    flex:0 1 auto;
+    min-height:0 !important;
+    max-height:100% !important;
+    overflow:hidden;
+  }
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22:not(.op-reference-related) .op-table-scroll {
+    flex:0 1 auto;
+    min-height:0 !important;
+    max-height:100% !important;
+    overflow-x:auto !important;
+    overflow-y:auto !important;
+    overscroll-behavior:contain;
+  }
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22:not(.op-reference-related) .op-data-table thead th {
+    position:sticky;
+    top:0;
+    z-index:4;
+  }
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22:not(.op-reference-related) .op-table-footer {
+    flex:0 0 auto;
+    min-height:38px;
+    padding-top:8px;
+  }
+}
+@media (min-width:841px) and (min-height:500px) and (max-height:760px) {
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22:not(.op-reference-related) .op-data-table tbody tr,
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22:not(.op-reference-related) .op-data-table tbody td {height:55px;}
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22:not(.op-reference-related) .op-data-table tbody td {padding-block:7px;}
+}
