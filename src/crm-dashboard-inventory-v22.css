@@ -1122,7 +1122,7 @@
 }
 /* Retícula una pantalla: sin scroll GENERAL en portátiles suficientemente
    altos, texto >= 11px y lista interna con scroll si excede. */
-@media(min-width:1100px) and (min-height:640px) {
+@media(min-width:1100px) and (min-height:600px) {
   .app-root .app-body.is-dashboard,
   .app-root .app-body.is-dashboard .app-main {
     min-height:0;
@@ -1179,7 +1179,7 @@
     max-height:100%;
   }
 }
-@media(min-width:1100px) and (min-height:640px) and (max-height:750px) {
+@media(min-width:1100px) and (min-height:600px) and (max-height:750px) {
   .inventory-dashboard .inventory-main-grid > .inventory-chart-refined,
   .inventory-dashboard .inventory-main-grid > .inventory-latest-refined {
     padding:12px 14px;
@@ -1191,7 +1191,7 @@
   .inventory-dashboard .inventory-chart-refined .inventory-chart-controls {min-height:31px;}
   .inventory-dashboard .inventory-chart-refined .inventory-plot svg {min-height:84px;}
 }
-@media (max-width:1099px), (max-height:639px) {
+@media (max-width:1099px), (max-height:599px) {
   .app-root .app-body.is-dashboard .app-main {
     display:block;
     overflow-y:auto !important;
