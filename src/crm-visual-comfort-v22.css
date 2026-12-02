@@ -197,41 +197,6 @@
  #root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-workspace>.detail-tabs {gap:10px!important;padding-inline:8px!important;}
 }
 
-/* REG-CRM-V22-OPPORTUNITY-PROFILE-RHYTHM-0212
-   Redistribuir el espacio disponible, sin contenido artificial ni cambios de escala tipográfica.
-   En alturas reducidas se conserva la distribución compacta y el scroll de datos existente. */
-@media screen and (min-width:841px) and (min-height:740px) {
- #root .app-root .app-main .page.crm-opportunity-detail.crm-opportunity-profile-v22 .crm-op-profile {
-  --profile-section-space:clamp(16px,calc(4dvh - 13.6px),28px);
-  --profile-row-space:clamp(9px,calc(2dvh - 5.8px),15px);
-  --profile-small-space:clamp(10px,calc(2dvh - 4.8px),16px);
-  padding-block:clamp(22px,3dvh,30px)!important;
- }
- #root .app-root .app-main .page.crm-opportunity-detail .crm-op-profile .back-link {
-  margin-bottom:var(--profile-section-space)!important;
- }
- #root .app-root .app-main .page.crm-opportunity-detail .crm-op-profile-identity {
-  gap:12px;margin-bottom:var(--profile-section-space)!important;
- }
- #root .app-root .app-main .page.crm-opportunity-detail .crm-op-profile-identity-copy {gap:6px;}
- #root .app-root .app-main .page.crm-opportunity-detail .crm-op-profile-meta {margin-top:2px;}
- #root .app-root .app-main .page.crm-opportunity-detail .crm-op-profile-actions {
-  gap:12px;margin-bottom:var(--profile-section-space)!important;
- }
- #root .app-root .app-main .page.crm-opportunity-detail .crm-op-profile-actions :is(button,a) {gap:6px;}
- #root .app-root .app-main .page.crm-opportunity-detail .crm-op-profile-registration {
-  margin:var(--profile-small-space) 0 var(--profile-section-space)!important;
- }
- #root .app-root .app-main .page.crm-opportunity-detail .crm-op-profile-tabs {margin-bottom:var(--profile-small-space)!important;}
- #root .app-root .app-main .page.crm-opportunity-detail .crm-op-profile-fields .info-item {
-  padding-block:var(--profile-row-space)!important;
-  align-items:start;
- }
-}
-@media screen and (min-width:841px) and (max-height:739px) {
- #root .app-root .app-main .page.crm-opportunity-detail .crm-op-profile-registration {margin:10px 0 12px!important;}
-}
-
 /* REG-CRM-V22-RESULTS-MINIMAL-0212 · Los nueve informes, una misma retícula.
    Fondo blanco, color en controles y cabeceras; no cambiar datos ni cálculos. */
 #root .app-root .app-body.is-results .app-main>.page.crm-results-minimal-v22 {
@@ -330,4 +295,65 @@
  #root .app-root .page.crm-results-minimal-v22 .ri-period-pills button {padding-inline:7px;font-size:12px;}
  #root .app-root .page.crm-results-minimal-v22 .ri-report-context-nav {width:100%;}
  #root .app-root .page.crm-results-minimal-v22 .ri-report-context-nav button {flex:1;}
+}
+
+/* REG-CRM-V22-ADAPTIVE-RHYTHM-0212 · Repartir el espacio libre sin añadir contenido.
+   La navegación expandida conserva su desbordamiento de seguridad.
+   Las fichas con más contenido (pedido y progreso) usan una escala más prudente. */
+@media screen and (min-width:841px) and (min-height:740px) {
+ #root .app-root>.sidebar.sidebar-reference:not(.is-collapsed) .nav-scroll:not(:has(.ri-sidebar-subnav)) {
+  --nav-row-height:clamp(38px,calc(5dvh - 1px),49px);
+  --nav-group-space:clamp(9px,calc(3dvh - 13px),19px);
+  padding-block:10px 16px!important;
+ }
+ #root .app-root>.sidebar.sidebar-reference:not(.is-collapsed) .nav-scroll:not(:has(.ri-sidebar-subnav)) .nav-link {
+  min-height:var(--nav-row-height)!important;margin-block:2px!important;padding-block:6px!important;
+ }
+ #root .app-root>.sidebar.sidebar-reference:not(.is-collapsed) .nav-scroll:not(:has(.ri-sidebar-subnav)) .nav-group+.nav-group {
+  margin-top:var(--nav-group-space)!important;padding-top:var(--nav-group-space)!important;
+ }
+ #root .app-root>.sidebar.sidebar-reference:not(.is-collapsed) .nav-scroll:not(:has(.ri-sidebar-subnav)) .nav-caption {
+  margin-block:5px 8px!important;
+ }
+ #root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-profile {
+  --profile-section-space:clamp(12px,calc(4dvh - 16px),26px);
+  --profile-row-space:clamp(7px,calc(3dvh - 15px),15px);
+  --profile-small-space:clamp(10px,calc(2dvh - 5px),17px);
+  padding-block:clamp(20px,3dvh,30px)!important;
+ }
+ #root .app-root .app-main .page.crm-client-profile-v22 .crm-op-profile {
+  --profile-section-space:clamp(16px,calc(6dvh - 27px),36px);
+  --profile-row-space:clamp(10px,calc(4dvh - 20px),19px);
+  --profile-small-space:clamp(12px,calc(3dvh - 11px),22px);
+ }
+ #root .app-root .app-main .page.crm-order-profile-v22 .crm-op-profile {
+  --profile-section-space:clamp(10px,calc(3dvh - 12px),18px);
+  --profile-row-space:clamp(6px,calc(2dvh - 8px),12px);
+  --profile-small-space:clamp(10px,calc(2dvh - 5px),15px);
+ }
+ #root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-profile .back-link {
+  margin-bottom:var(--profile-section-space)!important;
+ }
+ #root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-profile-identity {
+  gap:12px;margin-bottom:var(--profile-section-space)!important;
+ }
+ #root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-profile-identity-copy {gap:6px;}
+ #root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-profile-meta {margin-top:2px;}
+ #root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-profile-actions {
+  gap:18px;margin-bottom:var(--profile-section-space)!important;
+ }
+ #root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-profile-actions :is(button,a) {gap:7px;}
+ #root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-profile-registration {
+  margin:var(--profile-small-space) 0 var(--profile-section-space)!important;
+ }
+ #root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-profile-tabs {margin-bottom:var(--profile-small-space)!important;}
+ #root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-profile-fields .info-item {
+  padding-block:var(--profile-row-space)!important;align-items:start;
+ }
+ #root .app-root .app-main .page.crm-order-profile-v22 .crm-order-profile-progress {
+  margin-top:var(--profile-small-space);padding-top:var(--profile-section-space);
+ }
+}
+@media screen and (min-width:841px) and (max-height:739px) {
+ #root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-profile-registration {margin:10px 0 12px!important;}
 }
