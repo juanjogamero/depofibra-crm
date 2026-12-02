@@ -61,3 +61,20 @@ Se añade la prueba estática `tests/unit/crm-dashboard-motion-v22.test.mjs` par
 **Alcance y estados:** PROPUESTO / código implementado en la rama de desarrollo. PUBLICADO SOLO DEMO cuando el workflow de GitHub Pages de su commit resulte SUCCESS; en todo caso es una vista de datos ficticios del entorno de desarrollo, no un panel conectado a la base real. QA visual multi-resolución y aprobación expresa PENDIENTES. PR#128 sigue DRAFT, sin merge, sin cambios VPS V21, base de datos, emails, permisos o web comercial pública.
 
 **Continuidad:** pedir feedback sobre tamaño de la lista, calendario y métricas. Si no cabe a determinado alto o zoom, permitir desplazamiento antes que reducir tipografía o esconder datos.
+
+
+## Quinta iteración: referencia «Inventory» con bloques 1, 2 y 3 · 02/12/2026
+
+**Orden expresa de Dirección:** tomar como nueva referencia la captura Inventory marcada en rojo. Mantener el Dashboard real del CRM en una prueba aislada, no generar imagen. Distribuir:
+1. **Cuatro KPIs rápidos en una fila:** oportunidades en estado «Nueva», presupuestos registrados, clientes y pedidos (datos de la demo, enlazados a sus secciones).
+2. **Gráfica principal a la izquierda:** evolución de entradas de oportunidades registrada por fechas reales, línea suavizada y área tenue, filtro interactivo 8 semanas / 30 días / 6 meses, tooltip por punto. Se reproduce la composición de la referencia sin simular importes, stock ni ingresos.
+3. **Derecha:** últimas oportunidades **ordenadas cronológicamente por entrada**, con contacto, producto, estado, fecha y enlace a ficha. No priorizar las antiguas como hacía la vista anterior.
+4. **ELIMINAR** toda la fila inferior anterior: calendario, seguimientos, resumen independiente de presupuestos y demás paneles; no quedan montados ni ocultos por CSS.
+
+**Acabado visual:** conserva sidebar, cabecera con controles independientes, bienvenida, fecha/hora y botón de nueva oportunidad; tarjetas superiores horizontales, primera oscura y tres claras. Dos paneles grandes inferiores, líneas suaves, hover discreto y textos legibles. Se redondea **la esquina superior izquierda del contenedor principal** del Dashboard para reproducir la captura de la app. Sin scroll general en escritorio alto y ancho; en pantallas bajas o con zoom puede aparecer desplazamiento para no truncar contenido.
+
+**Archivos vigentes de esta propuesta:** src/pages/Dashboard.tsx; nuevo src/crm-dashboard-inventory-v22.css; src/main.tsx; tests/unit/crm-dashboard-smart-v22.test.mjs y crm-dashboard-motion-v22.test.mjs. Los CSS históricos siguen en el repositorio para reversión, pero la última capa específica Inventory controla el Dashboard. Se conserva crm-estudio-ux-v22.css como última importación según tests transversales. No cambiar otros apartados.
+
+**Estado:** IMPLEMENTADO SOLO EN CÓDIGO de \`feat/crm-v22-estudio-ux-20261201\` / PR#128 DRAFT; publicación de preview, QA visual multiresolución y aprobación expresa por Dirección **PENDIENTES** hasta pruebas del último commit. Ningún cambio en VPS V21, main, API, base de datos, permisos ni datos comerciales reales.
+
+**Siguiente paso:** abrir la demo, evaluar tamaño/proporciones y corregir si Dirección lo pide. No consolidar o publicar en VPS sin autorización.
