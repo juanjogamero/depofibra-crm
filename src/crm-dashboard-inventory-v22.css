@@ -2647,3 +2647,57 @@
     box-shadow:0 9px 23px rgba(24,38,47,.10);
   }
 }
+
+
+/* REG-CRM-V22-KPI-ARROW-HOVER-20261202
+ * Indicador de navegación fluido solo en las cuatro tarjetas del Dashboard.
+ * La flecha diagonal gira 45 grados hacia la derecha al pasar el ratón o
+ * enfocar el enlace por teclado. No mueve el texto ni las métricas.
+ */
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-arrow {
+  transition: background-color .28s ease, border-color .28s ease, color .28s ease,
+              box-shadow .28s ease;
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-arrow > svg {
+  display:block;
+  transform-origin:center;
+  transform:rotate(0deg);
+  transition:transform .42s cubic-bezier(.22,1,.36,1);
+}
+@media (hover:hover) and (pointer:fine) {
+  .inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-summary-card:hover .inventory-metric-arrow {
+    transform:none;
+    background:#e9f1f8;
+    border-color:#d6e5f1;
+    color:#01488e;
+    box-shadow:0 2px 6px rgba(0,45,89,.06);
+  }
+  .inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-summary-card.is-primary:hover .inventory-metric-arrow {
+    transform:none;
+    color:#fff;
+    border-color:rgba(255,255,255,.25);
+    background:rgba(255,255,255,.19);
+    box-shadow:none;
+  }
+  .inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-summary-card:hover .inventory-metric-arrow > svg {
+    transform:rotate(45deg) translateX(1px);
+  }
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-summary-card:focus-visible .inventory-metric-arrow {
+  background:#e9f1f8;
+  border-color:#d6e5f1;
+  color:#01488e;
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-summary-card.is-primary:focus-visible .inventory-metric-arrow {
+  background:rgba(255,255,255,.19);
+  color:#fff;
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-summary-card:focus-visible .inventory-metric-arrow > svg {
+  transform:rotate(45deg) translateX(1px);
+}
+@media (prefers-reduced-motion:reduce) {
+  .inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-arrow,
+  .inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-arrow > svg {
+    transition:none !important;
+  }
+}
