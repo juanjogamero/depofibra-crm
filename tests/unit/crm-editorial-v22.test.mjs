@@ -15,12 +15,17 @@ test('el estilo editorial V22 es la última capa general; solo las fichas tienen
 
 test('la ficha mantiene visibles los datos clave y permite abrir los secundarios', () => {
   const sales = read('src/pages/Sales.tsx');
-  assert.match(sales, /<details className="ux-detail-disclosure">/);
-  assert.match(sales, /<summary>Información adicional<\/summary>/);
-  for (const field of ['Producto', 'Capacidad', 'Localidad', 'Contacto', 'Origen de captación', 'Referencia']) {
-    assert.ok(sales.includes('label="' + field + '"'), 'Campo conservado: ' + field);
+  const detail = sales.slice(sales.indexOf('export function OpportunityDetail'), sales.indexOf('type QuoteListFilter'));
+  assert.ok(detail.includes('crm-op-profile-tabs'));
+  assert.ok(detail.includes('Datos de contacto'));
+  assert.ok(detail.includes('Datos de consulta'));
+  assert.ok(detail.includes('onClick={()=>setProfileTab(t)}'));
+  assert.ok(detail.includes("profileTab==='Contacto'"));
+  assert.ok(detail.includes('aria-pressed={profileTab===t}'));
+  for (const field of ['Producto', 'Capacidad', 'Localidad', 'Contacto', 'Origen de captación', 'Referencia', 'Alias', 'Canal de contacto', 'Registrado']) {
+    assert.ok(detail.includes('label="' + field + '"'), 'Campo conservado: ' + field);
   }
-  assert.match(sales, /<Info label="Origen de captación" value={o.originChannel/);
+  assert.match(detail, /<Info label="Origen de captación" value={o.originChannel/);
 });
 
 test('el acabado aporta legibilidad, foco y navegación adaptativa', () => {
