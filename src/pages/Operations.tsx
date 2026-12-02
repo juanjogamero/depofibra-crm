@@ -791,15 +791,15 @@ export function OrderDetail(){
 export function Commissions(){
  const {data,addCommissionPayment,updateOrder}=useCrm();
  const navigate=useNavigate();
- const [filter,setFilter]=useState('Pendientes');
+ const [filter,setFilter]=useState('Por cobrar');
  const [search,setSearch]=useState('');
  const [quickModal,setQuickModal]=useState(false);
  const [selectedOrder,setSelectedOrder]=useState('');
  const [quickMode,setQuickMode]=useState<'payment'|'agreed'>('payment');
  const [quickAmount,setQuickAmount]=useState('');
  const [quickError,setQuickError]=useState('');
- const openQuick=()=>{
-   const first=data.orders.find(o=>o.factory==='Entregado'&&o.commission>o.commissionPaid);
+ const openQuick=(orderId?:string)=>{
+   const first=data.orders.find(o=>o.id===orderId&&o.factory==='Entregado'&&o.commission>o.commissionPaid)||data.orders.find(o=>o.factory==='Entregado'&&o.commission>o.commissionPaid);
    setQuickMode(first?'payment':'agreed');setSelectedOrder(first?.id||data.orders[0]?.id||'');
    setQuickAmount('');setQuickError('');setQuickModal(true);
  };
@@ -818,11 +818,12 @@ export function Commissions(){
  // Mantener exactamente la clasificación y los cálculos existentes del store.
  const matchesStatus=(o:Order,status:string)=>
    status==='Todas'
+   ||(status==='Por cobrar'&&o.factory==='Entregado'&&o.commission>o.commissionPaid)
    ||(status==='Pendientes'&&o.factory==='Entregado'&&o.commissionPaid===0&&o.commission>0)
    ||(status==='Parciales'&&o.factory==='Entregado'&&o.commissionPaid>0&&o.commissionPaid<o.commission)
    ||(status==='Pagadas'&&o.commission>0&&o.commissionPaid>=o.commission)
    ||(status==='Por entregar'&&o.factory!=='Entregado'&&o.commission>o.commissionPaid);
- const tabs=['Pendientes','Parciales','Pagadas','Por entregar','Todas'];
+ const tabs=['Por cobrar','Por entregar','Pagadas','Todas'];
  const term=search.trim().toLocaleLowerCase('es-ES');
  const list=data.orders.filter(o=>matchesStatus(o,filter)
    &&[o.buyerName,o.id,o.product,o.capacity].join(' ').toLocaleLowerCase('es-ES').includes(term));
@@ -830,15 +831,15 @@ export function Commissions(){
  const paid=data.orders.reduce((a,o)=>a+o.commissionPaid,0);
  const dueNow=data.orders.filter(o=>o.factory==='Entregado').reduce((a,o)=>a+Math.max(0,o.commission-o.commissionPaid),0);
  const notYetDue=data.orders.filter(o=>o.factory!=='Entregado').reduce((a,o)=>a+Math.max(0,o.commission-o.commissionPaid),0);
- return <div className="page page-opportunities page-commissions op-products-reference-v22 op-reference-related">
+ return <div className="page page-opportunities page-commissions op-products-reference-v22 op-reference-related crm-commissions-minimal-v22">
   <div className="op-reference-canvas">
    <div className="op-screen-heading">
      <div className="op-heading-copy">
        <h1 id="commissions-title">Mis comisiones</h1>
      </div>
      <div className="op-heading-actions">
-       <button type="button" className="op-new-button" onClick={openQuick}><Plus size={17}/>Registrar comisión</button>
-       <Link to="/pedidos" className="op-export-button"><Package size={16}/>Ver pedidos</Link>
+       <button type="button" className="op-new-button" onClick={()=>openQuick()}><Plus size={17}/>Registrar comisión</button>
+       
      </div>
    </div>
    <nav className="op-reference-nav" aria-label="Secciones comerciales relacionadas">
@@ -848,21 +849,15 @@ export function Commissions(){
      <span className="op-reference-nav-current" aria-current="page">Mis comisiones</span>
    </nav>
    <section className="commission-banners" aria-label="Resumen de comisiones">
-     <article className="commission-banner is-generated">
-       <div className="commission-banner-heading"><span>Comisiones acordadas</span><span className="commission-banner-icon"><Wallet size={19}/></span></div>
-       <strong className="commission-banner-value">{money(earned)}</strong>
-       <span className="commission-banner-caption">Total acordado (incluye pedidos aún no entregados)</span>
-     </article>
-     <article className="commission-banner is-collected">
-       <div className="commission-banner-heading"><span>Comisiones cobradas</span><span className="commission-banner-icon"><CheckCircle2 size={19}/></span></div>
-       <strong className="commission-banner-value">{money(paid)}</strong>
-       <span className="commission-banner-caption">Importes efectivamente registrados como liquidados</span>
-     </article>
-     <article className="commission-banner is-outstanding">
-       <div className="commission-banner-heading"><span>Pendiente de cobro</span><span className="commission-banner-icon"><Clock3 size={19}/></span></div>
-       <strong className="commission-banner-value">{money(dueNow)}</strong>
-       <span className="commission-banner-caption">Pedidos entregados · {money(notYetDue)} aún no exigibles</span>
-     </article>
+     {[
+       {label:'Pendiente de cobro',value:dueNow,caption:'Pedidos entregados',filter:'Por cobrar',icon:Wallet},
+       {label:'Esperando entrega',value:notYetDue,caption:'Todavía no exigible',filter:'Por entregar',icon:Truck},
+       {label:'Cobrado',value:paid,caption:'Liquidaciones registradas',filter:'Pagadas',icon:CheckCircle2}
+     ].map(metric=><button type="button" key={metric.filter} className={'commission-banner crm-commission-metric'+(metric.filter==='Por cobrar'?' is-primary':'')} aria-pressed={filter===metric.filter} onClick={()=>setFilter(metric.filter)}>
+       <span className="commission-banner-heading"><span>{metric.label}</span><metric.icon size={18} aria-hidden="true"/></span>
+       <strong className="commission-banner-value">{money(metric.value)}</strong>
+       <span className="commission-banner-caption">{metric.caption}</span>
+     </button>)}
    </section>
    <div className="op-reference-toolbar op-related-toolbar">
    <nav className="op-phase-tabs commission-tabs" aria-label="Filtrar por estado de comisión">
@@ -879,7 +874,7 @@ export function Commissions(){
          placeholder="Buscar cliente, pedido o producto"/>
        {search&&<button type="button" aria-label="Borrar búsqueda" onClick={()=>setSearch('')}><X size={15}/></button>}
      </label>
-     <span className="commission-toolbar-meta">{list.length} {list.length===1?'registro':'registros'}</span>
+     
    </div>
    </div>
    <section className="op-table-panel commissions-table-panel" aria-labelledby="commissions-title">
@@ -891,10 +886,10 @@ export function Commissions(){
            <th scope="col" className="commission-col-paid">Cobrado</th>
            <th scope="col" className="commission-col-due">Pendiente</th>
            <th scope="col" className="commission-col-status">Estado</th>
-           <th scope="col" className="commission-col-open" aria-label="Acceso a la ficha"></th>
+           <th scope="col" className="commission-col-open" aria-label="Acciones">Acción</th>
          </tr></thead>
          <tbody>{list.map(o=>{
-           const balance=o.commission-o.commissionPaid;
+           const balance=Math.max(0,o.commission-o.commissionPaid);
            const state=o.commission<=0?'Sin comisión':o.commissionPaid>=o.commission?'Pagada':o.factory!=='Entregado'?'No exigible':o.commissionPaid===0?'Pendiente de cobro':'Cobro parcial';
            const tone=state==='Sin comisión'?'':state==='Pendiente de cobro'?'is-due':state==='Pagada'?'is-paid':'is-partial';
            const orderUrl='/pedidos/'+o.id+'?tab=Comisiones';
@@ -912,8 +907,7 @@ export function Commissions(){
              <td className="commission-col-paid"><span className="commission-amount">{money(o.commissionPaid)}</span></td>
              <td className="commission-col-due"><strong className={'commission-amount'+(balance>0?' has-balance':'')}>{money(balance)}</strong></td>
              <td className="commission-col-status"><span className={'commission-state '+tone}>{state}</span></td>
-             <td className="commission-col-open"><Link to={orderUrl} className="op-row-open"
-               aria-label={'Abrir comisiones del pedido '+o.id} onClick={e=>e.stopPropagation()}><ChevronRight size={17}/></Link></td>
+             <td className="commission-col-open">{o.factory==='Entregado'&&balance>0?<button type="button" className="crm-commission-collect" onClick={e=>{e.stopPropagation();openQuick(o.id)}} aria-label={'Registrar cobro del pedido '+o.id}>Registrar cobro</button>:<Link to={orderUrl} className="op-row-open" aria-label={'Abrir comisiones del pedido '+o.id} onClick={e=>e.stopPropagation()}><ChevronRight size={17}/></Link>}</td>
            </tr>;
          })}</tbody>
        </table>
@@ -921,7 +915,7 @@ export function Commissions(){
      </div>
      <footer className="op-table-footer">
        <span>Mostrando <strong>{list.length}</strong> de <strong>{data.orders.length}</strong> pedidos</span>
-       <span className="commission-footer-note">Comisiones anotadas · Confirmar los cobros con sus justificantes</span>
+       <span className="commission-footer-note">Total acordado: <strong>{money(earned)}</strong></span>
      </footer>
    </section>
   </div>

@@ -697,3 +697,58 @@
   .app-body.is-dashboard .app-main {background:#fff!important;}
   .sidebar.sidebar-reference {background:#fff;color:#000;}
 }
+
+/* REG-CRM-V22-COMMISSIONS-MINIMAL-0212 · Mis comisiones: tres importes, filtros y operaciones. */
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .commission-banners {
+  grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 18px;flex-shrink:0;
+}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .crm-commission-metric {
+  appearance:none;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  gap:8px;min-height:110px;padding:16px 20px;text-align:left;background:#fff!important;
+  border:1px solid #dce5eb;border-radius:12px;box-shadow:none;cursor:pointer;color:#354d62;
+}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .crm-commission-metric::before,
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .crm-commission-metric::after {display:none;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .crm-commission-metric.is-primary {background:#f1f7fc!important;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .crm-commission-metric[aria-pressed=true] {border-color:#01488e;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .crm-commission-metric .commission-banner-heading {
+  width:100%;display:flex;align-items:center;justify-content:space-between;color:#52697d;font:500 13px/20px Inter,sans-serif;
+}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .crm-commission-metric .commission-banner-heading svg {color:#01488e;flex-shrink:0;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .crm-commission-metric .commission-banner-value {
+  margin:0;color:#172f46;font:700 clamp(23px,2.1vw,30px)/1.2 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.03em;text-shadow:none;
+}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .crm-commission-metric.is-primary .commission-banner-value {color:#01488e;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .crm-commission-metric .commission-banner-caption {margin:0;color:#607588;font:400 12px/18px Inter,sans-serif;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .op-related-toolbar {gap:12px;margin-bottom:12px;align-items:center;flex-shrink:0;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .commission-tabs {margin:0;padding:0;gap:6px;min-height:38px;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .commission-tabs .op-phase-tab {min-height:38px;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .commission-toolbar {min-width:180px;flex:1 1 240px;justify-content:flex-end;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .commission-toolbar .op-search {width:100%;max-width:320px;flex:1 1 240px;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .commissions-data-table {table-layout:auto;min-width:720px;width:100%;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .commissions-data-table :is(th,td) {display:table-cell;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .commissions-data-table :is(.commission-col-agreed,.commission-col-paid,.commission-col-due) {text-align:right;width:auto;min-width:95px;white-space:nowrap;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .commission-col-open {width:128px;min-width:128px;text-align:right;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .commission-amount {font:500 13px/20px Inter,sans-serif;color:#354d62;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .commission-amount.has-balance {font-weight:600;color:#01488e;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .commission-state {font:500 12px/18px Inter,sans-serif;border-radius:6px;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .crm-commission-collect {display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:5px 10px;border:1px solid #d4e4f2;border-radius:8px;background:#eaf2fb;color:#01488e;font:600 12px/18px Inter,sans-serif;white-space:nowrap;cursor:pointer;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .crm-commission-collect:hover {background:#01488e;color:white;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .op-table-scroll {scrollbar-width:thin;scrollbar-color:#9bb2c4 transparent;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .op-table-scroll::-webkit-scrollbar {width:5px;height:5px;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .op-table-scroll::-webkit-scrollbar-thumb {background:#9bb2c4;border-radius:5px;}
+@media (min-width:841px) and (min-height:560px){
+ .app-root .app-body.is-commissions .app-main:has(> .page.crm-commissions-minimal-v22){display:flex;flex-direction:column;min-height:0;overflow:hidden!important;}
+ .app-root .app-body.is-commissions .app-main>.page.crm-commissions-minimal-v22 {display:flex!important;flex-direction:column;flex:1 1 0;min-height:0!important;height:auto!important;overflow:hidden!important;}
+ .app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .op-reference-canvas {display:flex;flex-direction:column;flex:1 1 0;min-height:0;overflow:hidden;}
+ .app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .op-table-panel {display:flex;flex-direction:column;flex:1 1 0;min-height:0;overflow:hidden;}
+ .app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .op-table-scroll {flex:1 1 0;min-height:0;overflow:auto!important;}
+ .app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .op-data-table thead th {position:sticky;top:0;z-index:2;}
+ .app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .op-table-footer {flex-shrink:0;}
+}
+@media (max-width:760px){
+ .app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .commission-banners {grid-template-columns:1fr;gap:8px;margin-bottom:12px;}
+ .app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .crm-commission-metric {min-height:82px;padding:12px 16px;gap:4px;}
+ .app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .commission-toolbar .op-search {max-width:none;}
+ .app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .op-table-scroll {overflow-x:auto;}
+}
