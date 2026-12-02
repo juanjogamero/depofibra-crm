@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { ArrowRight, BarChart3, FileText, PackageCheck, Search, Target, UsersRound, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BarChart3, FileText, PackageCheck, Search, Target, UsersRound, X } from 'lucide-react';
 import { useCrm } from '../store';
 import { dateText, today, type Opportunity } from '../domain';
 
@@ -244,6 +244,14 @@ export default function Dashboard(){
   const timeLabel=now.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
   const validOpportunities=data.opportunities.filter(o=>!o.deletedAt);
   const newOpportunities=validOpportunities.filter(o=>o.status==='Nueva').length;
+  const todayEntries=validOpportunities.filter(o=>(o.receivedAt||o.createdAt).slice(0,10)===today()).length;
+  const sentQuotes=data.quotes.filter(q=>q.status==='Enviado').length;
+  // Solo vínculos explícitos customerId: no asociar compradores por similitud de nombre.
+  const relatedCustomerIds=new Set(data.orders.map(o=>o.customerId).filter((id):id is string=>Boolean(id)));
+  const linkedCustomers=data.customers.filter(c=>relatedCustomerIds.has(c.id)).length;
+  const customerOrderPercent=data.customers.length?Math.round(100*linkedCustomers/data.customers.length):0;
+  const deliveredOrders=data.orders.filter(o=>o.factory==='Entregado').length;
+  const deliveredPercent=data.orders.length?Math.round(100*deliveredOrders/data.orders.length):0;
   return <div className="page page-dashboard dashboard-hr dashboard-focus inventory-dashboard">
     <div className="inventory-dashboard-inner">
       <div className="inventory-dashboard-header">
@@ -253,30 +261,80 @@ export default function Dashboard(){
           <time dateTime={timeLabel}>{timeLabel}</time>
         </div>
       </div>
-      <div className="inventory-summary-grid" aria-label="Indicadores del CRM">
+      <div className="inventory-summary-grid inventory-summary-reference" aria-label="Indicadores del CRM">
         <Link to="/oportunidades" className="inventory-summary-card is-primary">
-          <div className="inventory-metric-top"><span className="inventory-metric-icon"><Target size={21}/></span><ArrowRight size={16}/></div>
-          <span className="inventory-metric-label">Oportunidades nuevas</span>
-          <strong>{newOpportunities}</strong>
-          <span className="inventory-metric-description">En estado «Nueva»</span>
+          <div className="inventory-metric-top">
+            <span className="inventory-metric-icon"><Target size={19} strokeWidth={2}/></span>
+            <span className="inventory-metric-arrow" aria-hidden="true"><ArrowUpRight size={16}/></span>
+          </div>
+          <div className="inventory-metric-core">
+            <span className="inventory-metric-label">Oportunidades nuevas</span>
+            <strong>{newOpportunities.toLocaleString('es-ES')}</strong>
+          </div>
+          <div className="inventory-metric-footer">
+            <span className="inventory-metric-chip">{todayEntries} hoy</span>
+            <span className="inventory-metric-description">Entradas registradas</span>
+          </div>
         </Link>
         <Link to="/presupuestos" className="inventory-summary-card">
-          <div className="inventory-metric-top"><span className="inventory-metric-icon"><FileText size={21}/></span><ArrowRight size={16}/></div>
-          <span className="inventory-metric-label">Presupuestos</span>
-          <strong>{data.quotes.length}</strong>
-          <span className="inventory-metric-description">Registrados</span>
+          <div className="inventory-metric-top">
+            <span className="inventory-metric-icon"><FileText size={19} strokeWidth={2}/></span>
+            <span className="inventory-metric-arrow" aria-hidden="true"><ArrowUpRight size={16}/></span>
+          </div>
+          <div className="inventory-metric-core">
+            <span className="inventory-metric-label">Presupuestos</span>
+            <strong>{data.quotes.length.toLocaleString('es-ES')}</strong>
+          </div>
+          <div className="inventory-metric-footer">
+            <span className="inventory-metric-chip">{sentQuotes} enviados</span>
+            <span className="inventory-metric-description">Del total registrado</span>
+          </div>
         </Link>
-        <Link to="/clientes" className="inventory-summary-card">
-          <div className="inventory-metric-top"><span className="inventory-metric-icon"><UsersRound size={21}/></span><ArrowRight size={16}/></div>
-          <span className="inventory-metric-label">Clientes</span>
-          <strong>{data.customers.length}</strong>
-          <span className="inventory-metric-description">En el CRM</span>
+        <Link to="/clientes" className="inventory-summary-card has-gauge gauge-lime">
+          <div className="inventory-metric-top">
+            <span className="inventory-metric-icon"><UsersRound size={19} strokeWidth={2}/></span>
+            <span className="inventory-metric-arrow" aria-hidden="true"><ArrowUpRight size={16}/></span>
+          </div>
+          <div className="inventory-metric-core">
+            <span className="inventory-metric-label">Clientes</span>
+            <strong>{data.customers.length.toLocaleString('es-ES')}</strong>
+          </div>
+          <div className="inventory-metric-gauge" role="img"
+               aria-label={customerOrderPercent+' por ciento de clientes con pedido vinculado'}>
+            <svg viewBox="0 0 150 88" aria-hidden="true" focusable="false">
+              <path d="M 13 74 A 62 62 0 0 1 137 74" fill="none" stroke="#eef1eb" strokeWidth="12" strokeLinecap="round"/>
+              <path d="M 13 74 A 62 62 0 0 1 137 74" fill="none" stroke="#c7ed43" strokeWidth="12" strokeLinecap="round"
+                pathLength={100} strokeDasharray={customerOrderPercent+' 100'}/>
+            </svg>
+            <span><strong>{customerOrderPercent}%</strong><small>Con pedido</small></span>
+          </div>
+          <div className="inventory-metric-footer">
+            <span className="inventory-metric-chip">{linkedCustomers} vinculados</span>
+            <span className="inventory-metric-description">A pedidos del CRM</span>
+          </div>
         </Link>
-        <Link to="/pedidos" className="inventory-summary-card">
-          <div className="inventory-metric-top"><span className="inventory-metric-icon"><PackageCheck size={21}/></span><ArrowRight size={16}/></div>
-          <span className="inventory-metric-label">Pedidos</span>
-          <strong>{data.orders.length}</strong>
-          <span className="inventory-metric-description">Registrados</span>
+        <Link to="/pedidos" className="inventory-summary-card has-gauge gauge-rose">
+          <div className="inventory-metric-top">
+            <span className="inventory-metric-icon"><PackageCheck size={19} strokeWidth={2}/></span>
+            <span className="inventory-metric-arrow" aria-hidden="true"><ArrowUpRight size={16}/></span>
+          </div>
+          <div className="inventory-metric-core">
+            <span className="inventory-metric-label">Pedidos</span>
+            <strong>{data.orders.length.toLocaleString('es-ES')}</strong>
+          </div>
+          <div className="inventory-metric-gauge" role="img"
+               aria-label={deliveredPercent+' por ciento de pedidos entregados'}>
+            <svg viewBox="0 0 150 88" aria-hidden="true" focusable="false">
+              <path d="M 13 74 A 62 62 0 0 1 137 74" fill="none" stroke="#f3edf0" strokeWidth="12" strokeLinecap="round"/>
+              <path d="M 13 74 A 62 62 0 0 1 137 74" fill="none" stroke="#e98aa5" strokeWidth="12" strokeLinecap="round"
+                pathLength={100} strokeDasharray={deliveredPercent+' 100'}/>
+            </svg>
+            <span><strong>{deliveredPercent}%</strong><small>Entregados</small></span>
+          </div>
+          <div className="inventory-metric-footer">
+            <span className="inventory-metric-chip">{deliveredOrders} entregados</span>
+            <span className="inventory-metric-description">Pedidos registrados</span>
+          </div>
         </Link>
       </div>
       <div className="inventory-main-grid">
