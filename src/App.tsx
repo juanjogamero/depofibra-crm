@@ -221,7 +221,7 @@ export default function App({ onSecureLogout }: { onSecureLogout?: () => Promise
     <p>El CRM está oculto en esta pestaña. El cierre seguro de sesiones estará disponible cuando se active el acceso con usuarios y contraseñas.</p>
     <button type="button" onClick={returnToCrm}>Volver al CRM</button>
   </main></div>;
-  return <div className={'app-root'+(onProfileDetail?' crm-opportunity-focus':'')}>
+  return <div className={'app-root'+(onProfileDetail?' crm-opportunity-focus':'')+(onCommissionsList?' crm-commissions-focus':'')}>
     <Sidebar mobileOpen={open} onClose={()=>setOpen(false)} collapsed={onFocusedRecord?!detailExpanded:collapsed} onToggle={()=>onFocusedRecord?setDetailExpanded(x=>!x):setCollapsed(x=>!x)}/>
     <div className={'app-body' + (onDashboard ? ' is-dashboard' : '') + (isCompactList ? ' is-opportunities' : '') + (onQuotesList ? ' is-quotes' : '') + (onClientsList ? ' is-clients' : '') + (onOrdersList ? ' is-orders' : '') + (onCommissionsList ? ' is-commissions' : '') + (onAgendaList ? ' is-agenda' : '') + (onResultsList ? ' is-results' : '') + (onFinance ? ' is-finance' : '') + (onCatalog ? ' is-catalog' : '') + (onConfiguration ? ' is-configuration' : '') + (onTransport ? ' is-transport' : '') + (onFactory ? ' is-factory' : '')}>
       <button type="button" className="dashboard-mobile-menu" aria-label="Abrir menú lateral" onClick={()=>setOpen(true)}><Menu size={21}/></button>

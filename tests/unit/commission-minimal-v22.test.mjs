@@ -11,3 +11,15 @@ test('Mis comisiones distingue exigible, no exigible y cobrado; permite liquidar
  assert.ok(css.includes('REG-CRM-V22-COMMISSIONS-MINIMAL-0212'));
  assert.ok(css.includes('scrollbar-width:thin'));
 });
+
+test('La tabla de comisiones conserva altura visible y la ficha individual',()=>{
+ const app=read('src/App.tsx'),css=read('src/crm-estudio-ux-v22.css'),ops=read('src/pages/Operations.tsx');
+ const scoped=css.slice(css.indexOf('REG-CRM-V22-COMMISSIONS-TABLE-0212'));
+ assert.ok(app.includes("onCommissionsList?' crm-commissions-focus':''"));
+ assert.ok(scoped.includes('height:100dvh!important'));
+ assert.ok(scoped.includes('min-height:140px!important'));
+ assert.ok(scoped.includes('min-height:100px!important'));
+ assert.ok(scoped.includes('.op-table-scroll {flex:1 1 auto;}'));
+ assert.ok(ops.includes("const orderUrl='/pedidos/'+o.id+'?tab=Comisiones'"));
+ assert.ok(ops.includes('onClick={()=>navigate(orderUrl)}'));
+});
