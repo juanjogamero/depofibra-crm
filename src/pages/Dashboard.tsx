@@ -323,9 +323,11 @@ export default function Dashboard(){
             <span className="inventory-metric-icon"><Target size={19} strokeWidth={2}/></span>
             <span className="inventory-metric-arrow" aria-hidden="true"><ArrowUpRight size={16}/></span>
           </div>
-          <div className="inventory-metric-core">
+          <div className="inventory-metric-body">
+            <div className="inventory-metric-core">
             <span className="inventory-metric-label">Oportunidades nuevas</span>
             <strong>{newOpportunities.toLocaleString('es-ES')}</strong>
+          </div>
           </div>
           <div className="inventory-metric-footer">
             <span className="inventory-metric-chip">{todayEntries} hoy</span>
@@ -337,9 +339,11 @@ export default function Dashboard(){
             <span className="inventory-metric-icon"><FileText size={19} strokeWidth={2}/></span>
             <span className="inventory-metric-arrow" aria-hidden="true"><ArrowUpRight size={16}/></span>
           </div>
-          <div className="inventory-metric-core">
+          <div className="inventory-metric-body">
+            <div className="inventory-metric-core">
             <span className="inventory-metric-label">Presupuestos</span>
             <strong>{data.quotes.length.toLocaleString('es-ES')}</strong>
+          </div>
           </div>
           <div className="inventory-metric-footer">
             <span className="inventory-metric-chip">{sentQuotes} enviados</span>
@@ -351,7 +355,8 @@ export default function Dashboard(){
             <span className="inventory-metric-icon"><UsersRound size={19} strokeWidth={2}/></span>
             <span className="inventory-metric-arrow" aria-hidden="true"><ArrowUpRight size={16}/></span>
           </div>
-          <div className="inventory-metric-core">
+          <div className="inventory-metric-body">
+            <div className="inventory-metric-core">
             <span className="inventory-metric-label">Clientes</span>
             <strong>{data.customers.length.toLocaleString('es-ES')}</strong>
           </div>
@@ -364,6 +369,7 @@ export default function Dashboard(){
             </svg>
             <span><strong>{customerOrderPercent}%</strong><small>Con pedido</small></span>
           </div>
+          </div>
           <div className="inventory-metric-footer">
             <span className="inventory-metric-chip">{linkedCustomers} vinculados</span>
             <span className="inventory-metric-description">A pedidos del CRM</span>
@@ -374,7 +380,8 @@ export default function Dashboard(){
             <span className="inventory-metric-icon"><PackageCheck size={19} strokeWidth={2}/></span>
             <span className="inventory-metric-arrow" aria-hidden="true"><ArrowUpRight size={16}/></span>
           </div>
-          <div className="inventory-metric-core">
+          <div className="inventory-metric-body">
+            <div className="inventory-metric-core">
             <span className="inventory-metric-label">Pedidos</span>
             <strong>{data.orders.length.toLocaleString('es-ES')}</strong>
           </div>
@@ -386,6 +393,7 @@ export default function Dashboard(){
                 pathLength={100} strokeDasharray={deliveredPercent+' 100'}/>
             </svg>
             <span><strong>{deliveredPercent}%</strong><small>Entregados</small></span>
+          </div>
           </div>
           <div className="inventory-metric-footer">
             <span className="inventory-metric-chip">{deliveredOrders} entregados</span>
