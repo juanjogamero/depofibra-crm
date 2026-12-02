@@ -21,7 +21,7 @@ test('Dashboard inventario tiene SOLO cuatro indicadores, gráfica y últimas op
 
 test('Dashboard mantiene búsqueda por icono, fecha/hora y navegación',()=>{
   const src=read('src/pages/Dashboard.tsx');
-  const top=read('src/CrmTopActions.tsx');
+  const top=read('src/App.tsx');
   assert.match(src,/searchRef\.current\?\.focus/);
   assert.match(top,/depofibra:focus-dashboard-search/);
   assert.match(src,/toLocaleTimeString\('es-ES'/);
