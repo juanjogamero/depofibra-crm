@@ -3,25 +3,26 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const read=(file)=>readFileSync(new URL('../../'+file,import.meta.url),'utf8');
 
-test('Microinteracciones del Dashboard admiten movimiento reducido y vista compacta',()=>{
-  const css=read('src/crm-dashboard-quix-v22.css');
-  const essentials=read('src/crm-dashboard-essentials-v22.css');
-  assert.match(css,/REG-CRM-V22-MOTION-20261201/);
-  assert.match(css,/@media \(prefers-reduced-motion: reduce\)/);
-  assert.match(essentials,/@keyframes essential-bar-enter/);
-  assert.match(essentials,/@media\(hover:hover\) and \(pointer:fine\)/);
-  assert.match(essentials,/@media\(prefers-reduced-motion:reduce\)/);
-  assert.match(essentials,/@media\(min-width:1180px\) and \(min-height:735px\)/);
-  assert.match(essentials, /overflow:hidden !important/);
-});
-test('Gráfico con datos de registro y calendario interactivo sin datos ficticios',()=>{
+test('Gráfica lineal interactiva, datos reales, filtros y movimiento reducido',()=>{
   const src=read('src/pages/Dashboard.tsx');
-  assert.match(src,/<QuickSearch\/>/);
-  assert.match(src,/<FocusRequests opportunities=\{live\}\/>/);
-  assert.match(src,/<MiniCalendar tasks=\{data\.tasks\}\/>/);
-  assert.match(src,/key=\{year\+"-"\+m\}/);
+  const css=read('src/crm-dashboard-inventory-v22.css');
+  assert.match(src,/type ChartPeriod='weeks'\|'days'\|'months'/);
+  assert.match(src,/setPeriod\('weeks'\)/);
+  assert.match(src,/setPeriod\('days'\)/);
+  assert.match(src,/setPeriod\('months'\)/);
+  assert.match(src,/graphPath/);
+  assert.match(src,/setHover\(i\)/);
   assert.match(src,/receivedAt\|\|o\.createdAt/);
-  assert.match(src,/const count=opportunities\.filter/);
-  assert.match(src,/setPeriod\(event\.target\.value as PeriodMode\)/);
-  assert.doesNotMatch(src,/148\.600|27%|Últimas 8 semanas.*42/);
+  assert.match(css,/@keyframes inventory-line-enter/);
+  assert.match(css,/@media \(prefers-reduced-motion:reduce\)/);
+  assert.match(css,/@media \(hover:hover\) and \(pointer:fine\)/);
+  assert.doesNotMatch(src,/148\.600|27%|VISA|Saldo total/);
+});
+test('Las últimas oportunidades se ordenan por fecha y abren su expediente',()=>{
+  const src=read('src/pages/Dashboard.tsx');
+  assert.match(src,/sort\(\(a,b\)=>/);
+  assert.match(src,/\(b\.receivedAt\|\|b\.createdAt\)\.localeCompare\(a\.receivedAt\|\|a\.createdAt\)/);
+  assert.match(src,/\/oportunidades\/'\+o\.id/);
+  assert.match(src,/opportunityTone\(o\.status\)/);
+  assert.match(src,/slice\(0,7\)/);
 });
