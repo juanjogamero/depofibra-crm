@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Bell, Search, CalendarClock, ChevronRight, LogOut, Plus, Settings2, ShieldCheck, UserRound, PackageCheck, ClipboardList } from 'lucide-react';
+import { Bell, CalendarClock, ChevronDown, ChevronRight, LogOut, Settings2, ShieldCheck, UserRound, PackageCheck, ClipboardList } from 'lucide-react';
 import { useCrm } from './store';
 import { today } from './domain';
 
@@ -26,10 +26,12 @@ function loadProfile(role: 'direccion' | 'fabrica'): Profile {
   } catch { return { displayName: fallback, photo: '' }; }
 }
 
-export default function CrmTopActions({ onSignOut }: { onSignOut: () => void }) {
+export default function CrmTopActions({ onSignOut, showDate=false }: { onSignOut: () => void; showDate?: boolean }) {
   const { role, data, markOrderAlertRead } = useCrm();
   const location = useLocation();
   const root = useRef<HTMLDivElement>(null);
+  const [now,setNow]=useState(()=>new Date());
+  useEffect(()=>{if(!showDate)return;const id=window.setInterval(()=>setNow(new Date()),30_000);return()=>window.clearInterval(id)},[showDate]);
   const [active, setActive] = useState<'profile' | 'notifications' | null>(null);
   const [profile, setProfile] = useState<Profile>(() => loadProfile(role));
 
@@ -52,7 +54,7 @@ export default function CrmTopActions({ onSignOut }: { onSignOut: () => void }) 
       if (event.target instanceof Node && !root.current?.contains(event.target)) setActive(null);
     };
     const onEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setActive(null);
+      if (event.key === 'Escape') {root.current?.querySelector<HTMLButtonElement>(active==='profile'?'.crm-topbar-avatar-button':'.crm-topbar-bell')?.focus();setActive(null);}
     };
     document.addEventListener('pointerdown', onOutside);
     document.addEventListener('keydown', onEscape);
@@ -101,18 +103,10 @@ export default function CrmTopActions({ onSignOut }: { onSignOut: () => void }) 
     setActive(null);
   };
 
-  return <header className="crm-topbar" aria-label="Acciones de usuario">
+  return <div className="crm-topbar crm-minimal-utilities" aria-label="Acciones de usuario">
+    {showDate&&<div className="crm-utility-date"><time dateTime={now.toISOString()}>{now.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</time><span aria-hidden="true">·</span><strong>{now.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})}</strong></div>}
     <div className="crm-topbar-actions" ref={root}>
       <div className="crm-topbar-group">
-        {role === 'direccion' && <NavLink className="crm-topbar-create" to="/oportunidades/nueva" onClick={() => setActive(null)}
-          aria-label="Registrar nueva oportunidad">
-          <Plus size={18} strokeWidth={2} aria-hidden="true"/>
-          <span className="crm-topbar-create-label">Nueva oportunidad</span>
-        </NavLink>}
-        {location.pathname === '/' && <button type="button" className="crm-topbar-search" aria-label="Abrir búsqueda rápida del CRM"
-          onClick={() => {setActive(null);window.dispatchEvent(new Event('depofibra:focus-dashboard-search'));}}>
-          <Search size={19} strokeWidth={1.85} aria-hidden="true"/>
-        </button>}
         <button type="button" className={'crm-topbar-bell' + (active === 'notifications' ? ' is-active' : '')}
           aria-label={count ? 'Notificaciones: ' + count + ' pendientes' : 'Notificaciones'}
           aria-controls="crm-topbar-notifications" aria-expanded={active === 'notifications'}
@@ -127,6 +121,7 @@ export default function CrmTopActions({ onSignOut }: { onSignOut: () => void }) 
           <span className="crm-topbar-avatar">
             {profile.photo ? <img src={profile.photo} alt=""/> : <UserRound size={23} strokeWidth={1.75} aria-hidden="true"/>}
           </span>
+          <ChevronDown size={14} className={'crm-profile-chevron'+(active==='profile'?' is-open':'')} aria-hidden="true"/>
         </button>
       </div>
       {active === 'profile' && <nav id="crm-topbar-account" className="crm-topbar-popover crm-topbar-profile" aria-label="Opciones de la cuenta">
@@ -160,5 +155,5 @@ export default function CrmTopActions({ onSignOut }: { onSignOut: () => void }) 
         <p className="crm-topbar-notice-footnote">Avisos internos de datos del CRM. No son correos ni notificaciones push.</p>
       </section>}
     </div>
-  </header>;
+  </div>;
 }
