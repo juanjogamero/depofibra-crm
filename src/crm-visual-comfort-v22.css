@@ -2,15 +2,15 @@
    Criterios: Carbon Design System (capas), Atlassian Elevation (separación y sombras).
    Mantener identidad, semántica de estados, tipografía y reglas de negocio. Solo demo V22. */
 :root {
- --crm-v22-canvas:#dfe6ed;
- --crm-v22-workspace:#e9eef3;
- --crm-v22-surface:#f8fafc;
- --crm-v22-table-head:#e3eaf1;
- --crm-v22-line:#c8d3df;
+ --crm-v22-canvas:#ffffff;
+ --crm-v22-workspace:#f5f9fd;
+ --crm-v22-surface:#ffffff;
+ --crm-v22-table-head:#edf4fa;
+ --crm-v22-line:#cddae6;
  --crm-v22-field-line:#acbbc9;
  --crm-v22-muted:#486075;
- --crm-v22-elevation:0 1px 3px rgba(23,47,70,.09),0 7px 22px rgba(23,47,70,.09);
- --crm-v22-panel-elevation:0 1px 3px rgba(23,47,70,.07);
+ --crm-v22-elevation:0 2px 6px rgba(0,45,89,.06),0 10px 28px rgba(0,45,89,.10);
+ --crm-v22-panel-elevation:0 1px 3px rgba(0,45,89,.06),0 3px 10px rgba(0,45,89,.04);
 }
 #root .app-root>.app-body {background:var(--crm-v22-canvas)!important;background-image:none!important;}
 #root .app-root>.app-body>.app-main,
@@ -48,7 +48,7 @@
 #root .app-root .app-main .page :is(.op-data-table,.crm-record-related-table,.data-table) tbody td,
 #root .app-root .app-main .inventory-dashboard .inventory-opportunity-row {background:var(--crm-v22-surface)!important;border-bottom-color:var(--crm-v22-line)!important;}
 #root .app-root .app-main .page :is(.op-data-table,.crm-record-related-table,.data-table) tbody tr:nth-child(even) td,
-#root .app-root .app-main .inventory-dashboard .inventory-opportunity-row:nth-child(even) {background:#f0f4f8!important;}
+#root .app-root .app-main .inventory-dashboard .inventory-opportunity-row:nth-child(even) {background:#f6f9fc!important;}
 #root .app-root .app-main .page :is(.op-data-table,.crm-record-related-table,.data-table) tbody tr:hover td,
 #root .app-root .app-main .inventory-dashboard .inventory-opportunity-row:hover {background:#e2edf7!important;}
 #root .app-root .app-main .page :is(.info-item,.op-reference-nav,.agenda-min-tabs,.agenda-pro-task-row,.agenda-pro-note,.crm-order-profile-progress) {border-color:var(--crm-v22-line)!important;}
@@ -61,6 +61,17 @@
  background:#fff!important;color:#253746!important;
 }
 #root .app-root .app-main .page :is(.form-field input,.form-field textarea)::placeholder {color:var(--crm-v22-muted)!important;}
+/* REG-CRM-V22-WHITE-CANVAS-0212 · Dirección prefiere blanco, no grandes masas grises.
+   Separar por contornos, elevación y azul hielo en zonas funcionales. */
+#root .app-root>.app-body>.crm-global-utility {background:#fff!important;box-shadow:0 1px 4px rgba(0,45,89,.05);}
+#root .app-root .app-main .page .op-reference-nav {border-bottom-color:var(--crm-v22-line)!important;}
+#root .app-root .app-main .page .op-table-panel {border:1px solid var(--crm-v22-line);border-radius:10px;padding:0;}
+#root .app-root .app-main .page .op-table-footer {border-top:1px solid var(--crm-v22-line);padding-inline:10px;}
+#root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-profile {border-right-color:#cddae6!important;}
+#root .app-root .app-main .page.crm-agenda-minimal-v22 .agenda-min-workspace {border-left:1px solid var(--crm-v22-line);padding-left:20px;}
+@media(max-width:1099px),(max-height:649px){
+ #root .app-root .app-main .page.crm-agenda-minimal-v22 .agenda-min-workspace {border-left:0;padding-left:0;}
+}
 /* No second custom scroll track. Browser native scrolling supports keyboard, wheel and drag. */
 #root .app-root .app-main .page :is(.op-table-scroll,.crm-record-body-scroll,.inventory-list-rows,.agenda-pro-task-rows,.agenda-pro-note-list) {
  scrollbar-width:thin!important;scrollbar-color:#879bb0 transparent!important;scrollbar-gutter:auto!important;
