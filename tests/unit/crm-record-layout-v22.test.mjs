@@ -60,7 +60,7 @@ test('Oportunidad V22 adopta perfil de referencia y foco de ruta sin alterar acc
  for(const marker of ['crm-op-profile','crm-op-workspace','crm-op-profile-tabs','Volver a oportunidades','Preparar presupuesto','beginEdit','deleteOpportunity(o.id)','restoreOpportunity(o.id)','addActivity(o.id,note.trim())','updateOpportunity(o.id,{status:next})','<RelatedRecords title="Historial relacionado"','<RecordBody resetKey={o.id+tab}>','Editar oportunidad','Requisitos técnicos','Necesidad del comprador'])assert.ok(detail.includes(marker),marker);
  assert.ok(app.includes('onOpportunityDetail'));
  assert.ok(app.includes('crm-opportunity-focus'));
- assert.ok(app.includes('collapsed={onOpportunityDetail?!detailExpanded:collapsed}'));
+ assert.ok(app.includes('collapsed={onFocusedRecord?!detailExpanded:collapsed}'));
  assert.ok(!css.includes('.app-root.crm-opportunity-focus>.sidebar,'));
  assert.ok(css.includes('overflow-y:auto!important'));
  assert.ok(css.includes('.crm-opportunity-profile-v22'));
@@ -68,8 +68,8 @@ test('Oportunidad V22 adopta perfil de referencia y foco de ruta sin alterar acc
 
 test('Oportunidad mantiene menú contraído navegable y desplazamiento accesible',()=>{
  const app=read('src/App.tsx'),css=read('src/crm-record-detail-v22.css');
- assert.ok(app.includes('collapsed={onOpportunityDetail?!detailExpanded:collapsed}'));
- assert.ok(app.includes('onToggle={()=>onOpportunityDetail?setDetailExpanded(x=>!x):setCollapsed(x=>!x)}'));
+ assert.ok(app.includes('collapsed={onFocusedRecord?!detailExpanded:collapsed}'));
+ assert.ok(app.includes('onToggle={()=>onFocusedRecord?setDetailExpanded(x=>!x):setCollapsed(x=>!x)}'));
  assert.ok(app.includes('setDetailExpanded(false)'));
  assert.ok(css.includes('.app-root:not(.crm-opportunity-focus) .app-main:has(> .page.crm-record-v22)'));
  assert.ok(css.includes('.app-root.crm-opportunity-focus>.app-body>.app-main:has(> .page.crm-opportunity-profile-v22)'));
@@ -93,4 +93,16 @@ test('Oportunidad mantiene perfil fijo y seguimiento desplazable con los compone
  assert.ok(scoped.includes('gap:var(--record-gap)'));
  assert.ok(scoped.includes('grid-template-columns:minmax(280px, min(32%, 360px))'));
  assert.ok(scoped.includes('contain:none;overflow:visible'));
+});
+
+test('Presupuesto V22 replica ficha económica de dos columnas y conserva la formalización',()=>{
+ const sales=read('src/pages/Sales.tsx'),app=read('src/App.tsx'),items=read('src/QuoteLineItems.tsx'),css=read('src/crm-record-detail-v22.css');
+ const quote=sales.slice(sales.indexOf('export function QuoteDetail'),sales.indexOf('function Missing'));
+ for(const marker of ['crm-quote-invoice-layout','crm-quote-invoice-total','Datos del cliente','Datos de entrega','<QuoteLineItems items={q.items} total={q.amount} legacyProduct={q.product} grouped/>','acceptQuote(q.id)','archiveQuote(q.id)','restoreQuote(q.id)','updateQuote(q.id,{validUntil:editValidUntil||undefined})','updateQuote(q.id,{status:currentStatus})','Documentación oficial','Historial relacionado','Comisión interna (aparte)','Porte interno orientativo (no suma)'])assert.ok(quote.includes(marker),marker);
+ assert.ok(app.includes('onFocusedRecord=onOpportunityDetail||onQuoteDetail'));
+ assert.ok(items.includes('quoteItemsSubtotal(group.lines)'));
+ assert.ok(items.includes('grouped=false'));
+ assert.ok(items.includes('difference'));
+ assert.ok(css.includes('REG-CRM-V22-QUOTE-INVOICE-0212'));
+ assert.ok(css.includes('grid-template-columns:minmax(0,2.2fr) minmax(280px,1fr)'));
 });

@@ -1,24 +1,22 @@
+import { Fragment } from 'react';
 import { type QuoteLineItem, quoteItemTotal, quoteItemsSubtotal, decimal } from './domain';
 const kindNames:{[key:string]:string}={product:'Producto',shipping:'Transporte',service:'Servicio',other:'Otro'};
 /** Visualiza el desglose comercial sin confundir el precio de venta con coste o comisión. */
-export default function QuoteLineItems({items,total,legacyProduct}:{items?:QuoteLineItem[];total:number;legacyProduct?:string}){
+export default function QuoteLineItems({items,total,legacyProduct,grouped=false}:{items?:QuoteLineItem[];total:number;legacyProduct?:string;grouped?:boolean}){
  if(!items?.length)return <div className="crm-quote-legacy">
   <strong>Importe global registrado: {decimal(total)}</strong>
   <p>{legacyProduct||'Conceptos no detallados'}. Este registro anterior no incluye precios por partida ni permite acreditar cómo se calculó el IVA.</p>
  </div>;
  const calculated=quoteItemsSubtotal(items);
  const difference=Math.abs(calculated-total)>0.009;
+ const groups=[...new Set(items.map(item=>item.kind))].map(kind=>({kind,lines:items.filter(item=>item.kind===kind)}));
+ const row=(item:QuoteLineItem,i:number)=><tr key={item.id||i}><td><span className="crm-quote-kind">{kindNames[item.kind]||'Concepto'}</span><strong>{item.description}</strong></td><td className="align-right">{item.quantity.toLocaleString('es-ES',{maximumFractionDigits:2})}</td><td className="align-right">{decimal(item.unitPrice)}</td><td className="align-right"><b>{decimal(quoteItemTotal(item))}</b></td></tr>;
  return <div className="crm-quote-breakdown">
   <div className="crm-quote-breakdown-scroll" role="region" tabIndex={0} aria-label="Partidas de productos y servicios presupuestados">
    <table>
     <thead><tr><th scope="col">Concepto</th><th scope="col" className="align-right">Cantidad</th>
       <th scope="col" className="align-right">P. unitario sin IVA</th><th scope="col" className="align-right">Importe</th></tr></thead>
-    <tbody>{items.map((item,i)=><tr key={item.id||i}>
-      <td><span className="crm-quote-kind">{kindNames[item.kind]||'Concepto'}</span><strong>{item.description}</strong></td>
-      <td className="align-right">{item.quantity.toLocaleString('es-ES',{maximumFractionDigits:2})}</td>
-      <td className="align-right">{decimal(item.unitPrice)}</td>
-      <td className="align-right"><b>{decimal(quoteItemTotal(item))}</b></td>
-    </tr>)}</tbody>
+    <tbody>{grouped?groups.map(group=><Fragment key={group.kind}><tr className="crm-quote-group-heading"><th colSpan={4} scope="rowgroup">{kindNames[group.kind]||'Concepto'}</th></tr>{group.lines.map(row)}<tr className="crm-quote-group-subtotal"><td colSpan={3}>Subtotal · {kindNames[group.kind]||'Concepto'}</td><td className="align-right">{decimal(quoteItemsSubtotal(group.lines))}</td></tr></Fragment>):items.map(row)}</tbody>
     <tfoot><tr><td colSpan={3}>TOTAL SIN IVA</td><td className="align-right">{decimal(calculated)}</td></tr></tfoot>
    </table>
   </div>

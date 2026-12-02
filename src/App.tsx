@@ -199,7 +199,9 @@ export default function App({ onSecureLogout }: { onSecureLogout?: () => Promise
   const onDashboard = location.pathname === '/';
   const onOpportunities = location.pathname === '/oportunidades';
   const onOpportunityDetail = /^\/oportunidades\/(?!nueva(?:\/|$))[^/]+\/?$/.test(location.pathname);
-  useEffect(()=>{setDetailExpanded(false);if(onOpportunityDetail)setOpen(false);},[onOpportunityDetail]);
+  const onQuoteDetail = /^\/presupuestos\/(?!nuevo(?:\/|$))[^/]+\/?$/.test(location.pathname);
+  const onFocusedRecord=onOpportunityDetail||onQuoteDetail;
+  useEffect(()=>{setDetailExpanded(false);if(onFocusedRecord)setOpen(false);},[location.pathname,onFocusedRecord]);
   const onQuotesList = location.pathname === '/presupuestos';
   const onClientsList = location.pathname === '/clientes';
   const onOrdersList = location.pathname === '/pedidos';
@@ -219,7 +221,7 @@ export default function App({ onSecureLogout }: { onSecureLogout?: () => Promise
     <button type="button" onClick={returnToCrm}>Volver al CRM</button>
   </main></div>;
   return <div className={'app-root'+(onOpportunityDetail?' crm-opportunity-focus':'')}>
-    <Sidebar mobileOpen={open} onClose={()=>setOpen(false)} collapsed={onOpportunityDetail?!detailExpanded:collapsed} onToggle={()=>onOpportunityDetail?setDetailExpanded(x=>!x):setCollapsed(x=>!x)}/>
+    <Sidebar mobileOpen={open} onClose={()=>setOpen(false)} collapsed={onFocusedRecord?!detailExpanded:collapsed} onToggle={()=>onFocusedRecord?setDetailExpanded(x=>!x):setCollapsed(x=>!x)}/>
     <div className={'app-body' + (onDashboard ? ' is-dashboard' : '') + (isCompactList ? ' is-opportunities' : '') + (onQuotesList ? ' is-quotes' : '') + (onClientsList ? ' is-clients' : '') + (onOrdersList ? ' is-orders' : '') + (onCommissionsList ? ' is-commissions' : '') + (onAgendaList ? ' is-agenda' : '') + (onResultsList ? ' is-results' : '') + (onFinance ? ' is-finance' : '') + (onCatalog ? ' is-catalog' : '') + (onConfiguration ? ' is-configuration' : '') + (onTransport ? ' is-transport' : '') + (onFactory ? ' is-factory' : '')}>
       <button type="button" className="dashboard-mobile-menu" aria-label="Abrir menú lateral" onClick={()=>setOpen(true)}><Menu size={21}/></button>
       {!onDashboard&&<div className="crm-global-utility"><CrmTopActions onSignOut={signOut} showDate/></div>}
