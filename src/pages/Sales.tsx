@@ -197,7 +197,7 @@ const formatRangeDate=(iso:string)=>new Intl.DateTimeFormat('es-ES',{day:'numeri
              <td className="op-col-client"><div className="op-client-cell">
                <Initials name={o.name}/>
                <div className="op-client-copy"><Link to={'/oportunidades/'+o.id} onClick={e=>e.stopPropagation()} className="op-client-name">{o.name}</Link>
-                 <span className="op-client-sub">{o.id} · {o.channel}</span></div>
+                 <span className="op-client-sub">{o.id} · {o.channel}</span><span className="op-client-mobile-meta">{o.destination||'Destino por concretar'} · {dateText(received)}</span></div>
              </div></td>
              <td className="op-col-product"><div className="op-product" title={o.product}>{o.product}</div><span className="op-product-sub">{o.capacity||'Capacidad por concretar'}</span></td>
              <td className="op-col-city"><span className="op-location" title={o.destination}>{o.destination||'Por concretar'}</span></td>
