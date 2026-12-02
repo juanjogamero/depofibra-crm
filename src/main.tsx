@@ -65,6 +65,7 @@ import './crm-dashboard-smart-v22.css';
 import './crm-dashboard-essentials-v22.css';
 import './crm-dashboard-inventory-v22.css';
 import './crm-sidebar-actions-v22.css';
+import './crm-opportunities-products-reference-v22.css';
 import './crm-estudio-ux-v22.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
