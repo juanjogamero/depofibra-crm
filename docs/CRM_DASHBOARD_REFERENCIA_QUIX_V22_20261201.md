@@ -153,3 +153,17 @@ Se añade la prueba estática `tests/unit/crm-dashboard-motion-v22.test.mjs` par
 - Nuevo test \`tests/unit/crm-dashboard-spacing-system-v22.test.mjs\` que exige estructura interna en las cuatro tarjetas, separación de pie/medidor, rejilla adaptable, preservación de gráfica, tabla, rutas y colores corporativos.
 
 **Estado:** IMPLEMENTADO EN CÓDIGO DE LA DEMO; comprobación CI/Pages y verificación de URL pendientes al escribir esta entrada. Sin modificación de VPS V21, main, API, BD, pedidos o contactos reales. Pendiente aprobación visual expresa de Dirección. Continúa PR#128 DRAFT, sin mezcla con producción.
+
+
+## Undécima iteración: fecha sin contenedor, neutralidad y estados escasos · 02/12/2026
+
+**Corrección expresa de Dirección:** las capturas posteriores al rediseño muestran: (1) fecha y hora como una caja excesiva; quiere composición minimalista sin marcos; (2) saturación de azul en el fondo, tarjetas y tabla; (3) indicadores KPI aún con jerarquía demasiado apretada; (4) tabla de oportunidades genérica y demasiado azul; (5) al filtrar a una sola oportunidad, su fila se estira hasta llenar todo el panel, y en cero registros aparece un bloque vacío muy grande. Pide ver cambios en la misma URL de demo V22, sin maquetas ni explicaciones prolongadas.
+
+**Realización técnica — aislada en V22:**
+- \`src/pages/Dashboard.tsx\` cambia el módulo de fecha/hora por **dos elementos \`time\` tipográficos** y separador simple; se quitan las cajas/etiquetas/iconos. La hora continúa actualizándose. \`LatestOpportunities\` añade clase \`is-sparse\` cuando el filtro devuelve 0 o 1 resultados; sin modificar filtros, registros, orden cronológico ni enlaces.
+- \`src/crm-dashboard-inventory-v22.css\`: nueva capa \`REG-CRM-V22-NEUTRAL-DETAIL-20261202\`. Fondo general gris casi blanco \`#f4f5f6\`, paneles blancos, bordes y sombras neutros discretos, manteniendo el azul \`#002d59\` solo en KPI primario y \`#01488e\` como acento interactivo. Las cuatro tarjetas reciben separación vertical entre icono, etiqueta, cifra y pie, colores secundarios grisáceos, medidores en flujo con tamaño moderado. Fecha y hora no tienen fondo, borde, iconos ni sombra.
+- Tabla \`Últimas oportunidades\`: se retiran los rellenos azulados y filas alternas, sustituyéndolos por filas blancas, divisores horizontales suaves, encabezados sobrios y pestañas activas mediante línea inferior azul corporativa. Las etiquetas de estado son de baja saturación.
+- Los registros de la tabla **nunca se estiran** por flex; cuando hay cero o una oportunidad filtrada, el panel derecho usa altura natural \`is-sparse\`, la única fila conserva 56 px y el mensaje vacío se presenta de forma compacta. El panel de gráfica puede seguir alto, pero no queda una franja azul gigante en la tarjeta de oportunidades. Con varios registros permanece scroll interno.
+- Se actualiza la prueba de fecha en \`tests/unit/crm-dashboard-brand-air-v22.test.mjs\`, y se crea \`tests/unit/crm-dashboard-neutral-polish-v22.test.mjs\` para fecha tipográfica, superficies neutras y filas escasas.
+
+**Estado:** IMPLEMENTADO SOLO EN CÓDIGO de \`feat/crm-v22-estudio-ux-20261201\` / PR#128 DRAFT; publicación de último HEAD y aceptación visual pendientes hasta comprobar el workflow Pages. Sin cambios en producción VPS V21, main, API, BD, usuarios, precios ni datos; sin gasto.
