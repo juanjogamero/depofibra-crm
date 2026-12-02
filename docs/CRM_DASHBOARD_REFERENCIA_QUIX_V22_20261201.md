@@ -78,3 +78,16 @@ Se añade la prueba estática `tests/unit/crm-dashboard-motion-v22.test.mjs` par
 **Estado:** IMPLEMENTADO SOLO EN CÓDIGO de \`feat/crm-v22-estudio-ux-20261201\` / PR#128 DRAFT; publicación de preview, QA visual multiresolución y aprobación expresa por Dirección **PENDIENTES** hasta pruebas del último commit. Ningún cambio en VPS V21, main, API, base de datos, permisos ni datos comerciales reales.
 
 **Siguiente paso:** abrir la demo, evaluar tamaño/proporciones y corregir si Dirección lo pide. No consolidar o publicar en VPS sin autorización.
+
+
+## Sexta iteración: fidelidad de la primera fila KPI · 02/12/2026
+
+**Nueva corrección expresa de Dirección:** «No estás generando correctamente las secciones. Vamos a generarlas de una en una. Analiza a fondo la captura para verla en detalle y replicarla correctamente». Captura 432×93 píxeles facilitada por Dirección, con cuatro tarjetas KPI. La referencia fue ampliada 4× solo para inspección, sin inferir letras o cifras ilegibles como datos del negocio.
+
+**Interpretación visual corroborada:** cuatro tarjetas a igual altura y espacio estrecho; primera grafito #262628, etiqueta y cifra blancas, icono lima con halo, flecha diagonal circular; segunda blanca, icono neón lima, cifra principal a la izquierda; tercera blanca con semicírculo lima integrado en la mitad derecha; cuarta blanca con semicírculo rosa. Las cuatro llevan una zona inferior de etiqueta pequeña. No hay un panel superior común ni cuatro tarjetas idénticas.
+
+**REALIZADO SOLO PRIMERA SECCIÓN:** JSX modificado únicamente para la fila KPI de src/pages/Dashboard.tsx; CSS nuevo delimitado por REG-CRM-V22-KPI-REFERENCE-0212 al final de src/crm-dashboard-inventory-v22.css. Se mantienen los cuatro productos comerciales aprobados: oportunidades nuevas, presupuestos, clientes, pedidos. Datos usados: oportunidades estado «Nueva»; presupuestos totales y enviados; clientes totales y clientes con \`customerId\` explícito en pedidos; pedidos totales y pedidos con estado de fábrica \`Entregado\`. Los arcos representan proporciones calculadas, no crecimientos especulativos. Sin inferencia de vinculación de clientes por nombre. Hover de 2px y foco visible; tablet/móvil usa 2 columnas.
+
+**NO TOCADO EN ESTA ITERACIÓN:** gráfica de la zona 2, tabla de oportunidades de la zona 3, navegación, cabecera, CRM de producción, API, datos y permisos. Se añade tests/unit/crm-dashboard-kpi-reference-v22.test.mjs y se adapta la prueba heredada que exigía el literal antiguo «En estado Nueva».
+
+**Estado:** PROPUESTO / IMPLEMENTADO EN CÓDIGO de la rama feat/crm-v22-estudio-ux-20261201, PR #128 DRAFT; publicación de prueba y QA visual aún pendientes en el momento de registrar esta nota. Siguiente: verificar último workflow GitHub Pages, confirmar DOM publicado y solicitar valoración de Dirección sobre **solo** las cuatro tarjetas.
