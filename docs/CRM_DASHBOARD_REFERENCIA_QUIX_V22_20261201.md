@@ -138,3 +138,18 @@ Se añade la prueba estática `tests/unit/crm-dashboard-motion-v22.test.mjs` par
 **Estado:** PROPUESTO / IMPLEMENTADO SOLO EN CÓDIGO V22. La publicación y CI del último HEAD han de verificarse, así como una evaluación visual/hover en navegador y la aceptación de Dirección. No hay merge, aprobación de producción, cambios en VPS V21, BD, API, permisos, clientes reales ni gasto.
 
 **Siguiente paso:** comprobar el workflow GitHub Pages y la demo publicada; recoger correcciones visuales del propietario antes de considerar aprobada la fase.
+
+
+## Décima iteración: aire y estructura real de tarjetas · 02/12/2026
+
+**Corrección expresa de Dirección:** la tarjeta «Clientes» sigue teniendo cifra, indicador circular y pie demasiado juntos; pide corregir márgenes y fatiga visual en **todos los módulos pertinentes** del Dashboard. Confirmado que la demo V22 es la superficie de revisión. No solicitar diseño por texto ni generar imagen; hacer cambios y desplegar para valoración.
+
+**Hallazgo técnico:** la fila KPI V22 utilizaba un medidor semicircular con \`position:absolute\` y \`top\` fijado en varias capas CSS, a la vez que la tarjeta forzaba alturas compactas. Esto hacía que el porcentaje y el pie se acercaran o superpusieran. Añadir solo márgenes sin corregir la estructura no resolvía el problema.
+
+**Implementado en rama V22 / PR#128 DRAFT:**
+- \`src/pages/Dashboard.tsx\` crea contenedor estructural \`inventory-metric-body\` dentro de cada una de las cuatro tarjetas. En las tarjetas Clientes y Pedidos engloba **valor y medidor** en el mismo flujo flex; el medidor deja de depender de posicionamiento absoluto. Los cuatro pies permanecen bajo la fila de contenido y separados por un borde discreto.
+- \`src/crm-dashboard-inventory-v22.css\`: se incorpora bloque versionado \`REG-CRM-V22-SPACING-SYSTEM-20261202\`. Aumenta el respiro entre bienvenida y tarjetas, entre los cuatro KPI y entre gráfica y tabla. Tarjetas de altura controlada, icono/flecha arriba, cifra y gauge en fila central, pie con padding y separación real. Ajusta cabecera, fecha y hora, filtros, cabeceras, filas y controles inferiores de ambos módulos para una lectura más clara con la paleta azul aprobada.
+- **Responsive sin datos recortados:** a partir de 1200 px de viewport y 600 px de alto útil se mantiene la retícula 4 KPI + 2 módulos con scroll interno de oportunidades. Por debajo de 1200 px se muestran KPI 2×2 y puede aparecer desplazamiento general (antes que comprimir tipografía); por debajo de 620 px las tarjetas pasan a una columna. Se respeta \`prefers-reduced-motion\`.
+- Nuevo test \`tests/unit/crm-dashboard-spacing-system-v22.test.mjs\` que exige estructura interna en las cuatro tarjetas, separación de pie/medidor, rejilla adaptable, preservación de gráfica, tabla, rutas y colores corporativos.
+
+**Estado:** IMPLEMENTADO EN CÓDIGO DE LA DEMO; comprobación CI/Pages y verificación de URL pendientes al escribir esta entrada. Sin modificación de VPS V21, main, API, BD, pedidos o contactos reales. Pendiente aprobación visual expresa de Dirección. Continúa PR#128 DRAFT, sin mezcla con producción.
