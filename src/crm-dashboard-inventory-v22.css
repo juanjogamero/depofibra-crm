@@ -1165,6 +1165,7 @@
   }
   .inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-gauge {
     top:clamp(55px,7.6vh,66px);
+    height:clamp(50px,7.5vh,68px);
   }
   .inventory-dashboard .inventory-main-grid {
     min-height:0;
