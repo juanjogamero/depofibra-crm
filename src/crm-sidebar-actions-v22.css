@@ -1,0 +1,318 @@
+/* DEPOFIBRA CRM V22 · Controles 100 % en menú lateral · 02/12/2026
+ * Cambio pedido por Dirección: perfil, campana y nueva oportunidad NO arriba.
+ * La búsqueda tampoco deja un icono flotando en la cabecera; accesible en lateral.
+ * Mantener el Dashboard Inventory, sus datos y el resto de rutas intactos.
+ */
+.sidebar.sidebar-reference .sidebar-quick-create {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  margin:2px 15px 9px;
+  padding:0 12px;
+  min-height:42px;
+  flex:0 0 auto;
+  border:1px solid #6fa5d1;
+  border-radius:11px;
+  background:#e9f3fb;
+  color:#003e75;
+  box-shadow:0 2px 6px rgba(0,14,39,.10);
+  font:700 12.5px/18px Inter,Arial,sans-serif;
+  text-decoration:none;
+  transition:background-color .17s ease, box-shadow .2s ease, transform .2s ease;
+}
+.sidebar.sidebar-reference .sidebar-quick-create svg {flex:0 0 19px;}
+.sidebar.sidebar-reference .sidebar-quick-create:hover,
+.sidebar.sidebar-reference .sidebar-quick-create:focus-visible {
+  background:#fff;
+  box-shadow:0 4px 11px rgba(0,20,45,.16);
+}
+.sidebar.sidebar-reference .sidebar-utility-group {
+  border-top:1px solid rgba(255,255,255,.13);
+  margin:11px 6px 0 0;
+  padding-top:9px;
+}
+.sidebar.sidebar-reference .sidebar-notices-entry {position:relative;}
+.sidebar.sidebar-reference .sidebar-utility-group .nav-link {
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  width:calc(100% - 12px);
+  text-align:left;
+  min-height:42px;
+  margin:2px 6px;
+  padding:0 12px;
+  border:0;
+  border-radius:8px;
+  color:#d7e4ef;
+  background:transparent;
+  font:540 13px/18px Inter,Arial,sans-serif;
+  cursor:pointer;
+}
+.sidebar.sidebar-reference .sidebar-utility-group .nav-link:hover,
+.sidebar.sidebar-reference .sidebar-utility-group .nav-link.is-expanded {
+  background:rgba(255,255,255,.095);
+  color:#fff;
+}
+.sidebar.sidebar-reference .sidebar-utility-group .nav-link > svg {
+  flex:0 0 19px;
+  width:19px;
+  height:19px;
+  color:#aac7dd;
+}
+.sidebar.sidebar-reference .sidebar-utility-group .nav-link > span:not(.sidebar-notices-count) {
+  flex:1 1 auto;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.sidebar.sidebar-reference .sidebar-notices-count {
+  flex:0 0 auto;
+  min-width:22px;
+  height:21px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  margin-left:auto;
+  padding:2px 6px;
+  border-radius:8px;
+  background:rgba(255,255,255,.15);
+  color:#fff;
+  font:700 10.5px/15px Inter,sans-serif;
+}
+/* Retomar y terminar el perfil lateral que ya existía, sin duplicarlo. */
+.sidebar.sidebar-reference .sidebar-bottom.sidebar-account-bottom {
+  display:block !important;
+  position:relative;
+  flex:0 0 auto;
+  margin:0;
+  padding:12px 12px 14px;
+  border-top:1px solid rgba(255,255,255,.17);
+  background:transparent;
+}
+.sidebar.sidebar-reference .sidebar-account-row {display:flex;align-items:center;}
+.sidebar.sidebar-reference .sidebar-account-trigger {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  width:100%;
+  min-width:0;
+  min-height:51px;
+  padding:6px 9px;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:12px;
+  background:rgba(255,255,255,.055);
+  color:#eef6fa;
+  text-align:left;
+  cursor:pointer;
+  transition:background-color .18s ease,border-color .18s ease;
+}
+.sidebar.sidebar-reference .sidebar-account-trigger:hover,
+.sidebar.sidebar-reference .sidebar-account-trigger[aria-expanded="true"] {
+  background:rgba(255,255,255,.11);
+  border-color:rgba(255,255,255,.22);
+}
+.sidebar.sidebar-reference .sidebar-account-avatar {
+  display:grid;
+  place-items:center;
+  flex:0 0 35px;
+  width:35px;height:35px;
+  border-radius:50%;
+  border:1px solid #c0d7e9;
+  background:#eaf2fb;
+  color:#01488e;
+  overflow:hidden;
+}
+.sidebar.sidebar-reference .sidebar-account-avatar img {width:100%;height:100%;object-fit:cover;}
+.sidebar.sidebar-reference .sidebar-account-name {
+  display:flex;
+  flex:1 1 auto;
+  min-width:0;
+  flex-direction:column;
+  gap:1px;
+}
+.sidebar.sidebar-reference .sidebar-account-name strong {
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font:650 12px/18px "Plus Jakarta Sans",Inter,sans-serif;
+  color:#f6fafc;
+}
+.sidebar.sidebar-reference .sidebar-account-name small {
+  color:#b6cadd;
+  font:400 11px/15px Inter,sans-serif;
+}
+.sidebar.sidebar-reference .sidebar-account-arrow {
+  color:#b5cbe0;
+  flex:0 0 17px;
+  transition:transform .2s ease;
+}
+.sidebar.sidebar-reference .sidebar-account-arrow.is-open {transform:rotate(180deg);}
+.sidebar.sidebar-reference .sidebar-account-menu {
+  position:absolute;
+  z-index:90;
+  left:calc(100% + 10px);
+  bottom:9px;
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  width:231px;
+  padding:8px;
+  border:1px solid #dfe7ed;
+  border-radius:13px;
+  background:#fff;
+  box-shadow:0 12px 32px rgba(5,34,58,.17);
+}
+.sidebar.sidebar-reference .sidebar-account-menu a,
+.sidebar.sidebar-reference .sidebar-account-menu button {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  width:100%;
+  min-height:40px;
+  padding:9px 10px;
+  border:0;
+  border-radius:8px;
+  background:transparent;
+  color:#344e62;
+  text-align:left;
+  font:500 12.5px/18px Inter,sans-serif;
+  cursor:pointer;
+}
+.sidebar.sidebar-reference .sidebar-account-menu svg {flex:0 0 17px;color:#57778d;}
+.sidebar.sidebar-reference .sidebar-account-menu a:hover,
+.sidebar.sidebar-reference .sidebar-account-menu button:hover {background:#eaf3fa;color:#002d59;}
+.sidebar.sidebar-reference .sidebar-account-menu-divider {
+  height:1px;
+  margin:4px 2px;
+  background:#e6edf2;
+}
+.sidebar.sidebar-reference .sidebar-account-menu .sidebar-account-logout {color:#91525a;}
+.sidebar.sidebar-reference .sidebar-account-menu .sidebar-account-logout svg {color:#a46b73;}
+.sidebar.sidebar-reference .sidebar-account-menu .sidebar-account-logout:hover {background:#faf0f1;color:#82313d;}
+/* Panel fuera del scroll del menú mediante portal, con focos y enlaces reales. */
+.sidebar-notices-panel {
+  position:fixed;
+  z-index:1000;
+  display:flex;
+  flex-direction:column;
+  width:min(360px,calc(100vw - 24px));
+  min-height:0;
+  overflow:hidden;
+  border:1px solid #dce5eb;
+  border-radius:14px;
+  background:#fff;
+  color:#193448;
+  box-shadow:0 15px 40px rgba(0,26,47,.18);
+  font-family:Inter,Arial,sans-serif;
+  animation:sidebar-notices-appear .16s ease-out both;
+}
+.sidebar-notices-panel .crm-topbar-notice-list {flex:1 1 auto; min-height:0;overflow-y:auto;max-height:420px;}
+.sidebar-notices-panel .crm-topbar-notice-heading {
+  gap:8px;
+  padding:15px 15px 12px;
+}
+.sidebar-notices-panel .sidebar-notices-panel-actions {display:flex;align-items:center;gap:8px;}
+.sidebar-notices-panel .sidebar-notices-panel-actions button {
+  display:grid;
+  place-items:center;
+  width:27px;height:27px;
+  border:0;
+  border-radius:50%;
+  background:#f0f4f6;
+  color:#47667a;
+  cursor:pointer;
+}
+.sidebar-notices-panel .sidebar-notices-panel-actions button:hover {background:#e4edf3;}
+@keyframes sidebar-notices-appear {
+  from{opacity:0;transform:translateY(-4px)}
+  to{opacity:1;transform:translateY(0)}
+}
+/* Mantener accesible el buscador ya existente al activarlo desde el lateral. */
+.inventory-dashboard .inventory-dashboard-search {visibility:visible !important;}
+/* El antiguo rectángulo de la cabecera ya no se renderiza.
+ * El Dashboard recupera su espacio vertical y conserva radio superior izquierdo. */
+.app-root .app-body.is-dashboard {
+  border-top-left-radius:28px;
+}
+.app-root .app-body.is-dashboard .app-main {
+  border-top-left-radius:28px;
+  overflow:hidden;
+}
+.app-root .app-body.is-dashboard .app-main > .page.page-dashboard.inventory-dashboard {
+  padding-top:clamp(17px,2.4vh,24px) !important;
+}
+@media(min-width:841px) {
+  .sidebar.sidebar-reference.is-collapsed .sidebar-quick-create {
+    justify-content:center;
+    width:48px;
+    min-height:44px;
+    padding:0;
+    margin:2px auto 9px;
+    border-radius:12px;
+  }
+  .sidebar.sidebar-reference.is-collapsed .sidebar-quick-create span {display:none;}
+  .sidebar.sidebar-reference.is-collapsed .sidebar-quick-create svg {width:21px;height:21px;}
+  .sidebar.sidebar-reference.is-collapsed .sidebar-utility-group {
+    margin:11px 0 0;
+    padding-top:9px;
+  }
+  .sidebar.sidebar-reference.is-collapsed .sidebar-utility-group .nav-link {
+    justify-content:center;
+    width:58px;
+    min-height:44px;
+    padding:0;
+    margin:2px 0;
+    gap:0;
+    border-radius:13px 0 0 13px;
+  }
+  .sidebar.sidebar-reference.is-collapsed .sidebar-utility-group .nav-link > span:not(.sidebar-notices-count) {display:none;}
+  .sidebar.sidebar-reference.is-collapsed .sidebar-notices-count {
+    position:absolute;
+    top:1px;
+    right:5px;
+    min-width:8px;width:8px;height:8px;
+    padding:0;
+    border:1px solid #002d59;
+    border-radius:50%;
+    background:#e7ad63;
+    font-size:0;
+  }
+  .sidebar.sidebar-reference.is-collapsed .sidebar-account-bottom {
+    padding:10px 8px 12px;
+  }
+  .sidebar.sidebar-reference.is-collapsed .sidebar-account-trigger {
+    display:grid;
+    place-items:center;
+    width:49px;
+    min-width:49px;
+    height:49px;
+    padding:4px;
+    border-radius:11px;
+  }
+  .sidebar.sidebar-reference.is-collapsed .sidebar-account-name,
+  .sidebar.sidebar-reference.is-collapsed .sidebar-account-arrow {display:none;}
+}
+@media(max-width:840px) {
+  .sidebar.sidebar-reference .sidebar-bottom.sidebar-account-bottom {padding-bottom:max(13px,env(safe-area-inset-bottom));}
+  .sidebar.sidebar-reference .sidebar-account-menu {
+    left:12px;
+    bottom:calc(100% + 8px);
+    width:calc(100% - 24px);
+  }
+  .app-body .dashboard-mobile-menu {
+    top:12px;left:13px;right:auto;
+    z-index:50;
+  }
+  .app-root .app-body.is-dashboard .app-main > .page.page-dashboard.inventory-dashboard {
+    padding-top:61px !important;
+  }
+  .app-root .app-body.is-dashboard,
+  .app-root .app-body.is-dashboard .app-main {border-top-left-radius:18px;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .sidebar-notices-panel {animation:none;}
+  .sidebar.sidebar-reference .sidebar-quick-create,
+  .sidebar.sidebar-reference .sidebar-account-trigger,
+  .sidebar.sidebar-reference .sidebar-account-arrow {transition:none;}
+}
