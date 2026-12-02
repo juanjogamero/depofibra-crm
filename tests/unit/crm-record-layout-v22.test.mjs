@@ -35,3 +35,21 @@ test('Pedido V22 conserva las acciones y separa navegación por pasos de estados
  assert.ok(css.includes('grid-row:auto!important'));
  assert.ok(css.includes('counter-increment:order-step'));
 });
+
+test('Pedidos muestra aviso accionable de contenido adicional y conserva la información secundaria',()=>{
+ const ops=read('src/pages/Operations.tsx'),layout=read('src/pages/RecordLayoutV22.tsx'),css=read('src/crm-record-detail-v22.css');
+ const order=ops.slice(ops.indexOf('export function OrderDetail'),ops.indexOf('export function Commissions'));
+ assert.ok(order.includes('resetKey={o.id+selected} showScrollHint'));
+ for(const title of ['Ver anotaciones del pedido','Ver productos y conceptos del presupuesto','Ver actividad reciente','Ver historial relacionado'])assert.ok(order.includes(title));
+ assert.ok(order.includes('<QuoteLineItems items={o.items}'));
+ assert.ok(order.includes('<RelatedRecords title="Historial relacionado"'));
+ assert.ok(layout.includes('showScrollHint&&overflow'));
+ assert.ok(layout.includes('max-metrics.top>2'));
+ assert.ok(layout.includes('onClick={scrollMore}'));
+ assert.ok(layout.includes('Hay más contenido debajo'));
+ assert.ok(layout.includes('Volver arriba'));
+ assert.ok(css.includes('.crm-record-scroll-hint.has-more'));
+ assert.ok(ops.includes('onClick={finishProduction}'));
+ assert.ok(ops.includes('phase===\'Preparado\'?shipping'));
+ assert.ok(ops.includes('Consultar configuración de los productos'));
+});

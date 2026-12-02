@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { Bell, CalendarDays, CalendarPlus, Check, CheckCircle2, ChevronDown, ChevronRight, Clock3, CreditCard, Download, Factory, FileText, Filter, MapPin, Package, Plus, Search, Shield, Truck, UploadCloud, Wallet, X } from 'lucide-react';
 import { useCrm } from '../store';
@@ -461,6 +461,10 @@ export function Orders(){
 
 
 /** Flujo de oficina: sin checklists genéricas ni mensajes externos simulados. */
+function OrderDisclosure({title,children}:{title:string;children:ReactNode}){
+ return <details className="crm-order-disclosure"><summary><span>{title}</span><ChevronDown size={16} aria-hidden="true"/></summary><div className="crm-order-disclosure-content">{children}</div></details>;
+}
+
 function FactoryWorkflow({order,updateOrder,onPayment}:{order:Order;
  updateOrder:(id:string,patch:Partial<Order>,eventText?:string)=>void;onPayment:()=>void;}){
  const paid=order.paymentMode!=='Pendiente'&&order.advanceReceived>0;
@@ -545,6 +549,7 @@ function FactoryWorkflow({order,updateOrder,onPayment}:{order:Order;
    setNotice('Entrega registrada. La comisión pendiente ya figura como exigible para Dirección.');
  };
  const phase=order.factory;
+ const PriorConfiguration=phase==='Confirmando detalles'?null:OrderDisclosure;
  return <div className="crm-office-flow">
   <div className="crm-office-top">
    <div><span>PROCESO DE OFICINA Y FÁBRICA</span><h3>{phase}</h3>
@@ -566,7 +571,11 @@ function FactoryWorkflow({order,updateOrder,onPayment}:{order:Order;
     <p>El registro es anterior al nuevo flujo. Puedes abrir la preparación sin alterar el pago ya anotado.</p>
     <button type="button" onClick={()=>updateOrder(order.id,{factory:'Confirmando detalles'},'Inicio de coordinación técnica tras comprobar ingreso')}>Continuar con el cliente <ChevronRight size={16}/></button>
   </div>}
-  {paid&&phase!=='Pendiente'&&<div className="crm-office-config">
+  {paid&&phase==='En fabricación'&&<div className="crm-office-gate crm-order-current-action">
+    <strong>Fabricación en curso</strong><p>Marca la fabricación como terminada únicamente cuando Fábrica lo haya confirmado.</p>
+    <button type="button" className="crm-office-primary" onClick={finishProduction}>Fabricación terminada <ChevronRight size={16}/></button>
+  </div>}
+  {paid&&phase!=='Pendiente'&&(()=>{const configuration=<div className="crm-office-config">
     <div className="crm-office-section-heading"><div><span>PASO DE CONFIGURACIÓN</span>
       <h4>Detalles de cada producto</h4>
       <p>Se guardan por separado. Si dos unidades necesitan medidas diferentes, crea partidas distintas en el presupuesto.</p></div>
@@ -613,10 +622,9 @@ function FactoryWorkflow({order,updateOrder,onPayment}:{order:Order;
     </div>}
     {phase==='En fabricación'&&<div className="crm-office-actions">
       <p className="crm-office-locked-note">Configuración confirmada y bloqueada durante la fabricación. Para incidencias utiliza «Anotaciones de oficina».</p>
-      <div><button type="button" className="crm-office-primary" onClick={finishProduction}>Fabricación terminada <ChevronRight size={16}/></button></div>
     </div>}
-  </div>}
-  {paid&&['Preparado','En tránsito','Entregado'].includes(phase)&&<div className="crm-office-transport">
+  </div>;return PriorConfiguration?<PriorConfiguration title="Consultar configuración de los productos">{configuration}</PriorConfiguration>:configuration;})()}
+  {paid&&['Preparado','En tránsito','Entregado'].includes(phase)&&(()=>{const shipping=<div className="crm-office-transport">
    <div className="crm-office-section-heading"><div><span>PASO DE TRANSPORTE</span><h4>Transportista y salida</h4>
     <p>Comprobar previamente acceso, medios de descarga y condiciones del porte externo.</p></div>
     {order.transportConfirmedAt&&<span className="crm-office-verified"><CheckCircle2 size={15}/>Confirmado</span>}
@@ -637,7 +645,7 @@ function FactoryWorkflow({order,updateOrder,onPayment}:{order:Order;
      {order.transportContact&&<span><b>Contacto:</b> {order.transportContact}</span>}
      {order.transportNotes&&<p>{order.transportNotes}</p>}
    </div>}
-  </div>}
+  </div>;return phase==='Preparado'?shipping:<OrderDisclosure title="Consultar transporte y salida">{shipping}</OrderDisclosure>;})()}
   {paid&&phase==='En tránsito'&&<div className="crm-office-delivery">
     <div className="crm-office-section-heading"><div><span>PASO DE ENTREGA</span><h4>Confirmar entrega al cliente</h4>
      <p>Al confirmar la entrega, la comisión pendiente quedará disponible para su cobro.</p></div></div>
@@ -694,17 +702,17 @@ export function OrderDetail(){
    </div></div><div className="crm-record-actions"><Pill>{role==='fabrica'?'Gestión de oficina':'Ficha de pedido'}</Pill><Button onClick={()=>setTab(workflowTab)}>{nextLabel} <ChevronRight size={16}/></Button></div>
   </div>
   <div className="crm-order-step-nav" aria-label="Recorrido de la ficha"><RecordTabs tabs={tabs} selected={selected} onSelect={setTab}/></div></div>
-  <RecordBody resetKey={o.id+selected}>
+  <RecordBody resetKey={o.id+selected} showScrollHint>
   <div className="crm-order-step-heading"><span>Paso {stepIndex+1} de {tabs.length} · {selected}</span><p>{sectionDescriptions[selected]}</p></div>
-  {selected==='Resumen'&&<><div className="crm-order-overview-grid crm-order-summary-v22"><div className="crm-order-overview-primary"><Panel title="Información general"><div className="info-grid">
+  {selected==='Resumen'&&<><div className="crm-order-overview-grid crm-order-summary-v22"><div className="crm-order-overview-primary"><Panel title="Información general" className="crm-order-general"><div className="info-grid">
     <Info label="Referencia" value={o.id}/><Info label="Producto" value={o.product}/>
     <Info label="Capacidad" value={o.capacity}/><Info label="Fase" value={o.factory}/>
     <Info label="Cliente" value={o.buyerName}/><Info label="Entrega prevista" value={dateText(o.deliveryDate)}/>
     <Info label="Primer pago" value={paid?'Verificado':'Pendiente'}/><Info label="Entrega efectiva" value={o.factory==='Entregado'?(o.deliveredAt?dateText(o.deliveredAt.slice(0,10)):'Fecha no registrada'):'Pendiente'}/>
-   </div><h4 className="minor-title">Anotaciones</h4><div className="note-area">{o.notes||'Sin observaciones registradas.'}</div></Panel><div className="crm-order-itemized-panel"><Panel title="Productos y conceptos incluidos · presupuesto aceptado">
+   </div></Panel><OrderDisclosure title="Ver anotaciones del pedido"><div className="note-area">{o.notes||'Sin observaciones registradas.'}</div></OrderDisclosure><OrderDisclosure title="Ver productos y conceptos del presupuesto"><div className="crm-order-itemized-panel"><Panel title="Productos y conceptos incluidos · presupuesto aceptado">
     <QuoteLineItems items={o.items} total={o.amount} legacyProduct={o.product}/>
     <p className="crm-quote-private-notice">La comisión de Dirección se gestiona aparte y nunca forma parte del total comercial sin IVA.</p>
-  </Panel></div></div>
+  </Panel></div></OrderDisclosure></div>
    <div className="crm-order-summary-aside"><Panel title="Estado operativo"><ol className="crm-record-stages">{stages.map((stage,index)=><li key={stage} className={index===stages.indexOf(o.factory)?'is-current':index<stages.indexOf(o.factory)?'is-done':''} aria-current={index===stages.indexOf(o.factory)?'step':undefined}><span aria-hidden="true">{index<stages.indexOf(o.factory)?<Check size={13}/>:index+1}</span><small>{stage}</small></li>)}</ol></Panel><Panel title="Siguiente paso">
      <div className="crm-office-summary-status"><span className={paid?'is-paid':'is-pending'}>{paid?<CheckCircle2 size={18}/>:<Clock3 size={18}/>}</span>
       <div><strong>{paid?'Primer pago comprobado':'Pendiente de comprobar pago'}</strong>
@@ -719,9 +727,9 @@ export function OrderDetail(){
    {role==='direccion'&&<Panel title="Control económico privado"><div className="money-summary"><span>Importe de operación</span><strong>{money(o.amount)}</strong></div>
     <div className="summary-line"><span>Ingreso inicial comprobado</span><strong>{money(o.advanceReceived)}</strong></div>
     <div className="summary-line"><span>Comisión</span><strong>{o.commission<=0?'Sin comisión acordada':payable?money(balance)+' · pendiente de cobro':'No exigible hasta la entrega'}</strong></div>
-   </Panel>}<Panel title="Actividad reciente" extra={<button type="button" className="crm-text-link" onClick={()=>setTab('Actividad')}>Ver todo <ChevronRight size={16}/></button>}><Timeline items={o.activity.slice(0,3)}/></Panel></div>
+   </Panel>}<OrderDisclosure title="Ver actividad reciente"><Panel title="Actividad reciente" extra={<button type="button" className="crm-text-link" onClick={()=>setTab('Actividad')}>Ver todo <ChevronRight size={16}/></button>}><Timeline items={o.activity.slice(0,3)}/></Panel></OrderDisclosure></div>
   </div>
-  {role==='direccion'&&<RelatedRecords title="Historial relacionado" rows={[...data.customers.filter(c=>c.id===o.customerId).map(c=>({kind:"Cliente",id:c.id,description:c.name,status:"Comprador",date:c.createdAt,to:"/clientes/"+c.id})),...data.quotes.filter(q=>q.id===o.quoteId).map(q=>({kind:"Presupuesto",id:q.id,description:q.product,status:q.status,date:q.createdAt,to:"/presupuestos/"+q.id})),...data.opportunities.filter(op=>data.quotes.some(q=>q.id===o.quoteId&&q.opportunityId===op.id)).map(op=>({kind:"Oportunidad",id:op.id,description:op.product,status:op.status,date:op.createdAt,to:"/oportunidades/"+op.id}))]}/>}</>}
+  {role==='direccion'&&<OrderDisclosure title="Ver historial relacionado"><RelatedRecords title="Historial relacionado" rows={[...data.customers.filter(c=>c.id===o.customerId).map(c=>({kind:"Cliente",id:c.id,description:c.name,status:"Comprador",date:c.createdAt,to:"/clientes/"+c.id})),...data.quotes.filter(q=>q.id===o.quoteId).map(q=>({kind:"Presupuesto",id:q.id,description:q.product,status:q.status,date:q.createdAt,to:"/presupuestos/"+q.id})),...data.opportunities.filter(op=>data.quotes.some(q=>q.id===o.quoteId&&q.opportunityId===op.id)).map(op=>({kind:"Oportunidad",id:op.id,description:op.product,status:op.status,date:op.createdAt,to:"/oportunidades/"+op.id}))]}/></OrderDisclosure>}</>}
   {selected==='Formalización'&&<div className="detail-grid">
    <Panel title="Comprobación del primer pago">
     {paid?<div className="crm-payment-success" role="status">
