@@ -822,11 +822,11 @@ export function QuoteDetail(){
  return <div className="page page-crm-record crm-quote-detail crm-record-v22 crm-quote-invoice-v22">
   <div className="crm-record-top crm-quote-nav-v22">
    <Back to="/presupuestos" label="Volver a presupuestos"/>
-   <RecordTabs tabs={['Resumen','Conceptos','Estado y formalización','Documentación']} selected={quoteTab} onSelect={setQuoteTab}/>
+   <RecordTabs tabs={['Resumen','Conceptos','Estado y formalización','Documentación','Historial']} selected={quoteTab} onSelect={setQuoteTab}/>
   </div>
   <RecordBody resetKey={q.id+quoteTab}>
    {q.archivedAt&&<div className="crm-trash-notice"><Archive size={17}/> Presupuesto en papelera desde {dateText(q.archivedAt)}. Recupéralo para continuar gestionándolo.</div>}
-   <div className="crm-quote-invoice-layout">
+   <div className={'crm-quote-invoice-layout'+(quoteTab==='Resumen'?' is-summary':'')}>
     <div className="crm-quote-invoice-main">
      <section className="crm-quote-invoice-header panel" aria-label="Detalles del presupuesto">
       <div className="crm-quote-invoice-title"><div><div className="crm-quote-title-line"><h1>Detalles del presupuesto</h1><Status value={q.status}/></div><p>{q.id} · {q.name}</p></div><div className="crm-record-actions">{!q.archivedAt&&!linked&&q.status!=='Aceptado'&&<button type="button" className="crm-record-secondary" onClick={()=>{
@@ -836,36 +836,42 @@ export function QuoteDetail(){
 </div></div>
       <div className="crm-quote-invoice-facts">
        <div><span>Producto</span><strong>{q.product}</strong></div>
-       <div><span>Capacidad</span><strong>{linked?.capacity||opportunity?.capacity||'Sin concretar'}</strong></div>
+       <div><span>{linked?'Capacidad del pedido':'Capacidad solicitada'}</span><strong>{linked?.capacity||opportunity?.capacity||'Sin concretar'}</strong></div>
        <div><span>Fecha de registro</span><strong>{dateText(q.createdAt)}</strong></div>
        <div><span>Validez comercial</span><strong>{q.validUntil?dateText(q.validUntil):'No confirmada'}</strong></div>
       </div>
      </section>
-     {(quoteTab==='Resumen'||quoteTab==='Conceptos')&&<><h2 className="crm-quote-section-title">Conceptos incluidos</h2><Panel title="Productos y conceptos incluidos" className="crm-quote-invoice-items">
-      <p className="crm-inline-help">Precios de venta por concepto{q.items?.length?' · todos sin IVA':' · el desglose no consta en este presupuesto anterior'}.</p>
-      <QuoteLineItems items={q.items} total={q.amount} legacyProduct={q.product} grouped/>
-      <p className="crm-inline-help">Los mensajes comerciales se redactan fuera del CRM. Aquí se conserva exclusivamente el control del presupuesto.</p>
-     </Panel></>}
-     {quoteTab==='Resumen'&&<>{q.details&&<Panel title="Características y condiciones anotadas"><div className="note-area">{q.details}</div></Panel>}
-      <RelatedRecords title="Historial relacionado" rows={[...data.opportunities.filter(o=>o.id===q.opportunityId).map(o=>({kind:"Oportunidad",id:o.id,description:o.product,status:o.status,date:o.createdAt,to:"/oportunidades/"+o.id})),...(linked?[{kind:"Pedido",id:linked.id,description:linked.product,status:linked.factory,date:linked.createdAt,to:"/pedidos/"+linked.id}]:[]),...data.customers.filter(c=>linked?.customerId===c.id).map(c=>({kind:"Cliente",id:c.id,description:c.name,status:"Comprador",date:c.createdAt,to:"/clientes/"+c.id}))]}/>
-     </>}
+     {(quoteTab==='Resumen'||quoteTab==='Conceptos')&&<Panel title="Conceptos incluidos" className="crm-quote-invoice-items" extra={quoteTab==='Resumen'?<button type="button" className="crm-text-link crm-quote-compact-link" onClick={()=>setQuoteTab('Conceptos')}>Ver desglose <ArrowRight size={14}/></button>:undefined}>
+      {q.items?.length?<p className="crm-inline-help">Precios de venta sin IVA.</p>:null}
+      <QuoteLineItems items={q.items} total={q.amount} legacyProduct={q.product} grouped={quoteTab==='Conceptos'}/>
+      {quoteTab==='Conceptos'&&<p className="crm-inline-help">Los mensajes comerciales se redactan fuera del CRM. Aquí se conserva exclusivamente el control del presupuesto.</p>}
+     </Panel>}
+     {quoteTab==='Resumen'&&q.details&&<button type="button" className="crm-quote-compact-shortcut" onClick={()=>setQuoteTab('Conceptos')}><FileText size={17}/> Consultar características y condiciones <ArrowRight size={15}/></button>}
+     {quoteTab==='Conceptos'&&q.details&&<Panel title="Características y condiciones anotadas"><div className="note-area">{q.details}</div></Panel>}
+     {quoteTab==='Historial'&&<RelatedRecords title="Historial relacionado" rows={[...data.opportunities.filter(o=>o.id===q.opportunityId).map(o=>({kind:"Oportunidad",id:o.id,description:o.product,status:o.status,date:o.createdAt,to:"/oportunidades/"+o.id})),...(linked?[{kind:"Pedido",id:linked.id,description:linked.product,status:linked.factory,date:linked.createdAt,to:"/pedidos/"+linked.id}]:[]),...data.customers.filter(c=>linked?.customerId===c.id).map(c=>({kind:"Cliente",id:c.id,description:c.name,status:"Comprador",date:c.createdAt,to:"/clientes/"+c.id}))]}/>
+     }
      {quoteTab==='Estado y formalización'&&formalization}
      {quoteTab==='Documentación'&&documentation}
     </div>
     <aside className="crm-quote-invoice-side" aria-label="Resumen económico y comprador">
-     <section className="panel crm-quote-invoice-total"><span>{q.items?.length?'Total sin IVA':'Importe ofertado registrado'}</span><strong>{decimal(q.amount)}</strong><small>{q.items?.length?'Importe comercial del presupuesto':'Registro histórico sin desglose confirmado'}</small></section>
-     <Panel title="Datos del cliente">
-      <div className="crm-quote-buyer"><Initials name={q.name}/><div><strong>{q.name}</strong><span>{customer?.contact||opportunity?.contact||'Contacto no registrado'}</span></div></div>
+     <section className="panel crm-quote-invoice-total"><span>{q.items?.length?'Total sin IVA':'Importe ofertado registrado'}</span><strong>{decimal(q.amount)}</strong>{!q.items?.length&&<small>Registro histórico sin desglose confirmado</small>}
+      {quoteTab!=='Estado y formalización'&&<Button onClick={()=>setQuoteTab('Estado y formalización')}>{linked?'Consultar formalización':'Gestionar estado y validez'} <ArrowRight size={16}/></Button>}
+     </section>
+     <Panel title="Datos del cliente" className="crm-quote-context-panel">
+      <div className="crm-quote-buyer"><Initials name={q.name}/><div><strong>{q.name}</strong></div></div>
       <div className="info-grid"><Info label="Contacto" value={customer?.contact||opportunity?.contact||'Sin datos'}/><Info label="Canal" value={opportunity?.channel||'No identificado'}/><Info label="Origen de captación" value={opportunity?.originChannel||'No identificado'}/></div>
-      {q.opportunityId&&<Link className="crm-text-link" to={'/oportunidades/'+q.opportunityId}>Abrir solicitud relacionada <ArrowRight size={16}/></Link>}
-      {customer&&<Link className="crm-text-link" to={'/clientes/'+customer.id}>Abrir ficha del cliente <ArrowRight size={16}/></Link>}
+      <h4 className="minor-title">Datos de entrega</h4>
+      <div className="info-grid">
+       <Info label="Destino" value={customer?.destination||opportunity?.destination||'Por confirmar'}/>
+       <Info label="Entrega prevista" value={linked?.deliveryDate?dateText(linked.deliveryDate):'Sin fecha confirmada'}/>
+       <Info label="Pedido" value={linked?.id||'Sin pedido vinculado'}/>
+      </div>
+      {(q.opportunityId||customer||linked)&&<div className="crm-quote-context-links">
+       {q.opportunityId&&<Link className="crm-text-link" to={'/oportunidades/'+q.opportunityId}>Ver oportunidad <ArrowRight size={14}/></Link>}
+       {customer&&<Link className="crm-text-link" to={'/clientes/'+customer.id}>Ver cliente <ArrowRight size={14}/></Link>}
+       {linked&&<Link className="crm-text-link" to={'/pedidos/'+linked.id}>Ver pedido <ArrowRight size={14}/></Link>}
+      </div>}
      </Panel>
-     <Panel title="Datos de entrega"><div className="info-grid">
-      <Info label="Destino" value={customer?.destination||opportunity?.destination||'Por confirmar'}/>
-      <Info label="Entrega prevista" value={linked?.deliveryDate?dateText(linked.deliveryDate):'Sin fecha confirmada'}/>
-      <Info label="Pedido" value={linked?.id||'Sin pedido vinculado'}/>
-      </div>{linked&&<Link className="crm-text-link" to={'/pedidos/'+linked.id}>Abrir pedido <ArrowRight size={16}/></Link>}</Panel>
-     {quoteTab==='Resumen'&&<>{formalization}{documentation}</>}
     </aside>
    </div>
   </RecordBody>

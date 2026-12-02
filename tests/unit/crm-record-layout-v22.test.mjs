@@ -98,11 +98,26 @@ test('Oportunidad mantiene perfil fijo y seguimiento desplazable con los compone
 test('Presupuesto V22 replica ficha económica de dos columnas y conserva la formalización',()=>{
  const sales=read('src/pages/Sales.tsx'),app=read('src/App.tsx'),items=read('src/QuoteLineItems.tsx'),css=read('src/crm-record-detail-v22.css');
  const quote=sales.slice(sales.indexOf('export function QuoteDetail'),sales.indexOf('function Missing'));
- for(const marker of ['crm-quote-invoice-layout','crm-quote-invoice-total','Datos del cliente','Datos de entrega','<QuoteLineItems items={q.items} total={q.amount} legacyProduct={q.product} grouped/>','acceptQuote(q.id)','archiveQuote(q.id)','restoreQuote(q.id)','updateQuote(q.id,{validUntil:editValidUntil||undefined})','updateQuote(q.id,{status:currentStatus})','Documentación oficial','Historial relacionado','Comisión interna (aparte)','Porte interno orientativo (no suma)'])assert.ok(quote.includes(marker),marker);
+ for(const marker of ['crm-quote-invoice-layout','crm-quote-invoice-total','Datos del cliente','Datos de entrega','<QuoteLineItems items={q.items} total={q.amount} legacyProduct={q.product} grouped={quoteTab===\'Conceptos\'}/>','acceptQuote(q.id)','archiveQuote(q.id)','restoreQuote(q.id)','updateQuote(q.id,{validUntil:editValidUntil||undefined})','updateQuote(q.id,{status:currentStatus})','Documentación oficial','Historial relacionado','Comisión interna (aparte)','Porte interno orientativo (no suma)'])assert.ok(quote.includes(marker),marker);
  assert.ok(app.includes('onFocusedRecord=onOpportunityDetail||onQuoteDetail'));
  assert.ok(items.includes('quoteItemsSubtotal(group.lines)'));
  assert.ok(items.includes('grouped=false'));
  assert.ok(items.includes('difference'));
  assert.ok(css.includes('REG-CRM-V22-QUOTE-INVOICE-0212'));
  assert.ok(css.includes('grid-template-columns:minmax(0,2.2fr) minmax(280px,1fr)'));
+});
+
+test('Resumen compacto de presupuesto sin duplicar gestión ni documentación',()=>{
+ const sales=read('src/pages/Sales.tsx'),css=read('src/crm-record-detail-v22.css');
+ const quote=sales.slice(sales.indexOf('export function QuoteDetail'),sales.indexOf('function Missing'));
+ assert.ok(quote.includes("quoteTab==='Estado y formalización'&&formalization"));
+ assert.ok(quote.includes("quoteTab==='Documentación'&&documentation"));
+ assert.ok(quote.includes("quoteTab==='Historial'&&<RelatedRecords"));
+ assert.ok(quote.includes("quoteTab==='Conceptos'&&q.details"));
+ assert.ok(!quote.includes('{formalization}{documentation}'));
+ assert.ok(quote.includes("grouped={quoteTab==='Conceptos'}"));
+ assert.ok(quote.includes('Gestionar estado y validez'));
+ assert.ok(quote.includes('crm-quote-context-panel'));
+ assert.ok(css.includes('REG-CRM-V22-QUOTE-COMPACT-0212'));
+ assert.ok(css.includes('--quote-local-gap:12px'));
 });
