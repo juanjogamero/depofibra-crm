@@ -187,13 +187,13 @@ function Sidebar({ mobileOpen, onClose, collapsed, onToggle, onSignOut }: { mobi
             <n.icon size={18} strokeWidth={1.9}/><span>{n.label}</span>
             {n.badge !== undefined && n.badge>0 && <span className="nav-count">{n.badge}</span>}
           </NavLink>)}
+          {g.caption===(role==='direccion'?'ESPACIO DE TRABAJO':'ÁREA DEL FABRICANTE')&&<div className="sidebar-utility-group">
+            <SidebarNotifications collapsed={collapsed} closeMobile={onClose}/>
+            {role==='direccion'&&<button type="button" className="nav-link sidebar-search-action" onClick={openSidebarSearch} aria-label="Buscar en el CRM" title="Buscar en el CRM">
+              <Search size={18} strokeWidth={1.9}/><span>Buscar en CRM</span>
+            </button>}
+          </div>}
         </div>)}
-        {g.caption===(role==='direccion'?'ESPACIO DE TRABAJO':'ÁREA DEL FABRICANTE')&&<div className="sidebar-utility-group" key={g.caption+'-utilities'}>
-          <SidebarNotifications collapsed={collapsed} closeMobile={onClose}/>
-          {role==='direccion'&&<button type="button" className="nav-link sidebar-search-action" onClick={openSidebarSearch} aria-label="Buscar en el CRM" title="Buscar en el CRM">
-            <Search size={18} strokeWidth={1.9}/><span>Buscar en CRM</span>
-          </button>}
-        </div>}
       </div>
       <div className="sidebar-bottom sidebar-account-bottom">
         {accountOpen&&<nav id="sidebar-account-menu" className="sidebar-account-menu" aria-label="Opciones de la cuenta">
