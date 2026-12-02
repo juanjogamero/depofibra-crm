@@ -183,3 +183,16 @@ test('Pedido consulta sencilla y acciones por fase sin duplicar datos ni alterar
  assert.ok(order.includes('verifyPayment(o.id,payMode,paymentAmount'));
  assert.ok(css.includes('REG-CRM-V22-ORDER-MINIMAL-0212'));
 });
+
+test('Acceso a cliente mediante icono junto a la acción principal del pedido',()=>{
+ const ops=read('src/pages/Operations.tsx'),css=read('src/crm-record-detail-v22.css');
+ const order=ops.slice(ops.indexOf('export function OrderDetail'),ops.indexOf('export function Commissions'));
+ const row=order.slice(order.indexOf('className="crm-order-primary-row"'),order.indexOf('className="crm-op-profile-registration"'));
+ assert.ok(row.includes('onClick={()=>setTab(workflowTab)}'));
+ assert.ok(row.includes("role==='direccion'&&customer&&<Link"));
+ assert.ok(row.includes("to={'/clientes/'+customer.id}"));
+ assert.ok(row.includes('aria-label="Abrir ficha del cliente"'));
+ assert.ok(row.includes('<UserRound'));
+ assert.ok(!order.includes('crm-order-client-link'));
+ assert.ok(css.includes('REG-CRM-V22-ORDER-CLIENT-ICON-0212'));
+});

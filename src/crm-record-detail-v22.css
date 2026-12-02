@@ -636,8 +636,12 @@
 
 /* REG-CRM-V22-ORDER-MINIMAL-0212 · Un dato, una ubicación; una acción principal.
    El resumen es una ficha de consulta; cada pestaña conserva sus controles reales. */
-.app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .crm-op-profile-primary {margin-top:8px;}
-.app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .crm-order-client-link {display:flex;align-items:center;gap:6px;padding:8px 0;color:#01488e;}
+/* REG-CRM-V22-ORDER-CLIENT-ICON-0212 · Acceso compacto al cliente junto a la acción principal. */
+.app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .crm-order-primary-row {display:flex;align-items:stretch;gap:8px;margin-top:8px;width:100%;flex-shrink:0;}
+.app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .crm-order-primary-row .crm-op-profile-primary {margin:0;flex:1 1 0;min-width:0;width:auto;}
+.app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .crm-order-client-icon {box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:0 0 42px;min-height:40px;border:1px solid #d5e0ea;border-radius:12px;background:#fff;color:#01488e;text-decoration:none;}
+.app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .crm-order-client-icon:hover {background:#eaf2fb;border-color:#01488e;}
+.app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .crm-order-client-icon:focus-visible {outline:2px solid #01488e;outline-offset:2px;}
 .app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .crm-record-stack {width:100%;min-width:0;gap:12px;}
 .app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .crm-order-minimal-items .crm-quote-breakdown-compact table {width:100%;min-width:420px;table-layout:auto;}
 .app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .crm-order-minimal-items .crm-quote-breakdown-compact :is(td,th) {padding:8px 10px;}

@@ -1,6 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { Bell, CalendarDays, CalendarPlus, Check, CheckCircle2, ChevronDown, ChevronRight, Clock3, CreditCard, Download, Factory, FileText, Filter, MapPin, Package, Plus, Search, Shield, Truck, UploadCloud, Wallet, X } from 'lucide-react';
+import { Bell, CalendarDays, CalendarPlus, Check, CheckCircle2, ChevronDown, ChevronRight, Clock3, CreditCard, Download, Factory, FileText, Filter, MapPin, Package, Plus, Search, Shield, Truck, UploadCloud, UserRound, Wallet, X } from 'lucide-react';
 import { useCrm } from '../store';
 import QuoteLineItems from '../QuoteLineItems';
 import { RecordBody, RecordTabs, RelatedRecords } from './RecordLayoutV22';
@@ -697,10 +697,13 @@ export function OrderDetail(){
   <aside className="crm-op-profile" aria-label="Datos del pedido">
    <Back to="/pedidos" label="Volver a pedidos"/>
    <div className="crm-op-profile-identity"><Initials name={o.buyerName}/><div className="crm-op-profile-identity-copy"><h1>{o.buyerName}</h1><p>{o.product} · {o.capacity}</p><div className="crm-op-profile-meta"><Status value={o.factory}/><span>{o.id}</span></div></div></div>
-   <Button className="crm-op-profile-primary" onClick={()=>setTab(workflowTab)}>{nextLabel}<ChevronRight size={16}/></Button>
+   <div className="crm-order-primary-row">
+    <Button className="crm-op-profile-primary" onClick={()=>setTab(workflowTab)}>{nextLabel}<ChevronRight size={16}/></Button>
+    {role==='direccion'&&customer&&<Link className="crm-order-client-icon" to={'/clientes/'+customer.id} aria-label="Abrir ficha del cliente" title="Abrir ficha del cliente"><UserRound size={20} aria-hidden="true"/></Link>}
+   </div>
    <div className="crm-op-profile-registration"><CalendarDays size={15}/><span>Registrado el {dateText(o.createdAt)}</span></div>
    <div className="crm-op-profile-fields" tabIndex={0} role="region" aria-label="Datos del perfil"><div className="info-grid">
-    <Info label="Primer pago" value={paid?'Verificado':'Pendiente'}/><Info label={payable?'Entrega efectiva':'Entrega prevista'} value={payable?(o.deliveredAt?dateText(o.deliveredAt.slice(0,10)):'Fecha no registrada'):dateText(o.deliveryDate)}/><Info label="Destino" value={customer?.destination||'Por confirmar'}/>{role==='direccion'&&customer&&<Link className="crm-text-link crm-order-client-link" to={'/clientes/'+customer.id}>Ver cliente <ChevronRight size={14}/></Link>}
+    <Info label="Primer pago" value={paid?'Verificado':'Pendiente'}/><Info label={payable?'Entrega efectiva':'Entrega prevista'} value={payable?(o.deliveredAt?dateText(o.deliveredAt.slice(0,10)):'Fecha no registrada'):dateText(o.deliveryDate)}/><Info label="Destino" value={customer?.destination||'Por confirmar'}/>
    </div></div>
   </aside>
   <section className="crm-op-workspace" aria-label="Seguimiento del pedido">
