@@ -139,9 +139,8 @@
 .crm-topbar-empty strong { font: 700 13px/20px "Plus Jakarta Sans", Inter, sans-serif; }
 .crm-topbar-empty p { font: 400 12px/18px Inter, sans-serif; color: #72889a; margin: 0; }
 .crm-topbar-notice-footnote { margin: 0; padding: 11px 17px; color: #75899a; font: 400 11px/17px Inter, sans-serif; background: #f8fafc; border-top: 1px solid #e9eef2; }
-/* El perfil se traslada arriba. Se mantiene la implementación anterior
- * en código sin borrar rutas, eventos ni lógica de cierre de sesión. */
-.sidebar.sidebar-reference .sidebar-bottom.sidebar-account-bottom { display: none !important; }
+/* La cuenta vuelve al lateral en V22. El estilo nuevo se define
+ * en crm-sidebar-actions-v22.css, conservando el menú original. */
 @media (max-width: 840px) {
   .app-body > .crm-topbar { flex-basis: 65px; min-height: 65px; padding: 0 14px 0 58px; }
   .app-body .dashboard-mobile-menu { top: 13px; left: 13px; right: auto; z-index: 45; }
