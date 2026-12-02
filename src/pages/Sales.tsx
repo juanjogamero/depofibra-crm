@@ -370,7 +370,7 @@ export function OpportunityDetail(){
    {!o.deletedAt&&<Link className="btn btn-primary crm-op-profile-primary" to={'/presupuestos/nuevo?op='+o.id}><Plus size={16}/>Preparar presupuesto</Link>}
    <div className="crm-op-profile-registration"><CalendarDays size={15}/><span>Registrada el {dateText(o.createdAt)}</span></div>
    <div className="crm-op-profile-tabs" role="group" aria-label="Información del perfil">{(['Contacto','Consulta'] as const).map(t=><button type="button" key={t} aria-pressed={profileTab===t} className={profileTab===t?'selected':''} onClick={()=>setProfileTab(t)}>{t==='Contacto'?'Datos de contacto':'Datos de consulta'}</button>)}</div>
-   <div className="crm-op-profile-fields">
+   <div className="crm-op-profile-fields" tabIndex={0} role="region" aria-label="Datos del perfil">
     {profileTab==='Contacto'?<div className="info-grid">
      <Info label="Contacto" value={o.contact||'Sin datos'}/><Info label="Localidad" value={o.destination||'Pendiente'}/><Info label="Alias" value={o.alias||'No disponible'}/><Info label="Origen de captación" value={o.originChannel||'No identificado'}/><Info label="Canal de contacto" value={o.channel}/>
     </div>:<div className="info-grid">

@@ -36,11 +36,12 @@
 .app-root .app-main .page.crm-record-v22 .detail-tabs button:hover {color:#01488e;}
 .app-root .app-main .page.crm-record-v22 .tab-count {background:#eaf2fb;color:#01488e;border-radius:6px;padding:0 5px;font:600 12px/18px Inter,sans-serif;}
 .app-root .app-main .page.crm-record-v22 .crm-record-body-frame {display:grid;grid-template-columns:minmax(0,1fr);flex:1 1 auto;min-height:0;min-width:0;gap:12px;}
-.app-root .app-main .page.crm-record-v22 .crm-record-body-frame.has-overflow {grid-template-columns:minmax(0,1fr) 12px;}
+.app-root .app-main .page.crm-record-v22 .crm-record-body-frame.has-overflow {grid-template-columns:minmax(0,1fr) 8px;}
 .app-root .app-main .page.crm-record-v22 .crm-record-body-scroll {min-width:0;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none;}
 .app-root .app-main .page.crm-record-v22 .crm-record-body-scroll::-webkit-scrollbar {width:0;height:0;}
 .app-root .app-main .page.crm-record-v22 .crm-record-body-content {display:flex;flex-direction:column;gap:16px;min-width:0;padding:0 0 16px;box-sizing:border-box;}
-.app-root .app-main .page.crm-record-v22 .crm-record-scroll-rail {position:relative;min-height:0;width:12px;background:#e9edf0;border-radius:8px;cursor:pointer;touch-action:none;user-select:none;}
+.app-root .app-main .page.crm-record-v22 .crm-record-scroll-rail {position:relative;min-height:0;width:8px;background:transparent;border-radius:6px;cursor:pointer;touch-action:none;user-select:none;}
+.app-root .app-main .page.crm-record-v22 .crm-record-scroll-rail::before {content:"";position:absolute;inset:0 2px;background:#e1e9ef;border-radius:6px;pointer-events:none;}
 .app-root .app-main .page.crm-record-v22 .crm-record-scroll-rail > span {position:absolute;left:2px;right:2px;border-radius:6px;background:#8195a5;pointer-events:none;}
 .app-root .app-main .page.crm-record-v22 .crm-record-scroll-rail:hover > span {background:#01488e;}
 .app-root .app-main .page.crm-record-v22 :is(.detail-grid,.crm-order-overview-grid) {display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:start;gap:16px;margin:0;height:auto;min-width:0;max-height:none;}
@@ -262,8 +263,8 @@
 .app-root .app-body .app-main .page.crm-order-steps-v22 .crm-office-flow>.crm-order-disclosure {width:auto;margin:8px 12px;}
 .app-root .app-body .app-main .page.crm-order-steps-v22 .crm-office-flow .crm-order-current-action {background:#eaf2fb;border-bottom:1px solid #cddff0;}
 .app-root .app-body .app-main .page.crm-order-steps-v22 .crm-office-flow .crm-order-current-action .crm-office-primary {background:#01488e;color:white;border-color:#01488e;}
-.app-root .app-body .app-main .page:is(.crm-order-steps-v22,.crm-opportunity-profile-v22) .crm-record-body-frame.has-overflow {grid-template-columns:minmax(0,1fr) 16px;gap:8px;}
-.app-root .app-body .app-main .page:is(.crm-order-steps-v22,.crm-opportunity-profile-v22) .crm-record-scroll-rail {width:16px;background:#e1e9ef;border:1px solid #d6e1ea;box-sizing:border-box;}
+.app-root .app-body .app-main .page:is(.crm-order-steps-v22,.crm-opportunity-profile-v22) .crm-record-body-frame.has-overflow {grid-template-columns:minmax(0,1fr) 8px;gap:6px;}
+.app-root .app-body .app-main .page:is(.crm-order-steps-v22,.crm-opportunity-profile-v22) .crm-record-scroll-rail {width:8px;background:transparent;border:0;box-sizing:border-box;}
 .app-root .app-body .app-main .page:is(.crm-order-steps-v22,.crm-opportunity-profile-v22) .crm-record-scroll-rail>span {background:#01488e;left:2px;right:2px;}
 .app-root .app-body .app-main .page:is(.crm-order-steps-v22,.crm-opportunity-profile-v22) .crm-record-scroll-hint {flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:8px;min-height:36px;margin-top:4px;padding:6px 12px;border:1px solid #dce5eb;border-radius:8px;background:#f7f9fb;color:#52697d;font:600 12px/18px Inter,sans-serif;cursor:pointer;}
 .app-root .app-body .app-main .page:is(.crm-order-steps-v22,.crm-opportunity-profile-v22) .crm-record-scroll-hint.has-more {background:#eaf2fb;color:#01488e;border-color:#cddff0;}
@@ -370,8 +371,8 @@
 /* REG-CRM-V22-OPPORTUNITY-NAV-SCROLL-0212
    REG-CRM-V22-OPPORTUNITY-FIXED-PROFILE-0212
    Perfil de consulta fijo y zona de trabajo con el RecordBody compartido.
-   Si el contenido izquierdo no cabe por altura, zoom o valores largos,
-   el área principal puede crecer: no truncar ni ocultar datos. */
+   La carcasa no se desplaza en escritorio. Si los datos de perfil no caben,
+   solo se desplaza su lista de campos; en móvil hay una lectura continua. */
 .app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-profile {
  padding:var(--record-panel-inset);gap:0;min-width:0;box-sizing:border-box;
 }
@@ -429,24 +430,29 @@
    contain:size en la derecha impide que sus datos alarguen la columna izquierda. */
 @media(min-width:841px) and (min-height:540px){
  .app-root.crm-opportunity-focus>.app-body>.app-main:has(> .page.crm-opportunity-profile-v22) {
-  display:flex!important;flex-direction:column;overflow-y:auto!important;scrollbar-gutter:auto;
+  display:flex!important;flex-direction:column;overflow:hidden!important;overflow-y:hidden!important;scrollbar-gutter:auto;
  }
  .app-root.crm-opportunity-focus .app-main>.page.page-crm-record.crm-record-v22.crm-opportunity-profile-v22 {
   display:grid!important;grid-template-columns:minmax(280px, min(32%, 360px)) minmax(0,1fr);
-  grid-template-rows:minmax(min-content,1fr);flex:1 0 0!important;height:auto!important;min-height:min-content!important;
-  max-height:none!important;align-items:stretch;overflow:visible!important;
+  grid-template-rows:minmax(0,1fr);flex:1 1 0!important;height:auto!important;min-height:0!important;
+  max-height:none!important;align-items:stretch;overflow:hidden!important;
  }
  .app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-profile {
-  align-self:stretch;height:auto;min-height:min-content;overflow:visible;
+  align-self:stretch;height:auto;min-height:0;overflow:hidden;
  }
  .app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-workspace {
   contain:size;min-height:0;height:auto;overflow:hidden;
+ }
+ .app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-profile>:not(.crm-op-profile-fields) {flex-shrink:0;}
+ .app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-profile-fields {
+  flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#8195a5 transparent;
+ 
  }
  .app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-record-body-frame {
   display:grid!important;flex:1 1 0!important;grid-template-rows:minmax(0,1fr);min-height:0;max-height:none;
  }
  .app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-record-body-frame.has-overflow {
-  grid-template-columns:minmax(0,1fr) 16px;gap:8px;
+  grid-template-columns:minmax(0,1fr) 8px;gap:6px;
  }
  .app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-record-body-scroll {
   overflow-y:auto!important;overflow-x:hidden!important;height:auto!important;min-height:0;max-height:none!important;overscroll-behavior:contain;
@@ -572,4 +578,27 @@
 @media(max-width:600px){
  .app-root .app-body .app-main .page.crm-opportunity-profile-v22 .crm-quote-embedded-v22 .crm-quote-document-meta {grid-template-columns:minmax(0,1fr);}
  .app-root .app-body .app-main .page.crm-opportunity-profile-v22 .crm-quote-embedded-v22 .crm-quote-document-amount {padding:8px 0 0;border-left:0;border-top:1px solid #e6eaed;}
+}
+
+/* REG-CRM-V22-SLIM-DATA-SCROLL-0212 · Rail visual 4px, zona de agarre 8px.
+   Mantener rueda, teclado y arrastre; únicamente los datos desbordan. */
+.app-root .app-body .app-main .page.crm-record-v22 .crm-record-scroll-rail:hover>span,
+.app-root .app-body .app-main .page.crm-record-v22 .crm-record-scroll-rail:focus-visible>span {left:1px;right:1px;background:#01488e;}
+@media screen and (min-width:841px) and (min-height:540px){
+ .app-root.crm-opportunity-focus>.app-body>.app-main:has(> .page.crm-opportunity-profile-v22) {overflow:hidden!important;min-height:0!important;}
+ .app-root.crm-opportunity-focus .app-main>.page.page-crm-record.crm-record-v22.crm-opportunity-profile-v22 {grid-template-rows:minmax(0,1fr);flex:1 1 0!important;min-height:0!important;overflow:hidden!important;}
+ .app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-workspace {display:flex;flex-direction:column;min-height:0;overflow:hidden;}
+ .app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-record-body-frame {flex:1 1 0!important;min-height:0;grid-template-rows:minmax(0,1fr);}
+ .app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-record-body-frame.has-overflow {grid-template-columns:minmax(0,1fr) 8px;gap:6px;}
+ .app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-record-body-scroll {overflow-y:auto!important;min-height:0;}
+ .app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-profile-fields::-webkit-scrollbar {width:5px;}
+ .app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-profile-fields::-webkit-scrollbar-thumb {background:#8195a5;border-radius:5px;}
+}
+@media screen and (min-width:841px) and (max-height:700px){
+ .app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-profile {padding-block:12px;}
+ .app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-profile-actions :is(button,a)>span {width:32px;height:32px;}
+ .app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-profile-registration {margin-block:6px;}
+ .app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-workspace {padding-block:12px;}
+ .app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .crm-op-workspace-header {margin-bottom:8px;}
+ .app-root.crm-opportunity-focus .crm-opportunity-profile-v22 .detail-tabs {margin-bottom:8px!important;}
 }

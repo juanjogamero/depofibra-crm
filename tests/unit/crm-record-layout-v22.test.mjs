@@ -86,7 +86,7 @@ test('Oportunidad mantiene perfil fijo y seguimiento desplazable con los compone
  assert.ok(!detail.includes('showScrollHint'));
  assert.ok(detail.includes('className="crm-op-followup-panel"'));
  const scoped=css.slice(css.indexOf('REG-CRM-V22-OPPORTUNITY-FIXED-PROFILE-0212'));
- assert.ok(scoped.includes('grid-template-rows:minmax(min-content,1fr)'));
+ assert.ok(scoped.includes('grid-template-rows:minmax(0,1fr)'));
  assert.ok(scoped.includes('contain:size;min-height:0;height:auto;overflow:hidden'));
  assert.ok(scoped.includes('overflow-y:auto!important;overflow-x:hidden!important'));
  assert.ok(scoped.includes('padding:var(--record-panel-inset)'));
@@ -117,4 +117,17 @@ test('Presupuesto integrado en oportunidad sin perder acciones y con rutas antig
  assert.ok(items.includes('difference'));
  assert.ok(items.includes('Este registro anterior no incluye precios por partida'));
  assert.ok(css.includes('REG-CRM-V22-QUOTE-IN-OPPORTUNITY-0212'));
+});
+
+test('Fichas con carril fino y oportunidad con carcasa fija en escritorio',()=>{
+ const css=read('src/crm-record-detail-v22.css'),sales=read('src/pages/Sales.tsx');
+ const scoped=css.slice(css.indexOf('REG-CRM-V22-SLIM-DATA-SCROLL-0212'));
+ assert.ok(scoped.includes('grid-template-columns:minmax(0,1fr) 8px;gap:6px'));
+ assert.ok(scoped.includes('.app-main:has(> .page.crm-opportunity-profile-v22) {overflow:hidden!important;min-height:0!important;}'));
+ assert.ok(scoped.includes('grid-template-rows:minmax(0,1fr);flex:1 1 0!important;min-height:0!important;overflow:hidden!important'));
+ assert.ok(scoped.includes('.crm-record-body-scroll {overflow-y:auto!important;min-height:0;}'));
+ assert.ok(css.includes('width:8px;background:transparent'));
+ assert.ok(css.includes('inset:0 2px;background:#e1e9ef'));
+ assert.ok(css.includes('flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden'));
+ assert.ok(sales.includes('className="crm-op-profile-fields" tabIndex={0} role="region"'));
 });
