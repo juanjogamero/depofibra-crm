@@ -13,7 +13,9 @@ const quoteStatuses:QuoteStatus[]=['Borrador','Enviado','Aceptado','Rechazado'];
 
 type OpportunityQuickFilter = 'Todas'|'Nueva'|'En gestión'|'Por presupuestar'|'Presupuesto enviado'|'Aceptada'|'Perdida';
 type OpportunitySort = 'Recientes'|'Antiguas'|'Próximo seguimiento';
-const formatRangeDate=(iso:string)=>new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'short',year:'numeric'}).foexport function Opportunities(){
+const formatRangeDate=(iso:string)=>new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'short',year:'numeric'}).format(new Date(iso+'T12:00:00'));
+
+export function Opportunities(){
  const {data,addOpportunity,restoreOpportunity}=useCrm();
  const nav=useNavigate();
  const [search,setSearch]=useState('');
@@ -245,12 +247,6 @@ const formatRangeDate=(iso:string)=>new Intl.DateTimeFormat('es-ES',{day:'numeri
      values={quickAnswers} onChange={(id,value)=>setQuickAnswers(old=>({...old,[id]:value}))}/>
    <Field label="Enlace a la conversación"><input value={form.conversation} onChange={e=>setForm({...form,conversation:e.target.value})} placeholder="https://... (opcional)"/></Field><Field label="Necesidad del comprador"><textarea rows={3} value={form.message} onChange={e=>setForm({...form,message:e.target.value})}/></Field>
    <div className="modal-actions"><Button variant="outline" onClick={()=>setModal(false)}>Cancelar</Button><Button type="submit"><Check size={16}/>Guardar solicitud</Button></div><NoteDemo/>
- </form></Modal>}
-
- </div>;
-}
-
-/>
  </form></Modal>}
 
  </div>;
