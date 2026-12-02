@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { Bell, CalendarDays, CalendarPlus, Check, CheckCircle2, ChevronDown, ChevronRight, Clock3, CreditCard, Download, Factory, FileText, Filter, MapPin, MoreHorizontal, Package, Plus, Search, Shield, Truck, UploadCloud, Wallet, X } from 'lucide-react';
+import { Bell, CalendarDays, CalendarPlus, Check, CheckCircle2, ChevronDown, ChevronRight, Clock3, CreditCard, Download, Factory, FileText, Filter, MapPin, Package, Plus, Search, Shield, Truck, UploadCloud, Wallet, X } from 'lucide-react';
 import { useCrm } from '../store';
 import QuoteLineItems from '../QuoteLineItems';
 import { type FactoryStatus, type ProductConfiguration, type Order, dateText, money, today } from '../domain';
@@ -181,7 +181,7 @@ export function Clients(){
              <td className="clients-col-docs"><span className={'clients-count is-docs'+(c.documentNames.length?' has-items':'')}>{c.documentNames.length} {c.documentNames.length===1?'referencia':'referencias'}</span></td>
              <td className="clients-col-date"><time dateTime={c.createdAt}>{dateText(c.createdAt)}</time></td>
              <td className="op-col-open"><Link className="op-row-open" to={'/clientes/'+c.id}
-               onClick={e=>e.stopPropagation()} aria-label={'Abrir ficha de '+c.name}><MoreHorizontal size={20}/></Link></td>
+               onClick={e=>e.stopPropagation()} aria-label={'Abrir ficha de '+c.name}><ChevronRight size={17}/></Link></td>
            </tr>;
          })}</tbody>
        </table>
@@ -428,7 +428,7 @@ export function Orders(){
                <span className="orders-delivery">{o.deliveryDate?'Entrega indicada: '+dateText(o.deliveryDate):'Entrega por confirmar'}</span></td>
              <td className="orders-col-date"><time dateTime={o.createdAt}>{dateText(o.createdAt)}</time></td>
              <td className="op-col-open"><Link className="op-row-open" to={'/pedidos/'+o.id}
-               onClick={e=>e.stopPropagation()} aria-label={'Abrir pedido '+o.id}><MoreHorizontal size={20}/></Link></td>
+               onClick={e=>e.stopPropagation()} aria-label={'Abrir pedido '+o.id}><ChevronRight size={17}/></Link></td>
            </tr>;
          })}</tbody>
        </table>
@@ -897,7 +897,7 @@ export function Commissions(){
              <td className="commission-col-due"><strong className={'commission-amount'+(balance>0?' has-balance':'')}>{money(balance)}</strong></td>
              <td className="commission-col-status"><span className={'commission-state '+tone}>{state}</span></td>
              <td className="commission-col-open"><Link to={orderUrl} className="op-row-open"
-               aria-label={'Abrir comisiones del pedido '+o.id} onClick={e=>e.stopPropagation()}><MoreHorizontal size={20}/></Link></td>
+               aria-label={'Abrir comisiones del pedido '+o.id} onClick={e=>e.stopPropagation()}><ChevronRight size={17}/></Link></td>
            </tr>;
          })}</tbody>
        </table>
