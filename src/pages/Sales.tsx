@@ -1,9 +1,12 @@
-import { useState, type FormEvent } from 'react';
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { ArrowRight, CalendarDays, Check, CheckCircle2, ChevronDown, ChevronRight, CircleAlert, Download, FileText, Filter, MapPin, Package, Plus, Search, Shield, Truck, ExternalLink, X, Pencil, Trash2, RotateCcw, Archive, ClipboardCheck } from 'lucide-react';
+import { useState, useEffect, useRef, type FormEvent } from 'react';
+import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { ArrowRight, CalendarDays, Check, CheckCircle2, ChevronDown, ChevronRight, CircleAlert, Download, FileText, Filter, LayoutGrid, List, MoreHorizontal, MapPin, Package, Plus, Search, Shield, Truck, ExternalLink, X, Pencil, Trash2, RotateCcw, Archive, ClipboardCheck } from 'lucide-react';
 import { useCrm } from '../store';
 import OpportunityAttributeFields from './OpportunityAttributeFields';
+import OpportunityWizard from './OpportunityWizard';
 import QuoteLineItems from '../QuoteLineItems';
+import { RecordBody, RecordTabs, RelatedRecords } from './RecordLayoutV22';
+import { createPortal } from 'react-dom';
 import { CHANNELS, sourceChannel, type OpportunityStatus, type Channel, type QuoteStatus, type QuoteItemKind, type QuoteLineItem, quoteItemsSubtotal, quoteItemTotal, roundEuros, uid, decimal, money, dateText, today } from '../domain';
 import { ActionLink, Back, Button, Empty, Field, Info, Initials, Modal, NoteDemo, PageHeader, Panel, Pill, Status, Timeline } from '../ui';
 
@@ -15,8 +18,34 @@ type OpportunityQuickFilter = 'Todas'|'Nueva'|'En gestión'|'Por presupuestar'|'
 type OpportunitySort = 'Recientes'|'Antiguas'|'Próximo seguimiento';
 const formatRangeDate=(iso:string)=>new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'short',year:'numeric'}).format(new Date(iso+'T12:00:00'));
 
+
+// Menú en portal para que no se recorte en la última fila de una tabla con scroll.
+function OpportunityRowActions({id,name,onArchive}:{id:string;name:string;onArchive:()=>void}){
+ const [position,setPosition]=useState<{left:number;top:number}|null>(null);
+ const trigger=useRef<HTMLButtonElement>(null);
+ const menu=useRef<HTMLDivElement>(null);
+ useEffect(()=>{
+   if(!position)return;
+   const outside=(e:PointerEvent)=>{if(e.target instanceof Node&&!trigger.current?.contains(e.target)&&!menu.current?.contains(e.target))setPosition(null)};
+   const keyboard=(e:KeyboardEvent)=>{if(e.key==='Escape'){setPosition(null);trigger.current?.focus()}};
+   const close=()=>setPosition(null);
+   document.addEventListener('pointerdown',outside);document.addEventListener('keydown',keyboard);
+   window.addEventListener('resize',close);window.addEventListener('scroll',close,true);
+   menu.current?.querySelector('a')?.focus();
+   return()=>{document.removeEventListener('pointerdown',outside);document.removeEventListener('keydown',keyboard);window.removeEventListener('resize',close);window.removeEventListener('scroll',close,true)};
+ },[position]);
+ return <>
+  <button type="button" ref={trigger} className="op-row-open op-actions-trigger" title="Acciones" aria-label={'Acciones de '+name} aria-expanded={Boolean(position)}
+    onClick={e=>{e.stopPropagation();if(position){setPosition(null);return}const r=e.currentTarget.getBoundingClientRect();setPosition({left:Math.max(8,Math.min(r.right-176,window.innerWidth-184)),top:r.bottom+104<window.innerHeight?r.bottom+6:Math.max(8,r.top-100)})}}><MoreHorizontal size={20}/></button>
+  {position&&createPortal(<div ref={menu} className="op-row-action-menu" style={position} aria-label={'Acciones de '+name} onClick={e=>e.stopPropagation()}>
+    <Link to={'/oportunidades/'+id} onClick={()=>setPosition(null)}><ExternalLink size={16}/>Ver ficha</Link>
+    <button type="button" className="op-action-danger" onClick={()=>{setPosition(null);onArchive()}}><Trash2 size={16}/>Eliminar</button>
+  </div>,document.body)}
+ </>;
+}
+
 export function Opportunities(){
- const {data,addOpportunity,restoreOpportunity}=useCrm();
+ const {data,restoreOpportunity,deleteOpportunity}=useCrm();
  const nav=useNavigate();
  const [search,setSearch]=useState('');
  const [quick,setQuick]=useState<OpportunityQuickFilter>('Todas');
@@ -28,11 +57,13 @@ export function Opportunities(){
  const [dateTo,setDateTo]=useState('');
  const [filtersOpen,setFiltersOpen]=useState(false);
  const [datesOpen,setDatesOpen]=useState(false);
- const [modal,setModal]=useState(false);
+ const [createParams,setCreateParams]=useSearchParams();
+ const modal=createParams.get('nueva')==='1';
+ const openCreate=()=>setCreateParams(old=>{const next=new URLSearchParams(old);next.set('nueva','1');return next;});
+ const closeCreate=()=>setCreateParams(old=>{const next=new URLSearchParams(old);next.delete('nueva');return next;},{replace:true});
  const [showDeleted,setShowDeleted]=useState(false);
- const [form,setForm]=useState({name:'',channel:'WhatsApp' as Channel,originChannel:'' as Channel|'',contact:'',alias:'',conversation:'',product:'Depósito vertical base plana',capacity:'',destination:'',message:'',nextDate:today()});
- const [quickCategoryId,setQuickCategoryId]=useState('');
- const [quickAnswers,setQuickAnswers]=useState<Record<string,string>>({});
+ const [viewMode,setViewMode]=useState<'table'|'cards'>('table');
+ const listScrollRef=useRef<HTMLDivElement>(null);
  const isClosed=(s:OpportunityStatus)=>s==='Aceptada'||s==='Perdida';
  const isOverdue=(o:{status:OpportunityStatus;nextDate:string})=>Boolean(o.nextDate&&o.nextDate<today()&&!isClosed(o.status));
  const quickMatch=(s:OpportunityStatus,k:OpportunityQuickFilter)=>k==='Todas'||(k==='En gestión'?(s==='Cualificación'||s==='Seguimiento'):s===k);
@@ -84,59 +115,84 @@ export function Opportunities(){
    setTimeout(()=>URL.revokeObjectURL(url),1000);
  };
  const clearFilters=()=>{setSearch('');setQuick('Todas');setStatus('Todos los estados');setChannel('Todos los canales');setSort('Recientes');setOverdueOnly(false);setDateFrom('');setDateTo('')};
- const save=(e:FormEvent)=>{e.preventDefault();if(!form.name.trim()||!form.product.trim())return;const cat=data.productCategories?.find(c=>c.id===quickCategoryId);addOpportunity({...form,originChannel:form.originChannel||undefined,name:form.name.trim(),status:'Nueva',nextAction:'Responder consulta inicial',categoryId:cat?.id,attributeAnswers:cat?.attributes.filter(a=>a.responseType&&!a.hidden&&quickAnswers[a.id]?.trim()).map(a=>({attributeId:a.id,label:a.label,value:quickAnswers[a.id]}))});setModal(false);setQuickCategoryId('');setQuickAnswers({});setForm({...form,name:'',contact:'',alias:'',capacity:'',destination:'',message:''})};
- return <div className="page page-opportunities">
+
+ useEffect(()=>{if(listScrollRef.current)listScrollRef.current.scrollTop=0;},[search,quick,status,channel,sort,overdueOnly,dateFrom,dateTo,showDeleted,viewMode]);
+ return <div className="page page-opportunities op-products-reference-v22">
+  <div className="op-reference-canvas">
    <div className="op-screen-heading">
      <div className="op-heading-copy">
        <h1 id="op-title">Oportunidades</h1>
-       <p>Solicitudes de clientes potenciales que entran para informarse o pedir precio.</p>
      </div>
      <div className="op-heading-actions">
-       <button type="button" className="op-export-button" onClick={exportFilteredCsv} disabled={!list.length}
-         title="Exportar las solicitudes que coinciden con los filtros en un archivo CSV"><Download size={16}/>Exportar</button>
-       <button type="button" className="op-new-button" onClick={()=>setModal(true)}><Plus size={17}/>Nueva solicitud</button>
+       <button type="button" className="op-new-button" onClick={openCreate}><Plus size={17}/>Nueva oportunidad</button>
      </div>
    </div>
    {showDeleted&&<div className="crm-trash-notice"><Archive size={16}/> Oportunidades apartadas: puedes recuperarlas sin afectar sus presupuestos.</div>}
-   <nav className="op-phase-tabs" aria-label="Filtrar oportunidades por estado">
-     {groups.filter(g=>showDeleted||g.id!=='Perdida').map(g=><button type="button" key={g.id}
-       className={'op-phase-tab op-phase-'+g.tone+(quick===g.id?' is-active':'')}
-       aria-pressed={quick===g.id}
-       onClick={()=>{setQuick(g.id);setStatus('Todos los estados')}}>
-       <span>{g.label}</span>
-       <strong>{data.opportunities.filter(o=>Boolean(o.deletedAt)===showDeleted&&quickMatch(o.status,g.id)).length}</strong>
-     </button>)}
+   <nav className="op-reference-nav" aria-label="Secciones comerciales relacionadas">
+     <span className="op-reference-nav-current" aria-current="page">Oportunidades</span>
+     {data.quotes.some(q=>!data.opportunities.some(o=>o.id===q.opportunityId))&&<Link to="/presupuestos">Presupuestos sin oportunidad</Link>}
+     <Link to="/clientes">Clientes</Link>
+     <Link to="/pedidos">Pedidos</Link>
    </nav>
-   <div className="op-searchbar">
-     <label className="op-search">
-       <Search size={18} aria-hidden="true"/>
-       <input type="search" value={search} aria-label="Buscar por cliente, producto, localidad o número"
-         onChange={e=>setSearch(e.target.value)} placeholder="Buscar cliente, producto o localidad"/>
-       {search&&<button type="button" aria-label="Borrar búsqueda" onClick={()=>setSearch('')}><X size={15}/></button>}
-     </label>
-     <div className="op-searchbar-actions">
-       <div className="op-date-range-control">
-         <button type="button" className={'op-date-range-trigger'+(dateFrom||dateTo?' has-range':'')} aria-expanded={datesOpen}
-           aria-controls="op-date-range-panel" onClick={()=>{setDatesOpen(v=>!v);setFiltersOpen(false);}}>
-           <CalendarDays size={17}/><span>{dateRangeLabel}</span><ChevronDown size={15}/>
-         </button>
-         {datesOpen&&<div className="op-date-popover" id="op-date-range-panel" role="group" aria-label="Filtrar solicitudes por fecha de entrada">
-           <strong>Fecha de entrada</strong>
-           <div className="op-date-fields">
-             <label><span>Desde</span><input type="date" aria-label="Entrada desde" value={dateFrom} max={dateTo||undefined} onChange={e=>setDateFrom(e.target.value)}/></label>
-             <label><span>Hasta</span><input type="date" aria-label="Entrada hasta" value={dateTo} min={dateFrom||undefined} onChange={e=>setDateTo(e.target.value)}/></label>
-           </div>
-           <div className="op-date-buttons">
-             <button type="button" onClick={()=>{setDateFrom('');setDateTo('');}}>Borrar fechas</button>
-             <button type="button" onClick={()=>setDatesOpen(false)}>Listo</button>
-           </div>
-         </div>}
+   <div className="op-reference-toolbar">
+     <div className="op-reference-segments">
+       <div className="op-phase-tabs" role="group" aria-label="Filtro rápido de oportunidades">
+         {groups.slice(0,3).map(g=><button type="button" key={g.id}
+           className={'op-phase-tab op-phase-'+g.tone+(quick===g.id?' is-active':'')}
+           aria-pressed={quick===g.id} onClick={()=>{setQuick(g.id);setStatus('Todos los estados');}}>
+           <span>{g.label}</span>
+           <strong>{data.opportunities.filter(o=>Boolean(o.deletedAt)===showDeleted&&quickMatch(o.status,g.id)).length}</strong>
+         </button>)}
        </div>
-       <button type="button" className={'op-filter-toggle'+(filtersOpen?' is-active':'')} aria-expanded={filtersOpen}
-         aria-controls="op-advanced-filters" onClick={()=>{setFiltersOpen(v=>!v);setDatesOpen(false);}}>
-         <Filter size={16}/>Filtros
-       </button>
-       {hasFilters&&<button type="button" className="op-reset-filters" onClick={clearFilters}>Limpiar</button>}
+       <label className="op-reference-state-select">
+         <span className="sr-only">Otros estados</span>
+         <select aria-label="Más filtros de estado" value={groups.slice(3).some(g=>g.id===quick)?quick:''}
+           onChange={e=>{setQuick((e.target.value||'Todas') as OpportunityQuickFilter);setStatus('Todos los estados');}}>
+           <option value="">Más estados</option>
+           {groups.slice(3).map(g=><option key={g.id} value={g.id}>{g.label}</option>)}
+         </select>
+         <ChevronDown size={14} aria-hidden="true"/>
+       </label>
+     </div>
+     <div className="op-searchbar">
+       <label className="op-search">
+         <Search size={17} aria-hidden="true"/>
+         <input type="search" value={search} aria-label="Buscar por cliente, producto, localidad o número"
+           onChange={e=>{setSearch(e.target.value);}} placeholder="Buscar oportunidades"/>
+         {search&&<button type="button" aria-label="Borrar búsqueda" onClick={()=>setSearch('')}><X size={15}/></button>}
+       </label>
+       <div className="op-searchbar-actions">
+         <div className="op-date-range-control">
+           <button type="button" className={'op-date-range-trigger'+(dateFrom||dateTo?' has-range':'')} aria-expanded={datesOpen}
+             title={dateRangeLabel} aria-label={dateRangeLabel} aria-controls="op-date-range-panel" onClick={()=>{setDatesOpen(v=>!v);setFiltersOpen(false);}}>
+             <CalendarDays size={16}/><span>{dateFrom||dateTo?'Fechas seleccionadas':'Fecha'}</span><ChevronDown size={14}/>
+           </button>
+           {datesOpen&&<div className="op-date-popover" id="op-date-range-panel" role="group" aria-label="Filtrar solicitudes por fecha de entrada">
+             <strong>Fecha de entrada</strong>
+             <div className="op-date-fields">
+               <label><span>Desde</span><input type="date" aria-label="Entrada desde" value={dateFrom} max={dateTo||undefined} onChange={e=>{setDateFrom(e.target.value);}}/></label>
+               <label><span>Hasta</span><input type="date" aria-label="Entrada hasta" value={dateTo} min={dateFrom||undefined} onChange={e=>{setDateTo(e.target.value);}}/></label>
+             </div>
+             <div className="op-date-buttons">
+               <button type="button" onClick={()=>{setDateFrom('');setDateTo('');}}>Borrar fechas</button>
+               <button type="button" onClick={()=>setDatesOpen(false)}>Listo</button>
+             </div>
+           </div>}
+         </div>
+         <button type="button" className={'op-filter-toggle'+(filtersOpen?' is-active':'')} aria-expanded={filtersOpen}
+           title="Filtros avanzados" aria-label="Filtros avanzados" aria-controls="op-advanced-filters" onClick={()=>{setFiltersOpen(v=>!v);setDatesOpen(false);}}>
+           <Filter size={16}/><span>Filtros</span>
+         </button>
+         <button type="button" className="op-export-button" onClick={exportFilteredCsv} disabled={!list.length}
+           title="Exportar las solicitudes filtradas como CSV" aria-label="Exportar oportunidades filtradas"><Download size={16}/><span>Exportar</span></button>
+         <div className="op-reference-views" role="group" aria-label="Modo de visualización">
+           <button type="button" className={viewMode==='table'?'is-current':''}
+             aria-pressed={viewMode==='table'} aria-label="Vista de tabla" title="Vista de tabla" onClick={()=>setViewMode('table')}><List size={18}/></button>
+           <button type="button" className={viewMode==='cards'?'is-current':''}
+             aria-pressed={viewMode==='cards'} aria-label="Vista de tarjetas" title="Vista de tarjetas" onClick={()=>setViewMode('cards')}><LayoutGrid size={18}/></button>
+         </div>
+         {hasFilters&&<button type="button" className="op-reset-filters" onClick={()=>{clearFilters();}}>Limpiar</button>}
+       </div>
      </div>
    </div>
    {filtersOpen&&<div className="op-advanced-filters" id="op-advanced-filters">
@@ -153,105 +209,73 @@ export function Opportunities(){
        aria-pressed={overdueOnly} onClick={()=>setOverdueOnly(x=>!x)}>Solo seguimientos vencidos</button>
    </div>}
    <section className="op-table-panel" aria-labelledby="op-title">
-     <div className="op-table-scroll" tabIndex={0} role="region" aria-label="Lista de oportunidades; desplazar verticalmente si hay más solicitudes">
-       <table className="op-data-table">
+     <div className="op-scroll-frame">
+     <div ref={listScrollRef} className="op-table-scroll" id="op-opportunities-scroll" tabIndex={0} role="region" aria-label="Lista de oportunidades; desplazar verticalmente si hay más solicitudes">
+       {viewMode==='table'?<table className="op-data-table">
          <thead><tr>
-           <th className="op-col-id" scope="col">N.º</th>
-           <th className="op-col-client" scope="col">Cliente</th>
+           <th className="op-col-client" scope="col">Cliente / oportunidad</th>
            <th className="op-col-product" scope="col">Producto solicitado</th>
-           <th className="op-col-city" scope="col">Localidad</th>
-           <th className="op-col-date" scope="col">Recibida</th>
+           <th className="op-col-city" scope="col">Destino</th>
            <th className="op-col-status" scope="col">Estado</th>
-           <th className="op-col-open" scope="col" aria-label="Acceso a la ficha"></th>
+           <th className="op-col-date" scope="col"><button type="button" className="op-reference-sort" title="Cambiar orden por fecha de entrada" aria-label={sort==='Antiguas'?'Ordenar por más recientes':'Ordenar por más antiguas'} onClick={()=>setSort(sort==='Antiguas'?'Recientes':'Antiguas')}>Entrada <ChevronDown size={13} className={sort==='Antiguas'?'is-ascending':''}/></button></th>
+           <th className="op-col-open" scope="col"><span className="sr-only">Acciones</span></th>
          </tr></thead>
          <tbody>{list.map(o=>{
            const tone=o.status==='Nueva'?'new':o.status==='Aceptada'?'won':o.status==='Perdida'?'lost':o.status==='Por presupuestar'?'quote':o.status==='Presupuesto enviado'?'sent':'working';
            const badge=o.status==='Presupuesto enviado'?'Presupuestada':o.status;
            const received=(o.receivedAt||o.createdAt).slice(0,10);
            return <tr key={o.id} className="op-clickable-row" onClick={()=>nav('/oportunidades/'+o.id)}>
-             <td className="op-col-id"><span className="op-reference" title={o.id}>{o.id}</span></td>
              <td className="op-col-client"><div className="op-client-cell">
                <Initials name={o.name}/>
-               <div className="op-client-copy"><Link to={'/oportunidades/'+o.id} onClick={e=>e.stopPropagation()} className="op-client-name">{o.name}</Link>
-                 <span className="op-client-sub">{o.channel}</span></div>
+               <div className="op-client-copy"><Link to={'/oportunidades/'+o.id} onClick={e=>e.stopPropagation()} className="op-client-name" title={o.name}>{o.name}</Link>
+                 <span className="op-client-sub">{o.id} · {o.channel}</span><span className="op-client-mobile-meta">{o.destination||'Destino por concretar'} · {dateText(received)}</span></div>
              </div></td>
-             <td className="op-col-product"><div className="op-product" title={o.product}>{o.product}</div><span className="op-product-sub">{o.capacity||'Capacidad por concretar'}</span></td>
+             <td className="op-col-product"><div className="op-product" title={o.product}>{o.product}</div><span className="op-product-sub" title={o.capacity}>{o.capacity||'Capacidad por concretar'}</span></td>
              <td className="op-col-city"><span className="op-location" title={o.destination}>{o.destination||'Por concretar'}</span></td>
-             <td className="op-col-date"><time dateTime={received}>{dateText(received)}</time></td>
              <td className="op-col-status"><span className={'op-status-pill is-'+tone} title={o.status}>{badge}</span></td>
-             <td className="op-col-open">{showDeleted?<button type="button" className="crm-trash-restore" title="Recuperar oportunidad" aria-label={'Recuperar '+o.name} onClick={e=>{e.stopPropagation();restoreOpportunity(o.id)}}><RotateCcw size={17}/></button>:<Link className="op-row-open" to={'/oportunidades/'+o.id} onClick={e=>e.stopPropagation()} aria-label={'Abrir ficha de '+o.name}><ChevronRight size={17}/></Link>}</td>
+             <td className="op-col-date"><time dateTime={received}>{dateText(received)}</time></td>
+             <td className="op-col-open">{showDeleted?<button type="button" className="crm-trash-restore" title="Recuperar oportunidad" aria-label={'Recuperar '+o.name} onClick={e=>{e.stopPropagation();restoreOpportunity(o.id)}}><RotateCcw size={17}/></button>:<OpportunityRowActions id={o.id} name={o.name} onArchive={()=>{if(window.confirm('¿Apartar esta oportunidad? Podrás recuperarla y se conservarán sus presupuestos y pedidos.'))deleteOpportunity(o.id)}}/>}</td>
            </tr>;
          })}</tbody>
-       </table>
+       </table>:<div className="op-reference-card-list">
+         {list.map(o=>{
+           const tone=o.status==='Nueva'?'new':o.status==='Aceptada'?'won':o.status==='Perdida'?'lost':o.status==='Por presupuestar'?'quote':o.status==='Presupuesto enviado'?'sent':'working';
+           const received=(o.receivedAt||o.createdAt).slice(0,10);
+           return <article className="op-reference-card" key={o.id}>
+             <div className="op-reference-card-head"><Initials name={o.name}/><span className={'op-status-pill is-'+tone}>{o.status}</span></div>
+             <Link to={'/oportunidades/'+o.id} className="op-reference-card-name">{o.name}</Link>
+             <small>{o.id} · {o.channel}</small>
+             <p>{o.product}{o.capacity?' · '+o.capacity:''}</p>
+             <div className="op-reference-card-end"><span>{o.destination||'Destino por concretar'}</span><time dateTime={received}>{dateText(received)}</time></div>
+             <div className="op-reference-card-actions">{showDeleted?<button type="button" onClick={()=>restoreOpportunity(o.id)}><RotateCcw size={15}/>Recuperar</button>:<Link to={'/oportunidades/'+o.id}>Abrir ficha <ArrowRight size={15}/></Link>}</div>
+           </article>;
+         })}
+       </div>}
        {!list.length&&<Empty title="No hay solicitudes" body="Prueba otra búsqueda o cambia los filtros."/>}
      </div>
-     <footer className="op-table-footer">Mostrando <strong>{list.length}</strong> de <strong>{data.opportunities.filter(o=>Boolean(o.deletedAt)===showDeleted).length}</strong> solicitudes
-      <button className="crm-trash-link" type="button" onClick={()=>{setShowDeleted(!showDeleted);clearFilters();setQuick('Todas')}}>{showDeleted?'Volver a oportunidades':'Apartadas ('+data.opportunities.filter(o=>o.deletedAt).length+')'} <Archive size={15}/></button></footer>
+     </div>
+     <footer className="op-table-footer">
+       <span><strong>{list.length}</strong> {list.length===1?'oportunidad filtrada':'oportunidades filtradas'}</span>
+       <button className={'crm-trash-link'+(!showDeleted?' is-trash':'')} type="button" onClick={()=>{setShowDeleted(!showDeleted);clearFilters();setQuick('Todas');}}>{showDeleted?'Volver a oportunidades':'Apartadas ('+data.opportunities.filter(o=>o.deletedAt).length+')'} {showDeleted?<RotateCcw size={15}/>:<Trash2 size={15}/>} </button>
+     </footer>
    </section>
- {modal&&<Modal title="Registrar solicitud" subtitle="Se guarda en este navegador; no introduzcas información sensible" onClose={()=>setModal(false)}><form className="modal-form" onSubmit={save}>
-   <div className="form-grid"><Field label="Nombre o identificador *"><input required value={form.name} onChange={e=>setForm({...form,name:e.target.value})} placeholder="Ej. Empresa o referencia de consulta"/></Field><Field label="Canal de contacto"><select value={form.channel} onChange={e=>setForm({...form,channel:e.target.value as Channel})}>{channels.map(c=><option key={c}>{c}</option>)}</select></Field><Field label="Origen de captación"><select value={form.originChannel} onChange={e=>setForm({...form,originChannel:e.target.value as Channel|''})}><option value="">No identificado · usar canal de contacto</option>{channels.map(c=><option key={c}>{c}</option>)}</select></Field>
-   <Field label="Contacto"><input value={form.contact} onChange={e=>setForm({...form,contact:e.target.value})} placeholder="Identificador de ejemplo"/></Field><Field label="Alias"><input value={form.alias} onChange={e=>setForm({...form,alias:e.target.value})} placeholder="@alias"/></Field>
-   <Field label="Categoría (opcional)"><select value={quickCategoryId} onChange={e=>{
-    const id=e.target.value;const cat=data.productCategories?.find(c=>c.id===id);
-    setQuickCategoryId(id);setQuickAnswers({});
-    if(cat)setForm(old=>({...old,product:cat.name,capacity:''}));
-   }}><option value="">Sin categoría · producto manual</option>
-    {(data.productCategories||[]).map(c=><option key={c.id} value={c.id}>{c.name}</option>)}
-   </select></Field>
-   <Field label="Producto *"><input required value={form.product} onChange={e=>setForm({...form,product:e.target.value})}/></Field><Field label="Capacidad"><input value={form.capacity} onChange={e=>setForm({...form,capacity:e.target.value})} placeholder="Ej. 10.000 L"/></Field>
-   <Field label="Localidad de destino"><input value={form.destination} onChange={e=>setForm({...form,destination:e.target.value})}/></Field><Field label="Fecha de seguimiento"><input type="date" value={form.nextDate} onChange={e=>setForm({...form,nextDate:e.target.value})}/></Field></div>
-   <OpportunityAttributeFields category={data.productCategories?.find(c=>c.id===quickCategoryId)}
-     values={quickAnswers} onChange={(id,value)=>setQuickAnswers(old=>({...old,[id]:value}))}/>
-   <Field label="Enlace a la conversación"><input value={form.conversation} onChange={e=>setForm({...form,conversation:e.target.value})} placeholder="https://... (opcional)"/></Field><Field label="Necesidad del comprador"><textarea rows={3} value={form.message} onChange={e=>setForm({...form,message:e.target.value})}/></Field>
-   <div className="modal-actions"><Button variant="outline" onClick={()=>setModal(false)}>Cancelar</Button><Button type="submit"><Check size={16}/>Guardar solicitud</Button></div><NoteDemo/>
- </form></Modal>}
-
+  </div>
+ {modal&&<OpportunityWizard onClose={closeCreate} onSaved={()=>{clearFilters();setShowDeleted(false);closeCreate();}}/>}
  </div>;
 }
 
+/** Compatibilidad con enlaces antiguos: el alta siempre sucede sobre Oportunidades. */
 export function OpportunityNew(){
- const nav=useNavigate();const {data,addOpportunity}=useCrm();
- const [name,setName]=useState(''),[product,setProduct]=useState('Depósito vertical base plana');
- const [channel,setChannel]=useState<Channel>('WhatsApp'),[originChannel,setOriginChannel]=useState<Channel|''>(''),[cap,setCap]=useState(''),[dest,setDest]=useState('');
- const [categoryId,setCategoryId]=useState(''),[answers,setAnswers]=useState<Record<string,string>>({});
- const category=data.productCategories?.find(c=>c.id===categoryId);
- return <div className="page page-crm-form">
-  <Back to="/oportunidades" label="Volver a oportunidades"/>
-  <PageHeader title="Nueva solicitud" subtitle="Registra una consulta manual en el CRM de este navegador."/>
-  <Panel title="Datos iniciales" className="limited-panel">
-   <form className="form-stack" onSubmit={e=>{
-     e.preventDefault();if(!name.trim()||!product.trim())return;
-     addOpportunity({name:name.trim(),channel,originChannel:originChannel||undefined,contact:'',alias:'',conversation:'',product,capacity:cap,
-       destination:dest,status:'Nueva',nextAction:'Responder consulta inicial',nextDate:today(),message:'',
-       categoryId:category?.id,
-       attributeAnswers:category?.attributes.filter(a=>a.responseType&&!a.hidden&&answers[a.id]?.trim())
-        .map(a=>({attributeId:a.id,label:a.label,value:answers[a.id]}))
-     });nav('/oportunidades');
-   }}>
-    <Field label="Nombre o identificador"><input required value={name} onChange={e=>setName(e.target.value)} placeholder="Nombre de la empresa o referencia"/></Field>
-    <div className="form-grid">
-     <Field label="Canal de contacto"><select value={channel} onChange={e=>setChannel(e.target.value as Channel)}>{channels.map(c=><option key={c}>{c}</option>)}</select></Field><Field label="Origen de captación"><select value={originChannel} onChange={e=>setOriginChannel(e.target.value as Channel|'')}><option value="">No identificado · usar canal de contacto</option>{channels.map(c=><option key={c}>{c}</option>)}</select></Field>
-     <Field label="Categoría (opcional)"><select value={categoryId} onChange={e=>{
-      const c=data.productCategories?.find(x=>x.id===e.target.value);
-      setCategoryId(e.target.value);setAnswers({});
-      if(c){setProduct(c.name);setCap('');}
-     }}><option value="">Sin categoría</option>
-      {(data.productCategories||[]).map(c=><option key={c.id} value={c.id}>{c.name}</option>)}
-     </select></Field>
-     <Field label="Producto"><input required value={product} onChange={e=>setProduct(e.target.value)}/></Field>
-     <Field label="Capacidad"><input value={cap} onChange={e=>setCap(e.target.value)}/></Field>
-     <Field label="Localidad"><input value={dest} onChange={e=>setDest(e.target.value)}/></Field>
-    </div>
-    <OpportunityAttributeFields category={category} values={answers} onChange={(id,value)=>setAnswers(old=>({...old,[id]:value}))}/>
-    <Button type="submit"><Plus size={17}/>Registrar solicitud</Button><NoteDemo/>
-   </form>
-  </Panel>
- </div>;
+ return <Navigate replace to="/oportunidades?nueva=1"/>;
 }
 
 export function OpportunityDetail(){
  const {id}=useParams();const {data,updateOpportunity,deleteOpportunity,restoreOpportunity,addActivity}=useCrm();const nav=useNavigate();const o=data.opportunities.find(x=>x.id===id);
- const [tab,setTab]=useState('Resumen'),[note,setNote]=useState('');
+ const [params,setParams]=useSearchParams();
+ const tab=params.get('tab')==='presupuestos'?'Presupuestos':params.get('tab')==='resumen'?'Resumen':'Actividad';
+ const setTab=(next:string)=>{const copy=new URLSearchParams(params);if(next==='Actividad'){copy.delete('tab');copy.delete('quote');}else{copy.set('tab',next.toLowerCase());if(next!=='Presupuestos')copy.delete('quote');}setParams(copy,{replace:true});};
+ const [note,setNote]=useState('');
+ const [profileTab,setProfileTab]=useState<'Contacto'|'Consulta'>('Contacto');
  const [editing,setEditing]=useState(false);
  const [draft,setDraft]=useState({
    name:'',contact:'',alias:'',channel:'Web' as Channel,originChannel:'' as Channel|'',
@@ -270,23 +294,43 @@ export function OpportunityDetail(){
  };
  if(!o)return <Missing to="/oportunidades"/>;
  const quotes=data.quotes.filter(q=>q.opportunityId===o.id);
- return <div className="page page-crm-record crm-opportunity-detail"><Back to="/oportunidades" label="Volver a oportunidades"/><div className="record-hero"><div className="record-identity"><Initials name={o.name}/><div><div className="eyebrow">{o.id} · {o.channel}</div><h1>{o.name}</h1><div className="record-meta"><MapPin size={14}/>{o.destination||'Por confirmar'}<span>·</span><Status value={o.status}/></div></div></div><div className="crm-record-actions">
- {o.deletedAt?<button type="button" className="crm-record-secondary" onClick={()=>restoreOpportunity(o.id)}><RotateCcw size={16}/>Recuperar</button>:
- <><button type="button" className="crm-record-secondary" onClick={beginEdit}><Pencil size={16}/>Editar datos</button>
- <button type="button" className="crm-record-danger" onClick={()=>{
-  if(window.confirm('¿Apartar esta oportunidad? No se borrarán los presupuestos ni pedidos relacionados y podrás recuperarla.')){
-    deleteOpportunity(o.id);nav('/oportunidades');
-  }
- }}><Trash2 size={16}/>Eliminar</button>
- <Link className="btn btn-primary" to={'/presupuestos/nuevo?op='+o.id}><Plus size={16}/>Preparar presupuesto</Link></>}
- </div></div>
- <div className="detail-tabs">{['Resumen','Presupuestos','Actividad'].map(t=><button key={t} className={tab===t?'selected':''} onClick={()=>setTab(t)}>{t}{t==='Presupuestos'&&<span className="tab-count">{quotes.length}</span>}</button>)}</div>
- {tab==='Resumen'&&<div className="detail-grid"><Panel title="Datos de la consulta"><div className="info-grid"><Info label="Producto" value={o.product}/><Info label="Capacidad" value={o.capacity||'Sin concretar'}/><Info label="Localidad" value={o.destination||'Pendiente'}/><Info label="Canal contacto" value={o.channel}/><Info label="Origen captación" value={o.originChannel||'No identificado (informe usa canal de contacto)'}/><Info label="Contacto" value={o.contact||'Sin datos'}/><Info label="Alias" value={o.alias||'No disponible'}/><Info label="Registrado" value={dateText(o.createdAt)}/><Info label="Referencia" value={o.id}/></div>
- {o.attributeAnswers?.length&&<><h4 className="minor-title">Atributos indicados por el comprador</h4>
-  <div className="info-grid">{o.attributeAnswers.map(a=><Info key={a.attributeId} label={a.label} value={a.value}/>)}</div>
- </>}
- <h4 className="minor-title">Necesidad del comprador</h4><div className="note-area">{o.message||'No hay notas todavía.'}</div>{o.conversation&&/^https?:\/\//.test(o.conversation)&&<a className="link-action" target="_blank" rel="noopener noreferrer" href={o.conversation}>Abrir conversación <ExternalLink size={14}/></a>}</Panel>
- <div className="right-stack"><Panel title="Seguimiento comercial"><div className="form-stack"><Field label="Estado comercial"><select disabled={Boolean(o.deletedAt)} value={o.status} onChange={e=>{
+ const selectedQuote=quotes.find(q=>q.id===params.get('quote'))||quotes[0];
+ const selectQuote=(quoteId:string)=>{const copy=new URLSearchParams(params);copy.set('tab','presupuestos');copy.set('quote',quoteId);setParams(copy,{replace:true});};
+ const hasConversation=Boolean(o.conversation&&/^https?:\/\//.test(o.conversation));
+ return <div className="page page-crm-record crm-opportunity-detail crm-record-v22 crm-opportunity-profile-v22">
+  <aside className="crm-op-profile" aria-label="Datos de la oportunidad">
+   <Back to="/oportunidades" label="Volver a oportunidades"/>
+   <div className="crm-op-profile-identity">
+    <Initials name={o.name}/>
+    <div className="crm-op-profile-identity-copy"><h1>{o.name}</h1>
+    <p>{o.product}{o.capacity?' · '+o.capacity:''}</p>
+    <div className="crm-op-profile-meta"><Status value={o.status}/><span>{o.id}</span></div></div>
+   </div>
+   <div className="crm-op-profile-actions" aria-label="Acciones de la oportunidad">
+    {o.deletedAt?<button type="button" onClick={()=>restoreOpportunity(o.id)}><span><RotateCcw size={19}/></span>Recuperar</button>:<>
+     <button type="button" onClick={beginEdit}><span><Pencil size={19}/></span>Editar</button>
+     <button type="button" onClick={()=>setTab('Actividad')}><span><Plus size={19}/></span>Nota</button>
+     {hasConversation&&<a href={o.conversation} target="_blank" rel="noopener noreferrer"><span><ExternalLink size={19}/></span>Conversación</a>}
+     <button type="button" className="crm-op-profile-archive" onClick={()=>{if(window.confirm('¿Apartar esta oportunidad? No se borrarán los presupuestos ni pedidos relacionados y podrás recuperarla.')){deleteOpportunity(o.id);nav('/oportunidades');}}}><span><Archive size={19}/></span>Apartar</button>
+    </>}
+   </div>
+   {!o.deletedAt&&<Link className="btn btn-primary crm-op-profile-primary" to={'/presupuestos/nuevo?op='+o.id}><Plus size={16}/>Preparar presupuesto</Link>}
+   <div className="crm-op-profile-registration"><CalendarDays size={15}/><span>Registrada el {dateText(o.createdAt)}</span></div>
+   <div className="crm-op-profile-tabs" role="group" aria-label="Información del perfil">{(['Contacto','Consulta'] as const).map(t=><button type="button" key={t} aria-pressed={profileTab===t} className={profileTab===t?'selected':''} onClick={()=>setProfileTab(t)}>{t==='Contacto'?'Datos de contacto':'Datos de consulta'}</button>)}</div>
+   <div className="crm-op-profile-fields" tabIndex={0} role="region" aria-label="Datos del perfil">
+    {profileTab==='Contacto'?<div className="info-grid">
+     <Info label="Contacto" value={o.contact||'Sin datos'}/><Info label="Localidad" value={o.destination||'Pendiente'}/><Info label="Alias" value={o.alias||'No disponible'}/><Info label="Origen de captación" value={o.originChannel||'No identificado'}/><Info label="Canal de contacto" value={o.channel}/>
+    </div>:<div className="info-grid">
+     <Info label="Producto" value={o.product}/><Info label="Capacidad" value={o.capacity||'Sin concretar'}/><Info label="Localidad" value={o.destination||'Pendiente'}/><Info label="Referencia" value={o.id}/><Info label="Registrado" value={dateText(o.createdAt)}/>
+    </div>}
+   </div>
+  </aside>
+  <section className="crm-op-workspace" aria-label="Seguimiento de la oportunidad">
+   <header className="crm-op-workspace-header"><div><span className="crm-op-workspace-kicker">Gestión comercial</span><h2>Oportunidad</h2></div><span className="crm-op-workspace-ref">{o.id}</span></header>
+   <RecordTabs tabs={['Actividad','Resumen','Presupuestos']} selected={tab} onSelect={setTab} counts={{Presupuestos:quotes.length}}/>
+   <RecordBody resetKey={o.id+tab+(tab==='Presupuestos'?(selectedQuote?.id||''):'')}>
+    {tab==='Actividad'&&<>
+     <Panel title="Próximo seguimiento" className="crm-op-followup-panel"><div className="form-stack crm-op-followup-grid"><Field label="Estado comercial"><select disabled={Boolean(o.deletedAt)} value={o.status} onChange={e=>{
      const next=e.target.value as OpportunityStatus;
      if(next==='Perdida'){
        if(!window.confirm('¿Marcar esta oportunidad como perdida y enviarla directamente a la papelera recuperable?'))return;
@@ -295,9 +339,31 @@ export function OpportunityDetail(){
        updateOpportunity(o.id,{status:'Perdida',lostReason:reason.trim()||'No indicado'});
        nav('/oportunidades');
      }else updateOpportunity(o.id,{status:next});
-    }}>{statuses.map(s=><option key={s}>{s}</option>)}</select></Field>{o.status==='Perdida'&&<Field label="Motivo de pérdida"><select value={o.lostReason||''} onChange={e=>updateOpportunity(o.id,{lostReason:e.target.value})}><option value="">Seleccionar motivo</option>{['Precio','Transporte','Plazo','Competencia','Producto no adecuado','Sin respuesta','Otro'].map(s=><option key={s}>{s}</option>)}</select></Field>}<Field label="Próxima acción"><input value={o.nextAction} onChange={e=>updateOpportunity(o.id,{nextAction:e.target.value})}/></Field><Field label="Fecha"><input type="date" value={o.nextDate} onChange={e=>updateOpportunity(o.id,{nextDate:e.target.value})}/></Field></div></Panel><Panel title="Actividad reciente" extra={<button type="button" className="crm-text-link" onClick={()=>setTab('Actividad')}>Ver todo <ArrowRight size={15}/></button>}><Timeline items={o.activity.slice(0,3)}/></Panel></div></div>}
- {tab==='Presupuestos'&&<Panel title="Presupuestos asociados" extra={<ActionLink to={'/presupuestos/nuevo?op='+o.id}>Nuevo presupuesto</ActionLink>}><div className="simple-list">{quotes.map(q=><Link className="simple-item" to={'/presupuestos/'+q.id} key={q.id}><FileText size={20}/><div><strong>{q.product}</strong><small>{q.id} · {dateText(q.createdAt)}</small></div><b>{money(q.amount)}</b><Status value={q.status}/><ChevronRight size={16}/></Link>)}{!quotes.length&&<Empty title="Sin presupuestos" body="Prepara el primer presupuesto para esta consulta."/>}</div></Panel>}
- {tab==='Actividad'&&<div className="detail-grid"><Panel title="Historial de interacciones"><Timeline items={o.activity}/></Panel><Panel title="Registrar seguimiento"><form onSubmit={e=>{e.preventDefault();if(note.trim()){addActivity(o.id,note.trim());setNote('')}}} className="form-stack"><Field label="Nota de la conversación"><textarea value={note} onChange={e=>setNote(e.target.value)} rows={5} placeholder="Llamada, respuesta, comentario..."/></Field><Button type="submit"><Plus size={16}/>Añadir nota</Button></form></Panel></div>}
+    }}>{statuses.map(s=><option key={s}>{s}</option>)}</select></Field>{o.status==='Perdida'&&<Field label="Motivo de pérdida"><select value={o.lostReason||''} onChange={e=>updateOpportunity(o.id,{lostReason:e.target.value})}><option value="">Seleccionar motivo</option>{['Precio','Transporte','Plazo','Competencia','Producto no adecuado','Sin respuesta','Otro'].map(s=><option key={s}>{s}</option>)}</select></Field>}<Field label="Fecha"><input type="date" value={o.nextDate} onChange={e=>updateOpportunity(o.id,{nextDate:e.target.value})}/></Field><Field label="Próxima acción"><input value={o.nextAction} onChange={e=>updateOpportunity(o.id,{nextAction:e.target.value})}/></Field></div></Panel>
+     <Panel title="Actividad registrada" className="crm-op-history-panel crm-op-activity-compact" extra={<span className="crm-op-activity-count">{o.activity.length} {o.activity.length===1?'interacción':'interacciones'}</span>}>
+      <form onSubmit={e=>{e.preventDefault();if(note.trim()){addActivity(o.id,note.trim());setNote('')}}} className="crm-op-note-compose"><Field label="Nota de la conversación"><textarea value={note} onChange={e=>setNote(e.target.value)} rows={2} placeholder="Llamada, respuesta, comentario..."/></Field><div className="crm-op-note-actions"><Button type="submit" disabled={!note.trim()}><Plus size={16}/>Añadir nota</Button></div></form>
+      <Timeline items={o.activity}/>
+     </Panel>
+    </>}
+    {tab==='Resumen'&&<>
+     <div className="crm-op-section-heading"><h2>Información de la consulta</h2></div>
+     <Panel title="Datos de la consulta"><div className="info-grid crm-op-summary-fields"><Info label="Producto" value={o.product}/><Info label="Capacidad" value={o.capacity||'Sin concretar'}/><Info label="Localidad" value={o.destination||'Pendiente'}/><Info label="Origen de captación" value={o.originChannel||'No identificado'}/></div></Panel>
+     {Boolean(o.attributeAnswers?.length)&&<Panel title="Requisitos técnicos">
+  <div className="info-grid">{o.attributeAnswers?.map(a=><Info key={a.attributeId} label={a.label} value={a.value}/>)}</div>
+ </Panel>}
+ <Panel title="Necesidad del comprador"><div className="note-area">{o.message||'No hay notas todavía.'}</div>{o.conversation&&/^https?:\/\//.test(o.conversation)&&<a className="link-action" target="_blank" rel="noopener noreferrer" href={o.conversation}>Abrir conversación <ExternalLink size={14}/></a>}</Panel>
+     <RelatedRecords title="Historial relacionado" rows={[...quotes.map(q=>({kind:"Presupuesto",id:q.id,description:q.product,status:q.status,date:q.createdAt,to:"/oportunidades/"+o.id+"?tab=presupuestos&quote="+encodeURIComponent(q.id)})),...data.orders.filter(order=>quotes.some(q=>q.id===order.quoteId)).map(order=>({kind:"Pedido",id:order.id,description:order.product,status:order.factory,date:order.createdAt,to:"/pedidos/"+order.id}))]}/>
+    </>}
+    {tab==='Presupuestos'&&<>
+     {!o.deletedAt&&<div className="crm-op-quotes-toolbar">
+      {!o.deletedAt&&<Link className="btn btn-primary" to={'/presupuestos/nuevo?op='+encodeURIComponent(o.id)}><Plus size={16}/>Nuevo presupuesto</Link>}
+     </div>}
+     {quotes.length>1&&<div className="crm-op-quote-selector"><Field label="Consultar presupuesto"><select value={selectedQuote?.id||''} onChange={e=>selectQuote(e.target.value)}>{quotes.map(q=><option key={q.id} value={q.id}>{q.id} · {dateText(q.createdAt)} · {decimal(q.amount)} · {q.status}{q.archivedAt?' · Archivado':''}</option>)}</select></Field></div>}
+     {selectedQuote?<QuoteDocument key={selectedQuote.id} quoteId={selectedQuote.id} embedded/>:<Panel title="Presupuestos"><Empty title="Sin presupuestos" body="Prepara el primer presupuesto para esta consulta."/></Panel>}
+    </>}
+
+   </RecordBody>
+  </section>
  {editing&&<Modal title="Editar oportunidad" subtitle={'Ficha '+o.id} onClose={()=>setEditing(false)}>
  <form className="modal-form crm-edit-opportunity" onSubmit={saveEdit}>
   <div className="form-grid">
@@ -378,11 +444,11 @@ export function Quotes(){
    document.body.appendChild(link);link.click();link.remove();
    setTimeout(()=>URL.revokeObjectURL(url),1000);
  };
- return <div className="page page-opportunities page-quotes">
+ return <div className="page page-opportunities page-quotes op-products-reference-v22 op-reference-related">
+  <div className="op-reference-canvas">
    <div className="op-screen-heading">
      <div className="op-heading-copy">
        <h1 id="quotes-title">Presupuestos</h1>
-       <p>Ofertas económicas preparadas para las solicitudes recibidas. Consulta importes, estados y seguimiento comercial.</p>
      </div>
      <div className="op-heading-actions">
        <button type="button" className="op-export-button" disabled={!quotes.length} onClick={exportQuotes}
@@ -391,6 +457,13 @@ export function Quotes(){
      </div>
    </div>
    {showTrash&&<div className="crm-trash-notice"><Archive size={16}/> Papelera recuperable. Los presupuestos enviados o rechazados sin pedido pasan aquí tras 20 días. Los aceptados y vinculados permanecen visibles.</div>}
+   <nav className="op-reference-nav" aria-label="Secciones comerciales relacionadas">
+     <Link to="/oportunidades">Oportunidades</Link>
+     <span className="op-reference-nav-current" aria-current="page">Presupuestos</span>
+     <Link to="/clientes">Clientes</Link>
+     <Link to="/pedidos">Pedidos</Link>
+   </nav>
+   <div className="op-reference-toolbar op-related-toolbar">
    <nav className="op-phase-tabs" aria-label="Filtrar presupuestos por estado">
      {groups.map(g=><button type="button" key={g.id}
        className={'op-phase-tab'+(phase===g.id?' is-active':'')}
@@ -433,6 +506,7 @@ export function Quotes(){
        </button>
        {activeFilters&&<button type="button" className="op-reset-filters" onClick={clearFilters}>Limpiar</button>}
      </div>
+   </div>
    </div>
    {filtersOpen&&<div className="op-advanced-filters" id="quotes-advanced-filters">
      <label><span>Solicitud vinculada</span>
@@ -484,11 +558,12 @@ export function Quotes(){
        {!quotes.length&&<Empty title="No hay presupuestos" body="Prueba otra búsqueda o modifica los filtros."/>}
      </div>
      <footer className="op-table-footer">
-       Mostrando <strong>{quotes.length}</strong> de <strong>{data.quotes.filter(q=>Boolean(q.archivedAt)===showTrash).length}</strong> presupuestos
-       <button type="button" className="crm-trash-link" onClick={()=>{setShowTrash(v=>!v);clearFilters()}}>{showTrash?'Volver a activos':'Papelera ('+data.quotes.filter(q=>q.archivedAt).length+')'} <Archive size={15}/></button>
+       <span>Mostrando <strong>{quotes.length}</strong> de <strong>{data.quotes.filter(q=>Boolean(q.archivedAt)===showTrash).length}</strong> presupuestos</span>
        <span className="quote-footer-note">Los registros archivados se conservan íntegros</span>
+       <button type="button" className={'crm-trash-link'+(!showTrash?' is-trash':'')} onClick={()=>{setShowTrash(v=>!v);clearFilters()}}>{showTrash?'Volver a activos':'Papelera ('+data.quotes.filter(q=>q.archivedAt).length+')'} <Archive size={15}/></button>
      </footer>
    </section>
+  </div>
  </div>;
 }
 
@@ -549,10 +624,10 @@ export function QuoteNew(){
      items:parsed,amount:subtotal,transport:roundEuros(Number(transport)),
      commission:roundEuros(Number(commission)),details:details.trim(),
      status:sent?'Enviado':'Borrador',message:'',validUntil:validUntil||undefined});
-   nav('/presupuestos');
+   nav('/oportunidades/'+encodeURIComponent(opId)+'?tab=presupuestos');
  };
  return <div className="page page-crm-form page-quote-catalog crm-quote-multi">
-  <Back to="/presupuestos" label="Volver a presupuestos"/>
+  <Back to={opId?'/oportunidades/'+encodeURIComponent(opId)+'?tab=presupuestos':'/oportunidades'} label="Volver a la oportunidad"/>
   <PageHeader eyebrow="NUEVO PRESUPUESTO" title="Preparar presupuesto"
     subtitle="Añade todos los productos y servicios. Los precios se guardan por partida y el total se calcula sin IVA."/>
   <form onSubmit={save} className="quote-builder">
@@ -650,85 +725,106 @@ export function QuoteNew(){
  </div>;
 }
 
+// Las rutas antiguas conservan los enlaces existentes y abren el presupuesto en su oportunidad.
 export function QuoteDetail(){
- const {id}=useParams();
+ const {id}=useParams();const {data}=useCrm();
+ const q=data.quotes.find(x=>x.id===id);
+ if(!q)return <Missing to="/oportunidades"/>;
+ const opportunity=data.opportunities.find(o=>o.id===q.opportunityId);
+ if(opportunity)return <Navigate replace to={'/oportunidades/'+encodeURIComponent(opportunity.id)+'?tab=presupuestos&quote='+encodeURIComponent(q.id)}/>;
+ return <div className="page page-crm-record crm-quote-detail crm-record-v22 crm-quote-document-v22">
+  <div className="crm-record-top"><Back to="/presupuestos" label="Volver a registros históricos"/></div>
+  <RecordBody resetKey={q.id}><QuoteDocument key={q.id} quoteId={q.id}/></RecordBody>
+ </div>;
+}
+// Excepción de recuperación para datos históricos sin vínculo; nunca se ofrece como sección comercial.
+export function LegacyQuoteAccess(){
+ const {data}=useCrm();
+ const orphaned=data.quotes.filter(q=>!data.opportunities.some(o=>o.id===q.opportunityId));
+ if(!orphaned.length)return <Navigate replace to="/oportunidades"/>;
+ return <div className="page"><Back to="/oportunidades" label="Volver a oportunidades"/><Panel title="Presupuestos sin oportunidad asociada"><div className="simple-list">{orphaned.map(q=><Link className="simple-item" key={q.id} to={'/presupuestos/'+encodeURIComponent(q.id)}><FileText size={18}/><div><strong>{q.name}</strong><small>{q.id} · {q.product}</small></div><b>{decimal(q.amount)}</b><Status value={q.status}/><ChevronRight size={16}/></Link>)}</div></Panel></div>;
+}
+
+function QuoteDocument({quoteId,embedded=false}:{quoteId:string;embedded?:boolean}){
  const {data,updateQuote,acceptQuote,archiveQuote,restoreQuote}=useCrm();
  const nav=useNavigate();
- const q=data.quotes.find(x=>x.id===id);
+ const q=data.quotes.find(x=>x.id===quoteId);
+ const [optionsOpen,setOptionsOpen]=useState(false);
  const [pendingStatus,setPendingStatus]=useState<QuoteStatus|''>('');
  const [editValidUntil,setEditValidUntil]=useState(q?.validUntil||'');
- if(!q)return <Missing to="/presupuestos"/>;
+ if(!q)return <Empty title="Presupuesto no encontrado" body="El registro ya no está disponible."/>;
  const linked=data.orders.find(o=>o.quoteId===q.id);
+ const opportunity=data.opportunities.find(o=>o.id===q.opportunityId);
+ const customer=data.customers.find(c=>linked?.customerId===c.id);
  const currentStatus=pendingStatus||q.status;
  const changed=currentStatus!==q.status;
  const needsAcceptance=currentStatus==='Aceptado'&&!linked;
- const saveStatus=()=>{
-   if(!changed&&!needsAcceptance)return;
-   if(currentStatus==='Aceptado'){
-     if(linked)return;
+ const canDecide=!q.archivedAt&&!linked;
+ const saveStatus=(target:QuoteStatus)=>{
+   if(!canDecide)return;
+   if(target===q.status&&target!=='Aceptado')return;
+   if(target==='Aceptado'){
      if(!window.confirm('¿Confirmar que el cliente ha aceptado este presupuesto? Se creará su ficha y un pedido pendiente de formalización, sin registrar ningún cobro.'))return;
      acceptQuote(q.id);
-     nav('/clientes');
+     setOptionsOpen(false);if(!embedded)nav('/clientes');
      return;
    }
-   if(linked){window.alert('El presupuesto tiene un pedido vinculado. No se puede revertir su aceptación desde esta pantalla.');return;}
-   updateQuote(q.id,{status:currentStatus});setPendingStatus('');
+   if(target==='Rechazado'&&!window.confirm('¿Confirmar que el cliente ha rechazado este presupuesto?'))return;
+   updateQuote(q.id,{status:target});setPendingStatus('');
  };
- return <div className="page page-crm-record crm-quote-detail">
-   <Back to="/presupuestos" label="Volver a presupuestos"/>
-   <div className="record-hero">
-     <div><div className="eyebrow">{q.id} · {dateText(q.createdAt)}</div><h1>{q.name}</h1><p>{q.product}</p></div>
-     <div className="crm-record-actions"><Status value={q.status}/>
-       {!q.archivedAt&&!linked&&q.status!=='Aceptado'&&<button type="button" className="crm-record-secondary" onClick={()=>{
-         if(window.confirm('¿Mover este presupuesto a la papelera recuperable?')){archiveQuote(q.id);nav('/presupuestos');}
-       }}><Archive size={16}/>Archivar</button>}
-       {q.archivedAt&&<button type="button" className="crm-record-secondary" onClick={()=>restoreQuote(q.id)}><RotateCcw size={16}/>Recuperar</button>}
-     </div>
+ const openOptions=()=>{setPendingStatus('');setEditValidUntil(q.validUntil||'');setOptionsOpen(true);};
+ return <div className={embedded?'crm-quote-embedded-v22':'crm-quote-standalone-v22'}>
+  <div className="crm-quote-document-top">
+   <div className="crm-quote-document-heading">
+    <div><div className="crm-quote-document-title">{embedded?<h2>Presupuesto {q.id}</h2>:<h1>Presupuesto {q.id}</h1>}<Status value={q.status}/></div>{!embedded&&<p>{q.name}</p>}</div>
+    <div className="crm-record-actions">
+     <Button variant="outline" onClick={openOptions}><MoreHorizontal size={17}/> Más opciones</Button>
+     {q.archivedAt?<Button onClick={()=>restoreQuote(q.id)}><RotateCcw size={16}/> Recuperar</Button>:linked?<Link className="btn btn-primary" to={'/pedidos/'+linked.id}>Ver pedido <ArrowRight size={16}/></Link>:<>
+      {q.status!=='Rechazado'&&<Button variant="outline" className="crm-quote-reject" onClick={()=>saveStatus('Rechazado')}><X size={16}/> Rechazar</Button>}
+      <Button onClick={()=>saveStatus('Aceptado')}><Check size={16}/> {q.status==='Aceptado'?'Formalizar aceptación':'Aceptar'}</Button>
+     </>}
+    </div>
    </div>
+  </div>
    {q.archivedAt&&<div className="crm-trash-notice"><Archive size={17}/> Presupuesto en papelera desde {dateText(q.archivedAt)}. Recupéralo para continuar gestionándolo.</div>}
-   <div className="detail-grid crm-quote-detail-grid">
-     <Panel title="Resumen del presupuesto">
-       <div className="crm-quote-summary">
-         <div><span>{q.items?.length?'Total sin IVA':'Importe ofertado registrado'}</span><strong>{decimal(q.amount)}</strong></div>
-         <div><span>Producto</span><strong>{q.product}</strong></div>
-         <div><span>Cliente</span><strong>{q.name}</strong></div>
-         <div><span>Registrado</span><strong>{dateText(q.createdAt)}</strong></div>
-         <div><span>Validez comercial</span><strong>{q.validUntil?dateText(q.validUntil):'No confirmada'}</strong></div>
-       </div>
-       {q.opportunityId&&<Link className="crm-text-link" to={'/oportunidades/'+q.opportunityId}>Abrir solicitud relacionada <ArrowRight size={16}/></Link>}
-       {q.details&&<div className="crm-quote-details"><strong>Características y condiciones anotadas</strong><p>{q.details}</p></div>}
-       <div className="crm-quote-detail-heading"><h3>Productos y conceptos incluidos</h3><p>Precios de venta por concepto{q.items?.length?' · todos sin IVA':' · el desglose no consta en este presupuesto anterior'}.</p></div>
-       <QuoteLineItems items={q.items} total={q.amount} legacyProduct={q.product}/>
-       <p className="crm-inline-help">Los mensajes comerciales se redactan fuera del CRM. Aquí se conserva exclusivamente el control del presupuesto.</p>
-     </Panel>
-     <div className="right-stack">
-       <Panel title="Estado y formalización">
-         <div className="summary-line"><span>{q.items?.length?'Total sin IVA':'Importe global'}</span><strong>{decimal(q.amount)}</strong></div>
-         <div className="summary-line"><span>Comisión interna (aparte)</span><strong>{decimal(q.commission)}</strong></div>
-         <div className="summary-line"><span>Porte interno orientativo (no suma)</span><strong>{decimal(q.transport)}</strong></div>
-         <div className="crm-quote-status-control">
-           {!q.archivedAt&&!linked&&<div className="crm-quote-validity-control">
-             <Field label="Validez de la oferta (opcional)"><input type="date" min={today()} value={editValidUntil} onChange={e=>setEditValidUntil(e.target.value)}/></Field>
-             <button type="button" className="crm-record-secondary" disabled={editValidUntil===(q.validUntil||'')||(Boolean(editValidUntil)&&editValidUntil<today())}
-               onClick={()=>updateQuote(q.id,{validUntil:editValidUntil||undefined})}>Guardar validez</button>
-           </div>}
-           <Field label="Estado del presupuesto">
-             <select value={currentStatus} disabled={Boolean(q.archivedAt||linked)} onChange={e=>setPendingStatus(e.target.value as QuoteStatus)}>
-               {quoteStatuses.map(s=><option key={s} value={s}>{s}</option>)}
-             </select>
-           </Field>
-           {(changed||needsAcceptance)&&!q.archivedAt&&!linked&&<div className="crm-quote-save-row">
-             <Button onClick={saveStatus}><Check size={16}/>{currentStatus==='Aceptado'?'Guardar aceptación':'Guardar estado'}</Button>
-             <button type="button" className="crm-record-secondary" onClick={()=>setPendingStatus('')}>Cancelar</button>
-           </div>}
-           {currentStatus==='Aceptado'&&!linked&&!q.archivedAt&&<p className="crm-inline-help">Al guardar se creará el cliente y su pedido. El pago quedará pendiente de verificación.</p>}
-           {!changed&&!linked&&!needsAcceptance&&<p className="crm-inline-help">Elige otro estado y pulsa «Guardar» para confirmar el cambio.</p>}
-           {linked&&<Link className="crm-record-secondary crm-quote-order-link" to={'/pedidos/'+linked.id}>Abrir pedido {linked.id} <ArrowRight size={16}/></Link>}
-         </div>
-       </Panel>
-       <Panel title="Documentación oficial"><p className="crm-inline-help"><CircleAlert size={16}/> Proformas y facturas se gestionan con la oficina del fabricante. No se generan automáticamente desde el CRM.</p></Panel>
+   <section className="crm-quote-document-sheet panel" aria-label="Datos del presupuesto">
+    {!embedded&&<div className="crm-quote-document-meta">
+     <div className="crm-quote-document-fields">
+      <Info label="Producto" value={q.product}/>
+      <Info label="Contacto" value={customer?.contact||opportunity?.contact||'Sin datos'}/>
+      <Info label="Destino" value={customer?.destination||opportunity?.destination||'Por confirmar'}/>
+      <Info label="Fecha de registro" value={dateText(q.createdAt)}/>
+      <Info label="Validez comercial" value={q.validUntil?dateText(q.validUntil):'No confirmada'}/>
+      {linked?.capacity?<Info label="Capacidad del pedido" value={linked.capacity}/>:opportunity?.capacity?<Info label="Capacidad solicitada" value={opportunity.capacity}/>:null}
      </div>
+     <div className="crm-quote-document-amount"><span>{q.items?.length?'Total sin IVA':'Importe ofertado registrado'}</span><strong>{decimal(q.amount)}</strong>{!q.items?.length&&<small>Sin desglose fiscal confirmado</small>}</div>
+    </div>}
+    <div className="crm-quote-document-lines">
+     {!embedded&&<h2>Conceptos incluidos</h2>}
+     <QuoteLineItems items={q.items} total={q.amount} legacyProduct={q.product} compact={embedded}/>
+    </div>
+    {!embedded&&q.details&&<div className="crm-quote-document-conditions"><h2>Características y condiciones anotadas</h2><p>{q.details}</p></div>}
+    {!embedded&&(opportunity||linked||customer)&&<div className="crm-quote-document-links">
+     {!embedded&&opportunity&&<Link className="crm-text-link" to={'/oportunidades/'+opportunity.id+'?tab=presupuestos&quote='+encodeURIComponent(q.id)}>Ver oportunidad <ArrowRight size={14}/></Link>}
+     {linked&&<Link className="crm-text-link" to={'/pedidos/'+linked.id}>Ver pedido <ArrowRight size={14}/></Link>}
+     {customer&&<Link className="crm-text-link" to={'/clientes/'+customer.id}>Ver cliente <ArrowRight size={14}/></Link>}
+    </div>}
+   </section>
+  {optionsOpen&&createPortal(<Modal title="Opciones del presupuesto" subtitle={q.id} onClose={()=>setOptionsOpen(false)}>
+   <div className="crm-quote-document-options form-stack">
+    {embedded&&<><div className="info-grid"><Info label="Fecha de registro" value={dateText(q.createdAt)}/><Info label="Validez comercial" value={q.validUntil?dateText(q.validUntil):'No confirmada'}/></div>{q.details&&<Panel title="Características y condiciones anotadas"><div className="note-area">{q.details}</div></Panel>}</>}
+    <div className="info-grid"><Info label="Comisión interna (aparte)" value={decimal(q.commission)}/><Info label="Porte interno orientativo (no suma)" value={decimal(q.transport)}/><Info label="Canal" value={opportunity?.channel||'No identificado'}/><Info label="Origen de captación" value={opportunity?.originChannel||'No identificado'}/><Info label="Entrega prevista" value={linked?.deliveryDate?dateText(linked.deliveryDate):'Sin fecha confirmada'}/></div>
+    {canDecide&&<>
+     <Field label="Validez de la oferta (opcional)"><input type="date" min={today()} value={editValidUntil} onChange={e=>setEditValidUntil(e.target.value)}/></Field>
+     <Button variant="outline" disabled={editValidUntil===(q.validUntil||'')||(Boolean(editValidUntil)&&editValidUntil<today())} onClick={()=>updateQuote(q.id,{validUntil:editValidUntil||undefined})}>Guardar validez</Button>
+     <Field label="Estado del presupuesto"><select value={currentStatus} onChange={e=>setPendingStatus(e.target.value as QuoteStatus)}>{quoteStatuses.map(s=><option key={s} value={s}>{s}</option>)}</select></Field>
+     {(changed||needsAcceptance)&&<Button onClick={()=>saveStatus(currentStatus)}>Guardar estado</Button>}
+    </>}
+    <RelatedRecords title="Historial relacionado" rows={[...data.opportunities.filter(o=>o.id===q.opportunityId).map(o=>({kind:"Oportunidad",id:o.id,description:o.product,status:o.status,date:o.createdAt,to:"/oportunidades/"+o.id})),...(linked?[{kind:"Pedido",id:linked.id,description:linked.product,status:linked.factory,date:linked.createdAt,to:"/pedidos/"+linked.id}]:[]),...data.customers.filter(c=>linked?.customerId===c.id).map(c=>({kind:"Cliente",id:c.id,description:c.name,status:"Comprador",date:c.createdAt,to:"/clientes/"+c.id}))]}/>
+    <Panel title="Documentación oficial"><p className="crm-inline-help">Proformas y facturas se gestionan con la oficina del fabricante. No se generan automáticamente desde el CRM.</p></Panel>
+    {!q.archivedAt&&!linked&&q.status!=='Aceptado'&&<Button variant="outline" onClick={()=>{if(window.confirm('¿Mover este presupuesto a la papelera recuperable?')){archiveQuote(q.id);setOptionsOpen(false);}}}><Archive size={16}/> Archivar presupuesto</Button>}
    </div>
+  </Modal>,document.body)}
  </div>;
 }
 

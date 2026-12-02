@@ -59,6 +59,16 @@ import './crm-original-calm-density-v17.css';
 import './crm-original-global-finish-v18.css';
 import './crm-original-dashboard-v19.css';
 import './crm-compact-v20.css';
+import './crm-topbar-actions-v22.css';
+import './crm-dashboard-quix-v22.css';
+import './crm-dashboard-smart-v22.css';
+import './crm-dashboard-essentials-v22.css';
+import './crm-dashboard-inventory-v22.css';
+import './crm-sidebar-actions-v22.css';
+import './crm-opportunities-products-reference-v22.css';
+import './crm-estudio-ux-v22.css';
+import './crm-record-detail-v22.css';
+import './crm-visual-comfort-v22.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

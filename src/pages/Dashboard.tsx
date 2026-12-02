@@ -1,8 +1,8 @@
-import { useMemo, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, ChevronLeft, ChevronRight, Plus, X, CalendarClock, Search } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { ArrowRight, ArrowUpRight, FileText, PackageCheck, Search, Target, UsersRound, X } from 'lucide-react';
 import { useCrm } from '../store';
-import { dateText, dayDiff, today, type Opportunity, type Task } from '../domain';
+import { dateText, today, type Opportunity } from '../domain';
 
 function makeKey(year:number,month:number,date:number) {
   return year+'-'+String(month+1).padStart(2,'0')+'-'+String(date).padStart(2,'0');
@@ -22,6 +22,12 @@ const fold=(s:string)=>s.toLocaleLowerCase('es-ES').normalize('NFD').replace(/[\
 function QuickSearch(){
   const {data}=useCrm();
   const navigate=useNavigate();
+  const searchRef=useRef<HTMLInputElement>(null);
+  useEffect(()=>{
+    const focusSearch=()=>{searchRef.current?.focus();};
+    window.addEventListener('depofibra:focus-dashboard-search',focusSearch);
+    return ()=>window.removeEventListener('depofibra:focus-dashboard-search',focusSearch);
+  },[]);
   const [query,setQuery]=useState('');
   const [open,setOpen]=useState(false);
   const [active,setActive]=useState(0);
@@ -41,7 +47,7 @@ function QuickSearch(){
   return <div className="focus-search" role="search" onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node|null))setOpen(false);}}>
     <div className={'focus-search-field'+(open?' is-open':'')}>
       <Search size={19} aria-hidden="true"/>
-      <input type="search" aria-label="Buscar en todo el CRM" aria-expanded={open&&query.trim().length>=2} aria-controls="focus-search-results"
+      <input ref={searchRef} type="search" aria-label="Buscar en todo el CRM" aria-expanded={open&&query.trim().length>=2} aria-controls="focus-search-results"
         autoComplete="off" value={query} placeholder="Buscar clientes, oportunidades, presupuestos o pedidos..."
         onFocus={()=>setOpen(true)}
         onChange={e=>{setQuery(e.target.value);setActive(0);setOpen(true);}}
@@ -65,169 +71,334 @@ function QuickSearch(){
     </div>}
   </div>;
 }
-function isPending(o:Opportunity) {
-  return o.status!=='Aceptada'&&o.status!=='Perdida';
-}
-function daysOpen(o:Opportunity) {
-  return dayDiff(o.createdAt);
-}
-function isOldPending(o:Opportunity) {
-  return isPending(o)&&(daysOpen(o)>=7||Boolean(o.nextDate&&o.nextDate<today()));
-}
-function needsAttention(o:Opportunity) {
-  return isPending(o)&&(o.status==='Nueva'||o.status==='Por presupuestar'||isOldPending(o));
-}
-function priority(o:Opportunity) {
-  return o.nextDate&&o.nextDate<today()?0:isOldPending(o)?1:o.status==='Nueva'?2:o.status==='Por presupuestar'?3:4;
-}
+
 function initials(name:string) {
-  const parts=name.replace(/\s*·\s*ejemplo$/i,'').trim().split(/\s+/).filter(Boolean);
-  return parts.length>1?(parts[0][0]+parts[parts.length-1][0]).toLocaleUpperCase('es-ES'):(parts[0]||'?').slice(0,2).toLocaleUpperCase('es-ES');
+  const clean=name.replace(/\s*·\s*ejemplo$/i,'').trim().split(/\s+/).filter(Boolean);
+  return clean.length>1?(clean[0][0]+clean[clean.length-1][0]).toLocaleUpperCase('es-ES'):(clean[0]||'?').slice(0,2).toLocaleUpperCase('es-ES');
 }
-function FocusRequests({opportunities}:{opportunities:Opportunity[]}) {
-  const sorted=[...opportunities].sort((a,b)=>(b.receivedAt||b.createdAt).localeCompare(a.receivedAt||a.createdAt));
-  const attention=sorted.filter(needsAttention).sort((a,b)=>priority(a)-priority(b)||a.createdAt.localeCompare(b.createdAt));
-  const items=[...attention,...sorted.filter(o=>!attention.some(urgent=>urgent.id===o.id))].slice(0,5);
-  return <section className="focus-card focus-requests" aria-labelledby="focus-requests-title">
-    <div className="focus-card-heading">
+function opportunityTone(status:Opportunity['status']):string {
+  if(status==='Nueva')return 'new';
+  if(status==='Aceptada')return 'won';
+  if(status==='Perdida')return 'lost';
+  if(status==='Por presupuestar')return 'quote';
+  if(status==='Presupuesto enviado')return 'sent';
+  return 'progress';
+}
+type ChartPeriod='weeks'|'days'|'months';
+type GraphBin={id:string;label:string;detail:string;count:number};
+function ActivityLine({opportunities}:{opportunities:Opportunity[]}) {
+  const [period,setPeriod]=useState<ChartPeriod>('weeks');
+  const [hover,setHover]=useState<number|null>(null);
+  const reference=new Date(today()+'T12:00:00');
+  const monday=new Date(reference.getFullYear(),reference.getMonth(),reference.getDate());
+  monday.setDate(monday.getDate()-(monday.getDay()+6)%7);
+  const binCount=period==='months'?6:period==='days'?6:8;
+  const bins:GraphBin[]=Array.from({length:binCount},(_,i)=>{
+    let start:Date;
+    let end:Date;
+    if(period==='months'){
+      start=new Date(reference.getFullYear(),reference.getMonth()-(binCount-1-i),1);
+      end=new Date(start.getFullYear(),start.getMonth()+1,1);
+    }else if(period==='weeks'){
+      start=new Date(monday);
+      start.setDate(monday.getDate()-(binCount-1-i)*7);
+      end=new Date(start);
+      end.setDate(start.getDate()+7);
+    }else{
+      start=new Date(reference);
+      start.setDate(reference.getDate()-((binCount-1-i)*5+4));
+      end=new Date(start);
+      end.setDate(start.getDate()+5);
+    }
+    const from=makeKey(start.getFullYear(),start.getMonth(),start.getDate());
+    const until=makeKey(end.getFullYear(),end.getMonth(),end.getDate());
+    const count=opportunities.filter(o=>{
+      const key=(o.receivedAt||o.createdAt).slice(0,10);
+      return key>=from&&key<until;
+    }).length;
+    return {
+      id:from,
+      label:period==='months'
+        ?start.toLocaleDateString('es-ES',{month:'short'}).replace('.','')
+        :start.toLocaleDateString('es-ES',{day:'numeric',month:'short'}).replace('.',''),
+      detail:period==='months'
+        ?start.toLocaleDateString('es-ES',{month:'long',year:'numeric'})
+        :start.toLocaleDateString('es-ES',{day:'numeric',month:'long'})+' – '+new Date(end.getTime()-86400000).toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'}),
+      count
+    };
+  });
+  const max=Math.max(1,...bins.map(b=>b.count));
+  const coords=bins.map((b,i)=>({
+    x:42+i*(717/Math.max(1,bins.length-1)),
+    y:192-(b.count/max)*123
+  }));
+  const graphPath=coords.reduce((path,p,i)=>{
+    if(i===0)return 'M '+p.x+' '+p.y;
+    const prev=coords[i-1];
+    const mx=(prev.x+p.x)/2;
+    return path+' C '+mx+' '+prev.y+', '+mx+' '+p.y+', '+p.x+' '+p.y;
+  },'');
+  const areaPath=graphPath+' L '+coords[coords.length-1].x+' 192 L '+coords[0].x+' 192 Z';
+  const sum=bins.reduce((n,b)=>n+b.count,0);
+  const selectedPoint=hover===null?null:coords[hover];
+  const selectedBin=hover===null?null:bins[hover];
+  const moveOnPlot=(clientX:number,left:number,width:number)=>{
+    if(width<=0)return;
+    const fraction=Math.max(0,Math.min(1,(clientX-left)/width));
+    const selectedIndex=Math.round(Math.max(0,Math.min(1,(fraction-42/800)/(717/800)))*(bins.length-1));
+    setHover(selectedIndex);
+  };
+  return <section className="inventory-chart-panel inventory-chart-refined" aria-labelledby="inventory-chart-heading">
+    <div className="inventory-panel-heading">
       <div>
-        <h2 id="focus-requests-title">Oportunidades recientes y por atender</h2>
-        <p>Las últimas entradas y las que requieren seguimiento</p>
+        <div className="inventory-title-line"><h2 id="inventory-chart-heading">Evolución de oportunidades</h2></div>
+        <p>Solicitudes recibidas por periodo</p>
       </div>
-      <Link to="/oportunidades" className="focus-inline-link">Ver todas <ArrowRight size={17}/></Link>
-    </div>
-    <div className="focus-requests-list">
-      {items.map(o=>{
-        const d=receivedDate(o);
-        const overdue=isPending(o)&&Boolean(o.nextDate&&o.nextDate<today());
-        const label=overdue?'Seguimiento vencido':o.status==='Nueva'?'Sin responder':isOldPending(o)?'Pendiente antiguo':o.status;
-        return <Link to={'/oportunidades/'+o.id} className="focus-request-row" key={o.id}>
-          <span className="focus-request-avatar" aria-hidden="true">{initials(o.name)}</span>
-          <span className="focus-request-detail">
-            <strong title={o.name+' · '+o.capacity}>{o.name}{o.capacity?' · '+o.capacity:''}</strong>
-            <small title={o.product+' · '+o.id}>{o.product}{o.id?' · '+o.id:''}</small>
-          </span>
-          <span className={'focus-request-status'+(overdue||o.status==='Nueva'||isOldPending(o)?' is-urgent':'')}>{label}</span>
-          <time className="focus-request-date" dateTime={o.receivedAt||o.createdAt} title={'Entrada: '+d.label+(d.hour?' a las '+d.hour:'')}>{d.date}</time>
-          <ArrowRight className="focus-request-arrow" size={16} aria-hidden="true"/>
-        </Link>;
-      })}
-      {!items.length&&<div className="focus-empty">No hay registros para mostrar ahora mismo. ¡Estás al día!</div>}
-    </div>
-    <div className="focus-requests-foot">Registros de este navegador · Ver historial completo en Oportunidades</div>
-  </section>;
-}
-
-function MiniCalendar({ tasks }: { tasks: Task[] }) {
-  const base = new Date(today()+'T12:00:00');
-  const [month, setMonth] = useState(() => new Date(base.getFullYear(), base.getMonth(), 1));
-  const [selected, setSelected] = useState(today);
-  const [detailsOpen, setDetailsOpen] = useState(false);
-  const year = month.getFullYear();
-  const m = month.getMonth();
-  const offset = (new Date(year,m,1).getDay()+6)%7;
-  const dayCount = new Date(year,m+1,0).getDate();
-  const positions = Math.ceil((offset + dayCount)/7)*7;
-  const pendingTasks = tasks.filter(t=>!t.done);
-  const selectedTasks = pendingTasks.filter(t=>t.due===selected);
-  const monthTitle = month.toLocaleDateString('es-ES', { month:'long', year:'numeric' });
-  const weekdays = ['L','M','X','J','V','S','D'];
-  const agendaUrl = '/agenda?fecha=' + selected;
-  const move = (delta:number) => {
-    const next = new Date(year,m+delta,1);
-    setMonth(next);
-    setSelected(makeKey(next.getFullYear(),next.getMonth(),1));
-    setDetailsOpen(false);
-  };
-  const showDate = (date:string) => {
-    setSelected(date);
-    setDetailsOpen(true);
-  };
-  return <section className="hr-right-card hr-calendar vek2-card vek2-calendar focus-calendar" aria-labelledby="hr-calendar-heading">
-    <div className="hr-panel-heading hr-calendar-head">
-      <h2 id="hr-calendar-heading">Calendario</h2>
-      <div className="hr-month-selector">
-        <button type="button" onClick={()=>move(-1)} aria-label="Mes anterior"><ChevronLeft size={16}/></button>
-        <span>{monthTitle}</span>
-        <button type="button" onClick={()=>move(1)} aria-label="Mes siguiente"><ChevronRight size={16}/></button>
+      <div className="inventory-chart-legend" aria-label={sum+' oportunidades recibidas en el periodo'}>
+        <span className="inventory-legend-dot"/>
+        <span>{sum} registradas</span>
       </div>
     </div>
-    <div className="hr-calendar-weekdays">{weekdays.map((d,i)=><span key={i}>{d}</span>)}</div>
-    <div className="hr-calendar-days">
-      {Array.from({length:positions},(_,i)=>{
-        const day=i-offset+1;
-        if(day<1||day>dayCount) return <span key={'blank-'+i} aria-hidden="true"/>;
-        const date=makeKey(year,m,day);
-        const count=pendingTasks.filter(t=>t.due===date).length;
-        const classes='hr-calendar-day'+(date===today()?' is-today':'')+(date===selected?' is-selected':'');
-        return <button key={date} type="button" className={classes} onClick={()=>showDate(date)}
-          aria-label={day+' de '+monthTitle+(count?', '+count+(count===1?' tarea pendiente':' tareas pendientes'):', sin tareas pendientes')+'. Ver detalles'}
-          aria-pressed={date===selected && detailsOpen}>
-          <span>{day}</span>{count>0&&<i aria-hidden="true"/>}
-        </button>;
-      })}
+    <div className="inventory-plot">
+      <div className="inventory-chart-stage"
+        onMouseMove={event=>{
+          const rect=event.currentTarget.getBoundingClientRect();
+          moveOnPlot(event.clientX,rect.left,rect.width);
+        }}
+        onMouseLeave={()=>setHover(null)}>
+        <svg viewBox="0 0 800 226" preserveAspectRatio="none" role="img"
+          aria-label={'Evolución de oportunidades: '+bins.map(b=>b.detail+', '+b.count).join('; ')}>
+          <defs>
+            <linearGradient id="inventory-line-area" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stopColor="#88b7e5" stopOpacity=".38"/>
+              <stop offset="100%" stopColor="#eaf2fb" stopOpacity=".03"/>
+            </linearGradient>
+          </defs>
+          {[70,131,192].map(y=><line key={y} x1="42" x2="759" y1={y} y2={y} stroke="#d6e5f1" strokeDasharray="3 7" vectorEffect="non-scaling-stroke"/>)}
+          <path d={areaPath} fill="url(#inventory-line-area)"/>
+          <path className="inventory-line-path" d={graphPath} fill="none" stroke="#166eb4" strokeWidth="2.7" vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="round"/>
+          {selectedPoint&&<>
+            <line x1={selectedPoint.x} x2={selectedPoint.x} y1="32" y2="192"
+              stroke="#5c95c1" strokeDasharray="4 5" strokeWidth="1.2" vectorEffect="non-scaling-stroke"/>
+            <circle cx={selectedPoint.x} cy={selectedPoint.y} r="5.6" fill="#01488e" stroke="#fff" strokeWidth="3" vectorEffect="non-scaling-stroke"/>
+          </>}
+        </svg>
+        <div className="inventory-axis-scale" aria-hidden="true">
+          <span>{max}</span><span>{Math.round(max/2)}</span><span>0</span>
+        </div>
+        {selectedPoint&&selectedBin&&<div className={'inventory-floating-tooltip'+(selectedPoint.y<103?' is-below':'')}
+          style={{left:'clamp(74px, '+(selectedPoint.x/800*100)+'%, calc(100% - 74px))',top:(selectedPoint.y/226*100)+'%'}}
+          aria-hidden="true">
+          <strong>{selectedBin.count} {selectedBin.count===1?'oportunidad':'oportunidades'}</strong>
+          <small>{selectedBin.detail}</small>
+        </div>}
+      </div>
+      <div className="inventory-graph-targets" style={{gridTemplateColumns:"repeat("+bins.length+", minmax(0,1fr))"}}>
+        {bins.map((bin,i)=><button type="button" key={bin.id}
+          aria-label={bin.detail+': '+bin.count+(bin.count===1?' oportunidad':' oportunidades')}
+          className={hover===i?'is-active':''}
+          onMouseEnter={()=>setHover(i)} onMouseLeave={()=>setHover(null)}
+          onFocus={()=>setHover(i)} onBlur={()=>setHover(null)}>
+          <span>{bin.label}</span>
+        </button>)}
+      </div>
     </div>
-    {detailsOpen&&<div className="hr-calendar-inspector" role="region" aria-label={'Tareas del '+dateText(selected)}>
-      <div className="hr-calendar-inspector-head">
-        <div><small>Agenda del día</small><strong>{dateText(selected)}</strong></div>
-        <button type="button" onClick={()=>setDetailsOpen(false)} aria-label="Cerrar detalles del calendario"><X size={16}/></button>
+    <div className="inventory-chart-controls">
+      <div className="inventory-periods" role="group" aria-label="Periodo de la gráfica">
+        <button type="button" className={period==='weeks'?'is-current':''} aria-pressed={period==='weeks'}
+          onClick={()=>{setPeriod('weeks');setHover(null);}}>8 semanas</button>
+        <button type="button" className={period==='days'?'is-current':''} aria-pressed={period==='days'}
+          onClick={()=>{setPeriod('days');setHover(null);}}>30 días</button>
+        <button type="button" className={period==='months'?'is-current':''} aria-pressed={period==='months'}
+          onClick={()=>{setPeriod('months');setHover(null);}}>6 meses</button>
       </div>
-      <div className="hr-calendar-inspector-list">
-        {selectedTasks.length ? selectedTasks.slice(0,2).map(t=>
-          <Link key={t.id} to={agendaUrl} className="hr-calendar-task-link" title={'Ver la tarea en Agenda: '+t.title}>
-            <span className="hr-calendar-task-dot" aria-hidden="true"/>
-            <span className="hr-calendar-task-copy"><strong>{t.title}</strong>{t.context&&<small>{t.context}</small>}</span>
-            <ArrowRight size={13} aria-hidden="true"/>
-          </Link>
-        ) : <p className="hr-calendar-no-tasks">No hay tareas pendientes en esta fecha.</p>}
-        {selectedTasks.length>2&&<span className="hr-calendar-task-more">Y {selectedTasks.length-2} más en Agenda</span>}
-      </div>
-      <Link className="hr-calendar-open-day" to={selectedTasks.length?agendaUrl:agendaUrl+'&nueva=1'}>
-        {selectedTasks.length?'Ver todas las tareas del día':'Crear tarea para este día'} <ArrowRight size={14}/>
-      </Link>
-    </div>}
-    <div className="hr-calendar-footer">
-      <span className="hr-selected-date">{dateText(selected)}</span>
-      <Link className="focus-calendar-create" to={agendaUrl+'&nueva=1'}><Plus size={13}/>Anotar tarea</Link>
-      <Link to={agendaUrl}>Ver agenda <ArrowRight size={13}/></Link>
+      <Link to="/oportunidades" className="inventory-chart-more">Ver oportunidades <ArrowRight size={14}/></Link>
     </div>
   </section>;
 }
-
-
-export default function Dashboard(){
+type OpportunityFilter='all'|'new'|'quote'|'followup'|'closed';
+function LatestOpportunities({opportunities}:{opportunities:Opportunity[]}) {
+  const [filter,setFilter]=useState<OpportunityFilter>('all');
+  const sorted=[...opportunities].sort((a,b)=>
+    (b.receivedAt||b.createdAt).localeCompare(a.receivedAt||a.createdAt)||b.id.localeCompare(a.id)
+  );
+  const filtered=sorted.filter(o=>
+    filter==='all'?true:
+    filter==='new'?o.status==='Nueva':
+    filter==='quote'?o.status==='Por presupuestar':
+    filter==='followup'?o.status==='Seguimiento'||o.status==='Cualificación'||o.status==='Presupuesto enviado':
+    o.status==='Aceptada'||o.status==='Perdida'
+  );
+  const latest=filtered.slice(0,20);
+  const rowsRef=useRef<HTMLDivElement>(null);
+  useEffect(()=>{if(rowsRef.current)rowsRef.current.scrollTop=0;},[filter]);
+  const filters:{key:OpportunityFilter;label:string}[]=[
+    {key:'all',label:'Todas'},{key:'new',label:'Nuevas'},
+    {key:'quote',label:'Por presupuestar'},{key:'followup',label:'Seguimiento'},
+    {key:'closed',label:'Cerradas'}
+  ];
+  return <section className={'inventory-latest-panel inventory-latest-refined'+(latest.length<=1?' is-sparse':'')} aria-labelledby="inventory-latest-heading">
+    <div className="inventory-panel-heading">
+      <div>
+        <div className="inventory-title-line"><h2 id="inventory-latest-heading">Últimas oportunidades</h2></div>
+        <p>Contactos recientes y situación comercial</p>
+      </div>
+      <Link className="inventory-view-all" to="/oportunidades">Ver todas <ArrowRight size={15}/></Link>
+    </div>
+    <div className="inventory-table-filters" role="group" aria-label="Filtrar oportunidades por estado">
+      {filters.map(item=><button type="button" key={item.key}
+        className={filter===item.key?'is-active':''} aria-pressed={filter===item.key}
+        onClick={()=>setFilter(item.key)}>{item.label}</button>)}
+    </div>
+    <div className="inventory-table-wrap">
+      <div className="inventory-list-head"><span>Contacto</span><span>Producto</span><span>Estado</span><span>Entrada</span></div>
+      <div className="inventory-list-rows" id="inventory-latest-rows" ref={rowsRef} tabIndex={0} role="region" aria-label="Listado desplazable de últimas oportunidades" aria-live="polite">
+        {latest.map(o=>{
+          const date=receivedDate(o);
+          return <Link key={o.id} to={'/oportunidades/'+o.id} className="inventory-opportunity-row">
+            <span className="inventory-contact-cell">
+              <span className="inventory-contact-avatar">{initials(o.name)}</span>
+              <span className="inventory-contact-name"><strong title={o.name}>{o.name}</strong><small>{o.id}</small></span>
+            </span>
+            <span className="inventory-product-cell" title={o.product+' · '+o.capacity}><strong>{o.product}</strong>{o.capacity&&<small>{o.capacity}</small>}</span>
+            <span className={'inventory-stage inventory-stage-'+opportunityTone(o.status)} title={o.status}>{o.status==='Presupuesto enviado'?'Presupuestada':o.status}</span>
+            <span className="inventory-date-cell" title={date.label+(date.hour?', '+date.hour:'')}>{date.date}{date.hour?<small>{date.hour}</small>:null}</span>
+          </Link>;
+        })}
+        {!latest.length&&<div className="inventory-empty">
+          {filter==='all'?'Todavía no hay oportunidades registradas.':'No hay oportunidades en este estado.'}
+        </div>}
+      </div>
+    </div>
+    <div className="inventory-list-foot">
+      <span>{filtered.length} {filtered.length===1?'oportunidad':'oportunidades'} en este filtro</span>
+      <Link to="/oportunidades">Abrir listado <ArrowRight size={15}/></Link>
+    </div>
+  </section>;
+}
+export default function Dashboard({headerActions}: {headerActions?: ReactNode} = {}){
   const {data,role}=useCrm();
-  const [hour]=useState(()=>new Date().getHours());
-  const greeting=hour<12?'Buenos días':hour<20?'Buenas tardes':'Buenas noches';
-  // La demo no dispone todavía de usuarios autenticados: se usa la vista activa del CRM.
-  const profileName=role==='fabrica'?'Oficina de Fábrica':'Dirección';
-  const date=new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
-  const pendingTasks=data.tasks.filter(t=>!t.done&&t.due<today()).length;
-  return <div className="page page-dashboard dashboard-hr dashboard-focus">
-    <header className="focus-topline">
-      <span className="focus-eyebrow">TU ESPACIO DE TRABAJO</span>
-      <div className="focus-topline-date">
-        <span className="focus-today">{date}</span>
-        {pendingTasks>0&&<Link to="/agenda" className="focus-overdue"><CalendarClock size={15}/>{pendingTasks} {pendingTasks===1?'tarea vencida':'tareas vencidas'}</Link>}
-      </div>
-    </header>
-    <div className="focus-center-stage">
-      <div className="focus-greeting">
-        <div className="focus-greeting-copy">
-          <span className="focus-greeting-kicker"><span className="focus-greeting-spark" aria-hidden="true"/> TU JORNADA, DE UN VISTAZO</span>
-          <h1>{greeting}, <span className="focus-profile-name">{profileName}</span></h1>
-          <p>Todo lo que importa hoy, claro y a mano.</p>
+  const [now,setNow]=useState(()=>new Date());
+  useEffect(()=>{
+    const refresh=window.setInterval(()=>setNow(new Date()),30_000);
+    return ()=>window.clearInterval(refresh);
+  },[]);
+  const greeting=now.getHours()<12?'Buenos días':now.getHours()<20?'Buenas tardes':'Buenas noches';
+  const profile=role==='fabrica'?'Oficina de Fábrica':'Dirección';
+  const dateLabel=now.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const timeLabel=now.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
+  const validOpportunities=data.opportunities.filter(o=>!o.deletedAt);
+  const newOpportunities=validOpportunities.filter(o=>o.status==='Nueva').length;
+  const todayEntries=validOpportunities.filter(o=>(o.receivedAt||o.createdAt).slice(0,10)===today()).length;
+  const sentQuotes=data.quotes.filter(q=>q.status==='Enviado').length;
+  // Solo vínculos explícitos customerId: no asociar compradores por similitud de nombre.
+  const relatedCustomerIds=new Set(data.orders.map(o=>o.customerId).filter((id):id is string=>Boolean(id)));
+  const linkedCustomers=data.customers.filter(c=>relatedCustomerIds.has(c.id)).length;
+  const customerOrderPercent=data.customers.length?Math.round(100*linkedCustomers/data.customers.length):0;
+  const deliveredOrders=data.orders.filter(o=>o.factory==='Entregado').length;
+  const deliveredPercent=data.orders.length?Math.round(100*deliveredOrders/data.orders.length):0;
+  return <div className="page page-dashboard dashboard-hr dashboard-focus inventory-dashboard">
+    <div className="inventory-dashboard-inner">
+      <div className="inventory-dashboard-header">
+        <div><h1>{greeting}, <span>{profile}</span></h1></div>
+        <div className="inventory-header-utilities">
+        <div className="inventory-date-time" aria-label="Fecha y hora actuales">
+          <time className="inventory-date-label" dateTime={makeKey(now.getFullYear(),now.getMonth(),now.getDate())}>{dateLabel}</time>
+          <span className="inventory-date-divider" aria-hidden="true">·</span>
+          <time className="inventory-hour-label" dateTime={timeLabel}>{timeLabel}</time>
         </div>
-        <div className="focus-greeting-actions">
-          <Link className="focus-hero-secondary" to="/oportunidades">Ver oportunidades <ArrowRight size={16}/></Link>
-          <Link className="focus-hero-primary" to={'/agenda?fecha='+today()+'&nueva=1'}><Plus size={16}/> Anotar tarea</Link>
+        {headerActions}
         </div>
       </div>
-      <QuickSearch/>
-      <div className="focus-main">
-        <FocusRequests opportunities={data.opportunities.filter(o=>!o.deletedAt)}/>
-        <MiniCalendar tasks={data.tasks}/>
+      <div className="inventory-summary-grid inventory-summary-reference" aria-label="Indicadores del CRM">
+        <Link to="/oportunidades" className="inventory-summary-card is-primary">
+          <div className="inventory-metric-top">
+            <span className="inventory-metric-icon"><Target size={19} strokeWidth={2}/></span>
+            <span className="inventory-metric-arrow" aria-hidden="true"><ArrowUpRight size={16}/></span>
+          </div>
+          <div className="inventory-metric-body">
+            <div className="inventory-metric-core">
+            <span className="inventory-metric-label">Oportunidades nuevas</span>
+            <strong>{newOpportunities.toLocaleString('es-ES')}</strong>
+          </div>
+          </div>
+          <div className="inventory-metric-footer">
+            <span className="inventory-metric-chip">{todayEntries} hoy</span>
+            <span className="inventory-metric-description">Entradas registradas</span>
+          </div>
+        </Link>
+        <Link to="/resultados/quotes" className="inventory-summary-card">
+          <div className="inventory-metric-top">
+            <span className="inventory-metric-icon"><FileText size={19} strokeWidth={2}/></span>
+            <span className="inventory-metric-arrow" aria-hidden="true"><ArrowUpRight size={16}/></span>
+          </div>
+          <div className="inventory-metric-body">
+            <div className="inventory-metric-core">
+            <span className="inventory-metric-label">Presupuestos</span>
+            <strong>{data.quotes.length.toLocaleString('es-ES')}</strong>
+          </div>
+          </div>
+          <div className="inventory-metric-footer">
+            <span className="inventory-metric-chip">{sentQuotes} enviados</span>
+            <span className="inventory-metric-description">Del total registrado</span>
+          </div>
+        </Link>
+        <Link to="/clientes" className="inventory-summary-card has-gauge gauge-lime">
+          <div className="inventory-metric-top">
+            <span className="inventory-metric-icon"><UsersRound size={19} strokeWidth={2}/></span>
+            <span className="inventory-metric-arrow" aria-hidden="true"><ArrowUpRight size={16}/></span>
+          </div>
+          <div className="inventory-metric-body">
+            <div className="inventory-metric-core">
+            <span className="inventory-metric-label">Clientes</span>
+            <strong>{data.customers.length.toLocaleString('es-ES')}</strong>
+          </div>
+          <div className="inventory-metric-gauge" role="img"
+               aria-label={customerOrderPercent+' por ciento de clientes con pedido vinculado'}>
+            <svg viewBox="0 0 150 88" aria-hidden="true" focusable="false">
+              <path d="M 13 74 A 62 62 0 0 1 137 74" fill="none" stroke="#e1eaf2" strokeWidth="12" strokeLinecap="round"/>
+              <path d="M 13 74 A 62 62 0 0 1 137 74" fill="none" stroke="#397fba" strokeWidth="12" strokeLinecap="round"
+                pathLength={100} strokeDasharray={customerOrderPercent+' 100'}/>
+            </svg>
+            <span><strong>{customerOrderPercent}%</strong><small>Con pedido</small></span>
+          </div>
+          </div>
+          <div className="inventory-metric-footer">
+            <span className="inventory-metric-chip">{linkedCustomers} vinculados</span>
+            <span className="inventory-metric-description">A pedidos del CRM</span>
+          </div>
+        </Link>
+        <Link to="/pedidos" className="inventory-summary-card has-gauge gauge-rose">
+          <div className="inventory-metric-top">
+            <span className="inventory-metric-icon"><PackageCheck size={19} strokeWidth={2}/></span>
+            <span className="inventory-metric-arrow" aria-hidden="true"><ArrowUpRight size={16}/></span>
+          </div>
+          <div className="inventory-metric-body">
+            <div className="inventory-metric-core">
+            <span className="inventory-metric-label">Pedidos</span>
+            <strong>{data.orders.length.toLocaleString('es-ES')}</strong>
+          </div>
+          <div className="inventory-metric-gauge" role="img"
+               aria-label={deliveredPercent+' por ciento de pedidos entregados'}>
+            <svg viewBox="0 0 150 88" aria-hidden="true" focusable="false">
+              <path d="M 13 74 A 62 62 0 0 1 137 74" fill="none" stroke="#e0eaf4" strokeWidth="12" strokeLinecap="round"/>
+              <path d="M 13 74 A 62 62 0 0 1 137 74" fill="none" stroke="#8db5df" strokeWidth="12" strokeLinecap="round"
+                pathLength={100} strokeDasharray={deliveredPercent+' 100'}/>
+            </svg>
+            <span><strong>{deliveredPercent}%</strong><small>Entregados</small></span>
+          </div>
+          </div>
+          <div className="inventory-metric-footer">
+            <span className="inventory-metric-chip">{deliveredOrders} entregados</span>
+            <span className="inventory-metric-description">Pedidos registrados</span>
+          </div>
+        </Link>
       </div>
+      <div className="inventory-main-grid">
+        <ActivityLine opportunities={validOpportunities}/>
+        <LatestOpportunities opportunities={validOpportunities}/>
+      </div>
+      <div className="inventory-dashboard-search"><QuickSearch/></div>
     </div>
   </div>;
 }

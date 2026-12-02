@@ -1,9 +1,10 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { Bell, CalendarDays, CalendarPlus, Check, CheckCircle2, ChevronDown, ChevronRight, Clock3, CreditCard, Download, Factory, FileText, Filter, MapPin, Package, Plus, Search, Shield, Truck, UploadCloud, Wallet, X } from 'lucide-react';
+import { Bell, CalendarDays, CalendarPlus, Check, CheckCircle2, ChevronDown, ChevronRight, Clock3, CreditCard, Download, Factory, FileText, Filter, MapPin, Package, Plus, Search, Shield, Truck, UploadCloud, UserRound, Wallet, X } from 'lucide-react';
 import { useCrm } from '../store';
 import QuoteLineItems from '../QuoteLineItems';
-import { type FactoryStatus, type ProductConfiguration, type Order, dateText, money, today } from '../domain';
+import { RecordBody, RecordTabs, RelatedRecords } from './RecordLayoutV22';
+import { type FactoryStatus, type ProductConfiguration, type Order, dateText, money, today, isCompletedOrder, isCompletedCustomer } from '../domain';
 import { ActionLink, Back, Button, Empty, Field, Info, Initials, PageHeader, Panel, Pill, Status, Timeline, NoteDemo, Modal } from '../ui';
 
 const stages:FactoryStatus[]=['Pendiente','Confirmando detalles','En fabricación','Preparado','En tránsito','Entregado'];
@@ -23,6 +24,10 @@ export function Clients(){
  const [dateTo,setDateTo]=useState('');
  const [datesOpen,setDatesOpen]=useState(false);
  const [filtersOpen,setFiltersOpen]=useState(false);
+ const [showArchive,setShowArchive]=useState(false);
+ const archivedCustomers=data.customers.filter(c=>isCompletedCustomer(c.id,data.orders));
+ const archivedIds=new Set(archivedCustomers.map(c=>c.id));
+ const visibleCustomers=data.customers.filter(c=>archivedIds.has(c.id)===showArchive);
  const orderCount=(id:string)=>data.orders.filter(o=>o.customerId===id).length;
  const cutoff=new Date(today()+'T12:00:00');
  cutoff.setDate(cutoff.getDate()-30);
@@ -43,9 +48,9 @@ export function Clients(){
    {id:'Altas anteriores',label:'Anteriores'},
    {id:'Datos pendientes',label:'Datos pendientes'}
  ];
- const destinations=[...new Set(data.customers.map(c=>c.destination).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
+ const destinations=[...new Set(visibleCustomers.map(c=>c.destination).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
  const query=search.trim().toLocaleLowerCase('es-ES');
- const list=data.customers.filter(c=>
+ const list=visibleCustomers.filter(c=>
    matches(c,group)
    &&(destination==='Todas las localidades'||c.destination===destination)
    &&(!dateFrom||c.createdAt.slice(0,10)>=dateFrom)
@@ -77,11 +82,11 @@ export function Clients(){
    document.body.appendChild(a);a.click();a.remove();
    setTimeout(()=>URL.revokeObjectURL(url),1000);
  };
- return <div className="page page-opportunities page-clients">
+ return <div className="page page-opportunities page-clients op-products-reference-v22 op-reference-related">
+  <div className="op-reference-canvas">
    <div className="op-screen-heading">
      <div className="op-heading-copy">
        <h1 id="clients-title">Clientes</h1>
-       <p>Compradores registrados. Consulta sus datos, historial y seguimiento de clientes.</p>
      </div>
      <div className="op-heading-actions">
        <button type="button" className="op-export-button" onClick={exportClients} disabled={!list.length}
@@ -91,10 +96,17 @@ export function Clients(){
        <Link to="/pedidos" className="op-new-button"><Package size={16}/>Ver pedidos</Link>
      </div>
    </div>
+   <nav className="op-reference-nav" aria-label="Secciones comerciales relacionadas">
+     <Link to="/oportunidades">Oportunidades</Link>
+     <span className="op-reference-nav-current" aria-current="page">Clientes</span>
+     <Link to="/pedidos">Pedidos</Link>
+   </nav>
+   {showArchive&&<div className="crm-trash-notice" role="status">Historial de clientes: todos sus pedidos vinculados están entregados y sus comisiones cobradas. Las fichas y documentos se conservan.</div>}
+   <div className="op-reference-toolbar op-related-toolbar">
    <nav className="op-phase-tabs" aria-label="Filtrar clientes">
      {groups.map(g=><button key={g.id} type="button" className={'op-phase-tab'+(group===g.id?' is-active':'')}
        aria-pressed={group===g.id} onClick={()=>setGroup(g.id)}>
-       <span>{g.label}</span><strong>{data.customers.filter(c=>matches(c,g.id)).length}</strong>
+       <span>{g.label}</span><strong>{visibleCustomers.filter(c=>matches(c,g.id)).length}</strong>
      </button>)}
    </nav>
    <div className="op-searchbar">
@@ -132,6 +144,7 @@ export function Clients(){
        </button>
        {activeFilters&&<button type="button" className="op-reset-filters" onClick={clearFilters}>Limpiar</button>}
      </div>
+   </div>
    </div>
    {filtersOpen&&<div className="op-advanced-filters" id="clients-advanced-filters">
      <label><span>Localidad</span><select aria-label="Filtrar clientes por localidad" value={destination}
@@ -177,13 +190,15 @@ export function Clients(){
            </tr>;
          })}</tbody>
        </table>
-       {!list.length&&<Empty title="No hay clientes" body="Prueba otra búsqueda o modifica los filtros."/>}
+       {!list.length&&<Empty title={showArchive?"No hay clientes finalizados":"No hay clientes activos"} body="Prueba otra búsqueda o modifica los filtros."/>}
      </div>
      <footer className="op-table-footer">
-       Mostrando <strong>{list.length}</strong> de <strong>{data.customers.length}</strong> clientes
+       <span>Mostrando <strong>{list.length}</strong> de <strong>{visibleCustomers.length}</strong> clientes</span>
        <span className="clients-footer-note">Solo se han anotado nombres de documentos; los archivos no están almacenados.</span>
+       <button type="button" className={'crm-trash-link'+(!showArchive?' is-trash':'')} onClick={()=>{setShowArchive(v=>!v);clearFilters();setDatesOpen(false);setFiltersOpen(false)}}>{showArchive?'Volver a clientes activos':`Papelera (${archivedCustomers.length})`}</button>
      </footer>
    </section>
+  </div>
  </div>;
 }
 
@@ -193,9 +208,28 @@ export function ClientDetail(){
  const [docNotice,setDocNotice]=useState('');
  const c=data.customers.find(x=>x.id===id);if(!c)return <div className="page"><Back to="/clientes" label="Volver a clientes"/><Empty title="Cliente no encontrado" body="Revisa el listado del CRM."/></div>;
  const orders=data.orders.filter(o=>o.customerId===c.id);
- return <div className="page page-crm-record"><Back to="/clientes" label="Volver a clientes"/><div className="record-hero"><div className="record-identity"><Initials name={c.name}/><div><div className="eyebrow">{c.id} · Cliente confirmado</div><h1>{c.name}</h1><div className="record-meta"><MapPin size={14}/>{c.destination}<span>·</span><Pill tone="green">Comprador</Pill></div></div></div><Pill>{orders.length} pedidos</Pill></div>
- <div className="detail-tabs">{['Resumen','Pedidos','Documentos'].map(t=><button onClick={()=>setTab(t)} key={t} className={tab===t?'selected':''}>{t}</button>)}</div>
- {tab==='Resumen'&&<div className="detail-grid"><Panel title="Datos de cliente"><div className="info-grid"><Info label="Cliente" value={c.name}/><Info label="Contacto" value={c.contact}/><Info label="Destino" value={c.destination}/><Info label="Desde" value={dateText(c.createdAt)}/></div><h4 className="minor-title">Observaciones</h4><div className="note-area">{c.notes||'Sin observaciones'}</div></Panel><Panel title="Resumen de compras"><div className="money-summary"><span>Pedidos registrados</span><strong>{orders.length}</strong></div><div className="summary-line"><span>Importe de operaciones</span><strong>{money(orders.reduce((a,o)=>a+o.amount,0))}</strong></div><div className="summary-line"><span>Documentos relacionados</span><strong>{c.documentNames.length}</strong></div></Panel></div>}
+ return <div className="page page-crm-record crm-client-detail crm-record-v22 crm-opportunity-profile-v22 crm-client-profile-v22">
+  <aside className="crm-op-profile" aria-label="Datos del cliente">
+   <Back to="/clientes" label="Volver a clientes"/>
+   <div className="crm-op-profile-identity"><Initials name={c.name}/><div className="crm-op-profile-identity-copy"><h1>{c.name}</h1><p>{c.destination||'Destino pendiente'}</p><div className="crm-op-profile-meta"><Pill tone="green">Comprador</Pill><span>{c.id}</span></div></div></div>
+   <div className="crm-op-profile-actions" aria-label="Acciones del cliente">
+    <button type="button" onClick={()=>setTab('Pedidos')}><span><Package size={19}/></span>Pedidos</button>
+    <button type="button" onClick={()=>setTab('Documentos')}><span><FileText size={19}/></span>Documentos</button>
+   </div>
+   <Button className="crm-op-profile-primary" onClick={()=>setTab('Pedidos')}><Package size={16}/>Ver pedidos</Button>
+   <div className="crm-op-profile-registration"><CalendarDays size={15}/><span>Cliente desde {dateText(c.createdAt)}</span></div>
+   <div className="crm-op-profile-fields" tabIndex={0} role="region" aria-label="Datos del perfil"><div className="info-grid">
+    <Info label="Contacto" value={c.contact||'Sin datos'}/><Info label="Destino" value={c.destination||'Pendiente'}/><Info label="Pedidos" value={orders.length}/><Info label="Entregados" value={orders.filter(o=>o.factory==='Entregado').length}/><Info label="Documentos" value={c.documentNames.length}/>
+   </div></div>
+  </aside>
+  <section className="crm-op-workspace" aria-label="Información del cliente">
+   <header className="crm-op-workspace-header"><div><span className="crm-op-workspace-kicker">Ventas confirmadas</span><h2>Cliente</h2></div><span className="crm-op-workspace-ref">{c.id}</span></header>
+   <RecordTabs tabs={['Resumen','Pedidos','Documentos']} selected={tab} onSelect={setTab} counts={{Pedidos:orders.length,Documentos:c.documentNames.length}}/>
+ <RecordBody resetKey={c.id+tab}>
+ {tab==='Resumen'&&<>
+  <Panel title="Relación comercial"><div className="crm-record-metrics"><div><strong>{orders.length}</strong><span>Pedidos registrados</span></div><div><strong>{orders.filter(o=>o.factory==='Entregado').length}</strong><span>Entregados</span></div><div><strong>{money(orders.reduce((a,o)=>a+o.amount,0))}</strong><span>Importe de operaciones</span></div></div></Panel>
+  <Panel title="Observaciones"><div className="note-area">{c.notes||'Sin observaciones'}</div></Panel>
+ <RelatedRecords title="Historial relacionado" rows={[...orders.map(o=>({kind:"Pedido",id:o.id,description:o.product,status:o.factory,date:o.createdAt,to:"/pedidos/"+o.id})),...data.quotes.filter(q=>orders.some(o=>o.quoteId===q.id)).map(q=>({kind:"Presupuesto",id:q.id,description:q.product,status:q.status,date:q.createdAt,to:"/presupuestos/"+q.id})),...data.opportunities.filter(o=>data.quotes.some(q=>q.opportunityId===o.id&&orders.some(order=>order.quoteId===q.id))).map(o=>({kind:"Oportunidad",id:o.id,description:o.product,status:o.status,date:o.createdAt,to:"/oportunidades/"+o.id}))]}/></>}
  {tab==='Pedidos'&&<Panel title="Historial de pedidos"><div className="simple-list">{orders.map(o=><Link to={'/pedidos/'+o.id} className="simple-item" key={o.id}><Package size={20}/><div><strong>{o.product} · {o.capacity}</strong><small>{o.id} · {dateText(o.createdAt)}</small></div><b>{money(o.amount)}</b><Status value={o.factory}/><ChevronRight size={16}/></Link>)}</div></Panel>}
  {tab==='Documentos'&&<div className="detail-grid crm-client-documents">
   <Panel title="Referencias de documentos">
@@ -229,6 +263,8 @@ export function ClientDetail(){
     </div>
   </Panel>
  </div>}
+ </RecordBody>
+ </section>
  </div>;
 }
 
@@ -253,6 +289,10 @@ export function Orders(){
  const [dateTo,setDateTo]=useState('');
  const [datesOpen,setDatesOpen]=useState(false);
  const [filtersOpen,setFiltersOpen]=useState(false);
+ const [showArchive,setShowArchive]=useState(false);
+ const archivedOrders=role==='direccion'?data.orders.filter(isCompletedOrder):[];
+ const archivedIds=new Set(archivedOrders.map(o=>o.id));
+ const visibleOrders=role==='direccion'?data.orders.filter(o=>archivedIds.has(o.id)===showArchive):data.orders;
  const groups:{id:OrderListGroup;label:string}[]=[
    {id:'Todos',label:'Todos'},
    {id:'Por confirmar',label:'Por confirmar'},
@@ -261,7 +301,7 @@ export function Orders(){
    {id:'Entregados',label:'Entregados'}
  ];
  const query=search.trim().toLocaleLowerCase('es-ES');
- const list=data.orders.filter(o=>
+ const list=visibleOrders.filter(o=>
    orderGroupMatches(o,group)
    &&(factory==='Todas las fases'||o.factory===factory)
    &&(payment==='Todos los pagos'||o.paymentMode===payment)
@@ -296,22 +336,21 @@ export function Orders(){
    document.body.appendChild(a);a.click();a.remove();
    setTimeout(()=>URL.revokeObjectURL(url),1000);
  };
- return <div className="page page-opportunities page-orders">
+ return <div className="page page-opportunities page-orders op-products-reference-v22 op-reference-related">
+  <div className="op-reference-canvas">
    <div className="op-screen-heading">
      <div className="op-heading-copy">
        <h1 id="orders-title">Pedidos</h1>
-       <p>Seguimiento de pedidos registrados: preparación, estado de pago y entrega.</p>
      </div>
      <div className="op-heading-actions">
        <button type="button" className="op-export-button" disabled={!list.length}
          onClick={exportOrders} title="Exportar pedidos filtrados sin comisiones ni costes privados">
          <Download size={16}/>Exportar
        </button>
-       <Link to="/presupuestos" className="op-new-button"><FileText size={17}/>Ver presupuestos</Link>
      </div>
    </div>
    {role==='direccion'&&(data.orderAlerts||[]).some(x=>!x.readAt)&&<section className="crm-order-alerts" aria-label="Avisos de Fábrica para Dirección">
-     <div className="crm-order-alerts-heading"><Bell size={17}/><div><strong>Actualizaciones de Fábrica</strong><p>Registradas dentro de este navegador. El envío por WhatsApp o correo sigue pendiente de conexión.</p></div></div>
+     <div className="crm-order-alerts-heading"><Bell size={17}/><div><strong>Actualizaciones de Fábrica</strong><p>{import.meta.env.VITE_APP_MODE==='real'?'Actualizaciones del CRM. No se confirma envío externo.':'Registradas dentro de este navegador. El envío por WhatsApp o correo sigue pendiente de conexión.'}</p></div></div>
      <div className="crm-order-alerts-list">
        {(data.orderAlerts||[]).filter(x=>!x.readAt).slice(0,5).map(alert=><div key={alert.id} className="crm-order-alert">
          <Link to={'/pedidos/'+alert.orderId+'?tab=Actividad'}><strong>{alert.title} · {alert.orderId}</strong><small>{alert.description}</small></Link>
@@ -319,11 +358,19 @@ export function Orders(){
        </div>)}
      </div>
    </section>}
+   {role==='direccion'&&<>   <nav className="op-reference-nav" aria-label="Secciones comerciales relacionadas">
+     <Link to="/oportunidades">Oportunidades</Link>
+     <Link to="/clientes">Clientes</Link>
+     <span className="op-reference-nav-current" aria-current="page">Pedidos</span>
+   </nav>
+</>}
+   {role==='direccion'&&showArchive&&<div className="crm-trash-notice" role="status">Historial de pedidos entregados con comisión íntegramente cobrada. No se elimina ningún registro.</div>}
+   <div className="op-reference-toolbar op-related-toolbar">
    <nav className="op-phase-tabs" aria-label="Filtrar pedidos por fase de preparación">
      {groups.map(g=><button type="button" key={g.id}
        className={'op-phase-tab'+(group===g.id?' is-active':'')}
        aria-pressed={group===g.id} onClick={()=>{setGroup(g.id);setFactory('Todas las fases')}}>
-       <span>{g.label}</span><strong>{data.orders.filter(o=>orderGroupMatches(o,g.id)).length}</strong>
+       <span>{g.label}</span><strong>{visibleOrders.filter(o=>orderGroupMatches(o,g.id)).length}</strong>
      </button>)}
    </nav>
    <div className="op-searchbar">
@@ -361,6 +408,7 @@ export function Orders(){
        </button>
        {activeFilters&&<button type="button" className="op-reset-filters" onClick={clearFilters}>Limpiar</button>}
      </div>
+   </div>
    </div>
    {filtersOpen&&<div className="op-advanced-filters" id="orders-advanced-filters">
      <label><span>Fase exacta</span><select aria-label="Filtrar por fase logística"
@@ -414,17 +462,24 @@ export function Orders(){
            </tr>;
          })}</tbody>
        </table>
-       {!list.length&&<Empty title="No hay pedidos" body="Prueba otra búsqueda o modifica los filtros."/>}
+       {!list.length&&<Empty title={role==='direccion'&&showArchive?"No hay pedidos finalizados":"No hay pedidos"} body="Prueba otra búsqueda o modifica los filtros."/>}
      </div>
-     <footer className="op-table-footer">Mostrando <strong>{list.length}</strong> de <strong>{data.orders.length}</strong> pedidos
-       <span className="orders-footer-note">Pagos y fechas anotados en este navegador, pendientes de validación documental.</span>
+     <footer className="op-table-footer">
+       <span>Mostrando <strong>{list.length}</strong> de <strong>{visibleOrders.length}</strong> pedidos</span>
+       <span className="orders-footer-note">{import.meta.env.VITE_APP_MODE==='real'?'Pagos y fechas registrados en el CRM, pendientes de validación documental.':'Pagos y fechas anotados en este navegador, pendientes de validación documental.'}</span>
+       {role==='direccion'&&<button type="button" className={'crm-trash-link'+(!showArchive?' is-trash':'')} onClick={()=>{setShowArchive(v=>!v);clearFilters();setDatesOpen(false);setFiltersOpen(false)}}>{showArchive?'Volver a pedidos activos':`Papelera (${archivedOrders.length})`}</button>}
      </footer>
    </section>
+  </div>
  </div>;
 }
 
 
 /** Flujo de oficina: sin checklists genéricas ni mensajes externos simulados. */
+function OrderDisclosure({title,children}:{title:string;children:ReactNode}){
+ return <details className="crm-order-disclosure"><summary><span>{title}</span><ChevronDown size={16} aria-hidden="true"/></summary><div className="crm-order-disclosure-content">{children}</div></details>;
+}
+
 function FactoryWorkflow({order,updateOrder,onPayment}:{order:Order;
  updateOrder:(id:string,patch:Partial<Order>,eventText?:string)=>void;onPayment:()=>void;}){
  const paid=order.paymentMode!=='Pendiente'&&order.advanceReceived>0;
@@ -509,20 +564,11 @@ function FactoryWorkflow({order,updateOrder,onPayment}:{order:Order;
    setNotice('Entrega registrada. La comisión pendiente ya figura como exigible para Dirección.');
  };
  const phase=order.factory;
+ const PriorConfiguration=phase==='Confirmando detalles'?null:OrderDisclosure;
  return <div className="crm-office-flow">
-  <div className="crm-office-top">
-   <div><span>PROCESO DE OFICINA Y FÁBRICA</span><h3>{phase}</h3>
-    <p>Primero confirma el ingreso; después recoge los detalles con el cliente y registra cada avance.</p></div>
-   <span className={'crm-office-pay-status'+(paid?' is-paid':'')}>{paid?<><CheckCircle2 size={15}/>Primer pago verificado</>:<><Clock3 size={15}/>Primer pago pendiente</>}</span>
-  </div>
-  <div className="crm-office-timeline" aria-label="Fases de trabajo">
-    {stages.map((step,index)=><div key={step} className={'crm-office-step'+(index===stages.indexOf(phase)?' is-current':index<stages.indexOf(phase)?' is-complete':'')}>
-      <span>{index<stages.indexOf(phase)?<Check size={13}/>:index+1}</span><small>{step}</small>
-    </div>)}
-  </div>
   {!paid&&<div className="crm-office-gate">
-    <strong>1. Comprobar el primer pago</strong>
-    <p>El pedido está aceptado. La oficina o Dirección debe comprobar el ingreso antes de confirmar los detalles de fabricación.</p>
+    <strong>Primer pago pendiente</strong>
+    <p>Comprueba el ingreso antes de configurar los productos.</p>
     <button type="button" onClick={onPayment}>Ir a Formalización <ChevronRight size={16}/></button>
   </div>}
   {paid&&phase==='Pendiente'&&<div className="crm-office-gate">
@@ -530,10 +576,18 @@ function FactoryWorkflow({order,updateOrder,onPayment}:{order:Order;
     <p>El registro es anterior al nuevo flujo. Puedes abrir la preparación sin alterar el pago ya anotado.</p>
     <button type="button" onClick={()=>updateOrder(order.id,{factory:'Confirmando detalles'},'Inicio de coordinación técnica tras comprobar ingreso')}>Continuar con el cliente <ChevronRight size={16}/></button>
   </div>}
-  {paid&&phase!=='Pendiente'&&<div className="crm-office-config">
-    <div className="crm-office-section-heading"><div><span>PASO DE CONFIGURACIÓN</span>
-      <h4>Detalles de cada producto</h4>
-      <p>Se guardan por separado. Si dos unidades necesitan medidas diferentes, crea partidas distintas en el presupuesto.</p></div>
+  {paid&&phase==='En fabricación'&&<div className="crm-office-gate crm-order-current-action">
+    <strong>Fabricación en curso</strong><p>Marca la fabricación como terminada únicamente cuando Fábrica lo haya confirmado.</p>
+    <button type="button" className="crm-office-primary" onClick={finishProduction}>Fabricación terminada <ChevronRight size={16}/></button>
+  </div>}
+  {paid&&phase==='En tránsito'&&<div className="crm-office-delivery">
+    <div className="crm-office-section-heading"><div><h4>Confirmar entrega al cliente</h4><p>La entrega confirmada habilita el cobro de la comisión.</p></div></div>
+    <Field label="Fecha real de entrega"><input type="date" value={deliveredDate} max={today()} onChange={e=>setDeliveredDate(e.target.value)}/></Field>
+    <div className="crm-office-actions"><label className="crm-office-confirm"><input type="checkbox" checked={deliveryConfirmed} onChange={e=>setDeliveryConfirmed(e.target.checked)}/>Entrega confirmada por cliente o transportista</label>
+      <div><button type="button" className="crm-office-primary" disabled={!deliveredDate||deliveredDate>today()||!deliveryConfirmed} onClick={confirmDelivered}><CheckCircle2 size={16}/>Marcar entregado</button></div></div>
+  </div>}
+  {paid&&phase!=='Pendiente'&&(()=>{const configuration=<div className="crm-office-config">
+    <div className="crm-office-section-heading"><div><h4>Detalles de cada producto</h4></div>
       {order.configurationConfirmedAt&&<span className="crm-office-verified"><CheckCircle2 size={15}/>Confirmado</span>}
     </div>
     {phase==='Confirmando detalles'&&<div className="crm-office-common-date">
@@ -577,12 +631,10 @@ function FactoryWorkflow({order,updateOrder,onPayment}:{order:Order;
     </div>}
     {phase==='En fabricación'&&<div className="crm-office-actions">
       <p className="crm-office-locked-note">Configuración confirmada y bloqueada durante la fabricación. Para incidencias utiliza «Anotaciones de oficina».</p>
-      <div><button type="button" className="crm-office-primary" onClick={finishProduction}>Fabricación terminada <ChevronRight size={16}/></button></div>
     </div>}
-  </div>}
-  {paid&&['Preparado','En tránsito','Entregado'].includes(phase)&&<div className="crm-office-transport">
-   <div className="crm-office-section-heading"><div><span>PASO DE TRANSPORTE</span><h4>Transportista y salida</h4>
-    <p>Comprobar previamente acceso, medios de descarga y condiciones del porte externo.</p></div>
+  </div>;return PriorConfiguration?<PriorConfiguration title="Consultar configuración de los productos">{configuration}</PriorConfiguration>:configuration;})()}
+  {paid&&['Preparado','En tránsito','Entregado'].includes(phase)&&(()=>{const shipping=<div className="crm-office-transport">
+   <div className="crm-office-section-heading"><div><h4>Transportista y salida</h4><p>Comprueba acceso y descarga antes de confirmar.</p></div>
     {order.transportConfirmedAt&&<span className="crm-office-verified"><CheckCircle2 size={15}/>Confirmado</span>}
    </div>
    {phase==='Preparado'?<>
@@ -601,20 +653,13 @@ function FactoryWorkflow({order,updateOrder,onPayment}:{order:Order;
      {order.transportContact&&<span><b>Contacto:</b> {order.transportContact}</span>}
      {order.transportNotes&&<p>{order.transportNotes}</p>}
    </div>}
-  </div>}
-  {paid&&phase==='En tránsito'&&<div className="crm-office-delivery">
-    <div className="crm-office-section-heading"><div><span>PASO DE ENTREGA</span><h4>Confirmar entrega al cliente</h4>
-     <p>Al confirmar la entrega, la comisión pendiente quedará disponible para su cobro.</p></div></div>
-    <Field label="Fecha real de entrega"><input type="date" value={deliveredDate} max={today()} onChange={e=>setDeliveredDate(e.target.value)}/></Field>
-    <div className="crm-office-actions"><label className="crm-office-confirm"><input type="checkbox" checked={deliveryConfirmed} onChange={e=>setDeliveryConfirmed(e.target.checked)}/>Entrega confirmada por cliente o transportista</label>
-      <div><button type="button" className="crm-office-primary" disabled={!deliveredDate||deliveredDate>today()||!deliveryConfirmed} onClick={confirmDelivered}><CheckCircle2 size={16}/>Marcar entregado</button></div></div>
-  </div>}
+  </div>;return phase==='Preparado'?shipping:<OrderDisclosure title="Consultar transporte y salida">{shipping}</OrderDisclosure>;})()}
   {phase==='Entregado'&&<div className="crm-office-delivered" role="status"><CheckCircle2 size={19}/>
    <div><strong>Pedido entregado{order.deliveredAt?' · '+dateText(order.deliveredAt.slice(0,10)):''}</strong>
    <p>El saldo de comisión, si existe, está pendiente de liquidación. El cobro no se registra automáticamente.</p></div>
   </div>}
   {notice&&<div role="status" className="crm-office-notice"><CheckCircle2 size={16}/>{notice}</div>}
-  <p className="crm-office-disclaimer">Los avisos a Dirección quedan anotados en este navegador. No se envían WhatsApp o correos hasta que exista backend, usuarios autenticados y proveedor configurado.</p>
+  <details className="crm-order-disclosure crm-order-demo-note"><summary>Información sobre los avisos</summary><p className="crm-office-disclaimer">{import.meta.env.VITE_APP_MODE==='real'?'Los avisos quedan registrados en el CRM. No se confirma envío externo.':'Los avisos quedan anotados en este navegador. No se envían WhatsApp o correos desde esta demo.'}</p></details>
  </div>;
 }
 
@@ -639,49 +684,42 @@ export function OrderDetail(){
    &&paymentAmount>0;
  const tabs=role==='fabrica'?['Resumen','Formalización','Fabricación','Actividad']:['Resumen','Formalización','Fabricación','Comisiones','Actividad'];
  const selected=tabs.includes(tab)?tab:'Resumen';
+ const workflowTab=!paid?'Formalización':!payable?'Fabricación':role==='direccion'&&balance>0?'Comisiones':'Actividad';
+ const nextLabel=!paid?'Comprobar primer pago':!payable?'Gestionar '+(o.factory==='Preparado'?'transporte':o.factory==='En tránsito'?'entrega':'fabricación'):role==='direccion'&&balance>0?'Revisar comisión':'Ver actividad';
+ const customer=data.customers.find(c=>c.id===o.customerId);
  const confirmPayment=()=>{
    if(!canVerify)return;
    if(!window.confirm('¿Has comprobado realmente el ingreso de '+money(paymentAmount)+' y quieres dejar constancia?'))return;
    verifyPayment(o.id,payMode,paymentAmount,role==='fabrica'?'Oficina':'Dirección');
    setPaymentError('');setPaymentChecked(false);setPayment('');
  };
- return <div className="page page-crm-record crm-order-office">
-  <Back to="/pedidos" label="Volver a pedidos"/>
-  <div className="record-hero"><div><div className="eyebrow">{o.id} · {dateText(o.createdAt)}</div>
-   <h1>{o.buyerName}</h1><p>{o.product} · {o.capacity}</p>
-   <div className="record-meta"><Status value={o.factory}/><span>·</span>
-     <span className={'crm-order-payment-chip'+(paid?' is-paid':'')}>{paid?<CheckCircle2 size={14}/>:<Clock3 size={14}/>} {paid?'Primer pago verificado':'Primer pago pendiente'}</span>
-   </div></div><Pill>{role==='fabrica'?'Gestión de oficina':'Ficha de pedido'}</Pill>
-  </div>
-  <div className="detail-tabs">{tabs.map(t=><button className={selected===t?'selected':''} key={t} type="button" onClick={()=>setTab(t)}>{t}</button>)}</div>
-  {selected==='Resumen'&&<div className="crm-order-overview-grid"><div className="crm-order-overview-primary"><div className="crm-order-itemized-panel"><Panel title="Productos y conceptos incluidos · presupuesto aceptado">
-    <QuoteLineItems items={o.items} total={o.amount} legacyProduct={o.product}/>
-    <p className="crm-quote-private-notice">La comisión de Dirección se gestiona aparte y nunca forma parte del total comercial sin IVA.</p>
-  </Panel></div>
-   
-   <Panel title="Información general"><div className="info-grid">
-    <Info label="Referencia" value={o.id}/><Info label="Producto" value={o.product}/>
-    <Info label="Capacidad" value={o.capacity}/><Info label="Fase" value={o.factory}/>
-    <Info label="Cliente" value={o.buyerName}/><Info label="Entrega prevista" value={dateText(o.deliveryDate)}/>
-    <Info label="Primer pago" value={paid?'Verificado':'Pendiente'}/><Info label="Entrega efectiva" value={o.factory==='Entregado'?(o.deliveredAt?dateText(o.deliveredAt.slice(0,10)):'Fecha no registrada'):'Pendiente'}/>
-   </div><h4 className="minor-title">Anotaciones</h4><div className="note-area">{o.notes||'Sin observaciones registradas.'}</div></Panel></div>
-   <div className="right-stack"><Panel title="Siguiente paso">
-     <div className="crm-office-summary-status"><span className={paid?'is-paid':'is-pending'}>{paid?<CheckCircle2 size={18}/>:<Clock3 size={18}/>}</span>
-      <div><strong>{paid?'Primer pago comprobado':'Pendiente de comprobar pago'}</strong>
-       <p>{!paid?'La oficina o Dirección debe confirmar el ingreso antes de definir el depósito.'
-         :o.factory==='Entregado'?'Entrega completada. Revisar comisión pendiente.'
-         :o.factory==='En tránsito'?'Confirmar la entrega con el cliente o transportista.'
-         :o.factory==='Preparado'?'Coordinar y confirmar el transportista.'
-         :o.factory==='En fabricación'?'Esperar confirmación de fabricación terminada.'
-         :'Hablar con el cliente y fijar características y fecha estimada.'}</p></div></div>
-     <button type="button" className="crm-office-link" onClick={()=>setTab(!paid?'Formalización':'Fabricación')}>Continuar pedido <ChevronRight size={16}/></button>
-   </Panel>
-   {role==='direccion'&&<Panel title="Control económico privado"><div className="money-summary"><span>Importe de operación</span><strong>{money(o.amount)}</strong></div>
-    <div className="summary-line"><span>Ingreso inicial comprobado</span><strong>{money(o.advanceReceived)}</strong></div>
-    <div className="summary-line"><span>Comisión</span><strong>{o.commission<=0?'Sin comisión acordada':payable?money(balance)+' · pendiente de cobro':'No exigible hasta la entrega'}</strong></div>
-   </Panel>}</div>
-  </div>}
-  {selected==='Formalización'&&<div className="detail-grid">
+ return <div className="page page-crm-record crm-order-office crm-record-v22 crm-order-steps-v22 crm-opportunity-profile-v22 crm-order-profile-v22">
+  <aside className="crm-op-profile" aria-label="Datos del pedido">
+   <Back to="/pedidos" label="Volver a pedidos"/>
+   <div className="crm-op-profile-identity"><Initials name={o.buyerName}/><div className="crm-op-profile-identity-copy"><h1>{o.buyerName}</h1><p>{o.product} · {o.capacity}</p><div className="crm-op-profile-meta"><Status value={o.factory}/><span>{o.id}</span></div></div></div>
+   <div className="crm-order-primary-row">
+    <Button className="crm-op-profile-primary" onClick={()=>setTab(workflowTab)}>{nextLabel}<ChevronRight size={16}/></Button>
+    {role==='direccion'&&customer&&<Link className="crm-order-client-icon" to={'/clientes/'+customer.id} aria-label="Abrir ficha del cliente" title="Abrir ficha del cliente"><UserRound size={20} aria-hidden="true"/></Link>}
+   </div>
+   <div className="crm-op-profile-registration"><CalendarDays size={15}/><span>Registrado el {dateText(o.createdAt)}</span></div>
+   <div className="crm-op-profile-fields" tabIndex={0} role="region" aria-label="Datos del perfil"><div className="info-grid">
+    <Info label="Primer pago" value={paid?'Verificado':'Pendiente'}/><Info label={payable?'Entrega efectiva':'Entrega prevista'} value={payable?(o.deliveredAt?dateText(o.deliveredAt.slice(0,10)):'Fecha no registrada'):dateText(o.deliveryDate)}/><Info label="Destino" value={customer?.destination||'Por confirmar'}/>
+   </div>
+    <div className="crm-order-profile-progress">
+     <h3>Progreso del pedido</h3>
+     <ol aria-label="Fases del pedido">{stages.map((stage,index)=>{const current=stages.indexOf(o.factory),done=index<current;return <li key={stage} className={index===current?'is-current':done?'is-done':'is-pending'} aria-current={index===current?'step':undefined}><span className="crm-order-progress-marker" aria-hidden="true">{done?<Check size={12}/>:<span/>}</span><span>{stage}</span>{index===current&&<small>Actual</small>}</li>})}</ol>
+    </div>
+   </div>
+  </aside>
+  <section className="crm-op-workspace" aria-label="Seguimiento del pedido">
+   <header className="crm-op-workspace-header"><div><span className="crm-op-workspace-kicker">{role==='fabrica'?'Gestión de oficina':'Ventas confirmadas'}</span><h2>Pedido</h2></div><span className="crm-op-workspace-ref">{o.id}</span></header>
+   <RecordTabs tabs={tabs} selected={selected} onSelect={setTab}/>
+   <RecordBody resetKey={o.id+selected}>
+  {selected==='Resumen'&&<>
+   <Panel title="Productos y conceptos del pedido" className="crm-order-minimal-items"><QuoteLineItems items={o.items} total={o.amount} legacyProduct={o.product} compact/></Panel>
+   {o.notes&&<Panel title="Última anotación"><div className="note-area">{o.notes}</div></Panel>}
+  </>}
+  {selected==='Formalización'&&<div className="crm-record-stack">
    <Panel title="Comprobación del primer pago">
     {paid?<div className="crm-payment-success" role="status">
       <CheckCircle2 size={24}/><div><strong>Primer pago verificado</strong>
@@ -689,7 +727,7 @@ export function OrderDetail(){
       <small>{o.paymentVerifiedAt?'Registrado el '+dateText(o.paymentVerifiedAt.slice(0,10)):'Verificación histórica sin fecha exacta registrada'}{o.paymentVerifiedBy?' · '+o.paymentVerifiedBy:''}</small>
       </div></div>:
      <div className="crm-payment-form">
-      <p className="muted">Confirma únicamente un ingreso comprobado. El presupuesto muestra el total sin IVA: verifica el importe real contra la documentación de pago, sin asumir un tipo impositivo.</p>
+      <p className="muted">Introduce el ingreso real comprobado, no el importe del presupuesto sin IVA.</p>
       <div className="form-grid">
        <Field label="Tipo de pago"><select value={payMode} onChange={e=>{setPayMode(e.target.value as Order['paymentMode']);setPaymentError('')}}>
          <option value="Anticipo verificado">Anticipo verificado</option><option value="Pago completo verificado">Pago completo verificado</option>
@@ -701,22 +739,22 @@ export function OrderDetail(){
        He comprobado el ingreso con el medio de pago correspondiente.</label>
       {paymentError&&<p role="alert" className="crm-office-error">{paymentError}</p>}
       <button type="button" className="crm-office-primary" disabled={!canVerify} onClick={confirmPayment}><CheckCircle2 size={16}/>Confirmar primer pago</button>
-      <p className="crm-inline-help">Al guardar se desbloquea la configuración de los productos. Este primer pago no podrá volver a registrarse ni modificarse desde aquí.</p>
+      <p className="crm-inline-help">El primer pago solo se registra una vez. Al confirmarlo se habilita la configuración.</p>
      </div>}
    </Panel>
-   <Panel title="Documentación gestionada por oficina"><div className="info-grid">
+   <OrderDisclosure title="Documentación gestionada por oficina"><div className="info-grid">
      <Info label="Presupuesto" value={o.quoteId||'Sin presupuesto vinculado'}/>
      <Info label="Proforma" value="Oficina del fabricante"/>
      <Info label="Factura" value="Oficina del fabricante"/>
      <Info label="PDF" value="Almacenamiento privado pendiente"/>
    </div><p className="crm-inline-help">Los documentos oficiales son externos al CRM y sus archivos aún no están almacenados aquí.</p>
-   </Panel>
+   </OrderDisclosure>
   </div>}
-  {selected==='Fabricación'&&<div className="detail-grid crm-order-factory-grid">
+  {selected==='Fabricación'&&<div className="crm-record-stack crm-order-factory-grid">
    <Panel title="Seguimiento de fabricación y entrega">
      <FactoryWorkflow key={o.id} order={o} updateOrder={updateOrder} onPayment={()=>setTab('Formalización')}/>
    </Panel>
-   <Panel title="Anotaciones e incidencias de oficina">
+   <OrderDisclosure title="Añadir anotación o incidencia">
      <form className="form-stack" onSubmit={(e:FormEvent)=>{e.preventDefault();if(note.trim()){
        updateOrder(o.id,{notes:note.trim()},'Nueva anotación de oficina: '+note.trim());setNote('');
      }}}>
@@ -725,44 +763,43 @@ export function OrderDetail(){
       <Button type="submit" disabled={!note.trim()}><Plus size={16}/>Guardar anotación</Button>
      </form>
      <div className="crm-office-lastnotes"><strong>Última anotación</strong><p>{o.notes||'No hay anotaciones.'}</p></div>
-     <div className="crm-office-disclaimer">El histórico identifica cambios hechos en la interfaz, pero no constituye auditoría de usuarios autenticados.</div>
-   </Panel>
+     <div className="crm-office-disclaimer">{import.meta.env.VITE_APP_MODE==='real'?'El historial comercial no sustituye la auditoría del servidor.':'El historial de la demo no constituye auditoría de usuarios autenticados.'}</div>
+   </OrderDisclosure>
   </div>}
-  {selected==='Comisiones'&&role==='direccion'&&<div className="detail-grid">
+  {selected==='Comisiones'&&role==='direccion'&&<div className="crm-record-stack">
    <Panel title="Liquidación comercial"><div className="big-balance">{money(balance)}
      <span>{o.commission<=0?'sin comisión acordada':payable?'pendiente de liquidar tras la entrega':'no exigible hasta la entrega'}</span></div>
      <div className="summary-line"><span>Comisión acordada</span><strong>{money(o.commission)}</strong></div>
      <div className="summary-line"><span>Comisión registrada como cobrada</span><strong>{money(o.commissionPaid)}</strong></div>
      <div className="commission-meter"><span style={{width:(o.commission?100*o.commissionPaid/o.commission:0)+'%'}}/></div>
      <Pill tone={o.commission<=0?'neutral':balance<=0?'green':payable?'amber':'neutral'}>{o.commission<=0?'Sin comisión':balance<=0?'Pagada':payable?'Pendiente de cobro':'Esperando entrega'}</Pill>
-   </Panel>
-   <Panel title="Registrar cobro de comisión">
-    {payable?<div className="form-stack"><p className="muted">Registra únicamente comisiones cobradas después de confirmar la entrega.</p>
+    {payable&&balance>0?<div className="form-stack"><p className="muted">Registra únicamente comisiones cobradas después de confirmar la entrega.</p>
       <Field label="Importe recibido (€)"><input type="number" min=".01" step=".01" max={balance} value={commission} onChange={e=>setCommission(e.target.value)}/></Field>
       <Button disabled={!(Number(commission)>0&&Number(commission)<=balance)} onClick={()=>{addCommissionPayment(o.id,Number(commission));setCommission('')}}><CreditCard size={16}/>Registrar cobro</Button>
-    </div>:<div className="crm-office-gate"><Clock3 size={20}/><p>La comisión se cobrará cuando el pedido figure como entregado. Hasta entonces no se puede anotar un nuevo cobro.</p></div>}
+    </div>:null}
    </Panel>
   </div>}
-  {selected==='Actividad'&&<div className="detail-grid">
-   <Panel title="Cronología del pedido"><Timeline items={o.activity}/></Panel>
-   <Panel title="Seguimiento posventa"><div className="note-area">Después de la entrega se conserva el historial para coordinar el cobro de la comisión y la atención posventa.</div>
-     <Link to="/agenda" className="btn btn-outline"><CalendarPlus size={16}/>Abrir agenda</Link></Panel>
-  </div>}
+  {selected==='Actividad'&&<>
+   <Panel title="Cronología del pedido" extra={<Link to="/agenda" className="crm-text-link">Agenda <ChevronRight size={14}/></Link>}><Timeline items={o.activity}/></Panel>
+   {role==='direccion'&&<OrderDisclosure title="Ver historial relacionado"><RelatedRecords title="Historial relacionado" rows={[...data.customers.filter(c=>c.id===o.customerId).map(c=>({kind:"Cliente",id:c.id,description:c.name,status:"Comprador",date:c.createdAt,to:"/clientes/"+c.id})),...data.quotes.filter(q=>q.id===o.quoteId).map(q=>({kind:"Presupuesto",id:q.id,description:q.product,status:q.status,date:q.createdAt,to:"/presupuestos/"+q.id})),...data.opportunities.filter(op=>data.quotes.some(q=>q.id===o.quoteId&&q.opportunityId===op.id)).map(op=>({kind:"Oportunidad",id:op.id,description:op.product,status:op.status,date:op.createdAt,to:"/oportunidades/"+op.id}))]}/></OrderDisclosure>}
+  </>}
+ </RecordBody>
+ </section>
  </div>;
 }
 
 export function Commissions(){
  const {data,addCommissionPayment,updateOrder}=useCrm();
  const navigate=useNavigate();
- const [filter,setFilter]=useState('Pendientes');
+ const [filter,setFilter]=useState('Por cobrar');
  const [search,setSearch]=useState('');
  const [quickModal,setQuickModal]=useState(false);
  const [selectedOrder,setSelectedOrder]=useState('');
  const [quickMode,setQuickMode]=useState<'payment'|'agreed'>('payment');
  const [quickAmount,setQuickAmount]=useState('');
  const [quickError,setQuickError]=useState('');
- const openQuick=()=>{
-   const first=data.orders.find(o=>o.factory==='Entregado'&&o.commission>o.commissionPaid);
+ const openQuick=(orderId?:string)=>{
+   const first=data.orders.find(o=>o.id===orderId&&o.factory==='Entregado'&&o.commission>o.commissionPaid)||data.orders.find(o=>o.factory==='Entregado'&&o.commission>o.commissionPaid);
    setQuickMode(first?'payment':'agreed');setSelectedOrder(first?.id||data.orders[0]?.id||'');
    setQuickAmount('');setQuickError('');setQuickModal(true);
  };
@@ -781,11 +818,12 @@ export function Commissions(){
  // Mantener exactamente la clasificación y los cálculos existentes del store.
  const matchesStatus=(o:Order,status:string)=>
    status==='Todas'
+   ||(status==='Por cobrar'&&o.factory==='Entregado'&&o.commission>o.commissionPaid)
    ||(status==='Pendientes'&&o.factory==='Entregado'&&o.commissionPaid===0&&o.commission>0)
    ||(status==='Parciales'&&o.factory==='Entregado'&&o.commissionPaid>0&&o.commissionPaid<o.commission)
    ||(status==='Pagadas'&&o.commission>0&&o.commissionPaid>=o.commission)
    ||(status==='Por entregar'&&o.factory!=='Entregado'&&o.commission>o.commissionPaid);
- const tabs=['Pendientes','Parciales','Pagadas','Por entregar','Todas'];
+ const tabs=['Por cobrar','Por entregar','Pagadas','Todas'];
  const term=search.trim().toLocaleLowerCase('es-ES');
  const list=data.orders.filter(o=>matchesStatus(o,filter)
    &&[o.buyerName,o.id,o.product,o.capacity].join(' ').toLocaleLowerCase('es-ES').includes(term));
@@ -793,34 +831,35 @@ export function Commissions(){
  const paid=data.orders.reduce((a,o)=>a+o.commissionPaid,0);
  const dueNow=data.orders.filter(o=>o.factory==='Entregado').reduce((a,o)=>a+Math.max(0,o.commission-o.commissionPaid),0);
  const notYetDue=data.orders.filter(o=>o.factory!=='Entregado').reduce((a,o)=>a+Math.max(0,o.commission-o.commissionPaid),0);
- return <div className="page page-opportunities page-commissions">
+ return <div className="page page-opportunities page-commissions op-products-reference-v22 op-reference-related crm-commissions-minimal-v22">
+  <div className="op-reference-canvas">
    <div className="op-screen-heading">
      <div className="op-heading-copy">
        <h1 id="commissions-title">Mis comisiones</h1>
-       <p>Control privado de las comisiones acordadas, cobradas y pendientes de liquidar.</p>
      </div>
      <div className="op-heading-actions">
-       <button type="button" className="op-new-button" onClick={openQuick}><Plus size={17}/>Registrar comisión</button>
-       <Link to="/pedidos" className="op-export-button"><Package size={16}/>Ver pedidos</Link>
+       <button type="button" className="op-new-button" onClick={()=>openQuick()}><Plus size={17}/>Registrar comisión</button>
+       
      </div>
    </div>
+   <nav className="op-reference-nav" aria-label="Secciones comerciales relacionadas">
+     <Link to="/oportunidades">Oportunidades</Link>
+     <Link to="/clientes">Clientes</Link>
+     <Link to="/pedidos">Pedidos</Link>
+     <span className="op-reference-nav-current" aria-current="page">Mis comisiones</span>
+   </nav>
    <section className="commission-banners" aria-label="Resumen de comisiones">
-     <article className="commission-banner is-generated">
-       <div className="commission-banner-heading"><span>Comisiones acordadas</span><span className="commission-banner-icon"><Wallet size={19}/></span></div>
-       <strong className="commission-banner-value">{money(earned)}</strong>
-       <span className="commission-banner-caption">Total acordado (incluye pedidos aún no entregados)</span>
-     </article>
-     <article className="commission-banner is-collected">
-       <div className="commission-banner-heading"><span>Comisiones cobradas</span><span className="commission-banner-icon"><CheckCircle2 size={19}/></span></div>
-       <strong className="commission-banner-value">{money(paid)}</strong>
-       <span className="commission-banner-caption">Importes efectivamente registrados como liquidados</span>
-     </article>
-     <article className="commission-banner is-outstanding">
-       <div className="commission-banner-heading"><span>Pendiente de cobro</span><span className="commission-banner-icon"><Clock3 size={19}/></span></div>
-       <strong className="commission-banner-value">{money(dueNow)}</strong>
-       <span className="commission-banner-caption">Pedidos entregados · {money(notYetDue)} aún no exigibles</span>
-     </article>
+     {[
+       {label:'Pendiente de cobro',value:dueNow,caption:'Pedidos entregados',filter:'Por cobrar',icon:Wallet},
+       {label:'Esperando entrega',value:notYetDue,caption:'Todavía no exigible',filter:'Por entregar',icon:Truck},
+       {label:'Cobrado',value:paid,caption:'Liquidaciones registradas',filter:'Pagadas',icon:CheckCircle2}
+     ].map(metric=><button type="button" key={metric.filter} className={'commission-banner crm-commission-metric'+(metric.filter==='Por cobrar'?' is-primary':'')} aria-pressed={filter===metric.filter} onClick={()=>setFilter(metric.filter)}>
+       <span className="commission-banner-heading"><span>{metric.label}</span><metric.icon size={18} aria-hidden="true"/></span>
+       <strong className="commission-banner-value">{money(metric.value)}</strong>
+       <span className="commission-banner-caption">{metric.caption}</span>
+     </button>)}
    </section>
+   <div className="op-reference-toolbar op-related-toolbar">
    <nav className="op-phase-tabs commission-tabs" aria-label="Filtrar por estado de comisión">
      {tabs.map(tab=><button key={tab} type="button" className={'op-phase-tab'+(filter===tab?' is-active':'')}
        aria-pressed={filter===tab} onClick={()=>setFilter(tab)}>
@@ -835,7 +874,8 @@ export function Commissions(){
          placeholder="Buscar cliente, pedido o producto"/>
        {search&&<button type="button" aria-label="Borrar búsqueda" onClick={()=>setSearch('')}><X size={15}/></button>}
      </label>
-     <span className="commission-toolbar-meta">{list.length} {list.length===1?'registro':'registros'}</span>
+     
+   </div>
    </div>
    <section className="op-table-panel commissions-table-panel" aria-labelledby="commissions-title">
      <div className="op-table-scroll" role="region" tabIndex={0} aria-label="Comisiones con desplazamiento vertical">
@@ -846,10 +886,10 @@ export function Commissions(){
            <th scope="col" className="commission-col-paid">Cobrado</th>
            <th scope="col" className="commission-col-due">Pendiente</th>
            <th scope="col" className="commission-col-status">Estado</th>
-           <th scope="col" className="commission-col-open" aria-label="Acceso a la ficha"></th>
+           <th scope="col" className="commission-col-open" aria-label="Acciones">Acción</th>
          </tr></thead>
          <tbody>{list.map(o=>{
-           const balance=o.commission-o.commissionPaid;
+           const balance=Math.max(0,o.commission-o.commissionPaid);
            const state=o.commission<=0?'Sin comisión':o.commissionPaid>=o.commission?'Pagada':o.factory!=='Entregado'?'No exigible':o.commissionPaid===0?'Pendiente de cobro':'Cobro parcial';
            const tone=state==='Sin comisión'?'':state==='Pendiente de cobro'?'is-due':state==='Pagada'?'is-paid':'is-partial';
            const orderUrl='/pedidos/'+o.id+'?tab=Comisiones';
@@ -867,18 +907,18 @@ export function Commissions(){
              <td className="commission-col-paid"><span className="commission-amount">{money(o.commissionPaid)}</span></td>
              <td className="commission-col-due"><strong className={'commission-amount'+(balance>0?' has-balance':'')}>{money(balance)}</strong></td>
              <td className="commission-col-status"><span className={'commission-state '+tone}>{state}</span></td>
-             <td className="commission-col-open"><Link to={orderUrl} className="op-row-open"
-               aria-label={'Abrir comisiones del pedido '+o.id} onClick={e=>e.stopPropagation()}><ChevronRight size={18}/></Link></td>
+             <td className="commission-col-open">{o.factory==='Entregado'&&balance>0?<button type="button" className="crm-commission-collect" onClick={e=>{e.stopPropagation();openQuick(o.id)}} aria-label={'Registrar cobro del pedido '+o.id}>Registrar cobro</button>:<Link to={orderUrl} className="op-row-open" aria-label={'Abrir comisiones del pedido '+o.id} onClick={e=>e.stopPropagation()}><ChevronRight size={17}/></Link>}</td>
            </tr>;
          })}</tbody>
        </table>
        {!list.length&&<Empty title="Sin registros" body="Prueba otra pestaña o modifica la búsqueda."/>}
      </div>
      <footer className="op-table-footer">
-       Mostrando <strong>{list.length}</strong> de <strong>{data.orders.length}</strong> pedidos
-       <span className="commission-footer-note">Comisiones anotadas · Confirmar los cobros con sus justificantes</span>
+       <span>Mostrando <strong>{list.length}</strong> de <strong>{data.orders.length}</strong> pedidos</span>
+       <span className="commission-footer-note">Total acordado: <strong>{money(earned)}</strong></span>
      </footer>
    </section>
+  </div>
    {quickModal&&<Modal title="Registrar comisión de un pedido" onClose={()=>setQuickModal(false)}>
      <form className="modal-form commission-quick-form" onSubmit={saveQuick}>
        <Field label="Operación"><select required value={selectedOrder} onChange={e=>{setSelectedOrder(e.target.value);setQuickAmount('');setQuickError('')}}>

@@ -1,0 +1,107 @@
+name: CRM V22 - vista previa GitHub Pages (demo aislada)
+
+on:
+  push:
+    branches:
+      - feat/crm-v22-estudio-ux-20261201
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    name: Comprobar y construir vista previa sin datos reales
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - name: Obtener la versión main publicada como referencia
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: existing
+
+      - name: Obtener el candidato visual V22
+        uses: actions/checkout@v4
+        with:
+          ref: feat/crm-v22-estudio-ux-20261201
+          path: proposal
+
+      - name: Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Dependencias y pruebas V22 (solo demo)
+        working-directory: proposal
+        run: |
+          npm install --ignore-scripts --include=optional --no-audit --no-fund
+          # Rollup puede quedar sin su binario opcional de Linux por npm/cli#4828.
+          # Instalar exactamente la versión del Rollup resuelto, sin cambiar el lockfile.
+          if ! node -e "require('@rollup/rollup-linux-x64-gnu')" >/dev/null 2>&1; then
+            ROLLUP_VERSION="$(node -p "require('./node_modules/rollup/package.json').version")"
+            npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund "@rollup/rollup-linux-x64-gnu@${ROLLUP_VERSION}"
+          fi
+          node -e "require('@rollup/rollup-linux-x64-gnu')"
+          npm run check
+          npm run test:unit
+          # Verificar compilación privada sin publicarla ni conectarla a datos reales.
+          npm run build:real
+          test -s dist-real/index.html
+          VITE_BASE_PATH=/depofibra-crm/ux-v22/ npm run build
+          test -s dist/index.html
+          grep -q 'ux-v22/assets/' dist/index.html
+
+      - name: Reconstruir la web principal sin cambiar su código
+        working-directory: existing
+        run: |
+          npm install --ignore-scripts --include=optional --no-audit --no-fund
+          # Rollup puede quedar sin su binario opcional de Linux por npm/cli#4828.
+          # Instalar exactamente la versión del Rollup resuelto, sin cambiar el lockfile.
+          if ! node -e "require('@rollup/rollup-linux-x64-gnu')" >/dev/null 2>&1; then
+            ROLLUP_VERSION="$(node -p "require('./node_modules/rollup/package.json').version")"
+            npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund "@rollup/rollup-linux-x64-gnu@${ROLLUP_VERSION}"
+          fi
+          node -e "require('@rollup/rollup-linux-x64-gnu')"
+          npm run build
+          test -s dist/index.html
+
+      - name: Crear artefacto compuesto sin credenciales ni backend
+        run: |
+          mkdir -p _site/ux-v22
+          cp -a existing/dist/. _site/
+          cp -a proposal/dist/. _site/ux-v22/
+          test -s _site/index.html
+          test -s _site/ux-v22/index.html
+          if grep -R -E 'CRM_SMTP_PASSWORD|BEGIN PRIVATE KEY|depofibra_crm_v2' _site/ux-v22/; then
+            echo 'Contenido inesperado en la vista previa' >&2
+            exit 1
+          fi
+
+      - name: Publicar artefacto para Pages
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    name: Publicar demo V22 separada de V21 VPS
+    needs: preview
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: crm-v22-preview
+      url: ${{ steps.deployment.outputs.page_url }}ux-v22/
+    steps:
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Publicar en GitHub Pages
+        uses: actions/deploy-pages@v4
+        id: deployment

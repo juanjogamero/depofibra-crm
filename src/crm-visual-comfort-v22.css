@@ -1,0 +1,359 @@
+/* REG-CRM-V22-VISUAL-COMFORT-0212 · Jerarquía de superficies y una sola barra nativa.
+   Criterios: Carbon Design System (capas), Atlassian Elevation (separación y sombras).
+   Mantener identidad, semántica de estados, tipografía y reglas de negocio. Solo demo V22. */
+:root {
+ --crm-v22-canvas:#ffffff;
+ --crm-v22-workspace:#ffffff;
+ --crm-v22-record-heading:#eaf2fb;
+ --crm-v22-surface:#ffffff;
+ --crm-v22-table-head:#edf4fa;
+ --crm-v22-line:#cddae6;
+ --crm-v22-field-line:#acbbc9;
+ --crm-v22-muted:#486075;
+ --crm-v22-elevation:0 2px 6px rgba(0,45,89,.06),0 10px 28px rgba(0,45,89,.10);
+ --crm-v22-panel-elevation:0 1px 3px rgba(0,45,89,.06),0 3px 10px rgba(0,45,89,.04);
+}
+#root .app-root>.app-body {background:var(--crm-v22-canvas)!important;background-image:none!important;}
+#root .app-root>.app-body>.app-main,
+#root .app-root>.app-body>.crm-global-utility {background:var(--crm-v22-canvas)!important;background-image:none!important;}
+#root .app-root>.app-body>.crm-global-utility {border-bottom:1px solid var(--crm-v22-line);}
+#root .app-root .app-body .app-main>.page.page-opportunities.op-products-reference-v22 {background:transparent!important;background-image:none!important;}
+#root .app-root .app-main .page :is(.op-reference-canvas,.agenda-min-surface) {
+ background:var(--crm-v22-surface)!important;border-color:var(--crm-v22-line)!important;box-shadow:var(--crm-v22-elevation)!important;
+}
+#root .app-root .app-main>.page.crm-record-v22 {
+ border-color:var(--crm-v22-line)!important;box-shadow:var(--crm-v22-elevation)!important;
+}
+#root .app-root .app-main>.page.crm-opportunity-profile-v22 {
+ background:var(--crm-v22-workspace)!important;
+}
+#root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-profile {
+ background:var(--crm-v22-surface)!important;border-color:var(--crm-v22-line)!important;
+}
+#root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-workspace {
+ background:var(--crm-v22-workspace)!important;
+}
+#root .app-root .app-main .page.crm-record-v22 :is(.detail-tabs,.crm-op-workspace-header,.crm-op-profile-tabs) {
+ background:transparent!important;border-color:var(--crm-v22-line)!important;
+}
+#root .app-root .app-main .page :is(.panel,.focus-card,.settings-panel,.fin-panel,.inventory-chart-panel,.inventory-latest-panel,.inventory-summary-card:not(.is-primary),.agenda-pro-calendar,.agenda-pro-tasks,.agenda-pro-notes,.ri-panel,.ri-study-section,.ri-focus-overview) {
+ background-color:var(--crm-v22-surface)!important;border-color:var(--crm-v22-line)!important;box-shadow:var(--crm-v22-panel-elevation)!important;
+}
+/* REG-CRM-V22-DASHBOARD-PRIMARY-0212 · La tarjeta destacada conserva su superficie oscura y texto claro. */
+#root .app-root .app-main .inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-summary-card.is-primary {
+ background-color:#002d59!important;border-color:#002d59!important;
+}
+#root .app-root .app-main .page :is(.crm-commission-metric) {background:var(--crm-v22-surface)!important;border-color:var(--crm-v22-line)!important;}
+#root .app-root .app-main .page .crm-commission-metric.is-primary {background:#e5eff9!important;}
+#root .app-root .app-main .page .crm-commission-metric[aria-pressed=true] {border-color:#01488e!important;}
+#root .app-root .app-main .page :is(.op-data-table,.crm-record-related-table,.crm-quote-breakdown table,.data-table) thead th,
+#root .app-root .app-main .inventory-dashboard .inventory-list-head {
+ background:var(--crm-v22-table-head)!important;color:#354d62!important;border-color:var(--crm-v22-line)!important;
+}
+#root .app-root .app-main .page :is(.op-data-table,.crm-record-related-table,.data-table) tbody td,
+#root .app-root .app-main .inventory-dashboard .inventory-opportunity-row {background:var(--crm-v22-surface)!important;border-bottom-color:var(--crm-v22-line)!important;}
+#root .app-root .app-main .page :is(.op-data-table,.crm-record-related-table,.data-table) tbody tr:nth-child(even) td,
+#root .app-root .app-main .inventory-dashboard .inventory-opportunity-row:nth-child(even) {background:#f6f9fc!important;}
+#root .app-root .app-main .page :is(.op-data-table,.crm-record-related-table,.data-table) tbody tr:hover td,
+#root .app-root .app-main .inventory-dashboard .inventory-opportunity-row:hover {background:#e2edf7!important;}
+#root .app-root .app-main .page :is(.info-item,.op-reference-nav,.agenda-min-tabs,.agenda-pro-task-row,.agenda-pro-note,.crm-order-profile-progress) {border-color:var(--crm-v22-line)!important;}
+#root .app-root .app-main .page :is(.muted,.op-client-sub,.op-product-sub,.record-meta,.crm-op-profile-registration,.crm-op-workspace-kicker,.crm-op-workspace-ref) {color:var(--crm-v22-muted)!important;}
+#root .app-root .app-main .page .info-item>span {color:var(--crm-v22-muted)!important;}
+#root .app-root .app-main .page :is(.form-field input:not([type=checkbox]):not([type=radio]),.form-field select,.form-field textarea,.op-search,.agenda-pro-task-search,.agenda-pro-notes-search) {
+ border-color:var(--crm-v22-field-line)!important;
+}
+#root .app-root .app-main .page :is(.form-field input:not([type=checkbox]):not([type=radio]),.form-field select,.form-field textarea) {
+ background:#fff!important;color:#253746!important;
+}
+#root .app-root .app-main .page :is(.form-field input,.form-field textarea)::placeholder {color:var(--crm-v22-muted)!important;}
+/* REG-CRM-V22-WHITE-CANVAS-0212 · Dirección prefiere blanco, no grandes masas grises.
+   Separar por contornos, elevación y azul hielo en zonas funcionales. */
+#root .app-root>.app-body>.crm-global-utility {background:#fff!important;box-shadow:0 1px 4px rgba(0,45,89,.05);}
+#root .app-root .app-main .page .op-reference-nav {border-bottom-color:var(--crm-v22-line)!important;}
+#root .app-root .app-main .page .op-table-panel {border:1px solid var(--crm-v22-line);border-radius:10px;padding:0;}
+#root .app-root .app-main .page .op-table-footer {border-top:1px solid var(--crm-v22-line);padding-inline:10px;}
+#root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-profile {border-right-color:#cddae6!important;}
+#root .app-root .app-main .page.crm-agenda-minimal-v22 .agenda-min-workspace {border-left:1px solid var(--crm-v22-line);padding-left:20px;}
+@media(max-width:1099px),(max-height:649px){
+ #root .app-root .app-main .page.crm-agenda-minimal-v22 .agenda-min-workspace {border-left:0;padding-left:0;}
+}
+/* No second custom scroll track. Browser native scrolling supports keyboard, wheel and drag. */
+#root .app-root .app-main .page :is(.op-table-scroll,.crm-record-body-scroll,.inventory-list-rows,.agenda-pro-task-rows,.agenda-pro-note-list) {
+ scrollbar-width:thin!important;scrollbar-color:#879bb0 transparent!important;scrollbar-gutter:auto!important;
+}
+#root .app-root .app-main .page :is(.op-table-scroll,.crm-record-body-scroll,.inventory-list-rows,.agenda-pro-task-rows,.agenda-pro-note-list)::-webkit-scrollbar {width:6px!important;height:6px!important;}
+#root .app-root .app-main .page :is(.op-table-scroll,.crm-record-body-scroll,.inventory-list-rows,.agenda-pro-task-rows,.agenda-pro-note-list)::-webkit-scrollbar-thumb {background:#879bb0;border-radius:6px;}
+#root .app-root .app-main .page :is(.op-table-scroll,.crm-record-body-scroll,.inventory-list-rows,.agenda-pro-task-rows,.agenda-pro-note-list)::-webkit-scrollbar-track {background:transparent;}
+#root .app-root .app-main .page .crm-record-body-frame {grid-template-columns:minmax(0,1fr)!important;gap:0;}
+#root .app-root .app-main .inventory-dashboard .inventory-table-wrap {grid-template-columns:minmax(0,1fr)!important;padding-right:0!important;}
+#root .app-root .app-main .inventory-dashboard .inventory-list-head {padding-right:14px;}
+/* Compactar navegación sin ocultar opciones. Desbordamiento de seguridad solo
+   para alturas extremas, ampliación de texto o informes desplegados. */
+#root .app-root>.sidebar.sidebar-reference .nav-scroll {
+ min-height:0;overflow-y:auto!important;scrollbar-width:none!important;scrollbar-gutter:auto!important;
+}
+#root .app-root>.sidebar.sidebar-reference .nav-scroll::-webkit-scrollbar {display:none!important;}
+@media (min-width:841px) and (max-height:900px) {
+ #root .app-root>.sidebar.sidebar-reference:not(.is-collapsed) .sidebar-top {min-height:70px!important;height:auto!important;padding:22px 16px 8px!important;flex:0 0 auto;}
+ #root .app-root>.sidebar.sidebar-reference.is-collapsed .sidebar-top {min-height:72px!important;height:auto!important;padding:24px 10px 6px!important;flex:0 0 auto;}
+ #root .app-root>.sidebar.sidebar-reference .sidebar-quick-create {min-height:38px!important;margin-block:2px 6px!important;}
+ #root .app-root>.sidebar.sidebar-reference .nav-scroll {padding-top:6px!important;padding-bottom:8px!important;}
+ #root .app-root>.sidebar.sidebar-reference .nav-group {margin-block:0!important;padding-block:0!important;}
+ #root .app-root>.sidebar.sidebar-reference .nav-group+.nav-group {margin-top:8px!important;padding-top:8px!important;}
+ #root .app-root>.sidebar.sidebar-reference .nav-caption {margin-block:4px 5px!important;line-height:14px;}
+ #root .app-root>.sidebar.sidebar-reference .nav-link {min-height:36px!important;height:auto!important;margin-block:1px!important;padding-block:5px!important;}
+ #root .app-root>.sidebar.sidebar-reference .ri-sidebar-sublink {min-height:30px!important;padding-block:4px!important;}
+}
+@media(min-width:841px) and (max-height:690px) {
+ #root .app-root>.sidebar.sidebar-reference:not(.is-collapsed) .sidebar-top {min-height:60px!important;padding-block:17px 5px!important;}
+ #root .app-root>.sidebar.sidebar-reference .nav-link {min-height:32px!important;padding-block:3px!important;}
+ #root .app-root>.sidebar.sidebar-reference .nav-group+.nav-group {margin-top:5px!important;padding-top:5px!important;}
+ #root .app-root>.sidebar.sidebar-reference .nav-caption {margin-block:2px 3px!important;}
+}
+@media screen and (min-width:841px) and (min-height:650px){
+ #root .app-root .app-body.is-opportunities .app-main>.page.op-products-reference-v22:not(.op-reference-related) .op-table-scroll {max-height:100%!important;flex:1 1 auto;min-height:0!important;}
+ #root .app-root .app-body.is-opportunities .app-main>.page.op-products-reference-v22:not(.op-reference-related) .op-scroll-frame {flex:1 1 auto;min-height:0;}
+}
+@media(forced-colors:active){
+ #root .app-root .app-main .page :is(.op-table-scroll,.crm-record-body-scroll,.inventory-list-rows,.agenda-pro-task-rows,.agenda-pro-note-list) {scrollbar-color:auto!important;}
+}
+@media print{
+ #root .app-root .app-main .page :is(.panel,.op-reference-canvas,.agenda-min-surface) {box-shadow:none!important;}
+}
+
+/* REG-CRM-V22-WARM-COMPACT-DETAIL-0212 · Se conserva la compactación aprobada para revisión.
+   La propuesta de blanco cálido se sustituye por REG-CRM-V22-WHITE-RECORD-HEADER-0212. */
+#root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-workspace {border-left:0;}
+#root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-workspace-header {margin-bottom:12px;}
+#root .app-root .app-main .page.crm-opportunity-profile-v22 .detail-tabs {margin-bottom:14px!important;}
+#root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-record-body-content {gap:14px!important;}
+#root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-workspace .panel {
+ border-radius:12px;padding:16px 18px!important;min-height:0!important;height:auto!important;
+}
+#root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-workspace .panel-head {margin:0 0 10px!important;}
+#root .app-root .app-main .page.crm-opportunity-detail .crm-op-followup-panel {container-type:inline-size;}
+#root .app-root .app-main .page.crm-opportunity-detail .crm-op-followup-panel .crm-op-followup-grid {
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:10px 14px!important;
+}
+#root .app-root .app-main .page.crm-opportunity-detail .crm-op-followup-panel .crm-op-followup-grid>.form-field {
+ grid-column:auto!important;min-width:0;margin:0!important;width:100%!important;
+}
+#root .app-root .app-main .page.crm-opportunity-detail .crm-op-followup-panel .crm-op-followup-grid>.form-field:last-child {grid-column:1/-1!important;}
+#root .app-root .app-main .page.crm-opportunity-detail .crm-op-followup-grid :is(input,select) {
+ box-sizing:border-box;width:100%!important;max-width:none!important;min-height:40px!important;height:40px!important;
+}
+#root .app-root .app-main .page.crm-opportunity-detail .crm-op-activity-count {color:var(--crm-v22-muted);font:400 12px/18px Inter,sans-serif;}
+#root .app-root .app-main .page.crm-opportunity-detail .crm-op-note-compose {
+ display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px;min-width:0;padding:0 0 12px;border-bottom:1px solid var(--crm-v22-line);
+}
+#root .app-root .app-main .page.crm-opportunity-detail .crm-op-note-compose .form-field {min-width:0;margin:0!important;}
+#root .app-root .app-main .page.crm-opportunity-detail .crm-op-note-compose textarea {box-sizing:border-box;min-height:60px!important;width:100%;resize:vertical;}
+#root .app-root .app-main .page.crm-opportunity-detail .crm-op-note-compose .crm-op-note-actions {margin:0;padding:0;align-self:end;}
+#root .app-root .app-main .page.crm-opportunity-detail .crm-op-activity-compact .timeline-event {padding:10px 0;}
+@container (min-width:760px) {
+ #root .app-root .app-main .page.crm-opportunity-detail .crm-op-followup-panel .crm-op-followup-grid {grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1.8fr)!important;}
+ #root .app-root .app-main .page.crm-opportunity-detail .crm-op-followup-panel .crm-op-followup-grid>.form-field:last-child {grid-column:auto!important;}
+ #root .app-root .app-main .page.crm-opportunity-detail .crm-op-followup-panel .crm-op-followup-grid:has(>.form-field:nth-child(4))>.form-field:last-child {grid-column:1/-1!important;}
+}
+@container (max-width:390px) {
+ #root .app-root .app-main .page.crm-opportunity-detail .crm-op-followup-panel .crm-op-followup-grid {grid-template-columns:minmax(0,1fr)!important;}
+}
+@media(max-width:600px){
+ #root .app-root .app-main .page.crm-opportunity-detail .crm-op-note-compose {grid-template-columns:minmax(0,1fr);}
+ #root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-workspace .panel {padding:14px!important;}
+}
+
+/* REG-CRM-V22-WHITE-RECORD-HEADER-0212 · Blanco neutro en ambas columnas.
+   El color solo identifica la cabecera de trabajo, sin teñir toda la ficha. */
+#root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-profile {
+ border-right:1px solid #cddae6!important;
+}
+#root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-workspace-header {
+ background:var(--crm-v22-record-heading)!important;
+ padding:12px 16px;margin:0;
+ border:1px solid #d5e3ef;border-bottom:0;border-radius:12px 12px 0 0;
+ box-sizing:border-box;
+}
+#root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-workspace-header h2 {color:#002d59;}
+#root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-workspace>.detail-tabs {
+ background:var(--crm-v22-record-heading)!important;
+ padding:0 12px!important;margin:0 0 14px!important;
+ border:1px solid #d5e3ef!important;border-top:0!important;
+ border-radius:0 0 12px 12px!important;
+ gap:16px!important;
+}
+#root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-workspace>.detail-tabs button {
+ min-height:38px;padding:6px 6px 8px;white-space:nowrap;
+}
+#root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-workspace .panel {
+ border-color:#cddae6!important;
+ box-shadow:0 2px 6px rgba(0,45,89,.06)!important;
+}
+@media(max-width:840px){
+ #root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-profile {border-right:0!important;border-bottom:1px solid #cddae6!important;}
+}
+@media(max-width:600px){
+ #root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-workspace-header {padding:10px 12px;}
+ #root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-workspace>.detail-tabs {gap:10px!important;padding-inline:8px!important;}
+}
+
+/* REG-CRM-V22-RESULTS-MINIMAL-0212 · Los nueve informes, una misma retícula.
+   Fondo blanco, color en controles y cabeceras; no cambiar datos ni cálculos. */
+#root .app-root .app-body.is-results .app-main>.page.crm-results-minimal-v22 {
+ --result-blue:#01488e;--result-ink:#172f46;--result-muted:#486075;--result-line:#cddae6;--result-soft:#eaf2fb;
+ box-sizing:border-box;display:flex!important;flex-direction:column;min-width:0;width:100%;max-width:1600px;
+ padding:clamp(16px,2vw,28px)!important;margin:0 auto!important;gap:0; background:#fff!important;
+}
+#root .app-root .page.crm-results-minimal-v22 .ri-header {
+ display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;flex:0 0 auto;
+ margin:0 0 12px;padding:0;background:#fff;border:0;
+}
+#root .app-root .page.crm-results-minimal-v22 .ri-header h1 {margin:0;color:#172f46;font:700 clamp(24px,2.1vw,30px)/1.25 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.025em;}
+#root .app-root .page.crm-results-minimal-v22 .ri-header .ri-data-context {margin:0;display:flex;gap:7px;align-items:center;color:#486075;font:400 12px/18px Inter,sans-serif;}
+#root .app-root .page.crm-results-minimal-v22 .ri-toolbar-workspace {padding:0 0 10px;margin:0;flex:0 0 auto;border:0;gap:10px;}
+#root .app-root .page.crm-results-minimal-v22 .ri-toolbar-actions {gap:12px;flex-wrap:wrap;}
+#root .app-root .page.crm-results-minimal-v22 .ri-period-pills {border:1px solid #d5e0ea;border-radius:9px;background:#f6f9fc;padding:3px;gap:2px;}
+#root .app-root .page.crm-results-minimal-v22 .ri-period-pills button {min-height:32px;padding:6px 12px;border:0;border-radius:6px;background:transparent;color:#486075;font:500 13px/20px Inter,sans-serif;}
+#root .app-root .page.crm-results-minimal-v22 .ri-period-pills button.is-active {background:#fff;color:#01488e;font-weight:600;box-shadow:0 1px 3px #002d5920;}
+#root .app-root .page.crm-results-minimal-v22 .ri-export-button {min-height:38px;border:1px solid #cddae6;border-radius:9px;background:#fff;color:#01488e;font:600 13px/20px Inter,sans-serif;box-shadow:none;}
+#root .app-root .page.crm-results-minimal-v22 .ri-reports-nav {flex:0 0 auto;padding:0;margin:0 0 12px;gap:18px;border:0;border-bottom:1px solid #cddae6;border-radius:0;background:#fff;box-shadow:none;}
+#root .app-root .page.crm-results-minimal-v22 .ri-reports-nav-item {flex:0 0 auto;min-height:38px;padding:7px 2px 9px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:#486075;box-shadow:none;font:500 13px/20px Inter,sans-serif;}
+#root .app-root .page.crm-results-minimal-v22 .ri-reports-nav-item.is-active {color:#01488e;border-bottom-color:#01488e;background:transparent;box-shadow:none;font-weight:600;}
+#root .app-root .page.crm-results-minimal-v22 .ri-report-context {
+ flex:0 0 auto;min-height:0;margin:0 0 12px;padding:10px 14px;gap:12px;
+ background:#eaf2fb;border:1px solid #d5e3ef;border-radius:10px;box-shadow:none;
+}
+#root .app-root .page.crm-results-minimal-v22 .ri-report-context-copy>span {font:500 11px/16px Inter,sans-serif;letter-spacing:.03em;color:#486075;}
+#root .app-root .page.crm-results-minimal-v22 .ri-report-context-copy h2 {margin:1px 0;color:#002d59;font:700 18px/25px "Plus Jakarta Sans",Inter,sans-serif;}
+#root .app-root .page.crm-results-minimal-v22 .ri-report-context-copy p {font:400 12px/18px Inter,sans-serif;color:#486075;}
+#root .app-root .page.crm-results-minimal-v22 .ri-report-context-nav {width:auto;flex:0 0 auto;gap:6px;}
+#root .app-root .page.crm-results-minimal-v22 .ri-report-context-nav button {min-height:34px;padding:6px 10px;font:500 12px/18px Inter,sans-serif;border:1px solid #cddae6;border-radius:7px;background:#fff;color:#01488e;}
+#root .app-root .page.crm-results-minimal-v22 .ri-active-content {display:block;min-width:0;min-height:0;scrollbar-width:thin;scrollbar-color:#879bb0 transparent;scrollbar-gutter:auto;}
+#root .app-root .page.crm-results-minimal-v22 .ri-active-content::-webkit-scrollbar {width:6px;}
+#root .app-root .page.crm-results-minimal-v22 .ri-active-content::-webkit-scrollbar-thumb {background:#879bb0;border-radius:6px;}
+#root .app-root .page.crm-results-minimal-v22 :is(.ri-focus-overview,.ri-geo-card,.ri-study-section,.ri-trend-report,.ri-integration-panel,.ri-panel,.ri-product-card,.ri-distribution-card,.ri-digital-report,.ri-activity-board) {
+ min-width:0;min-height:0;margin-bottom:14px;background:#fff!important;border:1px solid #cddae6!important;border-radius:12px;box-shadow:0 2px 6px rgba(0,45,89,.06)!important;
+}
+#root .app-root .page.crm-results-minimal-v22 :is(.ri-focus-head,.ri-panel-head,.ri-study-head,.ri-rich-head,.ri-activity-head,.ri-geo-head,.ri-digital-head) {padding:14px 16px 12px;gap:10px;border-bottom-color:#dbe5ed;}
+#root .app-root .page.crm-results-minimal-v22 :is(.ri-focus-head h2,.ri-panel-head h2,.ri-study-head h2,.ri-rich-head h3,.ri-activity-head h2,.ri-geo-title h2,.ri-digital-head h2) {color:#172f46;font:700 16px/23px "Plus Jakarta Sans",Inter,sans-serif;}
+#root .app-root .page.crm-results-minimal-v22 :is(.ri-focus-head p,.ri-panel-head p,.ri-study-head p,.ri-rich-head p,.ri-geo-title p,.ri-digital-head p) {color:#486075;font:400 12px/18px Inter,sans-serif;}
+#root .app-root .page.crm-results-minimal-v22 .ri-panel-content {padding:14px 16px;min-width:0;}
+#root .app-root .page.crm-results-minimal-v22 :is(.ri-focus-stat,.ri-study-strip>div,.ri-trend-metric,.ri-geo-pro-strip>div,.ri-dist-metrics>div,.ri-digital-metrics>div) {padding:12px 16px;min-height:0;gap:6px;min-width:0;border-color:#dbe5ed;}
+#root .app-root .page.crm-results-minimal-v22 :is(.ri-focus-stats,.ri-study-strip,.ri-geo-pro-strip,.ri-digital-metrics) {background:#f8fbff;border-color:#dbe5ed;}
+#root .app-root .page.crm-results-minimal-v22 :is(.ri-focus-stat strong,.ri-study-strip strong,.ri-trend-metric strong,.ri-geo-pro-strip strong,.ri-digital-metrics strong) {color:#01488e;font:700 clamp(22px,2vw,28px)/1.2 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere;}
+#root .app-root .page.crm-results-minimal-v22 :is(.ri-focus-stat>span,.ri-study-strip span,.ri-trend-metric span,.ri-geo-pro-strip span,.ri-digital-metrics span) {font:500 13px/19px Inter,sans-serif;color:#354d62;}
+#root .app-root .page.crm-results-minimal-v22 :is(.ri-focus-stat small,.ri-study-strip small,.ri-trend-metric small,.ri-study-footnote,.ri-inline-note,.ri-geo-foot,.ri-focus-foot,.ri-workspace-footer) {color:#486075;font:400 12px/18px Inter,sans-serif;}
+#root .app-root .page.crm-results-minimal-v22 :is(.ri-study-table,.ri-channel-table) {color:#253746;}
+#root .app-root .page.crm-results-minimal-v22 .ri-study-table :is(th,td) {padding:9px 12px;font:400 13px/19px Inter,sans-serif;border-bottom-color:#dbe5ed;}
+#root .app-root .page.crm-results-minimal-v22 .ri-study-table thead th,
+#root .app-root .page.crm-results-minimal-v22 .ri-channel-table-head {background:#edf4fa!important;color:#354d62;font:600 12px/18px Inter,sans-serif;}
+#root .app-root .page.crm-results-minimal-v22 .ri-study-table tbody th {font-weight:500;}
+#root .app-root .page.crm-results-minimal-v22 .ri-study-table tbody tr:nth-child(even):not(.ri-study-total):not(.ri-study-highlight) {background:#f6f9fc;}
+#root .app-root .page.crm-results-minimal-v22 .ri-study-table tbody tr.ri-study-highlight {background:#eaf2fb;}
+#root .app-root .page.crm-results-minimal-v22 .ri-study-table tbody tr.ri-study-total :is(th,td) {background:#eaf2fb;color:#01488e;font-weight:600;}
+#root .app-root .page.crm-results-minimal-v22 .ri-study-controls {padding:10px 16px;gap:10px;}
+#root .app-root .page.crm-results-minimal-v22 :is(.ri-study-search,.ri-study-sort select,.ri-report-selector select,.ri-map-filter) {border-color:#acbbc9;border-radius:8px;}
+#root .app-root .page.crm-results-minimal-v22 :is(.ri-study-search input,.ri-study-sort select,.ri-report-selector select,.ri-map-filter input) {min-height:36px;font:400 13px/19px Inter,sans-serif;color:#253746;}
+#root .app-root .page.crm-results-minimal-v22 :is(.ri-study-table-scroll,.ri-trend-chart-scroll,.ri-map-zones-table) {scrollbar-width:thin;scrollbar-color:#879bb0 transparent;}
+#root .app-root .page.crm-results-minimal-v22 .ri-trend-chart-scroll {padding:10px 16px 0;}
+#root .app-root .page.crm-results-minimal-v22 .ri-trend-chart {max-width:850px;max-height:300px;height:auto;}
+#root .app-root .page.crm-results-minimal-v22 .ri-trend-inspector {padding:10px 16px;border-color:#dbe5ed;}
+#root .app-root .page.crm-results-minimal-v22 .ri-geo-pro .ri-geo-maparea {background:#f8fbff;}
+#root .app-root .page.crm-results-minimal-v22 .ri-geo-pro .ri-geo-svg {max-height:320px;}
+#root .app-root .page.crm-results-minimal-v22 :is(.ri-map-selection,.ri-ranking-inspector,.ri-funnel-inspector,.ri-channel-selected) {background:#f6f9fc;border-color:#dbe5ed;}
+#root .app-root .page.crm-results-minimal-v22 :is(.ri-grid-three,.ri-grid-two,.ri-product-card-grid,.ri-product-secondary,.ri-acquisition-grid,.ri-gsc-location-grid) {gap:14px;align-items:start;}
+#root .app-root .page.crm-results-minimal-v22 .ri-grid-three {grid-template-columns:repeat(3,minmax(0,1fr));}
+#root .app-root .page.crm-results-minimal-v22 .ri-results-secondary {margin:0 0 14px;border:1px solid #cddae6;border-radius:10px;padding:0 14px;background:#fff;}
+#root .app-root .page.crm-results-minimal-v22 .ri-results-secondary>summary {padding:13px 0;color:#01488e;font:600 13px/20px Inter,sans-serif;cursor:pointer;}
+#root .app-root .page.crm-results-minimal-v22 .ri-workspace-footer {flex:0 0 auto;margin:10px 0 0;padding:0;line-height:1.45;}
+@media screen and (min-width:841px) and (min-height:700px){
+ #root .app-root:has(>.app-body.is-results) {height:100vh!important;height:100dvh!important;min-height:0!important;overflow:hidden!important;}
+ #root .app-root>.app-body.is-results {display:flex;flex-direction:column;flex:1 1 0%;min-width:0;min-height:0!important;height:100%!important;overflow:hidden!important;}
+ #root .app-root>.app-body.is-results>.crm-global-utility {flex:0 0 auto;}
+ #root .app-root>.app-body.is-results>.app-main {display:flex!important;flex-direction:column;flex:1 1 0%;min-height:0!important;height:auto!important;max-height:none!important;overflow:hidden!important;}
+ #root .app-root .app-body.is-results .app-main>.page.crm-results-minimal-v22 {flex:1 1 0%;height:auto!important;max-height:none!important;min-height:0!important;overflow:hidden!important;}
+ #root .app-root .page.crm-results-minimal-v22 .ri-active-content {flex:1 1 auto;min-height:140px;overflow-y:auto!important;overflow-x:hidden;overscroll-behavior:contain;padding-right:6px;}
+}
+@container crm-content (max-width:1010px){
+ #root .app-root .page.crm-results-minimal-v22 .ri-reports-nav {display:none;}
+ #root .app-root .page.crm-results-minimal-v22 .ri-toolbar .ri-report-selector {display:inline-flex;}
+ #root .app-root .page.crm-results-minimal-v22 .ri-grid-three {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media screen and (max-width:840px),screen and (max-height:699px){
+ #root .app-root>.app-body.is-results>.app-main {height:auto!important;max-height:none!important;overflow-y:auto!important;}
+ #root .app-root .app-body.is-results .app-main>.page.crm-results-minimal-v22 {height:auto!important;max-height:none!important;overflow:visible!important;}
+ #root .app-root .page.crm-results-minimal-v22 .ri-active-content {overflow:visible!important;flex:0 0 auto;}
+}
+@media(max-width:840px){
+ #root .app-root .page.crm-results-minimal-v22 .ri-reports-nav {display:none;}
+ #root .app-root .page.crm-results-minimal-v22 .ri-toolbar .ri-report-selector {display:inline-flex;}
+ #root .app-root .page.crm-results-minimal-v22 .ri-grid-three {grid-template-columns:minmax(0,1fr);}
+ #root .app-root .page.crm-results-minimal-v22 .ri-report-context {align-items:stretch;}
+}
+@media(max-width:600px){
+ #root .app-root .app-body.is-results .app-main>.page.crm-results-minimal-v22 {padding:12px 12px 78px!important;}
+ #root .app-root .page.crm-results-minimal-v22 .ri-period-pills button {padding-inline:7px;font-size:12px;}
+ #root .app-root .page.crm-results-minimal-v22 .ri-report-context-nav {width:100%;}
+ #root .app-root .page.crm-results-minimal-v22 .ri-report-context-nav button {flex:1;}
+}
+
+/* REG-CRM-V22-ADAPTIVE-RHYTHM-0212 · Repartir el espacio libre sin añadir contenido.
+   La navegación expandida conserva su desbordamiento de seguridad.
+   Las fichas con más contenido (pedido y progreso) usan una escala más prudente. */
+@media screen and (min-width:841px) and (min-height:740px) {
+ #root .app-root>.sidebar.sidebar-reference:not(.is-collapsed) .nav-scroll:not(:has(.ri-sidebar-subnav)) {
+  --nav-row-height:clamp(38px,calc(5dvh - 1px),49px);
+  --nav-group-space:clamp(9px,calc(3dvh - 13px),19px);
+  padding-block:10px 16px!important;
+ }
+ #root .app-root>.sidebar.sidebar-reference:not(.is-collapsed) .nav-scroll:not(:has(.ri-sidebar-subnav)) .nav-link {
+  min-height:var(--nav-row-height)!important;margin-block:2px!important;padding-block:6px!important;
+ }
+ #root .app-root>.sidebar.sidebar-reference:not(.is-collapsed) .nav-scroll:not(:has(.ri-sidebar-subnav)) .nav-group+.nav-group {
+  margin-top:var(--nav-group-space)!important;padding-top:var(--nav-group-space)!important;
+ }
+ #root .app-root>.sidebar.sidebar-reference:not(.is-collapsed) .nav-scroll:not(:has(.ri-sidebar-subnav)) .nav-caption {
+  margin-block:5px 8px!important;
+ }
+ #root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-profile {
+  --profile-section-space:clamp(12px,calc(4dvh - 16px),26px);
+  --profile-row-space:clamp(7px,calc(3dvh - 15px),15px);
+  --profile-small-space:clamp(10px,calc(2dvh - 5px),17px);
+  padding-block:clamp(20px,3dvh,30px)!important;
+ }
+ #root .app-root .app-main .page.crm-client-profile-v22 .crm-op-profile {
+  --profile-section-space:clamp(16px,calc(6dvh - 27px),36px);
+  --profile-row-space:clamp(10px,calc(4dvh - 20px),19px);
+  --profile-small-space:clamp(12px,calc(3dvh - 11px),22px);
+ }
+ #root .app-root .app-main .page.crm-order-profile-v22 .crm-op-profile {
+  --profile-section-space:clamp(10px,calc(3dvh - 12px),18px);
+  --profile-row-space:clamp(6px,calc(2dvh - 8px),12px);
+  --profile-small-space:clamp(10px,calc(2dvh - 5px),15px);
+ }
+ #root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-profile .back-link {
+  margin-bottom:var(--profile-section-space)!important;
+ }
+ #root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-profile-identity {
+  gap:12px;margin-bottom:var(--profile-section-space)!important;
+ }
+ #root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-profile-identity-copy {gap:6px;}
+ #root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-profile-meta {margin-top:2px;}
+ #root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-profile-actions {
+  gap:18px;margin-bottom:var(--profile-section-space)!important;
+ }
+ #root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-profile-actions :is(button,a) {gap:7px;}
+ #root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-profile-registration {
+  margin:var(--profile-small-space) 0 var(--profile-section-space)!important;
+ }
+ #root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-profile-tabs {margin-bottom:var(--profile-small-space)!important;}
+ #root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-profile-fields .info-item {
+  padding-block:var(--profile-row-space)!important;align-items:start;
+ }
+ #root .app-root .app-main .page.crm-order-profile-v22 .crm-order-profile-progress {
+  margin-top:var(--profile-small-space);padding-top:var(--profile-section-space);
+ }
+}
+@media screen and (min-width:841px) and (max-height:739px) {
+ #root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-profile-registration {margin:10px 0 12px!important;}
+}

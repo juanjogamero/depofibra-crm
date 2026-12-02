@@ -1,0 +1,1165 @@
+/* DEPOFIBRA CRM V22 · Dashboard estudio de composición · 01/12/2026
+ * Referencia proporcionada por Dirección: Quixotic finance dashboard.
+ * Adaptación fiel de retícula, espacios, jerarquía y tarjetas, sin reproducir datos ajenos.
+ * SOLO Dashboard; las funciones existentes de búsqueda, calendario y oportunidades siguen activas.
+ * NO cambia sidebar, APIs, usuarios, datos ni CRM V21 del VPS.
+ */
+.app-body.is-dashboard {
+  background: #e9ebee;
+}
+.app-body.is-dashboard > .crm-topbar {
+  flex: 0 0 62px;
+  min-height: 62px;
+  margin: 16px clamp(14px, 1.8vw, 24px) 0;
+  padding-inline: clamp(16px, 2vw, 28px);
+  border: 1px solid #e8ebee;
+  border-radius: 100px;
+  background: #fff;
+  box-shadow: 0 1px 6px rgba(30, 45, 59, .035);
+}
+.app-body.is-dashboard .app-main {
+  display: block !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  min-height: 0;
+  height: auto !important;
+  background: #e9ebee !important;
+}
+.app-body.is-dashboard .app-main > .page.page-dashboard.dashboard-hr.dashboard-focus.quix-dashboard {
+  display: block !important;
+  width: 100%;
+  height: auto !important;
+  max-height: none !important;
+  max-width: none;
+  min-height: 100%;
+  overflow: visible !important;
+  padding: clamp(18px, 2.1vw, 30px) clamp(14px, 1.8vw, 24px) 34px !important;
+  margin: 0;
+  background: transparent !important;
+  animation: none;
+}
+.quix-dashboard .quix-dashboard-inner {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: #233648;
+}
+.quix-dashboard .quix-welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  padding: 0 clamp(2px, .7vw, 9px);
+  margin: 0 0 2px;
+}
+.quix-dashboard .quix-welcome-copy { min-width: 0; }
+.quix-dashboard .quix-welcome-eyebrow {
+  display: block;
+  margin-bottom: 7px;
+  font: 600 11px/16px Inter, Arial, sans-serif;
+  letter-spacing: .07em;
+  color: #678092;
+}
+.quix-dashboard .quix-welcome h1 {
+  margin: 0;
+  font: 700 clamp(25px, 2.3vw, 32px)/1.2 "Plus Jakarta Sans", Inter, Arial, sans-serif;
+  letter-spacing: -.042em;
+  color: #182b3d;
+}
+.quix-dashboard .quix-welcome h1 span { color: #85909a; font-weight: 400; }
+.quix-dashboard .quix-welcome p {
+  margin: 8px 0 0;
+  color: #74818d;
+  font: 400 12.5px/19px Inter, Arial, sans-serif;
+}
+.quix-dashboard .quix-welcome-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-bottom: 2px;
+}
+.quix-dashboard .quix-date-pill,
+.quix-dashboard .quix-action-pill {
+  min-height: 38px;
+  padding: 8px 13px;
+  border-radius: 100px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  font: 600 12px/20px Inter, Arial, sans-serif;
+}
+.quix-dashboard .quix-date-pill { background: white; color: #536779; }
+.quix-dashboard .quix-date-pill svg { color: #476b89; }
+.quix-dashboard .quix-action-pill {
+  background: #fff;
+  border: 1px solid #e0e6ea;
+  color: #174e7e;
+  transition: background .15s ease;
+}
+.quix-dashboard .quix-action-pill:hover { background: #e6eff6; }
+.quix-dashboard .quix-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.quix-dashboard .quix-search-slot { width: min(100%, 560px); position: relative; z-index: 8; }
+.quix-dashboard .focus-search { width: 100%; }
+.quix-dashboard .focus-search-field {
+  min-height: 43px;
+  border: 1px solid #e0e7eb;
+  border-radius: 100px;
+  padding: 0 16px;
+  box-shadow: none;
+  background: #fff;
+}
+.quix-dashboard .focus-search-field input {
+  height: 41px;
+  font-size: 13px;
+  font-weight: 400;
+}
+.quix-dashboard .focus-search-hint { display: none; }
+.quix-dashboard .quix-overdue-link {
+  display: inline-flex; align-items: center; gap: 7px;
+  color: #926b35;
+  background: #fbf5e9;
+  border: 1px solid #eadbc1;
+  border-radius: 100px;
+  padding: 8px 12px;
+  font: 600 12px/18px Inter, Arial, sans-serif;
+  white-space: nowrap;
+}
+.quix-dashboard .quix-overdue-link:hover { background: #f7e9d4; }
+.quix-dashboard .quix-overview-grid {
+  display: grid;
+  grid-template-columns: minmax(205px, 1fr) minmax(310px, 1.62fr) minmax(218px, 1.04fr);
+  gap: 14px;
+  align-items: stretch;
+  min-width: 0;
+}
+.quix-dashboard .quix-overview-stack {
+  min-width: 0;
+  min-height: 294px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.quix-dashboard .quix-panel {
+  background: #fff;
+  border: 1px solid #ebedef;
+  box-shadow: none;
+  border-radius: 19px;
+  padding: 17px 17px 15px;
+  color: #233648;
+  min-width: 0;
+}
+.quix-dashboard .quix-panel-head {
+  display: flex; justify-content: space-between;
+  gap: 10px; align-items: flex-start;
+  margin-bottom: 14px;
+}
+.quix-dashboard .quix-panel-head > div { min-width: 0; }
+.quix-dashboard .quix-panel-head h2 {
+  margin: 0;
+  color: #253747;
+  font: 700 14px/21px "Plus Jakarta Sans", Inter, sans-serif;
+  letter-spacing: -.022em;
+}
+.quix-dashboard .quix-panel-head p {
+  margin: 3px 0 0;
+  font: 400 11px/16px Inter, Arial, sans-serif;
+  color: #83909b;
+}
+.quix-dashboard .quix-panel-kicker {
+  display: block;
+  margin-bottom: 5px;
+  color: #8797a2;
+  font: 600 10px/14px Inter, Arial, sans-serif;
+  letter-spacing: .065em;
+}
+.quix-dashboard .quix-icon-link,
+.quix-dashboard .quix-small-stat-icon {
+  display: grid; place-items: center;
+  flex: 0 0 33px;
+  width: 33px; height: 33px;
+  border-radius: 50%;
+  color: #47657c;
+  background: #f4f6f7;
+  transition: background .15s ease, color .15s ease;
+}
+.quix-dashboard .quix-icon-link:hover,
+.quix-dashboard .quix-small-stat:hover .quix-small-stat-icon {
+  color: #01488e; background: #e8f1f8;
+}
+.quix-dashboard .quix-opportunity-card {
+  display: flex; flex-direction: column;
+  flex: 1 1 auto;
+  padding-bottom: 13px;
+}
+.quix-dashboard .quix-brand-stat {
+  position: relative;
+  min-height: 143px;
+  flex: 1 1 auto;
+  display: flex; flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  padding: 17px 16px;
+  background: #01488e;
+  color: #fff;
+  border-radius: 15px;
+}
+.quix-dashboard .quix-brand-stat::after {
+  content: '';
+  position: absolute;
+  width: 158px; height: 158px;
+  right: -82px; top: -76px;
+  border: 1px solid rgba(255,255,255,.21);
+  border-radius: 50%;
+  box-shadow: 0 0 0 29px rgba(255,255,255,.035), 0 0 0 58px rgba(255,255,255,.025);
+  pointer-events: none;
+}
+.quix-dashboard .quix-brand-stat-eyebrow {
+  color: #d3e6f4;
+  font: 600 10px/16px Inter, Arial, sans-serif;
+  letter-spacing: .08em;
+}
+.quix-dashboard .quix-brand-stat strong {
+  margin: 4px 0;
+  color: white;
+  font: 700 clamp(36px, 3.1vw, 45px)/1.06 "Plus Jakarta Sans", Inter, sans-serif;
+  letter-spacing: -.065em;
+}
+.quix-dashboard .quix-brand-stat-caption {
+  font: 500 11px/16px Inter, Arial, sans-serif;
+  color: #e1eef6;
+}
+.quix-dashboard .quix-brand-stat-symbol {
+  position: absolute;
+  bottom: 10px; right: 16px;
+  font: 700 25px/1 "Plus Jakarta Sans", Inter, sans-serif;
+  letter-spacing: -.09em;
+  color: rgba(255,255,255,.27);
+}
+.quix-dashboard .quix-card-meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px 3px 0;
+  color: #597083;
+  font: 500 11px/17px Inter, Arial, sans-serif;
+}
+.quix-dashboard .quix-card-meta span { display: inline-flex; align-items: center; gap: 5px; }
+.quix-dashboard .quix-card-meta i {
+  display: inline-block; width: 6px; height: 6px;
+  background: #438fbc; border-radius: 50%;
+}
+.quix-dashboard .quix-small-stat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+  gap: 13px;
+  padding: 13px 15px;
+}
+.quix-dashboard .quix-small-stat > span:first-child { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.quix-dashboard .quix-small-stat small { color: #83909b; font: 500 11px/16px Inter, Arial, sans-serif; }
+.quix-dashboard .quix-small-stat strong {
+  color: #1e3448;
+  font: 700 21px/25px "Plus Jakarta Sans", Inter, sans-serif;
+  letter-spacing: -.03em;
+}
+.quix-dashboard .quix-activity {
+  min-height: 294px;
+  padding: 20px 20px 12px;
+  display: flex;
+  flex-direction: column;
+}
+.quix-dashboard .quix-activity .quix-panel-head { margin-bottom: 8px; }
+.quix-dashboard .quix-chart-topline {
+  display: flex; align-items: baseline; gap: 7px;
+  min-height: 31px;
+  margin-bottom: 10px;
+}
+.quix-dashboard .quix-chart-topline strong {
+  color: #1e3448;
+  font: 700 25px/29px "Plus Jakarta Sans", Inter, sans-serif;
+  letter-spacing: -.03em;
+}
+.quix-dashboard .quix-chart-topline > span {
+  color: #768797;
+  font: 400 11px/18px Inter, Arial, sans-serif;
+}
+.quix-dashboard .quix-chart-topline small {
+  margin-left: auto;
+  background: #eff3f5;
+  border-radius: 100px;
+  padding: 5px 8px;
+  color: #5f7384;
+  white-space: nowrap;
+  font: 600 10px/14px Inter, Arial, sans-serif;
+}
+.quix-dashboard .quix-chart {
+  display: grid;
+  grid-template-columns: 30px minmax(0,1fr);
+  grid-template-rows: minmax(114px,1fr) 21px;
+  width: 100%; flex: 1 1 0; min-height: 128px;
+}
+.quix-dashboard .quix-chart-scale {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0 9px 0 0;
+  color: #99a7b3;
+  font: 500 10px/14px Inter, Arial, sans-serif;
+  text-align: right;
+}
+.quix-dashboard .quix-chart-plot { position: relative; min-width: 0; }
+.quix-dashboard .quix-chart-guides {
+  position:absolute; inset:0;
+  display:flex; flex-direction:column; justify-content:space-between;
+}
+.quix-dashboard .quix-chart-guides span { border-top: 1px dashed #dfe6ea; width:100%; }
+.quix-dashboard .quix-chart-columns {
+  position:absolute; inset:0 6px 0 2px;
+  display:grid; grid-template-columns: repeat(6,minmax(0,1fr));
+  gap:clamp(7px, 1vw, 16px);
+  align-items:end;
+}
+.quix-dashboard .quix-chart-column {
+  height:100%; min-width:0;
+  display:flex; flex-direction:column; justify-content:flex-end; align-items:center;
+}
+.quix-dashboard .quix-chart-bar {
+  display:block;
+  width: min(100%, 52px);
+  min-width: 12px;
+  border-radius: 10px 10px 3px 3px;
+  background: #b7d4e4;
+  border: 1px solid #abcadd;
+}
+.quix-dashboard .quix-chart-bar.is-current {
+  background: #01488e;
+  border-color: #01488e;
+}
+.quix-dashboard .quix-chart-labels {
+  grid-column:2; grid-row:2;
+  display:grid; grid-template-columns:repeat(6, minmax(0,1fr));
+  gap:clamp(7px, 1vw, 16px);
+  padding: 7px 6px 0 2px;
+  text-align:center;
+}
+.quix-dashboard .quix-chart-labels span {
+  color:#8b9ba6;
+  font:500 10px/14px Inter,Arial,sans-serif;
+}
+.quix-dashboard .quix-chart-foot {
+  border-top:1px solid #eff2f4;
+  padding-top: 9px;
+  margin-top: 8px;
+  color:#8a99a4;
+  font:400 10.5px/16px Inter,Arial,sans-serif;
+}
+.quix-dashboard .quix-quote-card {
+  display: flex; flex-direction: column;
+  flex: 1 1 auto;
+}
+.quix-dashboard .quix-quote-card .quix-panel-head { margin-bottom: 7px; }
+.quix-dashboard .quix-quote-stat { margin-top: 0; display:flex; flex-direction:column; gap:2px; }
+.quix-dashboard .quix-quote-stat span {color:#8393a0;font:400 11px/16px Inter,Arial,sans-serif;}
+.quix-dashboard .quix-quote-stat strong {
+  color:#1e3448;
+  font:700 clamp(30px,3vw,39px)/1.2 "Plus Jakarta Sans",Inter,sans-serif;
+  letter-spacing:-.05em;
+}
+.quix-dashboard .quix-quote-trend {
+  width:100%; flex: 1 1 auto;
+  min-height: 62px;
+  max-height: 93px;
+  margin: 8px 0 5px;
+}
+.quix-dashboard .quix-quote-footer {
+  display: flex; justify-content: space-between; align-items:center;
+  gap:8px;
+  padding-top: 10px;
+  border-top: 1px solid #edf1f3;
+}
+.quix-dashboard .quix-quote-footer span {font:600 11px/16px Inter,sans-serif; color:#537f9c;}
+.quix-dashboard .quix-quote-footer a {display:inline-flex;align-items:center;gap:4px;font:600 11px/16px Inter,sans-serif;color:#01488e;}
+.quix-dashboard .quix-quote-footer a:hover {text-decoration:underline;}
+.quix-dashboard .quix-bottom-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.55fr) minmax(240px, 1.04fr);
+  align-items: stretch;
+  gap: 14px;
+  min-width: 0;
+}
+.quix-dashboard .quix-bottom-grid > .focus-card,
+.quix-dashboard .quix-bottom-grid > .focus-calendar {
+  height: auto;
+  max-height: none;
+  min-height: 328px;
+  margin: 0;
+  background: #fff !important;
+  border: 1px solid #ebedef !important;
+  border-radius: 19px !important;
+  overflow: hidden;
+  box-shadow: none !important;
+}
+.quix-dashboard .quix-bottom-grid .focus-card-heading { padding: 19px 18px 14px; }
+.quix-dashboard .quix-bottom-grid .focus-card-heading h2 {
+  font:700 14px/21px "Plus Jakarta Sans",Inter,sans-serif;
+  color:#233648;
+}
+.quix-dashboard .quix-bottom-grid .focus-card-heading p { color:#8a99a4; }
+.quix-dashboard .quix-bottom-grid .focus-requests-list {
+  padding: 0 11px;
+  overflow: visible;
+  flex: 1 0 auto;
+  min-height: 0;
+}
+.quix-dashboard .quix-bottom-grid .focus-request-row {
+  flex:0 0 auto;
+  max-height:none;
+  min-height:52px;
+  padding:9px 10px;
+  border-bottom:1px solid #eef0f2;
+  border-radius: 8px;
+}
+.quix-dashboard .quix-bottom-grid .focus-request-row:hover { background:#f4f8fa; }
+.quix-dashboard .quix-bottom-grid .focus-request-avatar {
+  background:#e9f2f7; color:#235477;
+  border-radius:50%;
+}
+.quix-dashboard .quix-bottom-grid .focus-requests-foot {
+  padding: 10px 19px;
+  border-top: 1px solid #edf1f3;
+  background: #fff;
+}
+.quix-dashboard .quix-bottom-grid .hr-calendar-head {
+  padding: 19px 18px 14px;
+}
+.quix-dashboard .quix-bottom-grid .hr-calendar-weekdays,
+.quix-dashboard .quix-bottom-grid .hr-calendar-days { padding-inline: 16px; }
+.quix-dashboard .quix-bottom-grid .hr-calendar-footer {
+  margin-top: auto;
+  border-color:#edf1f3;
+  padding-inline: 13px;
+}
+@media (min-width:1450px) {
+  .quix-dashboard .quix-overview-grid { gap:16px; }
+  .quix-dashboard .quix-bottom-grid { gap:16px; }
+}
+@media (max-width:1260px) {
+  .quix-dashboard .quix-overview-grid {
+    grid-template-columns: minmax(175px,.92fr) minmax(285px,1.55fr) minmax(190px,1fr);
+    gap:11px;
+  }
+  .quix-dashboard .quix-panel { padding-inline:14px; }
+  .quix-dashboard .quix-activity { padding-inline:15px; }
+  .quix-dashboard .quix-welcome h1 { font-size:25px; }
+}
+@media (max-width:1100px) {
+  .quix-dashboard .quix-overview-grid {grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);}
+  .quix-dashboard .quix-overview-grid > .quix-overview-stack:last-child {
+    grid-column:1 / -1;
+    display:grid;
+    grid-template-columns:minmax(0,1.5fr) minmax(0,.5fr);
+    min-height: 130px;
+    gap:11px;
+  }
+  .quix-dashboard .quix-overview-grid > .quix-overview-stack:last-child .quix-quote-card {min-height:170px;}
+  .quix-dashboard .quix-overview-grid > .quix-overview-stack:last-child .quix-small-stat {align-self:stretch;}
+  .quix-dashboard .quix-bottom-grid { grid-template-columns: minmax(0,1.6fr) minmax(230px,.9fr); gap:11px;}
+  .quix-dashboard .quix-welcome {align-items:flex-start;}
+}
+@media (max-width:850px) {
+  .app-body.is-dashboard > .crm-topbar { margin: 10px 12px 0; }
+  .quix-dashboard .quix-welcome {flex-direction:column;align-items:stretch;gap:14px;}
+  .quix-dashboard .quix-welcome-actions {justify-content:flex-start;}
+  .quix-dashboard .quix-toolbar {flex-wrap:wrap;}
+  .quix-dashboard .quix-search-slot {width:100%;}
+  .quix-dashboard .quix-overview-grid,
+  .quix-dashboard .quix-bottom-grid {grid-template-columns:1fr;gap:12px;}
+  .quix-dashboard .quix-overview-grid > .quix-overview-stack:last-child {grid-column:auto;grid-template-columns:1fr;}
+  .quix-dashboard .quix-overview-stack {min-height:0;}
+  .quix-dashboard .quix-activity {min-height:300px;}
+  .quix-dashboard .quix-bottom-grid > .focus-card,
+  .quix-dashboard .quix-bottom-grid > .focus-calendar {min-height:0;}
+  .quix-dashboard .quix-dashboard-inner {gap:13px;}
+}
+@media (max-width:480px) {
+  .app-body.is-dashboard .app-main > .page.page-dashboard.dashboard-hr.dashboard-focus.quix-dashboard {
+    padding:14px 12px 26px !important;
+  }
+  .quix-dashboard .quix-welcome h1 {font-size:23px;}
+  .quix-dashboard .quix-welcome-actions {gap:7px;}
+  .quix-dashboard .quix-date-pill {font-size:11px;white-space:normal;}
+  .quix-dashboard .quix-panel {border-radius:16px;}
+  .quix-dashboard .quix-activity {min-height:288px;}
+  .quix-dashboard .quix-bottom-grid .focus-request-status {display:none;}
+  .quix-dashboard .quix-bottom-grid .focus-request-date {display:none;}
+  .quix-dashboard .quix-bottom-grid .focus-card-heading {align-items:flex-start;}
+  .quix-dashboard .quix-bottom-grid .focus-inline-link {white-space:nowrap;}
+  .quix-dashboard .quix-quote-trend {max-height:85px;}
+}
+@media (prefers-reduced-motion: reduce) {
+  .quix-dashboard .quix-icon-link,
+  .quix-dashboard .quix-action-pill { transition:none; }
+}
+
+
+/* REG-CRM-V22-QUIX-FIT-20261201 · Ajuste fiel de referencia y encaje en viewport
+ * Directorio V22: no modifica datos ni comportamiento del CRM.
+ * Prioridad: retícula de 3 + 2 tarjetas, menos espacio vertical y vista completa
+ * a 1366×768 / 1440×900, conservando cinco solicitudes y calendario accesibles.
+ * Pantallas estrechas o de altura excepcional conservan scroll natural.
+ */
+.app-root .app-body.is-dashboard {
+  min-height: 0;
+  background: #e9e9eb;
+}
+.app-root .app-body.is-dashboard > .crm-topbar {
+  flex: 0 0 56px;
+  min-height: 56px;
+  margin: 12px clamp(14px, 1.7vw, 22px) 0;
+  background: #fff;
+  border-color: #ebebed;
+  border-radius: 999px;
+  box-shadow: none;
+}
+.app-root .app-body.is-dashboard .app-main {
+  background: #e9e9eb !important;
+  background-image: none !important;
+}
+.app-root .app-body.is-dashboard .app-main > .page.page-dashboard.dashboard-hr.dashboard-focus.quix-dashboard {
+  padding: clamp(12px, 1.4vw, 20px) clamp(14px, 1.7vw, 22px) 16px !important;
+}
+.quix-dashboard .quix-dashboard-inner {
+  gap: 11px;
+  max-width: 1460px;
+}
+.quix-dashboard .quix-welcome {
+  align-items: center;
+  margin: 0;
+  padding-inline: 5px;
+  gap: 12px;
+}
+.quix-dashboard .quix-welcome-eyebrow { display: none; }
+.quix-dashboard .quix-welcome h1 {
+  font-size: clamp(25px, 2.45vw, 32px);
+  line-height: 1.16;
+  font-weight: 600;
+  letter-spacing: -.045em;
+  color: #141d26;
+}
+.quix-dashboard .quix-welcome h1 span {
+  font-weight: 400;
+  color: #86868b;
+}
+.quix-dashboard .quix-welcome p {
+  margin: 3px 0 0;
+  font-size: 12px;
+  line-height: 17px;
+  color: #8a9097;
+}
+.quix-dashboard .quix-welcome-actions { gap: 8px; align-self: center; }
+.quix-dashboard .quix-date-pill,
+.quix-dashboard .quix-action-pill {
+  min-height: 34px;
+  padding: 6px 12px;
+  border: 0;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 20px;
+}
+.quix-dashboard .quix-date-pill { color: #323c48; }
+.quix-dashboard .quix-action-pill { background: #fff; color: #1c344b; }
+.quix-dashboard .quix-toolbar { min-height: 35px; }
+.quix-dashboard .quix-search-slot { width: min(100%, 410px); }
+.quix-dashboard .focus-search-field {
+  min-height: 35px;
+  padding-inline: 12px;
+  border-radius: 999px;
+  background: #f9f9fa;
+  border-color: #e1e2e4;
+}
+.quix-dashboard .focus-search-field > svg { width: 16px; height: 16px; }
+.quix-dashboard .focus-search-field input {
+  height: 33px;
+  font-size: 12px;
+}
+.quix-dashboard .quix-overdue-link {
+  min-height: 33px;
+  padding: 6px 11px;
+  font-weight: 500;
+}
+.quix-dashboard .quix-overview-grid {
+  grid-template-columns: minmax(0, .93fr) minmax(0, 1.58fr) minmax(0, 1fr);
+  gap: 12px;
+  min-height: 0;
+  align-items: stretch;
+}
+.quix-dashboard .quix-overview-stack {
+  min-height: 0;
+  height: 100%;
+  gap: 10px;
+}
+.quix-dashboard .quix-panel,
+.quix-dashboard .quix-bottom-grid > .focus-card,
+.quix-dashboard .quix-bottom-grid > .focus-calendar {
+  border-radius: 20px !important;
+  border: 1px solid #f0f0f1 !important;
+  background: #fff !important;
+  box-shadow: none !important;
+}
+.quix-dashboard .quix-panel {
+  padding: 14px;
+}
+.quix-dashboard .quix-panel-head { margin-bottom: 9px; }
+.quix-dashboard .quix-panel-head h2 {
+  font: 600 13px/19px "Plus Jakarta Sans", Inter, sans-serif;
+  letter-spacing: -.02em;
+}
+.quix-dashboard .quix-panel-head p {
+  font: 400 11px/16px Inter, Arial, sans-serif;
+  margin-top: 2px;
+}
+.quix-dashboard .quix-icon-link,
+.quix-dashboard .quix-small-stat-icon {
+  width: 29px; height: 29px; flex-basis: 29px;
+}
+.quix-dashboard .quix-brand-stat {
+  min-height: 0;
+  flex: 1 1 auto;
+  border-radius: 15px;
+  padding: 15px 14px;
+  background: #01488e;
+}
+.quix-dashboard .quix-brand-stat strong { font-size: clamp(32px, 3vw, 42px); }
+.quix-dashboard .quix-card-meta {
+  padding-top: 9px;
+  font-size: 10.5px;
+}
+.quix-dashboard .quix-small-stat {
+  min-height: 56px;
+  flex: 0 0 auto;
+  padding: 9px 13px;
+}
+.quix-dashboard .quix-small-stat strong {
+  font-size: 20px;
+  line-height: 22px;
+}
+.quix-dashboard .quix-small-stat small { font-size: 11px; }
+.quix-dashboard .quix-activity {
+  min-height: 0;
+  height: 100%;
+  padding: 16px 16px 10px;
+}
+.quix-dashboard .quix-activity .quix-panel-head {
+  margin-bottom: 5px;
+}
+.quix-dashboard .quix-chart-topline { min-height: 28px; margin-bottom: 5px; }
+.quix-dashboard .quix-chart-topline strong { font-size: 24px; line-height: 28px; }
+.quix-dashboard .quix-chart {
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr) 19px;
+  flex: 1 1 0;
+}
+.quix-dashboard .quix-chart-bar {
+  width: min(100%, 49px);
+  border-radius: 999px 999px 9px 9px;
+  border: none;
+  background: #a9ccde;
+}
+.quix-dashboard .quix-chart-bar.is-current { background: #01488e; }
+.quix-dashboard .quix-chart-foot {
+  padding-top: 6px;
+  margin-top: 5px;
+  font-size: 10px;
+  line-height: 13px;
+}
+.quix-dashboard .quix-quote-card {
+  min-height: 0;
+  overflow: hidden;
+}
+.quix-dashboard .quix-quote-stat strong {font-size:clamp(29px, 3vw, 40px);}
+.quix-dashboard .quix-quote-trend {
+  flex: 1 1 0;
+  min-height: 0;
+  margin: 3px -4px 2px;
+  width: calc(100% + 8px);
+}
+.quix-dashboard .quix-quote-footer {
+  flex-wrap: wrap;
+  padding-top: 6px;
+  gap: 4px;
+}
+.quix-dashboard .quix-bottom-grid {
+  grid-template-columns: minmax(0, 2.34fr) minmax(0, 1fr);
+  min-height: 0;
+  gap: 12px;
+}
+.quix-dashboard .quix-bottom-grid > .focus-card,
+.quix-dashboard .quix-bottom-grid > .focus-calendar {
+  display: flex;
+  min-height: 0 !important;
+  max-height: none !important;
+  height: 100%;
+  padding: 0;
+}
+.quix-dashboard .quix-bottom-grid .focus-card-heading {
+  min-height: 0;
+  padding: 12px 15px 8px;
+  margin: 0;
+}
+.quix-dashboard .quix-bottom-grid .focus-card-heading h2 {
+  font: 600 13px/19px "Plus Jakarta Sans", Inter, sans-serif;
+}
+.quix-dashboard .quix-bottom-grid .focus-card-heading p {
+  margin-top: 1px;
+  font-size: 11px;
+  line-height: 15px;
+}
+.quix-dashboard .quix-bottom-grid .focus-requests-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding: 0 12px;
+}
+.quix-dashboard .quix-bottom-grid .focus-request-row {
+  flex: 1 1 0;
+  min-height: 36px;
+  max-height: none;
+  padding: 3px 6px;
+  gap: 8px;
+  border-bottom-color: #f0f2f3;
+}
+.quix-dashboard .quix-bottom-grid .focus-request-row:last-child { border-bottom: 0; }
+.quix-dashboard .quix-bottom-grid .focus-request-avatar {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  font-size: 11px;
+}
+.quix-dashboard .quix-bottom-grid .focus-request-detail strong {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+}
+.quix-dashboard .quix-bottom-grid .focus-request-detail small {
+  font-size: 11px;
+  line-height: 15px;
+}
+.quix-dashboard .quix-bottom-grid .focus-request-status {
+  font-size: 10px;
+  padding: 4px 7px;
+}
+.quix-dashboard .quix-bottom-grid .focus-requests-foot {
+  min-height: 20px;
+  flex: 0 0 20px;
+  padding: 2px 15px;
+  line-height: 16px;
+  font-size: 10px;
+}
+.quix-dashboard .quix-bottom-grid .hr-calendar-head {
+  flex: 0 0 43px;
+  min-height: 43px;
+  padding: 10px 12px 7px;
+  margin: 0;
+}
+.quix-dashboard .quix-bottom-grid .hr-calendar-weekdays {
+  flex: 0 0 20px;
+  min-height: 20px;
+  margin: 0 9px;
+  padding-inline: 7px;
+}
+.quix-dashboard .quix-bottom-grid .hr-calendar-days {
+  min-height: 0;
+  flex: 1 1 auto;
+  margin: 0 9px 2px;
+  padding-inline: 7px;
+  grid-auto-rows: minmax(16px, 1fr);
+}
+.quix-dashboard .quix-bottom-grid .hr-calendar-day {
+  width: min(100%, 30px);
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+  font-size: 11px;
+  border-radius: 7px;
+}
+.quix-dashboard .quix-bottom-grid .hr-calendar-footer {
+  flex: 0 0 34px;
+  min-height: 34px;
+  padding: 5px 9px;
+  margin-top: 0;
+}
+.quix-dashboard .quix-bottom-grid .hr-calendar-footer a,
+.quix-dashboard .quix-bottom-grid .hr-selected-date {
+  font-size: 10px;
+}
+
+/* Vista de escritorio compacta. El scroll sigue disponible para ventanas pequeñas
+ * o cuando el usuario amplía zoom, sin recortar contenido funcional. */
+@media (min-width: 1000px) and (min-height: 690px) {
+  .app-root .app-body.is-dashboard .app-main {
+    display: flex !important;
+    flex: 1 1 0;
+    height: auto !important;
+    min-height: 0;
+    overflow: hidden !important;
+  }
+  .app-root .app-body.is-dashboard .app-main > .page.page-dashboard.dashboard-hr.dashboard-focus.quix-dashboard {
+    display: flex !important;
+    flex: 1 1 auto;
+    flex-direction: column;
+    height: 100% !important;
+    max-height: 100% !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+  .quix-dashboard .quix-dashboard-inner {
+    display: grid;
+    grid-template-rows: auto auto minmax(0, .99fr) minmax(0, 1.01fr);
+    gap: clamp(8px, 1.15vh, 12px);
+    height: 100%;
+    max-height: 100%;
+    min-height: 0;
+  }
+  .quix-dashboard .quix-overview-grid,
+  .quix-dashboard .quix-bottom-grid { height: 100%; }
+}
+@media (min-width: 1000px) and (min-height: 690px) and (max-height: 800px) {
+  .app-root .app-body.is-dashboard .app-main > .page.page-dashboard.dashboard-hr.dashboard-focus.quix-dashboard {
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+  }
+  .quix-dashboard .quix-welcome p { display: none; }
+  .quix-dashboard .quix-date-pill, .quix-dashboard .quix-action-pill { min-height: 32px; }
+  .quix-dashboard .quix-panel { padding: 11px 12px; }
+  .quix-dashboard .quix-activity { padding: 12px 13px 8px; }
+  .quix-dashboard .quix-small-stat { min-height: 50px; }
+  .quix-dashboard .quix-chart-topline { margin-bottom: 1px; }
+  .quix-dashboard .quix-chart-foot { margin-top: 3px; padding-top: 3px; }
+  .quix-dashboard .quix-bottom-grid .focus-card-heading { padding-top: 9px; padding-bottom: 5px; }
+  .quix-dashboard .quix-bottom-grid .focus-request-row { min-height: 32px; }
+  .quix-dashboard .quix-bottom-grid .focus-request-avatar { width: 27px; height: 27px; flex-basis: 27px; }
+  .quix-dashboard .quix-bottom-grid .hr-calendar-head { flex-basis: 38px; min-height: 38px; padding-top: 7px; }
+  .quix-dashboard .quix-bottom-grid .hr-calendar-footer { flex-basis: 31px; min-height: 31px; }
+}
+/* En portátil de 1000–1100 px se conserva la retícula 3×2:
+ * el CSS heredado apilaba la columna derecha y rompía el ajuste al viewport. */
+@media (min-width: 1000px) and (max-width: 1100px) {
+  .quix-dashboard .quix-overview-grid > .quix-overview-stack:last-child {
+    grid-column: auto;
+    display: flex;
+    flex-direction: column;
+    grid-template-columns: none;
+    min-height: 0;
+  }
+  .quix-dashboard .quix-overview-grid > .quix-overview-stack:last-child .quix-quote-card {
+    min-height: 0;
+  }
+  .quix-dashboard .quix-overview-grid > .quix-overview-stack:last-child .quix-small-stat {
+    align-self: stretch;
+  }
+}
+/* Ancho tablet: mantener navegación y scroll normal para no ocultar registros. */
+@media (max-width: 999px), (max-height: 689px) {
+  .app-root .app-body.is-dashboard .app-main { overflow-y: auto !important; height: auto !important; }
+  .app-root .app-body.is-dashboard .app-main > .page.page-dashboard.dashboard-hr.dashboard-focus.quix-dashboard {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  .quix-dashboard .quix-overview-stack { height: auto; min-height: 0; }
+  .quix-dashboard .quix-overview-grid { height: auto; }
+  .quix-dashboard .quix-bottom-grid > .focus-card,
+  .quix-dashboard .quix-bottom-grid > .focus-calendar { height: auto; min-height: 275px !important; }
+  .quix-dashboard .quix-bottom-grid .focus-requests-list { overflow: visible; }
+}
+
+
+/* REG-CRM-V22-MOTION-20261201 · Microinteracciones comerciales
+ * Movimiento medido (160–550 ms) y feedback para puntero/teclado.
+ * Sin scrolls, transformaciones de altura ni cambios en estado/funciones.
+ * Todas las animaciones quedan desactivadas con prefers-reduced-motion.
+ */
+.quix-dashboard .quix-welcome,
+.quix-dashboard .quix-toolbar,
+.quix-dashboard .quix-overview-grid > .quix-overview-stack:first-child,
+.quix-dashboard .quix-overview-grid > .quix-activity,
+.quix-dashboard .quix-overview-grid > .quix-overview-stack:last-child,
+.quix-dashboard .quix-bottom-grid > .focus-requests,
+.quix-dashboard .quix-bottom-grid > .focus-calendar {
+  animation: quix-v22-arrive .48s cubic-bezier(.2,.8,.2,1) backwards;
+}
+.quix-dashboard .quix-welcome { animation-delay: 0ms; }
+.quix-dashboard .quix-toolbar { animation-delay: 45ms; }
+.quix-dashboard .quix-overview-grid > .quix-overview-stack:first-child { animation-delay: 75ms; }
+.quix-dashboard .quix-overview-grid > .quix-activity { animation-delay: 125ms; }
+.quix-dashboard .quix-overview-grid > .quix-overview-stack:last-child { animation-delay: 175ms; }
+.quix-dashboard .quix-bottom-grid > .focus-requests { animation-delay: 220ms; }
+.quix-dashboard .quix-bottom-grid > .focus-calendar { animation-delay: 260ms; }
+@keyframes quix-v22-arrive {
+  from { opacity: 0; transform: translate3d(0,7px,0); }
+  to { opacity: 1; transform: translate3d(0,0,0); }
+}
+/* Trato coherente de superficies: el efecto se manifiesta solo al interactuar. */
+.quix-dashboard .quix-panel,
+.quix-dashboard .quix-bottom-grid > .focus-card,
+.quix-dashboard .quix-bottom-grid > .focus-calendar {
+  transition: transform .24s cubic-bezier(.2,.8,.2,1),
+              border-color .2s ease, box-shadow .24s ease,
+              background-color .18s ease;
+}
+.quix-dashboard .quix-icon-link,
+.quix-dashboard .quix-small-stat-icon,
+.quix-dashboard .quix-action-pill,
+.quix-dashboard .quix-overdue-link,
+.quix-dashboard .quix-quote-footer a,
+.quix-dashboard .focus-inline-link,
+.quix-dashboard .focus-calendar-create,
+.quix-dashboard .hr-calendar-footer a {
+  transition: color .18s ease, background-color .18s ease,
+              border-color .18s ease, transform .2s cubic-bezier(.2,.8,.2,1),
+              box-shadow .2s ease;
+}
+.quix-dashboard .quix-brand-stat {
+  isolation: isolate;
+  transition: background-color .23s ease, transform .24s cubic-bezier(.2,.8,.2,1), box-shadow .23s ease;
+}
+.quix-dashboard .quix-brand-stat::before {
+  content: '';
+  position: absolute;
+  inset: -10% auto -10% -50%;
+  width: 37%;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.115), transparent);
+  transform: skewX(-17deg);
+  opacity: 0;
+  transition: left .5s ease, opacity .22s ease;
+}
+.quix-dashboard .quix-brand-stat > * { position: relative; z-index: 2; }
+.quix-dashboard .quix-brand-stat > .quix-brand-stat-symbol { position: absolute; }
+.quix-dashboard .quix-chart-column { position: relative; }
+.quix-dashboard .quix-chart-bar {
+  transform-origin: bottom center;
+  animation: quix-v22-bar-rise .7s cubic-bezier(.2,.8,.2,1) backwards;
+  transition: filter .2s ease, background-color .2s ease,
+              transform .2s cubic-bezier(.2,.8,.2,1);
+}
+.quix-dashboard .quix-chart-column:nth-child(1) .quix-chart-bar { animation-delay: .18s; }
+.quix-dashboard .quix-chart-column:nth-child(2) .quix-chart-bar { animation-delay: .24s; }
+.quix-dashboard .quix-chart-column:nth-child(3) .quix-chart-bar { animation-delay: .3s; }
+.quix-dashboard .quix-chart-column:nth-child(4) .quix-chart-bar { animation-delay: .36s; }
+.quix-dashboard .quix-chart-column:nth-child(5) .quix-chart-bar { animation-delay: .42s; }
+.quix-dashboard .quix-chart-column:nth-child(6) .quix-chart-bar { animation-delay: .48s; }
+@keyframes quix-v22-bar-rise {
+  from { transform: scaleY(.02); opacity: .35; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+/* Datos reales del CRM en hover sin inventar cifras y sin cambios de navegación. */
+.quix-dashboard .quix-chart-column::after {
+  content: attr(data-hint);
+  position: absolute;
+  z-index: 6;
+  top: 10px;
+  left: 50%;
+  padding: 6px 9px;
+  border-radius: 7px;
+  background: #19374e;
+  color: #fff;
+  white-space: nowrap;
+  font: 600 11px/16px Inter, Arial, sans-serif;
+  box-shadow: 0 6px 14px rgba(0,20,40,.15);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%,-5px);
+  transition: opacity .16s ease, transform .18s ease;
+}
+.quix-dashboard .quix-chart-column:first-child::after {
+  left: 0;
+  transform: translate(0,-5px);
+}
+.quix-dashboard .quix-chart-column:last-child::after {
+  left: auto; right: 0;
+  transform: translate(0,-5px);
+}
+.quix-dashboard .quix-quote-trend polyline {
+  stroke-dasharray: 680;
+  stroke-dashoffset: 0;
+  animation: quix-v22-line-draw 1.15s ease-out backwards;
+  transition: stroke-width .22s ease, stroke .22s ease;
+}
+.quix-dashboard .quix-quote-trend path {
+  animation: quix-v22-area-in .8s ease-out .23s backwards;
+}
+@keyframes quix-v22-line-draw {
+  from { stroke-dashoffset: 680; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes quix-v22-area-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.quix-dashboard .quix-bottom-grid .focus-requests-list {
+  scroll-behavior: smooth;
+}
+.quix-dashboard .quix-bottom-grid .focus-request-row {
+  transition: background-color .18s ease, box-shadow .18s ease, transform .19s cubic-bezier(.2,.8,.2,1);
+}
+.quix-dashboard .quix-bottom-grid .focus-request-avatar,
+.quix-dashboard .quix-bottom-grid .focus-request-arrow,
+.quix-dashboard .quix-bottom-grid .focus-request-status {
+  transition: background-color .18s ease, color .18s ease, transform .2s cubic-bezier(.2,.8,.2,1);
+}
+.quix-dashboard .quix-bottom-grid .hr-calendar-days {
+  animation: quix-v22-month-in .28s ease-out both;
+}
+@keyframes quix-v22-month-in {
+  from { opacity: .35; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.quix-dashboard .quix-bottom-grid .hr-calendar-day {
+  transition: background-color .18s ease, color .18s ease,
+              box-shadow .18s ease, transform .2s cubic-bezier(.2,.8,.2,1);
+}
+.quix-dashboard .quix-date-pill {
+  transition: background-color .18s ease;
+}
+.quix-dashboard .quix-search-slot .focus-search-field {
+  transition: background-color .18s ease, border-color .18s ease, box-shadow .2s ease;
+}
+.quix-dashboard .quix-search-slot .focus-search-field:focus-within {
+  background: #fff;
+  border-color: #9dc2dc;
+  box-shadow: 0 0 0 3px rgba(1,72,142,.085);
+}
+@media (hover: hover) and (pointer: fine) {
+  .quix-dashboard .quix-panel:hover,
+  .quix-dashboard .quix-bottom-grid > .focus-card:hover,
+  .quix-dashboard .quix-bottom-grid > .focus-calendar:hover {
+    transform: translateY(-2px);
+    border-color: #dae5ec !important;
+    box-shadow: 0 7px 21px rgba(17,45,68,.08) !important;
+  }
+  .quix-dashboard .quix-brand-stat:hover {
+    background: #00559f;
+    transform: translateY(-1px);
+    box-shadow: 0 7px 15px rgba(1,72,142,.20);
+  }
+  .quix-dashboard .quix-brand-stat:hover::before {
+    left: 126%;
+    opacity: 1;
+  }
+  .quix-dashboard .quix-icon-link:hover,
+  .quix-dashboard .quix-action-pill:hover,
+  .quix-dashboard .quix-small-stat:hover .quix-small-stat-icon {
+    transform: translateY(-1px);
+  }
+  .quix-dashboard .quix-icon-link:hover svg,
+  .quix-dashboard .quix-small-stat:hover .quix-small-stat-icon svg,
+  .quix-dashboard .quix-quote-footer a:hover svg,
+  .quix-dashboard .focus-inline-link:hover svg {
+    transform: translate(2px,-1px);
+  }
+  .quix-dashboard .quix-chart-column:hover .quix-chart-bar {
+    filter: saturate(1.35) brightness(.93);
+    transform: scaleX(1.07);
+  }
+  .quix-dashboard .quix-chart-column:hover::after {
+    opacity: 1;
+    transform: translate(-50%,0);
+  }
+  .quix-dashboard .quix-chart-column:first-child:hover::after,
+  .quix-dashboard .quix-chart-column:last-child:hover::after {
+    transform: translate(0,0);
+  }
+  .quix-dashboard .quix-quote-card:hover .quix-quote-trend polyline {
+    stroke: #0067af;
+    stroke-width: 3;
+  }
+  .quix-dashboard .quix-bottom-grid .focus-request-row:hover {
+    background: #f0f7fb;
+    transform: translateX(2px);
+  }
+  .quix-dashboard .quix-bottom-grid .focus-request-row:hover .focus-request-avatar {
+    background: #d7eaf6;
+    color: #01488e;
+  }
+  .quix-dashboard .quix-bottom-grid .focus-request-row:hover .focus-request-arrow {
+    transform: translateX(3px);
+    color: #01488e;
+  }
+  .quix-dashboard .quix-bottom-grid .hr-calendar-day:hover:not(.is-selected) {
+    background: #e4f0f8;
+    transform: translateY(-1px) scale(1.04);
+  }
+  .quix-dashboard .quix-overdue-link:hover { transform: translateY(-1px); }
+}
+/* Foco visible por teclado, aunque no se disponga de hover. */
+.quix-dashboard .quix-small-stat:focus-visible,
+.quix-dashboard .quix-brand-stat:focus-visible,
+.quix-dashboard .quix-bottom-grid .focus-request-row:focus-visible,
+.quix-dashboard .quix-action-pill:focus-visible {
+  outline: 2px solid #01488e;
+  outline-offset: -2px;
+}
+.quix-dashboard .quix-bottom-grid .focus-request-row:focus-visible {
+  background: #edf5fa;
+}
+.quix-dashboard .quix-icon-link svg,
+.quix-dashboard .quix-small-stat-icon svg,
+.quix-dashboard .quix-quote-footer a svg,
+.quix-dashboard .focus-inline-link svg {
+  transition: transform .19s cubic-bezier(.2,.8,.2,1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .quix-dashboard .quix-welcome,
+  .quix-dashboard .quix-toolbar,
+  .quix-dashboard .quix-overview-grid > .quix-overview-stack:first-child,
+  .quix-dashboard .quix-overview-grid > .quix-activity,
+  .quix-dashboard .quix-overview-grid > .quix-overview-stack:last-child,
+  .quix-dashboard .quix-bottom-grid > .focus-requests,
+  .quix-dashboard .quix-bottom-grid > .focus-calendar,
+  .quix-dashboard .quix-chart-bar,
+  .quix-dashboard .quix-quote-trend polyline,
+  .quix-dashboard .quix-quote-trend path,
+  .quix-dashboard .quix-bottom-grid .hr-calendar-days {
+    animation: none !important;
+  }
+  .quix-dashboard .quix-panel,
+  .quix-dashboard .quix-bottom-grid > .focus-card,
+  .quix-dashboard .quix-bottom-grid > .focus-calendar,
+  .quix-dashboard .quix-brand-stat,
+  .quix-dashboard .quix-brand-stat::before,
+  .quix-dashboard .quix-bottom-grid .focus-request-row,
+  .quix-dashboard .quix-bottom-grid .hr-calendar-day,
+  .quix-dashboard .quix-chart-bar,
+  .quix-dashboard .quix-chart-column::after,
+  .quix-dashboard .quix-bottom-grid .focus-request-avatar,
+  .quix-dashboard .quix-bottom-grid .focus-request-arrow,
+  .quix-dashboard .quix-bottom-grid .focus-request-status,
+  .quix-dashboard .quix-search-slot .focus-search-field,
+  .quix-dashboard .quix-icon-link,
+  .quix-dashboard .quix-small-stat-icon,
+  .quix-dashboard .quix-action-pill,
+  .quix-dashboard .quix-overdue-link,
+  .quix-dashboard .quix-quote-footer a,
+  .quix-dashboard .focus-inline-link {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .quix-dashboard .quix-brand-stat::before { display: none; }
+  .quix-dashboard .quix-bottom-grid .focus-requests-list { scroll-behavior: auto; }
+}

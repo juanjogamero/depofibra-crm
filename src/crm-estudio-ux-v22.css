@@ -1,0 +1,859 @@
+/*
+ * DEPOFIBRA CRM · Estudio UX V22 · 01/12/2026
+ * Única capa de acabado DESPUÉS de V20; no modifica lógica, datos ni permisos.
+ * Objetivo: menos ruido, jerarquía clara, contraste estable y lectura cómoda.
+ * Base responsiva: 1440/1280/1024/768/390; nunca ocultar información crítica.
+ */
+:root {
+  --studio-ink: #172f46;
+  --studio-body: #354d62;
+  --studio-muted: #607588;
+  --studio-line: #d7e1e9;
+  --studio-canvas: #edf2f5;
+  --studio-surface: #f9fbfc;
+  --studio-navy: #002d59;
+  --studio-blue: #01488e;
+  --studio-focus: #236aa5;
+  --studio-radius: 12px;
+}
+.app-root {
+  color: var(--studio-body);
+  font-family: var(--crm-font-body, Inter, Arial, sans-serif);
+  font-size: 14px;
+  line-height: 1.48;
+  -webkit-font-smoothing: antialiased;
+}
+.app-root :is(button,input,select,textarea) {
+  font: inherit;
+}
+.app-root :is(button,a,input,select,textarea):focus-visible {
+  outline: 2px solid var(--studio-focus);
+  outline-offset: 3px;
+}
+.app-body .app-main,
+.app-body.is-dashboard .app-main {
+  background: var(--studio-canvas) !important;
+  background-image: none !important;
+}
+.app-body .app-main > .page {
+  background: transparent !important;
+  background-image: none !important;
+}
+.app-main .page :is(h1,h2,h3,h4) {
+  color: var(--studio-ink);
+  font-family: var(--crm-font-display, "Plus Jakarta Sans", Inter, sans-serif);
+  letter-spacing: -.025em;
+}
+.app-main .page :is(.muted,.cell-note,.op-product-sub,.op-client-sub,.record-meta) {
+  color: var(--studio-muted);
+}
+.app-main .page :is(.panel,.focus-card,.settings-panel,.fin-panel) {
+  border: 1px solid var(--studio-line);
+  border-radius: var(--studio-radius);
+  background: var(--studio-surface);
+  box-shadow: none !important;
+}
+/* Navegación: estado seleccionado nítido, sin pastilla blanca invasiva. */
+.sidebar.sidebar-reference {
+  background: var(--studio-navy);
+  background-image: none;
+  color: #e7f0f7;
+}
+.sidebar-reference:not(.is-collapsed) .sidebar-top {
+  min-height: 89px;
+  padding: 21px 16px 13px;
+}
+.sidebar-reference .nav-scroll {
+  padding-top: 9px;
+}
+.sidebar-reference .nav-caption {
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: .075em;
+  color: #a9bfd2;
+  margin-bottom: 6px;
+}
+.sidebar-reference .nav-link,
+.sidebar-reference .ri-sidebar-sublink {
+  min-height: 42px;
+  margin: 2px 6px;
+  padding-inline: 12px;
+  border-radius: 8px !important;
+  color: #d7e4ef;
+  font-size: 13px;
+  font-weight: 540;
+  letter-spacing: -.005em;
+  box-shadow: none !important;
+}
+.sidebar-reference .nav-link svg {
+  color: #a9c5dc;
+  stroke-width: 1.8;
+}
+.sidebar-reference .nav-link.active,
+.sidebar-reference .nav-link.active:hover {
+  border-radius: 8px !important;
+  color: #fff;
+  background: rgba(215,232,247,.16) !important;
+  font-weight: 675;
+}
+.sidebar-reference .nav-link.active svg,
+.sidebar-reference .nav-link.active:hover svg {color:#eaf5ff;}
+.sidebar-reference .nav-link:hover {background:rgba(255,255,255,.085);color:#fff;}
+.sidebar-reference .nav-selection-indicator {
+  border-radius: 8px !important;
+  background: rgba(210,230,245,.10) !important;
+  box-shadow: none !important;
+}
+.sidebar-reference .nav-count {
+  border-radius: 6px;
+  background: rgba(255,255,255,.12);
+  color: #fff;
+  padding: 2px 6px;
+}
+.sidebar-reference .nav-link.active .nav-count {
+  background: #dcebf6;
+  color: #003762;
+}
+.sidebar-reference .sidebar-account-row,
+.sidebar-reference .sidebar-account-bottom {
+  background: transparent;
+  border-color: rgba(255,255,255,.14);
+}
+/* Inicio: un encabezado sereno, búsqueda accesible y dos áreas de trabajo. */
+.app-body.is-dashboard .app-main > .page.page-dashboard.dashboard-hr.dashboard-focus {
+  padding: clamp(17px,2vw,26px);
+  min-height: 100%;
+  background: transparent !important;
+}
+.dashboard-focus .focus-topline {
+  min-height: 24px;
+  gap: 12px;
+  margin: 0;
+}
+.dashboard-focus .focus-topline .focus-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .095em;
+  color: var(--studio-muted);
+}
+.dashboard-focus .focus-topline-date .focus-today {
+  color: var(--studio-muted);
+  font-size: 12px;
+}
+.dashboard-focus .focus-overdue {
+  border:1px solid #e8d8c3;
+  background:#fbf4eb;
+  border-radius:6px;
+  font-size:12px;
+  color:#806044;
+  box-shadow:none;
+}
+.dashboard-focus .focus-center-stage {
+  width: 100%;
+  max-width: 1460px;
+  padding: 12px 0 0;
+  gap: 14px;
+  align-self: stretch;
+  justify-content: flex-start;
+  flex: 0 0 auto;
+}
+.dashboard-focus .focus-center-stage > .focus-greeting {
+  min-height: 105px;
+  padding: 19px clamp(18px,2.4vw,27px);
+  background: #e4edf3 !important;
+  background-image: none !important;
+  border:1px solid #d5e0e9;
+  border-radius:var(--studio-radius);
+  box-shadow:none;
+}
+.dashboard-focus .focus-greeting::before,
+.dashboard-focus .focus-greeting::after {
+  display:none;
+}
+.dashboard-focus .focus-greeting-kicker {
+  margin-bottom: 6px;
+  color:#567085;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.075em;
+}
+.dashboard-focus .focus-greeting-spark {
+  width:6px;height:6px;
+  background:#377fae;
+  box-shadow:none;
+}
+.dashboard-focus .focus-greeting h1 {
+  font-size: clamp(21px,1.8vw,26px);
+  line-height:1.28;
+  font-weight:730;
+  letter-spacing:-.03em;
+  color:var(--studio-navy);
+}
+.dashboard-focus .focus-greeting h1 .focus-profile-name {
+  font-weight:730;
+  color:var(--studio-blue);
+}
+.dashboard-focus .focus-greeting p {
+  margin-top:5px;
+  font-size:12.5px;
+  line-height:1.45;
+  color:#526c81;
+}
+.dashboard-focus .focus-greeting-actions {gap:8px;}
+.dashboard-focus .focus-greeting-actions a {
+  min-height:38px;
+  padding:8px 12px;
+  border-radius:7px;
+  box-shadow:none;
+  font-size:12px;
+  font-weight:650;
+  transform:none !important;
+}
+.dashboard-focus .focus-greeting-actions .focus-hero-secondary {
+  background:transparent;
+  border-color:#bbcedc;
+  color:#184f7a;
+}
+.dashboard-focus .focus-greeting-actions .focus-hero-primary {
+  background:var(--studio-navy);
+  border-color:var(--studio-navy);
+  color:white;
+  box-shadow:none;
+}
+.dashboard-focus .focus-center-stage > .focus-search {
+  width: min(100%,860px);
+  max-width:860px;
+  align-self:stretch;
+}
+.dashboard-focus .focus-center-stage .focus-search-field {
+  height:44px;
+  min-height:44px;
+  padding-inline:13px;
+  border-radius:8px;
+  background:#f9fbfc;
+  border:1px solid var(--studio-line);
+  box-shadow:none;
+}
+.dashboard-focus .focus-search-field input {
+  font-size:13px;
+  color:var(--studio-body);
+}
+.dashboard-focus .focus-center-stage > .focus-main {
+  height:auto;
+  max-height:none;
+  min-height:340px;
+  grid-template-columns:minmax(0,1.32fr) minmax(285px,.68fr);
+  gap:14px;
+}
+.dashboard-focus .focus-main > .focus-card,
+.dashboard-focus .focus-main > .focus-calendar {
+  border:1px solid var(--studio-line);
+  border-radius:var(--studio-radius);
+  background:var(--studio-surface);
+  box-shadow:none;
+  max-height:none;
+}
+.dashboard-focus .focus-card-heading {
+  padding:18px 20px 14px;
+  gap:12px;
+}
+.dashboard-focus .focus-card-heading h2,
+.dashboard-focus .hr-panel-heading h2 {
+  font-size:15px;
+  line-height:1.35;
+  font-weight:720;
+  color:var(--studio-ink);
+}
+.dashboard-focus .focus-card-heading p {
+  margin-top:3px;
+  font-size:12px;
+  color:var(--studio-muted);
+}
+.dashboard-focus .focus-inline-link,
+.dashboard-focus .hr-calendar-footer a {
+  font-size:12px;
+  font-weight:650;
+  color:var(--studio-blue);
+}
+.dashboard-focus .focus-request-row {
+  min-height:60px;
+  padding:11px 18px;
+  background:transparent;
+  border-bottom:1px solid #e3eaf0;
+  box-shadow:none;
+}
+.dashboard-focus .focus-request-row:hover {
+  background:#eef4f7;
+}
+.dashboard-focus .focus-request-detail strong {
+  font-size:13px;
+  font-weight:670;
+  color:var(--studio-ink);
+}
+.dashboard-focus .focus-request-detail small,
+.dashboard-focus .focus-request-date {
+  font-size:11.5px;
+  color:var(--studio-muted);
+}
+.dashboard-focus .focus-request-avatar {
+  border-radius:9px;
+  background:#e1ebf2;
+  color:#25577d;
+  font-size:11px;
+  font-weight:700;
+}
+.dashboard-focus .focus-request-status {
+  border-radius:6px;
+  font-size:11px;
+  font-weight:650;
+  box-shadow:none;
+}
+.dashboard-focus .focus-requests-foot {
+  border-top:0;
+  padding:9px 18px 14px;
+  font-size:11px;
+  color:var(--studio-muted);
+}
+.dashboard-focus .hr-calendar-head {
+  padding:18px 18px 12px;
+}
+.dashboard-focus .hr-calendar-days,
+.dashboard-focus .hr-calendar-weekdays {padding-inline:15px;}
+.dashboard-focus .hr-calendar-day {
+  border-radius:7px;
+}
+.dashboard-focus .hr-calendar-footer {border-color:var(--studio-line);}
+/* Listados comerciales: filtros secundarios discretos y filas legibles. */
+.app-main .page.page-opportunities {
+  padding:clamp(16px,2vw,24px);
+}
+.app-main .page.page-opportunities .op-screen-heading {
+  min-height:64px;
+  margin-bottom:14px;
+  align-items:center;
+  gap:18px;
+}
+.app-main .page.page-opportunities .op-heading-copy h1 {
+  font-size:clamp(22px,1.9vw,27px);
+  font-weight:735;
+  line-height:1.22;
+  color:var(--studio-ink);
+}
+.app-main .page.page-opportunities .op-heading-copy p {
+  margin-top:5px;
+  color:var(--studio-muted);
+  font-size:12.5px;
+  line-height:1.5;
+}
+.app-main .page.page-opportunities .op-phase-tabs {
+  gap:7px;
+  margin-bottom:12px;
+  background:transparent;
+  border:0;
+  box-shadow:none;
+}
+.app-main .page.page-opportunities .op-phase-tab {
+  min-height:38px;
+  padding:7px 10px;
+  border:1px solid var(--studio-line);
+  border-radius:8px;
+  background:#f7fafb;
+  color:#486176;
+  font-size:12px;
+  font-weight:630;
+  box-shadow:none;
+}
+.app-main .page.page-opportunities .op-phase-tab.is-active {
+  border-color:#174c7b;
+  background:var(--studio-navy);
+  color:white;
+  box-shadow:none;
+}
+.app-main .page.page-opportunities .op-phase-tab strong {
+  min-width:22px;
+  height:21px;
+  font-size:11px;
+  font-weight:700;
+  border-radius:6px;
+}
+.app-main .page.page-opportunities .op-searchbar {
+  min-height:42px;
+  margin-bottom:12px;
+  gap:10px;
+}
+.app-main .page.page-opportunities .op-search {
+  min-height:42px;
+  height:42px;
+  border-radius:8px;
+  border:1px solid var(--studio-line);
+  background:#f9fbfc;
+  box-shadow:none;
+}
+.app-main .page.page-opportunities .op-search input {
+  color:var(--studio-body);
+  font-size:13px;
+}
+.app-main .page.page-opportunities :is(.op-date-range-trigger,.op-filter-toggle,.op-export-button,.op-reset-filters,.op-new-button) {
+  min-height:39px;
+  border-radius:8px;
+  font-size:12px;
+  font-weight:650;
+  box-shadow:none;
+}
+.app-main .page.page-opportunities .op-new-button {
+  background:var(--studio-navy);
+  border-color:var(--studio-navy);
+  color:#fff;
+}
+.app-main .page.page-opportunities .op-export-button {
+  background:transparent;
+  color:#47667e;
+  border-color:var(--studio-line);
+}
+.app-main .page.page-opportunities .op-table-panel {
+  background:var(--studio-surface);
+  border:1px solid var(--studio-line);
+  border-radius:12px;
+  box-shadow:none;
+  overflow:hidden;
+}
+.app-main .page.page-opportunities .op-data-table {
+  border-collapse:separate;
+  border-spacing:0;
+  background:var(--studio-surface);
+}
+.app-main .page.page-opportunities .op-data-table thead th {
+  height:40px;
+  background:#eef3f6;
+  color:#60768a;
+  border-bottom:1px solid var(--studio-line);
+  font-size:10.7px;
+  font-weight:700;
+  letter-spacing:.035em;
+  box-shadow:none;
+}
+.app-body .app-main .page.page-opportunities .op-data-table tbody td {
+  height:57px;
+  padding-top:10px;
+  padding-bottom:10px;
+  border-bottom:1px solid #e5ebf0;
+  background:transparent;
+  color:var(--studio-body);
+  font-size:12.7px;
+  line-height:1.42;
+  box-shadow:none;
+}
+.app-main .page.page-opportunities .op-data-table tbody tr:hover td {
+  background:#edf4f8;
+}
+.app-main .page.page-opportunities .op-data-table .op-client-name,
+.app-main .page.page-opportunities .op-data-table .op-product {
+  color:var(--studio-ink);
+  font-size:13.3px;
+  font-weight:665;
+  line-height:1.36;
+}
+.app-main .page.page-opportunities .op-data-table :is(.op-client-sub,.op-product-sub) {
+  font-size:11.6px;
+  font-weight:450;
+  color:var(--studio-muted);
+  line-height:1.42;
+}
+.app-main .page.page-opportunities .op-client-cell .initials {
+  width:31px;height:31px;
+  flex-basis:31px;
+  border-radius:9px;
+  background:#e3edf3;
+  color:#2d6187;
+  font-size:11px;
+  font-weight:700;
+}
+.app-main .page.page-opportunities .op-data-table .op-status-pill {
+  border-radius:6px;
+  padding:5px 8px;
+  box-shadow:none;
+  font-size:11.2px;
+  font-weight:650;
+  letter-spacing:0;
+}
+.app-main .page.page-opportunities .op-table-footer {
+  min-height:36px;
+  border-top:0;
+  background:#f6f9fa;
+  color:var(--studio-muted);
+  font-size:11.8px;
+}
+/* Ficha de oportunidad: lectura primero, edición y detalle secundario después. */
+.app-main .page.page-crm-record.crm-opportunity-detail {
+  padding:clamp(16px,2vw,24px);
+  color:var(--studio-body);
+}
+.app-main .page.crm-opportunity-detail .back-link {
+  min-height:36px;
+  color:#3e617c;
+  font-size:12px;
+  font-weight:635;
+}
+.app-main .page.crm-opportunity-detail .record-hero {
+  min-height:0;
+  margin-top:9px;
+  padding:18px clamp(16px,2vw,24px);
+  border:1px solid var(--studio-line);
+  border-radius:var(--studio-radius);
+  background:#e4edf3 !important;
+  background-image:none !important;
+  box-shadow:none;
+}
+.app-main .page.crm-opportunity-detail .record-hero h1 {
+  font-size:clamp(20px,1.8vw,25px);
+  font-weight:740;
+  line-height:1.28;
+}
+.app-main .page.crm-opportunity-detail .record-hero .eyebrow,
+.app-main .page.crm-opportunity-detail .record-meta {
+  color:#567083;
+  font-size:12px;
+}
+.app-main .page.crm-opportunity-detail .record-identity .initials {
+  border-radius:9px;
+  background:#d7e6f0;
+  color:#265b82;
+  font-size:15px;
+}
+.app-main .page.crm-opportunity-detail .crm-record-actions {
+  gap:8px;
+}
+.app-main .page.crm-opportunity-detail .crm-record-actions :is(.btn,.crm-record-secondary,.crm-record-danger) {
+  min-height:38px;
+  border-radius:8px;
+  font-size:12px;
+  font-weight:665;
+  box-shadow:none;
+}
+.app-main .page.crm-opportunity-detail .detail-tabs {
+  gap:17px;
+  margin-block:13px 15px;
+  padding:0;
+  border-bottom:1px solid var(--studio-line);
+}
+.app-main .page.crm-opportunity-detail .detail-tabs button {
+  min-height:40px;
+  padding:9px 4px;
+  border:0;
+  border-bottom:2px solid transparent;
+  border-radius:0;
+  background:transparent;
+  color:#667b8b;
+  font-size:12.7px;
+  font-weight:645;
+  box-shadow:none;
+}
+.app-main .page.crm-opportunity-detail .detail-tabs button.selected {
+  color:var(--studio-navy);
+  border-bottom-color:var(--studio-blue);
+  background:transparent;
+}
+.app-main .page.crm-opportunity-detail .detail-grid {
+  grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr);
+  align-items:start;
+  gap:14px;
+}
+.app-main .page.crm-opportunity-detail .detail-grid .panel {
+  border:1px solid var(--studio-line);
+  border-radius:var(--studio-radius);
+  background:var(--studio-surface);
+  box-shadow:none;
+  padding:clamp(15px,1.7vw,21px);
+}
+.app-main .page.crm-opportunity-detail .panel-head h3 {
+  color:var(--studio-ink);
+  font-size:15px;
+  font-weight:725;
+}
+.app-main .page.crm-opportunity-detail .info-grid {
+  gap:12px 19px;
+}
+.app-main .page.crm-opportunity-detail .info-item>span {
+  color:var(--studio-muted);
+  font-size:11.6px;
+  line-height:1.35;
+}
+.app-main .page.crm-opportunity-detail .info-item strong {
+  color:var(--studio-ink);
+  font-size:13px;
+  font-weight:650;
+  line-height:1.45;
+}
+.app-main .page.crm-opportunity-detail .minor-title {
+  color:var(--studio-ink);
+  font-size:12.5px;
+  font-weight:690;
+}
+.app-main .page.crm-opportunity-detail .note-area {
+  background:#eef3f6;
+  border:1px solid #e0e8ed;
+  border-radius:8px;
+  padding:12px 14px;
+  color:var(--studio-body);
+  font-size:13px;
+}
+.app-main .page.crm-opportunity-detail .form-stack {
+  gap:10px;
+}
+.app-main .page.crm-opportunity-detail .form-field :is(input,select,textarea) {
+  min-height:41px;
+  border:1px solid var(--studio-line);
+  background:#fff;
+  border-radius:8px;
+  color:var(--studio-ink);
+  font-size:13px;
+}
+.app-main .page.crm-opportunity-detail .timeline-event {
+  border-color:var(--studio-line);
+}
+/* La ficha simplifica el primer vistazo sin eliminar datos del expediente. */
+.ux-detail-disclosure {
+  margin:17px 0 6px;
+  padding-top:11px;
+  border-top:1px solid var(--studio-line);
+}
+.ux-detail-disclosure summary {
+  display:list-item;
+  width:fit-content;
+  padding:6px 2px;
+  color:var(--studio-blue);
+  cursor:pointer;
+  font-size:12px;
+  font-weight:685;
+}
+.ux-detail-disclosure summary:hover {text-decoration:underline;}
+.ux-detail-disclosure[open] .info-grid {
+  margin-top:13px;
+  padding:13px 14px;
+  background:#f0f5f7;
+  border-radius:8px;
+}
+@media (max-width:1120px) {
+  .dashboard-focus .focus-center-stage > .focus-main {
+    grid-template-columns:minmax(0,1.08fr) minmax(240px,.92fr);
+  }
+  .app-main .page.crm-opportunity-detail .detail-grid {
+    grid-template-columns:minmax(0,1fr) minmax(260px,.85fr);
+  }
+}
+@media (max-width:900px) {
+  .dashboard-focus .focus-center-stage > .focus-main,
+  .app-main .page.crm-opportunity-detail .detail-grid {
+    grid-template-columns:minmax(0,1fr);
+    height:auto;
+  }
+  .dashboard-focus .focus-greeting {
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  .dashboard-focus .focus-greeting-actions {flex-wrap:wrap;}
+}
+@media (max-width:600px) {
+  .app-body.is-dashboard .app-main > .page.page-dashboard.dashboard-hr.dashboard-focus,
+  .app-main .page.page-opportunities,
+  .app-main .page.page-crm-record.crm-opportunity-detail {
+    padding:13px;
+  }
+  .dashboard-focus .focus-center-stage > .focus-greeting {padding:17px;}
+  .dashboard-focus .focus-greeting h1 {font-size:21px;}
+  .app-main .page.page-opportunities .op-phase-tabs {
+    overflow-x:auto;
+    flex-wrap:nowrap;
+    padding-bottom:3px;
+  }
+  .app-main .page.page-opportunities .op-phase-tab {
+    flex:0 0 auto;
+    font-size:12px;
+  }
+  .app-main .page.page-opportunities .op-searchbar {
+    flex-wrap:wrap;
+  }
+  .app-main .page.crm-opportunity-detail .record-hero {
+    padding:15px;
+  }
+  .app-main .page.crm-opportunity-detail .detail-grid .panel {
+    padding:15px;
+  }
+  .app-main .page.crm-opportunity-detail .form-field :is(input,select,textarea) {
+    font-size:16px;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .sidebar-reference .nav-link,
+  .dashboard-focus .focus-request-row {transition:none;}
+}
+@media (prefers-contrast:more) {
+  .app-main .page :is(.panel,.focus-card,.op-table-panel),
+  .app-main .page.crm-opportunity-detail .record-hero {border-color:#8ba3b5;}
+  .app-root {color:#182d3e;}
+}
+@media print {
+  .app-body .app-main,
+  .app-body.is-dashboard .app-main {background:#fff!important;}
+  .sidebar.sidebar-reference {background:#fff;color:#000;}
+}
+
+/* REG-CRM-V22-COMMISSIONS-MINIMAL-0212 · Mis comisiones: tres importes, filtros y operaciones. */
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .commission-banners {
+  grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 18px;flex-shrink:0;
+}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .crm-commission-metric {
+  appearance:none;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  gap:8px;min-height:110px;padding:16px 20px;text-align:left;background:#fff!important;
+  border:1px solid #dce5eb;border-radius:12px;box-shadow:none;cursor:pointer;color:#354d62;
+}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .crm-commission-metric::before,
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .crm-commission-metric::after {display:none;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .crm-commission-metric.is-primary {background:#f1f7fc!important;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .crm-commission-metric[aria-pressed=true] {border-color:#01488e;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .crm-commission-metric .commission-banner-heading {
+  width:100%;display:flex;align-items:center;justify-content:space-between;color:#52697d;font:500 13px/20px Inter,sans-serif;
+}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .crm-commission-metric .commission-banner-heading svg {color:#01488e;flex-shrink:0;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .crm-commission-metric .commission-banner-value {
+  margin:0;color:#172f46;font:700 clamp(23px,2.1vw,30px)/1.2 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.03em;text-shadow:none;
+}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .crm-commission-metric.is-primary .commission-banner-value {color:#01488e;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .crm-commission-metric .commission-banner-caption {margin:0;color:#607588;font:400 12px/18px Inter,sans-serif;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .op-related-toolbar {gap:12px;margin-bottom:12px;align-items:center;flex-shrink:0;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .commission-tabs {margin:0;padding:0;gap:6px;min-height:38px;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .commission-tabs .op-phase-tab {min-height:38px;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .commission-toolbar {min-width:180px;flex:1 1 240px;justify-content:flex-end;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .commission-toolbar .op-search {width:100%;max-width:320px;flex:1 1 240px;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .commissions-data-table {table-layout:auto;min-width:720px;width:100%;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .commissions-data-table :is(th,td) {display:table-cell;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .commissions-data-table :is(.commission-col-agreed,.commission-col-paid,.commission-col-due) {text-align:right;width:auto;min-width:95px;white-space:nowrap;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .commission-col-open {width:128px;min-width:128px;text-align:right;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .commission-amount {font:500 13px/20px Inter,sans-serif;color:#354d62;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .commission-amount.has-balance {font-weight:600;color:#01488e;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .commission-state {font:500 12px/18px Inter,sans-serif;border-radius:6px;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .crm-commission-collect {display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:5px 10px;border:1px solid #d4e4f2;border-radius:8px;background:#eaf2fb;color:#01488e;font:600 12px/18px Inter,sans-serif;white-space:nowrap;cursor:pointer;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .crm-commission-collect:hover {background:#01488e;color:white;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .op-table-scroll {scrollbar-width:thin;scrollbar-color:#9bb2c4 transparent;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .op-table-scroll::-webkit-scrollbar {width:5px;height:5px;}
+.app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .op-table-scroll::-webkit-scrollbar-thumb {background:#9bb2c4;border-radius:5px;}
+/* REG-CRM-V22-COMMISSIONS-TABLE-0212 · Acotar TODA la cadena de altura.
+   La tabla nunca se reduce a cero por flex-basis:0 dentro de un padre sin altura. */
+.app-root.crm-commissions-focus .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .op-table-panel {
+  display:flex;flex-direction:column;align-self:stretch;width:100%;min-width:0;min-height:140px!important;max-height:none;overflow:hidden;
+}
+.app-root.crm-commissions-focus .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .op-table-scroll {
+  display:block;min-height:100px!important;width:100%;max-height:none;overflow:auto!important;
+}
+.app-root.crm-commissions-focus .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .op-data-table thead th {position:sticky;top:0;z-index:2;}
+.app-root.crm-commissions-focus .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .op-table-footer {flex:0 0 auto;}
+@media screen and (min-width:841px) and (min-height:650px){
+ .app-root.crm-commissions-focus {height:100vh!important;height:100dvh!important;min-height:0!important;overflow:hidden!important;}
+ .app-root.crm-commissions-focus>.app-body.is-commissions {display:flex;flex-direction:column;flex:1 1 0%;min-width:0;min-height:0!important;height:100%!important;max-height:100%!important;overflow:hidden!important;}
+ .app-root.crm-commissions-focus>.app-body.is-commissions>.crm-global-utility {flex:0 0 auto;}
+ .app-root.crm-commissions-focus>.app-body.is-commissions>.app-main {display:flex!important;flex-direction:column;flex:1 1 0%;min-height:0!important;height:auto!important;max-height:none!important;overflow:hidden!important;}
+ .app-root.crm-commissions-focus .app-body.is-commissions .app-main>.page.page-opportunities.crm-commissions-minimal-v22 {box-sizing:border-box;display:flex!important;flex-direction:column;flex:1 1 0%;min-height:0!important;height:auto!important;max-height:none!important;overflow:hidden!important;}
+ .app-root.crm-commissions-focus .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .op-reference-canvas {display:flex;flex-direction:column;flex:1 1 0%;height:100%!important;min-height:0!important;max-height:none!important;overflow:hidden;}
+ .app-root.crm-commissions-focus .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .op-table-panel {flex:1 1 auto;}
+ .app-root.crm-commissions-focus .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .op-table-scroll {flex:1 1 auto;}
+ .app-root.crm-commissions-focus .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .op-data-table {height:auto;}
+}
+@media screen and (max-width:840px),screen and (max-height:649px){
+ .app-root.crm-commissions-focus,.app-root.crm-commissions-focus>.app-body.is-commissions {height:auto!important;max-height:none!important;overflow:visible!important;}
+ .app-root.crm-commissions-focus>.app-body.is-commissions>.app-main {height:auto!important;max-height:none!important;overflow:visible!important;}
+ .app-root.crm-commissions-focus .app-body.is-commissions .app-main>.page.page-opportunities.crm-commissions-minimal-v22 {height:auto!important;max-height:none!important;overflow:visible!important;}
+ .app-root.crm-commissions-focus .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .op-reference-canvas {height:auto!important;max-height:none!important;flex:0 0 auto;overflow:visible;}
+ .app-root.crm-commissions-focus .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .op-table-panel {flex:0 0 auto;}
+ .app-root.crm-commissions-focus .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .op-table-scroll {flex:0 0 auto;max-height:420px;overflow:auto!important;}
+}
+@media (max-width:760px){
+ .app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .commission-banners {grid-template-columns:1fr;gap:8px;margin-bottom:12px;}
+ .app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .crm-commission-metric {min-height:82px;padding:12px 16px;gap:4px;}
+ .app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .commission-toolbar .op-search {max-width:none;}
+ .app-root .app-body.is-commissions .app-main .page.crm-commissions-minimal-v22 .op-table-scroll {overflow-x:auto;}
+}
+
+/* REG-CRM-V22-AGENDA-MINIMAL-0212 · Calendario y espacio de trabajo único. */
+.app-root.crm-agenda-focus .app-body.is-agenda .app-main>.page.page-agenda.agenda-pro.crm-agenda-minimal-v22 {
+ box-sizing:border-box;display:flex!important;flex-direction:column;max-width:none!important;width:100%;margin:0!important;
+ padding:clamp(16px,2.1vw,28px)!important;background:transparent!important;
+}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-min-surface {
+ display:flex;flex-direction:column;flex:1 1 auto;min-height:0;min-width:0;width:100%;max-width:1600px;margin:0 auto;
+ padding:clamp(18px,2vw,28px);box-sizing:border-box;background:#fff;border:1px solid #e8ebee;border-radius:20px;box-shadow:none;
+}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .op-screen-heading {flex:0 0 auto;min-height:0;margin:0 0 20px;align-items:center;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .op-heading-copy h1 {font:700 clamp(23px,2.2vw,28px)/1.22 "Plus Jakarta Sans",Inter,sans-serif;color:#172f46;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .op-new-button {border-radius:999px;background:#01488e;border-color:#01488e;color:white;min-height:40px;padding:8px 16px;font:600 13px/20px Inter,sans-serif;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-alert {flex:0 0 auto;margin:0 0 12px;padding:8px 12px;border-radius:8px;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-min-grid {
+ display:grid!important;grid-template-columns:minmax(265px,.75fr) minmax(0,1.65fr);gap:20px;align-items:start;
+ flex:1 1 auto;min-height:0;min-width:0;margin:0;overflow:visible;
+}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-calendar {
+ width:100%;max-width:none;min-width:0;box-sizing:border-box;background:#fff;border:1px solid #e2e8ed;border-radius:12px;box-shadow:none;
+}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-calendar .agenda-pro-heading {padding:16px 16px 10px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-calendar .agenda-pro-heading>div:first-child {display:block;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-heading h2 {margin:0;color:#172f46;font:700 15px/22px "Plus Jakarta Sans",Inter,sans-serif;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-month strong {min-width:0;font:600 13px/20px Inter,sans-serif;text-transform:capitalize;color:#354d62;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-month button {width:30px;height:30px;min-height:30px;border:0;background:transparent;color:#01488e;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 :is(.agenda-pro-weekdays,.agenda-pro-days) {margin-inline:12px;gap:3px;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-weekdays span {font:500 12px/18px Inter,sans-serif;color:#607588;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 :is(.agenda-pro-day,.agenda-pro-blank) {height:clamp(34px,3vw,44px);min-height:34px;border-radius:8px;font:500 13px/20px Inter,sans-serif;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-day {border:1px solid transparent;background:transparent;color:#354d62;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-day.is-today {border-color:#bdd3e5;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-day.is-selected {background:#01488e;color:#fff;border-color:#01488e;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-day.is-selected small {background:#fff;color:#01488e;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-min-calendar-footer {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;border-top:1px solid #e6eaed;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-min-link {border:0;background:transparent;color:#01488e;cursor:pointer;font:600 13px/20px Inter,sans-serif;padding:4px 0;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-min-workspace {display:flex;flex-direction:column;min-width:0;min-height:140px;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-min-tabs {display:flex;flex:0 0 auto;gap:24px;border-bottom:1px solid #e6eaed;margin:0 0 12px;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-min-tabs button {display:flex;align-items:center;gap:8px;padding:8px 4px 10px;border:0;border-bottom:2px solid transparent;background:transparent;color:#607588;cursor:pointer;font:500 13px/20px Inter,sans-serif;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-min-tabs button[aria-pressed=true] {border-bottom-color:#01488e;color:#01488e;font-weight:600;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-min-tabs button span {font-size:12px;color:#607588;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 :is(.agenda-pro-tasks,.agenda-pro-notes) {display:flex!important;flex-direction:column;min-width:0;min-height:140px;max-height:none;width:100%;margin:0;border:1px solid #e2e8ed;border-radius:12px;background:#fff;box-shadow:none;overflow:hidden;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-heading {flex:0 0 auto;padding:16px;min-height:0;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-min-count {display:block;margin-top:3px;color:#607588;font:400 12px/18px Inter,sans-serif;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-tasks-tools {flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:0 16px 12px;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 :is(.agenda-pro-task-search,.agenda-pro-notes-search) {border:1px solid #e1e7ed;border-radius:999px;background:#fff;box-shadow:none;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-notes-search {flex:0 0 auto;margin:0 16px 12px;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 :is(.agenda-pro-task-search,.agenda-pro-notes-search) input {font:400 13px/20px Inter,sans-serif;min-height:36px;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-pills button {font:500 12px/18px Inter,sans-serif;min-height:34px;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 :is(.agenda-pro-task-rows,.agenda-pro-note-list) {min-height:90px;max-height:none;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#9bb2c4 transparent;overscroll-behavior:contain;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 :is(.agenda-pro-task-rows,.agenda-pro-note-list)::-webkit-scrollbar {width:5px;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 :is(.agenda-pro-task-rows,.agenda-pro-note-list)::-webkit-scrollbar-thumb {background:#9bb2c4;border-radius:5px;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-task-row {min-height:56px;padding:12px 16px;gap:12px;border-bottom:1px solid #e6eaed;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 :is(.agenda-pro-task-text strong,.agenda-pro-note h3) {font:600 14px/21px Inter,sans-serif;color:#172f46;white-space:normal;overflow-wrap:anywhere;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-task-row.is-done .agenda-pro-task-text strong {color:#607588;text-decoration:line-through;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 :is(.agenda-pro-task-text small,.agenda-pro-task-row time,.agenda-pro-note-top>span) {font:400 12px/18px Inter,sans-serif;color:#607588;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-note-list {padding:0 16px;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-note {padding:12px 0;border:0;border-bottom:1px solid #e6eaed;border-radius:0;background:transparent;box-shadow:none;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-note p {font:400 13px/20px Inter,sans-serif;color:#354d62;white-space:pre-wrap;overflow-wrap:anywhere;}
+.app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-local-hint {flex:0 0 auto;padding:10px 16px;margin:0;font:400 12px/18px Inter,sans-serif;color:#607588;}
+@media screen and (min-width:1100px) and (min-height:650px){
+ .app-root.crm-agenda-focus {height:100vh!important;height:100dvh!important;min-height:0!important;overflow:hidden!important;}
+ .app-root.crm-agenda-focus>.app-body.is-agenda {display:flex;flex-direction:column;flex:1 1 0%;min-width:0;min-height:0!important;height:100%!important;max-height:100%!important;overflow:hidden!important;}
+ .app-root.crm-agenda-focus>.app-body.is-agenda>.crm-global-utility {flex:0 0 auto;}
+ .app-root.crm-agenda-focus>.app-body.is-agenda>.app-main {display:flex!important;flex-direction:column;flex:1 1 0%;min-height:0!important;height:auto!important;max-height:none!important;overflow:hidden!important;}
+ .app-root.crm-agenda-focus .app-body.is-agenda .app-main>.page.page-agenda.agenda-pro.crm-agenda-minimal-v22 {flex:1 1 0%;min-height:0!important;height:auto!important;max-height:none!important;overflow:hidden!important;}
+ .app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-min-surface {height:100%;overflow:hidden;}
+ .app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-min-grid {grid-template-rows:minmax(0,1fr);align-items:stretch;}
+ .app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-calendar {align-self:start;}
+ .app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-min-workspace {min-height:0;overflow:hidden;}
+ .app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 :is(.agenda-pro-tasks,.agenda-pro-notes) {flex:1 1 auto;min-height:140px;align-self:stretch;}
+ .app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 :is(.agenda-pro-task-rows,.agenda-pro-note-list) {flex:1 1 auto;}
+}
+@media screen and (max-width:1099px),screen and (max-height:649px){
+ .app-root.crm-agenda-focus>.app-body.is-agenda>.app-main {height:auto!important;max-height:none!important;overflow-y:auto!important;}
+ .app-root.crm-agenda-focus .app-body.is-agenda .app-main>.page.page-agenda.agenda-pro.crm-agenda-minimal-v22 {height:auto!important;max-height:none!important;overflow:visible!important;}
+ .app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-min-grid {grid-template-columns:minmax(0,1fr);}
+ .app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-calendar {max-width:420px;}
+ .app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 :is(.agenda-pro-task-rows,.agenda-pro-note-list) {max-height:460px;flex:0 0 auto;}
+}
+@media(max-width:600px){
+ .app-root.crm-agenda-focus .app-body.is-agenda .app-main>.page.page-agenda.agenda-pro.crm-agenda-minimal-v22 {padding:12px 12px 78px!important;}
+ .app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-min-surface {padding:14px;}
+ .app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-min-grid {gap:16px;}
+ .app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-task-row {flex-wrap:wrap;}
+}

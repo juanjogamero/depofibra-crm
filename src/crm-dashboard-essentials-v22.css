@@ -1,0 +1,566 @@
+/* DEPOFIBRA CRM V22 · Dashboard esencial · 01/12/2026
+ * Diseño pedido por Dirección: menos gráficas, datos principales legibles,
+ * calendario y nuevas oportunidades en primera pantalla.
+ * Una única gráfica, periodo seleccionable, fecha/hora local.
+ * No modifica datos, permisos, API, producción ni otras vistas.
+ */
+.app-root .app-body.is-dashboard,
+.app-root .app-body.is-dashboard .app-main {
+  background: #f0f1f3 !important;
+  background-image: none !important;
+}
+.app-root .app-body.is-dashboard .app-main > .page.page-dashboard.dashboard-hr.dashboard-focus.quix-dashboard.smart-dashboard.essentials-dashboard {
+  width: 100%;
+  max-width: none;
+  padding: clamp(8px,1.3vh,16px) clamp(16px,1.7vw,28px) 18px !important;
+  background: transparent !important;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .quix-dashboard-inner {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px,1.35vh,16px);
+  max-width: 1540px;
+  min-height: 0;
+  margin: 0 auto;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .quix-welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 0 0 auto;
+  min-height: 60px;
+  padding: 0 2px;
+  gap: 14px;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .quix-welcome-copy h1 {
+  margin: 0;
+  font:700 clamp(23px,2.1vw,29px)/1.22 "Plus Jakarta Sans",Inter,sans-serif;
+  letter-spacing: -.025em;
+  color:#142f46;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .quix-welcome-copy h1 span {
+  color: #647789;
+  font-weight: 400;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .quix-welcome-copy p {
+  display:block !important;
+  margin:4px 0 0;
+  font:400 13px/20px Inter,sans-serif;
+  color:#687b8b;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .quix-welcome-actions {
+  gap: 8px; flex-wrap:wrap; justify-content: flex-end;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-date,
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-clock {
+  display: inline-flex; align-items:center; gap:8px;
+  padding: 9px 13px;
+  min-height: 38px;
+  border: 1px solid #e4e9ec;
+  background: #fff;
+  border-radius: 999px;
+  color:#39546b;
+  white-space:nowrap;
+  font: 500 12px/18px Inter,sans-serif;
+  box-shadow:0 2px 6px rgba(27,52,75,.03);
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-date svg,
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-clock svg { color:#01488e; }
+.quix-dashboard.smart-dashboard.essentials-dashboard .smart-dashboard-tools {
+  display: flex; flex:0 0 auto;
+  min-height:38px; gap:12px;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .smart-dashboard-shortcuts {
+  gap:8px; align-self:center;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .smart-shortcut {
+  min-height:35px;
+  padding:8px 14px;
+  color:#4d6273;
+  font: 500 12px/17px Inter,sans-serif;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .smart-shortcut.active {
+  background:#e2eefb;
+  color:#01488e;
+  border-color:#cddff2;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .smart-dashboard-search {
+  flex:0 1 270px;
+  min-width:190px;
+  align-self:center;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .smart-dashboard-search .focus-search-field {
+  height:36px;
+  min-height:36px;
+  border:1px solid #dee5eb;
+  background:#fff;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .smart-dashboard-search .focus-search-field input {
+  height:34px;
+  font:400 13px/19px Inter,sans-serif;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .quix-overview-grid {
+  display: grid;
+  min-width:0;
+  min-height:0;
+  grid-template-columns: minmax(0, .91fr) minmax(0, 1.16fr);
+  align-items: stretch;
+  gap: 14px;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .quix-bottom-grid {
+  display:grid;
+  min-width:0;
+  min-height:0;
+  grid-template-columns: minmax(0,1.45fr) minmax(0,.92fr) minmax(0,.78fr);
+  align-items:stretch;
+  gap:14px;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .quix-overview-grid > .quix-panel,
+.quix-dashboard.smart-dashboard.essentials-dashboard .quix-bottom-grid > .focus-card,
+.quix-dashboard.smart-dashboard.essentials-dashboard .quix-bottom-grid > .focus-calendar,
+.quix-dashboard.smart-dashboard.essentials-dashboard .quix-bottom-grid > .essential-quotes {
+  height:100%;
+  min-width:0;
+  min-height:0;
+  max-height:none !important;
+  overflow:hidden;
+  border-radius:16px !important;
+  border:1px solid #e6eaee !important;
+  background:#fff !important;
+  box-shadow:0 3px 11px rgba(25,49,68,.035) !important;
+  transition:transform .19s ease,border-color .2s ease,box-shadow .22s ease;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .quix-overview-grid > .quix-panel {
+  padding:16px 18px;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-section-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  min-width:0;
+  min-height:26px;
+  margin-bottom:12px;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-heading {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-width:0;
+  color:#315a79;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-heading h2 {
+  margin:0;
+  color:#1e374e;
+  font:700 15px/21px "Plus Jakarta Sans",Inter,sans-serif;
+  letter-spacing:-.02em;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-heading p {
+  margin:2px 0 0;
+  color:#708397;
+  font:400 12px/18px Inter,sans-serif;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-summary {
+  display:flex;
+  flex-direction:column;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-kpi-grid {
+  flex:1 1 0;
+  min-height:0;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:repeat(2,minmax(0,1fr));
+  gap:11px;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-kpi {
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:12px 14px;
+  border-radius:12px;
+  border:1px solid #e9edf0;
+  background:#f9fbfd;
+  color:#1b3348;
+  transition:border-color .2s ease,background-color .2s ease,transform .2s ease;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-kpi-top {
+  display:flex; align-items:flex-start; gap:9px;
+  font:600 12px/18px Inter,sans-serif;
+  color:#3e586c;
+  min-width:0;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-kpi-top svg {
+  flex:0 0 29px;
+  width:29px;height:29px;
+  padding:6px;border-radius:9px;
+  background:#eaf2fb;color:#01488e;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-kpi-top span {
+  min-width:0;
+  overflow-wrap:break-word;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-kpi strong {
+  margin:3px 0 0 38px;
+  font:700 clamp(24px,2.3vw,32px)/1 "Plus Jakarta Sans",Inter,sans-serif;
+  letter-spacing:-.045em;
+  color:#152e43;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-kpi-action {
+  align-self:flex-end;
+  display:inline-flex; align-items:center; gap:5px;
+  font:500 11px/15px Inter,sans-serif;
+  color:#557b9b;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-activity {
+  display:flex;
+  flex-direction:column;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-activity select {
+  flex:0 0 auto;
+  min-width:158px;
+  max-width: 180px;
+  min-height:35px;
+  padding:6px 11px;
+  border:1px solid #e0e6ea;
+  border-radius:999px;
+  background:#f9fbfd;
+  color:#375369;
+  font:500 12px/18px Inter,sans-serif;
+  cursor:pointer;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-chart-total {
+  display:flex; align-items:baseline; gap:8px;
+  min-height:31px;
+  padding:0 2px 8px;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-chart-total strong {
+  color:#19384e;
+  font:700 24px/29px "Plus Jakarta Sans",Inter,sans-serif;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-chart-total span {
+  color:#73899c;
+  font:400 12px/19px Inter,sans-serif;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-chart {
+  position:relative;
+  min-height:0;
+  display:flex; flex:1 1 0;
+  padding-top:5px;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-chart-guides {
+  position:absolute; inset:6px 0 24px;
+  display:flex; flex-direction:column; justify-content:space-between;
+  pointer-events:none;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-chart-guides span {
+  border-top:1px dashed #e2e8ed;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-chart-bars {
+  position:relative;
+  display:grid; grid-template-columns:repeat(8,minmax(0,1fr));
+  gap:clamp(7px,1vw,15px);
+  align-items:stretch;
+  flex:1; min-height:0;
+  padding:0 5px;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-chart-entry {
+  display:flex; flex-direction:column;
+  align-items:center;
+  min-width:0;
+  position:relative;
+  outline-offset:3px;
+  cursor:help;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-chart-value {
+  display:block;
+  min-height:20px;
+  text-align:center;
+  font:600 12px/18px Inter,sans-serif;
+  color:#69879f;
+  opacity:0;
+  transform:translateY(3px);
+  transition:opacity .2s,transform .2s;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-chart-entry:last-child .essential-chart-value {
+  color:#01488e;opacity:1;transform:none;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-chart-bar-track {
+  display:flex; flex-direction:column; justify-content:flex-end; align-items:center;
+  flex:1 1 0; min-height:0; width:100%;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-chart-bar {
+  display:block; min-height:2px;
+  width:min(100%,48px);
+  border-radius:8px 8px 3px 3px;
+  background:#c0d8ee;
+  transform-origin:bottom center;
+  animation:essential-bar-enter .62s cubic-bezier(.2,.8,.2,1) both;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-chart-entry:nth-child(2) .essential-chart-bar{animation-delay:.06s}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-chart-entry:nth-child(3) .essential-chart-bar{animation-delay:.12s}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-chart-entry:nth-child(4) .essential-chart-bar{animation-delay:.18s}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-chart-entry:nth-child(5) .essential-chart-bar{animation-delay:.24s}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-chart-entry:nth-child(6) .essential-chart-bar{animation-delay:.30s}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-chart-entry:nth-child(7) .essential-chart-bar{animation-delay:.36s}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-chart-entry:nth-child(8) .essential-chart-bar{animation-delay:.42s}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-chart-entry:last-child .essential-chart-bar {
+  background:#01488e;
+}
+@keyframes essential-bar-enter { from{transform:scaleY(.04);opacity:.2}to{transform:scaleY(1);opacity:1} }
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-chart-week {
+  display:block;
+  height:23px;
+  width:100%;
+  padding-top:6px;
+  text-align:center;
+  color:#6f8495;
+  font:500 11px/17px Inter,sans-serif;
+  white-space:nowrap;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-chart-footer {
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-top:7px;
+  border-top:1px solid #edf1f3;
+  padding-top:9px;
+  color:#728597;
+  font:400 12px/18px Inter,sans-serif;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-chart-footer a {
+  display:inline-flex;align-items:center;gap:5px;
+  color:#01488e;font-weight:600;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .quix-bottom-grid > .focus-card,
+.quix-dashboard.smart-dashboard.essentials-dashboard .quix-bottom-grid > .focus-calendar { padding:0; }
+.quix-dashboard.smart-dashboard.essentials-dashboard .quix-bottom-grid .focus-card-heading {
+  margin:0;
+  padding:14px 14px 9px;
+  min-height:0;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .quix-bottom-grid .focus-card-heading h2 {
+  color:#1e374e;
+  font:700 15px/21px "Plus Jakarta Sans",Inter,sans-serif;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .quix-bottom-grid .focus-card-heading p {
+  font:400 12px/18px Inter,sans-serif;
+  color:#6d8496;
+  margin-top:2px;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .quix-bottom-grid .focus-inline-link {
+  font:600 12px/18px Inter,sans-serif;
+  color:#01488e;white-space:nowrap;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .quix-bottom-grid .focus-requests-list {
+  min-height:0;
+  flex:1 1 auto;
+  overflow:auto;
+  padding:0 10px;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .quix-bottom-grid .focus-request-row {
+  min-height:39px;
+  padding:6px 5px;
+  gap:7px;
+  border-bottom:1px solid #edf1f3;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .quix-bottom-grid .focus-request-avatar {
+  width:30px;height:30px;flex-basis:30px;
+  border-radius:9px;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .quix-bottom-grid .focus-request-detail strong {
+  font:600 12px/17px Inter,sans-serif;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .quix-bottom-grid .focus-request-detail small {
+  font:400 12px/16px Inter,sans-serif;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .quix-bottom-grid .focus-request-status {
+  max-width:120px;
+  font:600 11px/16px Inter,sans-serif;
+  border-radius:7px;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .quix-bottom-grid .focus-request-date {
+  font:500 11px/16px Inter,sans-serif;
+  flex:0 0 40px;
+  width:40px;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .quix-bottom-grid .focus-requests-foot {
+  min-height:22px;
+  flex:0 0 22px;
+  padding:3px 13px;
+  font:400 11px/16px Inter,sans-serif;
+  background:#fff;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .quix-bottom-grid .hr-calendar-head {
+  min-height:43px;
+  flex:0 0 43px;
+  padding:11px 12px 7px;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .quix-bottom-grid .hr-calendar-head h2 {
+  font:700 15px/21px "Plus Jakarta Sans",Inter,sans-serif;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .quix-bottom-grid .hr-calendar-weekdays {
+  margin:0 10px;
+  padding:0 7px;
+  flex:0 0 20px;
+  min-height:20px;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .quix-bottom-grid .hr-calendar-days {
+  margin:0 10px 2px;
+  padding:0 7px;
+  flex:1 1 auto;
+  min-height:0;
+  grid-auto-rows:minmax(16px,1fr);
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .quix-bottom-grid .hr-calendar-day {
+  width:min(100%,31px);
+  max-height:none;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .quix-bottom-grid .hr-calendar-footer {
+  flex:0 0 36px;
+  min-height:36px;
+  padding:6px 8px;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-quotes {
+  display:flex; flex-direction:column;
+  padding:15px 15px 13px;
+  gap:8px;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-quotes .essential-section-header {
+  margin-bottom:1px;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-quotes > p {
+  margin:0;
+  color:#6e8295;
+  font:400 12px/18px Inter,sans-serif;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-quote-number {
+  display:flex; flex-direction:column; gap:4px;
+  margin:10px 0 2px;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-quote-number strong {
+  color:#1c354a;
+  font:700 clamp(29px,2.6vw,39px)/1.12 "Plus Jakarta Sans",Inter,sans-serif;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-quote-number span {
+  color:#6d8294;font:400 12px/17px Inter,sans-serif;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-quote-secondary {
+  display:flex;justify-content:space-between;gap:9px;
+  padding:6px 0;
+  border-top:1px solid #edf1f4;
+  color:#647b8d;
+  font:400 12px/18px Inter,sans-serif;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-quote-secondary strong {
+  color:#1c3e58;font:700 14px/19px Inter,sans-serif;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-quote-link,
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-task-link {
+  display:flex;align-items:center;justify-content:space-between;
+  gap:8px;
+  min-height:36px;
+  padding:9px 10px;
+  border-radius:9px;
+  font:600 12px/18px Inter,sans-serif;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-quote-link {
+  margin-top:auto;
+  color:#01488e;
+  background:#eaf2fb;
+}
+.quix-dashboard.smart-dashboard.essentials-dashboard .essential-task-link {
+  color:#7e5926;
+  background:#f8f2e7;
+}
+@media(min-width:1180px) and (min-height:735px) {
+  .app-root .app-body.is-dashboard .app-main {
+    display:flex !important;
+    flex:1 1 0;
+    height:auto !important;
+    min-height:0;
+    overflow:hidden !important;
+  }
+  .app-root .app-body.is-dashboard .app-main > .page.page-dashboard.dashboard-hr.dashboard-focus.quix-dashboard.smart-dashboard.essentials-dashboard {
+    display:flex !important;
+    flex:1 1 auto;
+    flex-direction:column;
+    height:100% !important;
+    max-height:100% !important;
+    min-height:0 !important;
+    overflow:hidden !important;
+  }
+  .quix-dashboard.smart-dashboard.essentials-dashboard .quix-dashboard-inner {
+    display:grid;
+    grid-template-rows:auto auto minmax(0,1fr) minmax(0,1.04fr);
+    gap:clamp(9px,1.2vh,14px);
+    height:100%;
+    max-height:100%;
+    min-height:0;
+  }
+  .quix-dashboard.smart-dashboard.essentials-dashboard .quix-overview-grid,
+  .quix-dashboard.smart-dashboard.essentials-dashboard .quix-bottom-grid {height:100%;}
+}
+@media (max-width:1179px), (max-height:734px) {
+  .app-root .app-body.is-dashboard .app-main {
+    overflow-y:auto !important;
+    height:auto !important;
+  }
+  .app-root .app-body.is-dashboard .app-main > .page.page-dashboard.dashboard-hr.dashboard-focus.quix-dashboard.smart-dashboard.essentials-dashboard {
+    height:auto !important;
+    max-height:none !important;
+    overflow:visible !important;
+  }
+  .quix-dashboard.smart-dashboard.essentials-dashboard .quix-overview-grid,
+  .quix-dashboard.smart-dashboard.essentials-dashboard .quix-bottom-grid {height:auto;}
+  .quix-dashboard.smart-dashboard.essentials-dashboard .quix-overview-grid > .quix-panel {min-height:285px;}
+  .quix-dashboard.smart-dashboard.essentials-dashboard .quix-bottom-grid > .focus-card,
+  .quix-dashboard.smart-dashboard.essentials-dashboard .quix-bottom-grid > .focus-calendar,
+  .quix-dashboard.smart-dashboard.essentials-dashboard .quix-bottom-grid > .essential-quotes {min-height:300px !important;height:auto;}
+}
+@media(max-width:1179px) {
+  .quix-dashboard.smart-dashboard.essentials-dashboard .quix-bottom-grid {
+    grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);
+  }
+  .quix-dashboard.smart-dashboard.essentials-dashboard .essential-quotes {
+    grid-column:1 / -1;
+    min-height:210px;
+  }
+}
+@media(max-width:950px) {
+  .quix-dashboard.smart-dashboard.essentials-dashboard .quix-overview-grid {grid-template-columns:1fr;}
+  .quix-dashboard.smart-dashboard.essentials-dashboard .quix-overview-grid > .quix-panel {min-height:285px;}
+}
+@media(max-width:760px) {
+  .quix-dashboard.smart-dashboard.essentials-dashboard .quix-welcome {align-items:stretch;flex-direction:column;gap:9px;}
+  .quix-dashboard.smart-dashboard.essentials-dashboard .quix-welcome-actions {justify-content:flex-start;}
+  .quix-dashboard.smart-dashboard.essentials-dashboard .smart-dashboard-tools {flex-direction:column;align-items:stretch;}
+  .quix-dashboard.smart-dashboard.essentials-dashboard .smart-dashboard-search {width:100%;flex:0 0 auto;min-width:0;}
+  .quix-dashboard.smart-dashboard.essentials-dashboard .quix-bottom-grid {grid-template-columns:1fr;}
+  .quix-dashboard.smart-dashboard.essentials-dashboard .essential-quotes {grid-column:auto;}
+  .quix-dashboard.smart-dashboard.essentials-dashboard .quix-bottom-grid > .focus-card,
+  .quix-dashboard.smart-dashboard.essentials-dashboard .quix-bottom-grid > .focus-calendar,
+  .quix-dashboard.smart-dashboard.essentials-dashboard .quix-bottom-grid > .essential-quotes {min-height:290px !important;}
+}
+@media(hover:hover) and (pointer:fine) {
+  .quix-dashboard.smart-dashboard.essentials-dashboard .essential-kpi:hover {
+    background:#eff6fc;
+    border-color:#cbdfee;
+    transform:translateY(-1px);
+  }
+  .quix-dashboard.smart-dashboard.essentials-dashboard .essential-chart-entry:hover .essential-chart-value,
+  .quix-dashboard.smart-dashboard.essentials-dashboard .essential-chart-entry:focus-visible .essential-chart-value {
+    opacity:1;transform:none;
+  }
+  .quix-dashboard.smart-dashboard.essentials-dashboard .essential-chart-entry:hover .essential-chart-bar {
+    background:#7ab0d9;
+  }
+  .quix-dashboard.smart-dashboard.essentials-dashboard .essential-chart-entry:last-child:hover .essential-chart-bar {background:#01488e;}
+  .quix-dashboard.smart-dashboard.essentials-dashboard .essential-quote-link:hover {
+    background:#d9eafb;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .quix-dashboard.smart-dashboard.essentials-dashboard .essential-chart-bar {animation:none !important;}
+  .quix-dashboard.smart-dashboard.essentials-dashboard .essential-kpi,
+  .quix-dashboard.smart-dashboard.essentials-dashboard .essential-quote-link,
+  .quix-dashboard.smart-dashboard.essentials-dashboard .essential-chart-value {transition:none !important;}
+}

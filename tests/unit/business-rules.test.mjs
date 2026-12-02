@@ -60,3 +60,17 @@ test('Fechas y origen de captación: ISO completo y fallback transparente',()=>{
  assert.equal(sourceChannel({channel:'Web',originChannel:'Wallapop'}),'Wallapop');
  assert.equal(sourceChannel({channel:'WhatsApp'}),'WhatsApp');
 });
+
+test('Historial automático: entrega y comisión íntegra, sin ocultar pendientes ni eliminar datos',()=>{
+ const done={id:'a',customerId:'c',factory:'Entregado',commission:100,commissionPaid:100};
+ assert.equal(domain.isCompletedOrder(done),true);
+ assert.equal(domain.isCompletedOrder({...done,factory:'En tránsito'}),false);
+ assert.equal(domain.isCompletedOrder({...done,commissionPaid:99.99}),false);
+ assert.equal(domain.isCompletedOrder({...done,commission:0,commissionPaid:0}),false);
+ assert.equal(domain.isCompletedOrder({...done,commissionPaid:NaN}),false);
+ assert.equal(domain.isCompletedCustomer('c',[done]),true);
+ assert.equal(domain.isCompletedCustomer('c',[done,{...done,id:'b',commissionPaid:0}]),false);
+ assert.equal(domain.isCompletedCustomer('c',[]),false);
+ assert.equal(domain.isCompletedCustomer('c',[{...done,customerId:'other'}]),false);
+ assert.equal(domain.isCompletedCustomer('c',[done,{...done,id:'b',customerId:'other',commissionPaid:0}]),true);
+});

@@ -1,32 +1,21 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import {
-  LayoutDashboard, Inbox, FileText, UsersRound, PackageCheck, Wallet,
+  LayoutDashboard, Inbox, UsersRound, PackageCheck, Wallet,
   CalendarDays, BarChart3, ChartPie, Boxes, Settings2, Truck,
   ChevronDown, Menu, X, Factory,
   HelpCircle, ChevronsLeft, ChevronsRight,
-  UserRound, LogOut, ShieldCheck
+  Plus
 } from 'lucide-react';
 import { useCrm } from './store';
 import { AppRoutes } from './views';
+import CrmTopActions from './CrmTopActions';
 
 type IconType = typeof LayoutDashboard;
 type NavItem = { label: string; path: string; icon: IconType; badge?: number };
 type Group = { caption: string; links: NavItem[] };
 
-type SidebarProfile = { displayName: string; photo: string };
-const PROFILE_UPDATE_EVENT = 'depofibra-crm-profile-updated';
 const PREVIEW_EXIT_KEY = 'depofibra-crm-preview-closed-v1';
-function sidebarProfile(role: 'direccion' | 'fabrica'): SidebarProfile {
-  const fallback = role === 'direccion' ? 'Dirección' : 'Oficina de Fábrica';
-  try {
-    const value = JSON.parse(localStorage.getItem('depofibra-crm-profile-demo-v1-' + role) || 'null');
-    return {
-      displayName: typeof value?.displayName === 'string' && value.displayName.trim() ? value.displayName.trim() : fallback,
-      photo: typeof value?.photo === 'string' && value.photo.startsWith('data:image/') ? value.photo : ''
-    };
-  } catch { return { displayName: fallback, photo: '' }; }
-}
 
 function Brand() {
   return <NavLink className="brand" to="/" aria-label="Depofibra CRM — Ir al inicio">
@@ -34,14 +23,12 @@ function Brand() {
     <img className="brand-compact-logo" src="https://depofibra.com/images/depofibra_brand_assets/favicon-depofibra-humo-v6-192.png" alt="" width={36} height={36} decoding="async" />
   </NavLink>;
 }
-function Sidebar({ mobileOpen, onClose, collapsed, onToggle, onSignOut }: { mobileOpen: boolean; onClose: () => void; collapsed: boolean; onToggle: () => void; onSignOut: () => void }) {
+function Sidebar({ mobileOpen, onClose, collapsed, onToggle }: { mobileOpen: boolean; onClose: () => void; collapsed: boolean; onToggle: () => void }) {
   const { role, data } = useCrm();
   const location = useLocation();
   const navRef = useRef<HTMLDivElement>(null);
   const [activePosition, setActivePosition] = useState<{ y: number; height: number; x: number; width: number; nested: boolean } | null>(null);
   const [resultsExpanded,setResultsExpanded] = useState(location.pathname.startsWith('/resultados'));
-  const [accountOpen,setAccountOpen] = useState(false);
-  const [profile,setProfile] = useState<SidebarProfile>(()=>sidebarProfile(role));
   const lastPath=useRef(location.pathname);
   useEffect(()=>{
     const isResults=location.pathname.startsWith('/resultados');
@@ -59,15 +46,6 @@ function Sidebar({ mobileOpen, onClose, collapsed, onToggle, onSignOut }: { mobi
     document.addEventListener('pointerdown',closeOnOutside);
     return ()=>document.removeEventListener('pointerdown',closeOnOutside);
   },[resultsExpanded]);
-  useEffect(()=>{
-    const update=()=>setProfile(sidebarProfile(role));
-    update();
-    window.addEventListener(PROFILE_UPDATE_EVENT,update);
-    window.addEventListener('storage',update);
-    return ()=>{window.removeEventListener(PROFILE_UPDATE_EVENT,update);window.removeEventListener('storage',update)};
-  },[role]);
-  useEffect(()=>setAccountOpen(false),[location.pathname]);
-
   // Medimos la opción seleccionada y movemos una única pastilla entre enlaces.
   // Esto evita el parpadeo de dos fondos al cambiar de página.
   useLayoutEffect(() => {
@@ -104,8 +82,7 @@ function Sidebar({ mobileOpen, onClose, collapsed, onToggle, onSignOut }: { mobi
     : [
       { caption:'ESPACIO DE TRABAJO', links:[
         {label:'Inicio',path:'/',icon:LayoutDashboard},
-        {label:'Oportunidades',path:'/oportunidades',icon:Inbox,badge:pending},
-        {label:'Presupuestos',path:'/presupuestos',icon:FileText}
+        {label:'Oportunidades',path:'/oportunidades',icon:Inbox,badge:pending}
       ]},
       { caption:'VENTAS CONFIRMADAS', links:[
         {label:'Clientes',path:'/clientes',icon:UsersRound},
@@ -131,6 +108,9 @@ function Sidebar({ mobileOpen, onClose, collapsed, onToggle, onSignOut }: { mobi
     />
     <aside className={'sidebar sidebar-reference '+(mobileOpen?'is-open ':'')+(collapsed?'is-collapsed':'')}>
       <div className="sidebar-top"><Brand/><button type="button" className="sidebar-toggle" aria-label={collapsed?'Expandir menú lateral':'Contraer menú lateral'} title={collapsed?'Expandir menú':'Contraer menú'} onClick={onToggle}>{collapsed?<ChevronsRight size={17}/>:<ChevronsLeft size={17}/>}</button><button type="button" className="sidebar-close" aria-label="Cerrar menú" onClick={onClose}><X size={19}/></button></div>
+      {role==='direccion'&&<NavLink to="/oportunidades?nueva=1" onClick={onClose} className="sidebar-quick-create" title="Nueva oportunidad" aria-label="Nueva oportunidad">
+        <Plus size={19} strokeWidth={2.25}/><span>Nueva oportunidad</span>
+      </NavLink>}
       <div ref={navRef} className={'nav-scroll '+(activePosition?'has-active-indicator':'')+(activePosition?.nested?' has-nested-active':'')}>
         <div
           className="nav-selection-indicator"
@@ -170,26 +150,6 @@ function Sidebar({ mobileOpen, onClose, collapsed, onToggle, onSignOut }: { mobi
           </NavLink>)}
         </div>)}
       </div>
-      <div className="sidebar-bottom sidebar-account-bottom">
-        {accountOpen&&<nav id="sidebar-account-menu" className="sidebar-account-menu" aria-label="Opciones de la cuenta">
-          <NavLink to="/configuracion/perfil" onClick={()=>{setAccountOpen(false);onClose()}}><UserRound size={17}/> Mi perfil</NavLink>
-          <NavLink to="/configuracion/seguridad" onClick={()=>{setAccountOpen(false);onClose()}}><ShieldCheck size={17}/> Acceso y seguridad</NavLink>
-          <NavLink to="/configuracion/perfil" onClick={()=>{setAccountOpen(false);onClose()}}><Settings2 size={17}/> Configuración</NavLink>
-        </nav>}
-        <div className="sidebar-account-row">
-          <button type="button" className="sidebar-account-trigger" title="Abrir opciones de cuenta"
-            aria-label="Abrir opciones de cuenta" aria-expanded={accountOpen}
-            aria-controls="sidebar-account-menu" onClick={()=>setAccountOpen(v=>!v)}>
-            <span className="sidebar-account-avatar" aria-hidden="true">
-              {profile.photo?<img src={profile.photo} alt=""/>:<UserRound size={21}/>}</span>
-            <span className="sidebar-account-name"><strong>{profile.displayName}</strong>
-              <small>{role==='direccion'?'Administrador':'Colaborador'}</small></span>
-            <ChevronDown size={17} className={'sidebar-account-arrow'+(accountOpen?' is-open':'')}/>
-          </button>
-          <button type="button" className="sidebar-signout" title="Cerrar sesión" aria-label="Cerrar sesión"
-            onClick={onSignOut}><LogOut size={19}/></button>
-        </div>
-      </div>
     </aside>
   </>;
 }
@@ -201,7 +161,6 @@ function BottomBar() {
   ]:[
     {to:'/',label:'Inicio',icon:LayoutDashboard},
     {to:'/oportunidades',label:'Consultas',icon:Inbox},
-    {to:'/presupuestos',label:'Precios',icon:FileText},
     {to:'/pedidos',label:'Pedidos',icon:PackageCheck},
     {to:'/agenda',label:'Agenda',icon:CalendarDays}
   ];
@@ -213,6 +172,7 @@ export default function App({ onSecureLogout }: { onSecureLogout?: () => Promise
   const vpsPreview=import.meta.env.VITE_APP_MODE==='vps-preview';
   const [open,setOpen]=useState(false);
   const [collapsed,setCollapsed]=useState(false);
+  const [detailExpanded,setDetailExpanded]=useState(false);
   const [viewExited,setViewExited]=useState(()=>{try{return sessionStorage.getItem(PREVIEW_EXIT_KEY)==='1'}catch{return false}});
   const signOut=()=>{
     if (onSecureLogout) {
@@ -236,6 +196,13 @@ export default function App({ onSecureLogout }: { onSecureLogout?: () => Promise
   useEffect(()=>{window.scrollTo({top:0,behavior:'instant'});document.querySelector('.app-main')?.scrollTo({top:0,behavior:'instant'});},[location.pathname]);
   const onDashboard = location.pathname === '/';
   const onOpportunities = location.pathname === '/oportunidades';
+  const onOpportunityDetail = /^\/oportunidades\/(?!nueva(?:\/|$))[^/]+\/?$/.test(location.pathname);
+  const onQuoteDetail = /^\/presupuestos\/(?!nuevo(?:\/|$))[^/]+\/?$/.test(location.pathname);
+  const onClientDetail = /^\/clientes\/[^/]+\/?$/.test(location.pathname);
+  const onOrderDetail = /^\/pedidos\/[^/]+\/?$/.test(location.pathname);
+  const onProfileDetail=onOpportunityDetail||onClientDetail||onOrderDetail;
+  const onFocusedRecord=onOpportunityDetail||onQuoteDetail||onClientDetail||onOrderDetail;
+  useEffect(()=>{setDetailExpanded(false);if(onFocusedRecord)setOpen(false);},[location.pathname,onFocusedRecord]);
   const onQuotesList = location.pathname === '/presupuestos';
   const onClientsList = location.pathname === '/clientes';
   const onOrdersList = location.pathname === '/pedidos';
@@ -254,10 +221,11 @@ export default function App({ onSecureLogout }: { onSecureLogout?: () => Promise
     <p>El CRM está oculto en esta pestaña. El cierre seguro de sesiones estará disponible cuando se active el acceso con usuarios y contraseñas.</p>
     <button type="button" onClick={returnToCrm}>Volver al CRM</button>
   </main></div>;
-  return <div className="app-root">
-    <Sidebar mobileOpen={open} onClose={()=>setOpen(false)} collapsed={collapsed} onToggle={()=>setCollapsed(x=>!x)} onSignOut={signOut}/>
+  return <div className={'app-root'+(onProfileDetail?' crm-opportunity-focus':'')+(onCommissionsList?' crm-commissions-focus':'')+(onAgendaList?' crm-agenda-focus':'')}>
+    <Sidebar mobileOpen={open} onClose={()=>setOpen(false)} collapsed={onFocusedRecord?!detailExpanded:collapsed} onToggle={()=>onFocusedRecord?setDetailExpanded(x=>!x):setCollapsed(x=>!x)}/>
     <div className={'app-body' + (onDashboard ? ' is-dashboard' : '') + (isCompactList ? ' is-opportunities' : '') + (onQuotesList ? ' is-quotes' : '') + (onClientsList ? ' is-clients' : '') + (onOrdersList ? ' is-orders' : '') + (onCommissionsList ? ' is-commissions' : '') + (onAgendaList ? ' is-agenda' : '') + (onResultsList ? ' is-results' : '') + (onFinance ? ' is-finance' : '') + (onCatalog ? ' is-catalog' : '') + (onConfiguration ? ' is-configuration' : '') + (onTransport ? ' is-transport' : '') + (onFactory ? ' is-factory' : '')}>
       <button type="button" className="dashboard-mobile-menu" aria-label="Abrir menú lateral" onClick={()=>setOpen(true)}><Menu size={21}/></button>
+      {!onDashboard&&<div className="crm-global-utility"><CrmTopActions onSignOut={signOut} showDate/></div>}
       <main className="app-main" id="main-content">
         {vpsPreview&&<div className="vps-preview-banner" role="status">
           <strong>VPS · entorno de pruebas protegido</strong>
@@ -267,7 +235,7 @@ export default function App({ onSecureLogout }: { onSecureLogout?: () => Promise
           <strong>Atención: almacenamiento del CRM</strong>
           <span>{storageError} No introduzcas datos reales hasta resolverlo.</span>
         </div>}
-        <AppRoutes/>
+        <AppRoutes dashboardActions={<CrmTopActions onSignOut={signOut}/>}/>
       </main>
     </div>
     <BottomBar/>

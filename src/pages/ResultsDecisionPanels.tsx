@@ -72,7 +72,7 @@ export function ResultsExecutiveOverview({data,period,summary,mode='summary'}:{d
     {mode==='summary'&&<>
     <div className="ri-focus-stats">
       <Link to="/oportunidades" className="ri-focus-stat"><span>Consultas</span><strong>{num.format(total)}</strong><small>Entradas del periodo</small></Link>
-      <Link to="/presupuestos" className="ri-focus-stat"><span>Presupuestos</span><strong>{num.format(summary.quotes.length)}</strong><small>Propuestas creadas</small></Link>
+      <Link to="/resultados/quotes" className="ri-focus-stat"><span>Presupuestos</span><strong>{num.format(summary.quotes.length)}</strong><small>Propuestas creadas</small></Link>
       <Link to="/oportunidades" className="ri-focus-stat"><span>Aceptadas</span><strong>{num.format(accepted)}</strong><small>{pct(accepted,total)}% de las consultas</small></Link>
       <Link to="/pedidos" className="ri-focus-stat"><span>Pedidos</span><strong>{num.format(summary.orders.length)}</strong><small>{summary.delivered} entregados</small></Link>
     </div>

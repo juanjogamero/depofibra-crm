@@ -1,0 +1,220 @@
+/* DEPOFIBRA CRM V22 · Perfil superior, acción rápida y notificaciones · 01/12/2026
+ * Cambio visual de desarrollo. Sin nuevo endpoint, push, SMTP ni despliegue VPS.
+ * Referencia: menú de avatar en esquina derecha, botón suave y campana.
+ */
+.app-body { min-width: 0; }
+.app-body > .crm-topbar {
+  position: relative;
+  z-index: 31;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 72px;
+  min-height: 72px;
+  padding: 0 clamp(16px, 2.2vw, 32px);
+  background: #edf2f5;
+  border-bottom: 1px solid #dfe8ef;
+}
+.crm-topbar-actions { position: relative; }
+.crm-topbar-group { display: flex; align-items: center; gap: 14px; }
+.crm-topbar-group button, .crm-topbar-group a { -webkit-tap-highlight-color: transparent; }
+.crm-topbar-bell {
+  width: 42px; height: 42px;
+  border: 0; border-radius: 50%;
+  display: grid; place-items: center;
+  background: transparent; color: #233d56;
+  position: relative; padding: 0;
+  transition: background-color .15s ease;
+}
+.crm-topbar-bell:hover, .crm-topbar-bell.is-active { background: #e2ebf1; }
+.crm-topbar-unread {
+  position: absolute; top: 8px; right: 8px;
+  width: 8px; height: 8px; border: 2px solid #edf2f5;
+  border-radius: 50%; background: #cc665d;
+}
+.crm-topbar-create {
+  height: 42px; min-height: 42px; padding: 0 13px 0 17px;
+  display: inline-flex; gap: 11px; align-items: center; justify-content: center;
+  background: #01488e; border: 1px solid #01488e; border-radius: 25px;
+  box-shadow: 0 2px 6px rgba(0, 45, 89, .14);
+  color: #fff; font: 600 13px/20px Inter, Arial, sans-serif;
+  white-space: nowrap;
+  transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+.crm-topbar-create:hover,
+.crm-topbar-create.active {
+  background: #002d59;
+  border-color: #002d59;
+  color: #fff;
+  box-shadow: 0 3px 9px rgba(0, 45, 89, .20);
+}
+.crm-topbar-create:focus-visible {
+  outline: 3px solid #86b8ed;
+  outline-offset: 3px;
+}
+.crm-topbar-avatar-button {
+  display: grid; place-items: center;
+  height: 48px; width: 48px; min-width: 48px; padding: 3px;
+  background: #fff; border: 1px solid #cbd9e5; border-radius: 50%;
+  box-shadow: 0 1px 4px rgba(0,39,76,.055);
+}
+.crm-topbar-avatar-button:hover, .crm-topbar-avatar-button.is-active {
+  border-color: #6ea2c8; background: #f6fafd;
+}
+.crm-topbar-avatar {
+  display: grid; place-items: center; width: 100%; height: 100%;
+  border-radius: 50%; color: #01488e;
+  background: #eaf2fb; border: 1px solid #b9d1e4;
+  overflow: hidden;
+}
+.crm-topbar-avatar img, .crm-topbar-profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.crm-topbar-popover {
+  position: absolute; top: calc(100% + 12px); right: 0;
+  width: 270px; max-width: calc(100vw - 24px);
+  background: #fff; border: 1px solid #dce5eb; border-radius: 14px;
+  box-shadow: 0 15px 40px rgba(0,31,56,.12), 0 2px 6px rgba(0,31,56,.035);
+  color: #172f46; z-index: 60;
+  font-family: Inter, Arial, sans-serif;
+  animation: crmTopOpen .13s ease-out;
+}
+@keyframes crmTopOpen { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+.crm-topbar-profile { padding: 9px; }
+.crm-topbar-profile-heading {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 10px 12px; margin-bottom: 6px; border-bottom: 1px solid #e8eef2;
+}
+.crm-topbar-profile-avatar {
+  display: grid; place-items: center; flex: 0 0 37px; width: 37px; height: 37px;
+  border-radius: 50%; overflow: hidden; background: #eaf2fb;
+  color: #01488e;
+}
+.crm-topbar-profile-heading strong, .crm-topbar-profile-heading small { display: block; }
+.crm-topbar-profile-heading strong { color: #17364f; font: 700 13px/20px "Plus Jakarta Sans", Inter, sans-serif; }
+.crm-topbar-profile-heading small { color: #657b8c; font: 400 12px/18px Inter, sans-serif; }
+.crm-topbar-popover-links { display: grid; gap: 3px; }
+.crm-topbar-popover-links a, .crm-topbar-popover-footer button {
+  min-height: 42px; border-radius: 9px; padding: 10px 12px;
+  display: flex; gap: 12px; align-items: center;
+  text-align: left; width: 100%; color: #2b465b;
+  background: transparent; border: 0;
+  font: 500 13px/20px Inter, sans-serif;
+}
+.crm-topbar-popover-links a svg, .crm-topbar-popover-footer button svg { flex: 0 0 auto; color: #567186; }
+.crm-topbar-popover-links a:hover, .crm-topbar-popover-links a.active {
+  background: #eef4f8; color: #002d59;
+}
+.crm-topbar-popover-links .end-icon { margin-left: auto; opacity: .43; }
+.crm-topbar-popover-footer { border-top: 1px solid #e8eef2; padding-top: 6px; margin-top: 7px; }
+.crm-topbar-popover-footer button:hover { background: #f8ecec; color: #9c3d44; }
+.crm-topbar-notifications { width: 370px; overflow: hidden; }
+.crm-topbar-notice-heading {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 19px 18px 15px; border-bottom: 1px solid #e9eef2;
+}
+.crm-topbar-notice-heading strong { font: 700 15px/22px "Plus Jakarta Sans", Inter, sans-serif; }
+.crm-topbar-notice-heading span { font: 600 11px/17px Inter, sans-serif; color: #52718d; }
+.crm-topbar-notice-list { max-height: 420px; overflow-y: auto; }
+.crm-topbar-notice {
+  display: flex; align-items: center; gap: 12px; padding: 13px 17px;
+  border-bottom: 1px solid #eff2f5; color: #253e53;
+}
+.crm-topbar-notice:hover { background: #f1f7fa; }
+.crm-topbar-notice > svg { flex: 0 0 auto; color: #8096a7; }
+.crm-topbar-notice-icon {
+  display: grid; place-items: center; flex: 0 0 36px;
+  width: 36px; height: 36px; border-radius: 11px;
+  background: #e7f2fa; color: #175a87;
+}
+.crm-topbar-notice-icon.kind-task { color: #826329; background: #f9f2df; }
+.crm-topbar-notice-icon.kind-order { color: #1d6b55; background: #e6f4ee; }
+.crm-topbar-notice-copy { display: grid; flex: 1; gap: 2px; min-width: 0; }
+.crm-topbar-notice-copy strong {
+  font: 600 12.5px/19px Inter, sans-serif;
+  color: #223b51; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.crm-topbar-notice-copy small { color: #677b8c; font: 400 12px/17px Inter, sans-serif; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.crm-topbar-overflow { padding: 10px 18px; font: 500 12px/18px Inter, sans-serif; color: #657a8b; }
+.crm-topbar-empty { display: grid; justify-items: center; gap: 8px; text-align: center; padding: 30px 18px 26px; }
+.crm-topbar-empty svg { color: #95afc0; }
+.crm-topbar-empty strong { font: 700 13px/20px "Plus Jakarta Sans", Inter, sans-serif; }
+.crm-topbar-empty p { font: 400 12px/18px Inter, sans-serif; color: #72889a; margin: 0; }
+.crm-topbar-notice-footnote { margin: 0; padding: 11px 17px; color: #75899a; font: 400 11px/17px Inter, sans-serif; background: #f8fafc; border-top: 1px solid #e9eef2; }
+/* La cuenta vuelve al lateral en V22. El estilo nuevo se define
+ * en crm-sidebar-actions-v22.css, conservando el menú original. */
+@media (max-width: 840px) {
+  .app-body > .crm-topbar { flex-basis: 65px; min-height: 65px; padding: 0 14px 0 58px; }
+  .app-body .dashboard-mobile-menu { top: 13px; left: 13px; right: auto; z-index: 45; }
+  .crm-topbar-group { gap: 6px; }
+  .crm-topbar-create { height: 39px; min-height: 39px; padding: 0 11px; }
+  .crm-topbar-avatar-button { width: 43px; height: 43px; min-width: 43px; }
+  .crm-topbar-bell { width: 39px; height: 39px; }
+  .app-body:not(.is-dashboard):not(.is-opportunities) .app-main > .page { padding-top: 16px; }
+}
+@media (max-width: 420px) {
+  .crm-topbar-create { gap: 5px; padding: 0 9px; }
+  .crm-topbar-create-label { font-size: 0; }
+  .crm-topbar-create svg { width: 20px; height: 20px; }
+  .crm-topbar-popover { right: -2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .crm-topbar-popover { animation: none; }
+}
+
+/* REG-CRM-V22-HEADER-UTILITIES-0212 · Reubicación solicitada por Dirección.
+   La fecha permanece tipográfica; campana y perfil comparten su línea.
+   Sin una barra blanca continua ni duplicados en el menú lateral. */
+.inventory-dashboard .inventory-dashboard-header {position:relative;z-index:20;}
+.inventory-dashboard .inventory-header-utilities {
+  display:flex;align-items:center;justify-content:flex-end;gap:18px;min-width:0;
+}
+.crm-minimal-utilities {
+  display:flex;align-items:center;justify-content:flex-end;gap:18px;
+  min-width:0;background:transparent;border:0;box-shadow:none;padding:0;
+}
+.crm-global-utility {
+  position:relative;z-index:35;display:flex;align-items:center;justify-content:flex-end;
+  flex:0 0 auto;min-height:44px;padding:7px clamp(18px,2.4vw,36px) 2px;
+  background:transparent;
+}
+.app-root .app-body:has(> .crm-global-utility) > .app-main {
+  flex:1 1 0;min-height:0;height:auto !important;
+}
+.crm-utility-date {
+  display:flex;align-items:baseline;gap:10px;color:#65727e;
+  font:500 12.5px/19px Inter,sans-serif;
+}
+.crm-utility-date strong {color:#283d50;font-weight:700;font-variant-numeric:tabular-nums;}
+.crm-minimal-utilities .crm-topbar-group {gap:9px;}
+.crm-minimal-utilities .crm-topbar-bell {
+  width:36px;height:36px;background:transparent;color:#39556c;
+}
+.crm-minimal-utilities .crm-topbar-bell:hover,
+.crm-minimal-utilities .crm-topbar-bell.is-active {background:#e8edf1;color:#002d59;}
+.crm-minimal-utilities .crm-topbar-unread {top:5px;right:5px;background:#b94a48;border-color:#f4f5f6;}
+.crm-minimal-utilities .crm-topbar-avatar-button {
+  display:flex;align-items:center;gap:5px;width:auto;min-width:0;height:36px;
+  padding:2px 3px;border:0;border-radius:20px;background:transparent;box-shadow:none;
+  color:#607587;
+}
+.crm-minimal-utilities .crm-topbar-avatar {
+  width:32px;height:32px;flex:0 0 32px;background:#e8eef3;border:1px solid #d6e0e8;
+}
+.crm-minimal-utilities .crm-topbar-avatar svg {width:19px;height:19px;}
+.crm-minimal-utilities .crm-topbar-avatar-button:hover,
+.crm-minimal-utilities .crm-topbar-avatar-button.is-active {background:#e8edf1;}
+.crm-minimal-utilities .crm-profile-chevron {transition:transform .22s ease;}
+.crm-minimal-utilities .crm-profile-chevron.is-open {transform:rotate(180deg);}
+.crm-minimal-utilities .crm-topbar-popover {z-index:70;max-height:calc(100dvh - 105px);overflow-y:auto;}
+.crm-minimal-utilities .crm-topbar-notice-list {max-height:min(350px,calc(100dvh - 230px));}
+@media(max-width:840px) {
+  .crm-global-utility {padding-left:58px;padding-right:14px;}
+  .inventory-dashboard .inventory-header-utilities {gap:10px;flex-wrap:wrap;}
+  .crm-minimal-utilities {gap:10px;}
+  .crm-utility-date {font-size:11px;gap:6px;flex-wrap:wrap;}
+}
+@media(max-width:600px) {
+  .inventory-dashboard .inventory-header-utilities {width:100%;justify-content:space-between;}
+  .crm-minimal-utilities .crm-topbar-group {gap:4px;}
+  .crm-global-utility .crm-utility-date time {max-width:145px;line-height:1.35;}
+}
+@media(prefers-reduced-motion:reduce) {.crm-minimal-utilities .crm-profile-chevron {transition:none;}}
