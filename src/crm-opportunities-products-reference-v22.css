@@ -1260,3 +1260,54 @@
   .app-root .app-body.is-opportunities .page.op-products-reference-v22:not(.op-reference-related) .op-scroll-rail {background:Canvas;border:1px solid CanvasText;forced-color-adjust:none;}
   .app-root .app-body.is-opportunities .page.op-products-reference-v22:not(.op-reference-related) .op-scroll-thumb {background:CanvasText;forced-color-adjust:none;}
 }
+
+
+/* V22 · 02/12/2026 · Buscador minimalista aprobado por Dirección.
+   Componente compartido de los listados comerciales; sin cambios de funcionalidad. */
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-search {
+  background:#fff !important;
+  background-image:none !important;
+  border:1px solid #e1e7ed;
+  border-radius:999px;
+  padding-inline:13px;
+  gap:9px;
+  color:#8495a8;
+  box-shadow:0 2px 6px rgba(30,52,73,.035);
+  transition:border-color .18s ease, box-shadow .18s ease;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-search > svg {
+  flex:0 0 auto;
+  color:#8495a8;
+  width:16px;
+  height:16px;
+  stroke-width:1.75;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-search input[type="search"] {
+  flex:1 1 0;
+  width:0;
+  min-width:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent !important;
+  box-shadow:none !important;
+  color:#35475a;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-search input[type="search"]::placeholder {
+  color:#65778a;
+  opacity:1;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-search:hover {
+  border-color:#cddae5;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-search:focus-within {
+  border-color:#8eafcd;
+  box-shadow:0 0 0 3px rgba(1,72,142,.08);
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-search > button {
+  flex:0 0 auto;
+  border-radius:50%;
+}
+@media (prefers-reduced-motion:reduce) {
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-search {transition:none;}
+}
