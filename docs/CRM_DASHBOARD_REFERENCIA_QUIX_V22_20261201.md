@@ -91,3 +91,21 @@ Se añade la prueba estática `tests/unit/crm-dashboard-motion-v22.test.mjs` par
 **NO TOCADO EN ESTA ITERACIÓN:** gráfica de la zona 2, tabla de oportunidades de la zona 3, navegación, cabecera, CRM de producción, API, datos y permisos. Se añade tests/unit/crm-dashboard-kpi-reference-v22.test.mjs y se adapta la prueba heredada que exigía el literal antiguo «En estado Nueva».
 
 **Estado:** PROPUESTO / IMPLEMENTADO EN CÓDIGO de la rama feat/crm-v22-estudio-ux-20261201, PR #128 DRAFT; publicación de prueba y QA visual aún pendientes en el momento de registrar esta nota. Siguiente: verificar último workflow GitHub Pages, confirmar DOM publicado y solicitar valoración de Dirección sobre **solo** las cuatro tarjetas.
+
+
+## Séptima iteración: zonas 2 y 3 según Inventory, ajuste sin scroll · 02/12/2026
+
+**Solicitud expresa de Dirección:** replicar el gráfico de evolución y la tabla de oportunidades de la referencia Inventory adjunta, manteniendo el estilo de las cuatro tarjetas ya validables y el nuevo menú lateral; hacer que, en la medida posible, el contenido entre en la ventana del portátil sin scroll general.
+
+**Referencia analizada:** izquierda: panel blanco, título pequeño superior, leyenda en verde lima, curva suavizada verde pálida con área de relleno casi imperceptible, guías tenues y tooltip flotante oscuro con cifra verde; controles inferiores discretos con pestaña activa grafito. Derecha: panel blanco, subtítulo, fila de pestañas con activa grafito y tabla con separadores finos, datos organizados en columnas y contacto con avatar. Se evita copiar los datos financieros/stock de la muestra (no son de Depofibra).
+
+**Implementado en V22:**
+- \`src/pages/Dashboard.tsx\` mantiene exclusivamente cuatro KPIs, una gráfica y una tabla. La gráfica \`ActivityLine\` sigue trabajando con las fechas reales de recepción/creación de oportunidades, sin importes ni crecimientos inventados. Recibe leyenda «Entradas registradas», línea lima tenue con área degradada y marcadores, tooltip oscuro en el punto enfocado y selector al pie «8 semanas / 30 días / 6 meses»; se puede interactuar con ratón o teclado.
+- \`LatestOpportunities\` conserva orden cronológico descendente y acceso a expediente. Añade filtros reales de estado «Todas / Nuevas / Por presupuestar / Seguimiento / Cerradas» que cambian las filas visibles. Muestra contacto, producto, estado y entrada; máximo siete registros en el panel para no saturar. Si hay más, el listado general sigue accesible.
+- La capa específica \`REG-CRM-V22-CHART-TABLE-FIT-0212\` al final de \`src/crm-dashboard-inventory-v22.css\` sustituye alturas/padding de las zonas 2 y 3 sin tocar la navegación ni las tarjetas. Fondo blanco, jerarquía legible, pestañas suaves, líneas verdes y tabla más compacta.
+- **No-scroll razonable:** para escritorio ancho ≥1100 px y navegador con alto útil ≥600 px el área principal distribuye bienvenida, cuatro tarjetas y dos módulos en una sola pantalla. La tabla puede tener scroll **interno** si hay más filas de las que caben. Para alturas inferiores, zoom o móviles se permite scroll de página antes que recortar registros o hacer ilegibles los textos. Ajuste extra de arco de las tarjetas en portátiles bajos para evitar solape.
+- Prueba nueva \`tests/unit/crm-dashboard-inventory-chart-table-v22.test.mjs\` que protege la fuente real de los datos, los filtros, el enlace a fichas, el comportamiento de teclado y la ausencia de scroll de página en escritorio compatible.
+
+**Alcance:** solo demo en rama \`feat/crm-v22-estudio-ux-20261201\` y PR #128 DRAFT; sin cambio en main/VPS V21, permisos, API, BD ni datos de clientes reales. **Estado:** implementado; pendiente del resultado final de GitHub Actions/Pages y aceptación visual de Dirección. No implica aprobación del diseño final ni despliegue operativo.
+
+**Próximo paso:** confirmar la publicación de la demo, inspeccionar DOM y validación visual/responsive cuando sea posible; Dirección decidirá si ajustar densidad o tamaño de los módulos.
