@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { ArrowRight, BarChart3, Clock3, FileText, PackageCheck, Search, Target, UsersRound, X } from 'lucide-react';
+import { ArrowRight, BarChart3, FileText, PackageCheck, Search, Target, UsersRound, X } from 'lucide-react';
 import { useCrm } from '../store';
 import { dateText, today, type Opportunity } from '../domain';
 
@@ -182,7 +182,7 @@ function ActivityLine({opportunities}:{opportunities:Opportunity[]}) {
           <text x="0" y="-7" fill="#fff" fontSize="12" fontWeight="600" textAnchor="middle">{selectedBin.count} {selectedBin.count===1?'entrada':'entradas'}</text>
         </g>
       </svg>
-      <div className="inventory-graph-targets">
+      <div className="inventory-graph-targets" style={{gridTemplateColumns:"repeat("+bins.length+", minmax(0,1fr))"}}>
         {bins.map((b,i)=><button type="button" key={b.id}
           aria-label={b.detail+': '+b.count+(b.count===1?' oportunidad':' oportunidades')}
           className={i===selected?'is-active':''}
@@ -283,7 +283,6 @@ export default function Dashboard(){
         <ActivityLine opportunities={validOpportunities}/>
         <LatestOpportunities opportunities={validOpportunities}/>
       </div>
-      <div className="inventory-dashboard-spacer" aria-hidden="true"/>
       <div className="inventory-dashboard-search"><QuickSearch/></div>
     </div>
   </div>;
