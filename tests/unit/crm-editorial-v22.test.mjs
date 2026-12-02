@@ -4,10 +4,13 @@ import { readFileSync } from 'node:fs';
 
 const read = (file) => readFileSync(new URL('../../' + file, import.meta.url), 'utf8');
 
-test('el estilo editorial V22 es la última capa del CRM', () => {
+test('el estilo editorial V22 es la última capa general; solo las fichas tienen una capa posterior acotada', () => {
   const main = read('src/main.tsx');
   const imports = [...main.matchAll(/import '\.\/([^']+\.css)';/g)].map((hit) => hit[1]);
-  assert.equal(imports.at(-1), 'crm-estudio-ux-v22.css');
+  assert.deepEqual(imports.slice(-2), ['crm-estudio-ux-v22.css','crm-record-detail-v22.css']);
+  const detail = read('src/crm-record-detail-v22.css');
+  assert.match(detail, /\.page\.page-crm-record\.crm-record-v22/);
+  assert.doesNotMatch(detail, /\.page-opportunities|\.inventory-dashboard|\.sidebar-reference/);
 });
 
 test('la ficha mantiene visibles los datos clave y permite abrir los secundarios', () => {
