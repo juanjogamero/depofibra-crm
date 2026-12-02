@@ -42,11 +42,11 @@ test('Referencia zona 3: pestañas funcionales filtran por estados y preservan f
 test('Escritorio con una pantalla, sin esconder datos; móvil scroll permitido',()=>{
   const css=read('src/crm-dashboard-inventory-v22.css');
   const app=read('src/App.tsx');
-  assert.match(css,/@media\(min-width:1100px\) and \(min-height:640px\)/);
+  assert.match(css,/@media\(min-width:1100px\) and \(min-height:600px\)/);
   assert.match(css,/overflow:hidden !important/);
   assert.match(css,/\.inventory-latest-refined \.inventory-list-rows \{/);
   assert.match(css,/overflow-y:auto/);
-  assert.match(css,/@media \(max-width:1099px\), \(max-height:639px\)/);
+  assert.match(css,/@media \(max-width:1099px\), \(max-height:599px\)/);
   assert.match(app, /<Sidebar mobileOpen=/);
   assert.doesNotMatch(app, /<CrmTopActions/);
   assert.match(css, /grid-template-columns:minmax\(0,1\.08fr\) minmax\(0,1fr\)/);
