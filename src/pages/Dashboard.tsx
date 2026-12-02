@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, CalendarDays, Clock3, FileText, PackageCheck, Search, Target, UsersRound, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, FileText, PackageCheck, Search, Target, UsersRound, X } from 'lucide-react';
 import { useCrm } from '../store';
 import { dateText, today, type Opportunity } from '../domain';
 
@@ -235,7 +235,7 @@ function LatestOpportunities({opportunities}:{opportunities:Opportunity[]}) {
     {key:'quote',label:'Por presupuestar'},{key:'followup',label:'Seguimiento'},
     {key:'closed',label:'Cerradas'}
   ];
-  return <section className="inventory-latest-panel inventory-latest-refined" aria-labelledby="inventory-latest-heading">
+  return <section className={'inventory-latest-panel inventory-latest-refined'+(latest.length<=1?' is-sparse':'')} aria-labelledby="inventory-latest-heading">
     <div className="inventory-panel-heading">
       <div>
         <div className="inventory-title-line"><h2 id="inventory-latest-heading">Últimas oportunidades</h2></div>
@@ -300,21 +300,9 @@ export default function Dashboard(){
       <div className="inventory-dashboard-header">
         <div><h1>{greeting}, <span>{profile}</span></h1></div>
         <div className="inventory-date-time" aria-label="Fecha y hora actuales">
-          <div className="inventory-date-panel">
-            <span className="inventory-clock-icon"><CalendarDays size={18} strokeWidth={1.8} aria-hidden="true"/></span>
-            <span className="inventory-time-copy">
-              <small>Fecha de hoy</small>
-              <time dateTime={makeKey(now.getFullYear(),now.getMonth(),now.getDate())}>{dateLabel}</time>
-            </span>
-          </div>
-          <span className="inventory-date-divider" aria-hidden="true"/>
-          <div className="inventory-date-panel inventory-hour-panel">
-            <span className="inventory-clock-icon"><Clock3 size={18} strokeWidth={1.8} aria-hidden="true"/></span>
-            <span className="inventory-time-copy">
-              <small>Hora actual</small>
-              <time dateTime={timeLabel}>{timeLabel}</time>
-            </span>
-          </div>
+          <time className="inventory-date-label" dateTime={makeKey(now.getFullYear(),now.getMonth(),now.getDate())}>{dateLabel}</time>
+          <span className="inventory-date-divider" aria-hidden="true">·</span>
+          <time className="inventory-hour-label" dateTime={timeLabel}>{timeLabel}</time>
         </div>
       </div>
       <div className="inventory-summary-grid inventory-summary-reference" aria-label="Indicadores del CRM">
