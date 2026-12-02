@@ -121,3 +121,16 @@ test('Resumen compacto de presupuesto sin duplicar gestión ni documentación',(
  assert.ok(css.includes('REG-CRM-V22-QUOTE-COMPACT-0212'));
  assert.ok(css.includes('--quote-local-gap:12px'));
 });
+
+test('Resumen de presupuesto limita altura sin ocultar partidas ni modificar importes',()=>{
+ const sales=read('src/pages/Sales.tsx'),css=read('src/crm-record-detail-v22.css');
+ const quote=sales.slice(sales.indexOf('export function QuoteDetail'),sales.indexOf('function Missing'));
+ assert.ok(quote.includes('summaryGroups.map(group=>'));
+ assert.ok(quote.includes('quoteItemsSubtotal(group.lines)'));
+ assert.ok(quote.includes('summaryMismatch'));
+ assert.ok(quote.includes("quoteTab==='Conceptos'&&<Panel"));
+ assert.ok(quote.includes("quoteTab==='Cliente y entrega'&&<Panel"));
+ assert.ok(quote.includes('Presupuesto histórico sin partidas detalladas'));
+ assert.ok(css.includes('REG-CRM-V22-QUOTE-VIEWPORT-0212'));
+ assert.ok(css.includes('min-height:0!important;height:auto!important'));
+});
