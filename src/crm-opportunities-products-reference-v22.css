@@ -1099,3 +1099,48 @@
   .app-root .app-body.is-opportunities .page.op-products-reference-v22:not(.op-reference-related) .op-data-table tbody td {height:55px;}
   .app-root .app-body.is-opportunities .page.op-products-reference-v22:not(.op-reference-related) .op-data-table tbody td {padding-block:7px;}
 }
+
+
+/* V22 · 02/12/2026 · Pestaña comercial activa y enlaces de historial.
+   La línea queda dentro del área visible, incluso cuando nav tiene overflow. */
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-nav > :is(a,span) {
+  margin-bottom:0;
+  border-bottom:0;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-nav > [aria-current="page"] {
+  color:#01488e !important;
+  font-weight:700;
+  box-shadow:inset 0 -2px 0 #01488e;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-nav > a:hover {
+  box-shadow:inset 0 -2px 0 #bdd7eb;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-table-footer .crm-trash-link,
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-table-footer .crm-trash-link.is-trash {
+  border:0;
+  border-radius:0;
+  padding:4px 0;
+  background:transparent !important;
+  box-shadow:none;
+  color:#01488e !important;
+  text-decoration:none;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-table-footer .crm-trash-link.is-trash {color:#b33d42 !important;}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-table-footer .crm-trash-link svg {display:none;}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-table-footer .crm-trash-link:hover {
+  background:transparent !important;
+  text-decoration:underline;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-table-footer .crm-trash-link.is-trash:hover {color:#922e33 !important;}
+.app-root .app-body.is-opportunities .page.op-reference-related .op-table-footer :is(.clients-footer-note,.orders-footer-note) {
+  flex:1 1 260px;
+  min-width:0;
+  text-align:right;
+}
+@media(max-width:760px) {
+  .app-root .app-body.is-opportunities .page.op-reference-related .op-table-footer :is(.clients-footer-note,.orders-footer-note) {
+    order:3;
+    flex-basis:100%;
+    text-align:left;
+  }
+}

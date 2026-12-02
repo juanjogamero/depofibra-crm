@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { Bell, CalendarDays, CalendarPlus, Check, CheckCircle2, ChevronDown, ChevronRight, Clock3, CreditCard, Download, Factory, FileText, Filter, MapPin, Package, Plus, Search, Shield, Truck, UploadCloud, Wallet, X } from 'lucide-react';
 import { useCrm } from '../store';
 import QuoteLineItems from '../QuoteLineItems';
-import { type FactoryStatus, type ProductConfiguration, type Order, dateText, money, today } from '../domain';
+import { type FactoryStatus, type ProductConfiguration, type Order, dateText, money, today, isCompletedOrder, isCompletedCustomer } from '../domain';
 import { ActionLink, Back, Button, Empty, Field, Info, Initials, PageHeader, Panel, Pill, Status, Timeline, NoteDemo, Modal } from '../ui';
 
 const stages:FactoryStatus[]=['Pendiente','Confirmando detalles','En fabricación','Preparado','En tránsito','Entregado'];
@@ -23,6 +23,10 @@ export function Clients(){
  const [dateTo,setDateTo]=useState('');
  const [datesOpen,setDatesOpen]=useState(false);
  const [filtersOpen,setFiltersOpen]=useState(false);
+ const [showArchive,setShowArchive]=useState(false);
+ const archivedCustomers=data.customers.filter(c=>isCompletedCustomer(c.id,data.orders));
+ const archivedIds=new Set(archivedCustomers.map(c=>c.id));
+ const visibleCustomers=data.customers.filter(c=>archivedIds.has(c.id)===showArchive);
  const orderCount=(id:string)=>data.orders.filter(o=>o.customerId===id).length;
  const cutoff=new Date(today()+'T12:00:00');
  cutoff.setDate(cutoff.getDate()-30);
@@ -43,9 +47,9 @@ export function Clients(){
    {id:'Altas anteriores',label:'Anteriores'},
    {id:'Datos pendientes',label:'Datos pendientes'}
  ];
- const destinations=[...new Set(data.customers.map(c=>c.destination).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
+ const destinations=[...new Set(visibleCustomers.map(c=>c.destination).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
  const query=search.trim().toLocaleLowerCase('es-ES');
- const list=data.customers.filter(c=>
+ const list=visibleCustomers.filter(c=>
    matches(c,group)
    &&(destination==='Todas las localidades'||c.destination===destination)
    &&(!dateFrom||c.createdAt.slice(0,10)>=dateFrom)
@@ -97,11 +101,12 @@ export function Clients(){
      <span className="op-reference-nav-current" aria-current="page">Clientes</span>
      <Link to="/pedidos">Pedidos</Link>
    </nav>
+   {showArchive&&<div className="crm-trash-notice" role="status">Historial de clientes: todos sus pedidos vinculados están entregados y sus comisiones cobradas. Las fichas y documentos se conservan.</div>}
    <div className="op-reference-toolbar op-related-toolbar">
    <nav className="op-phase-tabs" aria-label="Filtrar clientes">
      {groups.map(g=><button key={g.id} type="button" className={'op-phase-tab'+(group===g.id?' is-active':'')}
        aria-pressed={group===g.id} onClick={()=>setGroup(g.id)}>
-       <span>{g.label}</span><strong>{data.customers.filter(c=>matches(c,g.id)).length}</strong>
+       <span>{g.label}</span><strong>{visibleCustomers.filter(c=>matches(c,g.id)).length}</strong>
      </button>)}
    </nav>
    <div className="op-searchbar">
@@ -185,11 +190,12 @@ export function Clients(){
            </tr>;
          })}</tbody>
        </table>
-       {!list.length&&<Empty title="No hay clientes" body="Prueba otra búsqueda o modifica los filtros."/>}
+       {!list.length&&<Empty title={showArchive?"No hay clientes finalizados":"No hay clientes activos"} body="Prueba otra búsqueda o modifica los filtros."/>}
      </div>
      <footer className="op-table-footer">
-       <span>Mostrando <strong>{list.length}</strong> de <strong>{data.customers.length}</strong> clientes</span>
+       <span>Mostrando <strong>{list.length}</strong> de <strong>{visibleCustomers.length}</strong> clientes</span>
        <span className="clients-footer-note">Solo se han anotado nombres de documentos; los archivos no están almacenados.</span>
+       <button type="button" className={'crm-trash-link'+(!showArchive?' is-trash':'')} onClick={()=>{setShowArchive(v=>!v);clearFilters();setDatesOpen(false);setFiltersOpen(false)}}>{showArchive?'Volver a clientes activos':`Papelera (${archivedCustomers.length})`}</button>
      </footer>
    </section>
   </div>
@@ -262,6 +268,10 @@ export function Orders(){
  const [dateTo,setDateTo]=useState('');
  const [datesOpen,setDatesOpen]=useState(false);
  const [filtersOpen,setFiltersOpen]=useState(false);
+ const [showArchive,setShowArchive]=useState(false);
+ const archivedOrders=role==='direccion'?data.orders.filter(isCompletedOrder):[];
+ const archivedIds=new Set(archivedOrders.map(o=>o.id));
+ const visibleOrders=role==='direccion'?data.orders.filter(o=>archivedIds.has(o.id)===showArchive):data.orders;
  const groups:{id:OrderListGroup;label:string}[]=[
    {id:'Todos',label:'Todos'},
    {id:'Por confirmar',label:'Por confirmar'},
@@ -270,7 +280,7 @@ export function Orders(){
    {id:'Entregados',label:'Entregados'}
  ];
  const query=search.trim().toLocaleLowerCase('es-ES');
- const list=data.orders.filter(o=>
+ const list=visibleOrders.filter(o=>
    orderGroupMatches(o,group)
    &&(factory==='Todas las fases'||o.factory===factory)
    &&(payment==='Todos los pagos'||o.paymentMode===payment)
@@ -335,12 +345,13 @@ export function Orders(){
      <span className="op-reference-nav-current" aria-current="page">Pedidos</span>
    </nav>
 </>}
+   {role==='direccion'&&showArchive&&<div className="crm-trash-notice" role="status">Historial de pedidos entregados con comisión íntegramente cobrada. No se elimina ningún registro.</div>}
    <div className="op-reference-toolbar op-related-toolbar">
    <nav className="op-phase-tabs" aria-label="Filtrar pedidos por fase de preparación">
      {groups.map(g=><button type="button" key={g.id}
        className={'op-phase-tab'+(group===g.id?' is-active':'')}
        aria-pressed={group===g.id} onClick={()=>{setGroup(g.id);setFactory('Todas las fases')}}>
-       <span>{g.label}</span><strong>{data.orders.filter(o=>orderGroupMatches(o,g.id)).length}</strong>
+       <span>{g.label}</span><strong>{visibleOrders.filter(o=>orderGroupMatches(o,g.id)).length}</strong>
      </button>)}
    </nav>
    <div className="op-searchbar">
@@ -432,11 +443,12 @@ export function Orders(){
            </tr>;
          })}</tbody>
        </table>
-       {!list.length&&<Empty title="No hay pedidos" body="Prueba otra búsqueda o modifica los filtros."/>}
+       {!list.length&&<Empty title={role==='direccion'&&showArchive?"No hay pedidos finalizados":"No hay pedidos"} body="Prueba otra búsqueda o modifica los filtros."/>}
      </div>
      <footer className="op-table-footer">
-       <span>Mostrando <strong>{list.length}</strong> de <strong>{data.orders.length}</strong> pedidos</span>
+       <span>Mostrando <strong>{list.length}</strong> de <strong>{visibleOrders.length}</strong> pedidos</span>
        <span className="orders-footer-note">Pagos y fechas anotados en este navegador, pendientes de validación documental.</span>
+       {role==='direccion'&&<button type="button" className={'crm-trash-link'+(!showArchive?' is-trash':'')} onClick={()=>{setShowArchive(v=>!v);clearFilters();setDatesOpen(false);setFiltersOpen(false)}}>{showArchive?'Volver a pedidos activos':`Papelera (${archivedOrders.length})`}</button>}
      </footer>
    </section>
   </div>

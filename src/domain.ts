@@ -40,6 +40,13 @@ export const validQuoteLines=(items:QuoteLineItem[]):boolean=>{
 };
 export const commissionOutstanding=(order:Order):number=>roundEuros(Math.max(0,order.commission-order.commissionPaid));
 export const commissionDue=(order:Order):number=>order.factory==='Entregado'?commissionOutstanding(order):0;
+/** Historial comercial derivado; no borra datos ni modifica el estado del pedido. Una comisión sin acordar (0) no acredita cobro. */
+export const isCompletedOrder=(order:Pick<Order,'factory'|'commission'|'commissionPaid'>):boolean=>
+ order.factory==='Entregado'&&Number.isFinite(order.commission)&&order.commission>0&&Number.isFinite(order.commissionPaid)&&roundEuros(order.commissionPaid)>=roundEuros(order.commission);
+export const isCompletedCustomer=(customerId:string,orders:readonly Order[]):boolean=>{
+ const linked=orders.filter(o=>o.customerId===customerId);
+ return linked.length>0&&linked.every(isCompletedOrder);
+};
 export const validInitialPayment=(order:Order,amount:number):boolean=>
  order.paymentMode==='Pendiente'&&Number.isFinite(amount)&&amount>0;
 export type Quote = {
