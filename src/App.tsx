@@ -200,6 +200,8 @@ function Sidebar({ mobileOpen, onClose, collapsed, onToggle, onSignOut }: { mobi
           <NavLink to="/configuracion/perfil" onClick={()=>{setAccountOpen(false);onClose()}}><UserRound size={17}/> Mi perfil</NavLink>
           <NavLink to="/configuracion/seguridad" onClick={()=>{setAccountOpen(false);onClose()}}><ShieldCheck size={17}/> Acceso y seguridad</NavLink>
           <NavLink to="/configuracion/perfil" onClick={()=>{setAccountOpen(false);onClose()}}><Settings2 size={17}/> Configuración</NavLink>
+          <div className="sidebar-account-menu-divider"/>
+          <button type="button" className="sidebar-account-logout" onClick={()=>{setAccountOpen(false);onSignOut();}}><LogOut size={17}/> Cerrar sesión</button>
         </nav>}
         <div className="sidebar-account-row">
           <button type="button" className="sidebar-account-trigger" title="Abrir opciones de cuenta"
@@ -211,8 +213,6 @@ function Sidebar({ mobileOpen, onClose, collapsed, onToggle, onSignOut }: { mobi
               <small>{role==='direccion'?'Administrador':'Colaborador'}</small></span>
             <ChevronDown size={17} className={'sidebar-account-arrow'+(accountOpen?' is-open':'')}/>
           </button>
-          <button type="button" className="sidebar-signout" title="Cerrar sesión" aria-label="Cerrar sesión"
-            onClick={onSignOut}><LogOut size={19}/></button>
         </div>
       </div>
     </aside>
