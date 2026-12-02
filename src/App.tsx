@@ -43,6 +43,8 @@ function Sidebar({ mobileOpen, onClose, collapsed, onToggle, onSignOut }: { mobi
   const [activePosition, setActivePosition] = useState<{ y: number; height: number; x: number; width: number; nested: boolean } | null>(null);
   const [resultsExpanded,setResultsExpanded] = useState(location.pathname.startsWith('/resultados'));
   const [accountOpen,setAccountOpen] = useState(false);
+  const accountRef=useRef<HTMLDivElement>(null);
+  const accountTriggerRef=useRef<HTMLButtonElement>(null);
   const [searchRequested,setSearchRequested] = useState(false);
   const [profile,setProfile] = useState<SidebarProfile>(()=>sidebarProfile(role));
   const lastPath=useRef(location.pathname);
@@ -70,6 +72,18 @@ function Sidebar({ mobileOpen, onClose, collapsed, onToggle, onSignOut }: { mobi
     return ()=>{window.removeEventListener(PROFILE_UPDATE_EVENT,update);window.removeEventListener('storage',update)};
   },[role]);
   useEffect(()=>setAccountOpen(false),[location.pathname]);
+  useEffect(()=>{
+    if(!accountOpen)return;
+    const dismissOnOutside=(event:PointerEvent)=>{
+      if(event.target instanceof Node&&!accountRef.current?.contains(event.target))setAccountOpen(false);
+    };
+    const closeOnEscape=(event:KeyboardEvent)=>{
+      if(event.key==='Escape'){setAccountOpen(false);accountTriggerRef.current?.focus();}
+    };
+    document.addEventListener('pointerdown',dismissOnOutside);
+    document.addEventListener('keydown',closeOnEscape);
+    return ()=>{document.removeEventListener('pointerdown',dismissOnOutside);document.removeEventListener('keydown',closeOnEscape);};
+  },[accountOpen]);
   useEffect(()=>{
     if(!searchRequested||location.pathname!=='/')return;
     const frame=window.requestAnimationFrame(()=>{
@@ -195,7 +209,7 @@ function Sidebar({ mobileOpen, onClose, collapsed, onToggle, onSignOut }: { mobi
           </div>}
         </div>)}
       </div>
-      <div className="sidebar-bottom sidebar-account-bottom">
+      <div className="sidebar-bottom sidebar-account-bottom" ref={accountRef}>
         {accountOpen&&<nav id="sidebar-account-menu" className="sidebar-account-menu" aria-label="Opciones de la cuenta">
           <NavLink to="/configuracion/perfil" onClick={()=>{setAccountOpen(false);onClose()}}><UserRound size={17}/> Mi perfil</NavLink>
           <NavLink to="/configuracion/seguridad" onClick={()=>{setAccountOpen(false);onClose()}}><ShieldCheck size={17}/> Acceso y seguridad</NavLink>
@@ -204,7 +218,7 @@ function Sidebar({ mobileOpen, onClose, collapsed, onToggle, onSignOut }: { mobi
           <button type="button" className="sidebar-account-logout" onClick={()=>{setAccountOpen(false);onSignOut();}}><LogOut size={17}/> Cerrar sesión</button>
         </nav>}
         <div className="sidebar-account-row">
-          <button type="button" className="sidebar-account-trigger" title="Abrir opciones de cuenta"
+          <button ref={accountTriggerRef} type="button" className="sidebar-account-trigger" title="Abrir opciones de cuenta"
             aria-label="Abrir opciones de cuenta" aria-expanded={accountOpen}
             aria-controls="sidebar-account-menu" onClick={()=>setAccountOpen(v=>!v)}>
             <span className="sidebar-account-avatar" aria-hidden="true">
