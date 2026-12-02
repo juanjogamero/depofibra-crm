@@ -704,7 +704,12 @@ export function OrderDetail(){
    <div className="crm-op-profile-registration"><CalendarDays size={15}/><span>Registrado el {dateText(o.createdAt)}</span></div>
    <div className="crm-op-profile-fields" tabIndex={0} role="region" aria-label="Datos del perfil"><div className="info-grid">
     <Info label="Primer pago" value={paid?'Verificado':'Pendiente'}/><Info label={payable?'Entrega efectiva':'Entrega prevista'} value={payable?(o.deliveredAt?dateText(o.deliveredAt.slice(0,10)):'Fecha no registrada'):dateText(o.deliveryDate)}/><Info label="Destino" value={customer?.destination||'Por confirmar'}/>
-   </div></div>
+   </div>
+    <div className="crm-order-profile-progress">
+     <h3>Progreso del pedido</h3>
+     <ol aria-label="Fases del pedido">{stages.map((stage,index)=>{const current=stages.indexOf(o.factory),done=index<current;return <li key={stage} className={index===current?'is-current':done?'is-done':'is-pending'} aria-current={index===current?'step':undefined}><span className="crm-order-progress-marker" aria-hidden="true">{done?<Check size={12}/>:<span/>}</span><span>{stage}</span>{index===current&&<small>Actual</small>}</li>})}</ol>
+    </div>
+   </div>
   </aside>
   <section className="crm-op-workspace" aria-label="Seguimiento del pedido">
    <header className="crm-op-workspace-header"><div><span className="crm-op-workspace-kicker">{role==='fabrica'?'Gestión de oficina':'Ventas confirmadas'}</span><h2>Pedido</h2></div><span className="crm-op-workspace-ref">{o.id}</span></header>

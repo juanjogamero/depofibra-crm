@@ -652,3 +652,27 @@
 .app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .crm-office-flow>.crm-order-demo-note {border:0;background:transparent;}
 .app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .crm-order-demo-note>summary {font-size:12px;font-weight:400;color:#52697d;min-height:28px;padding:4px 0;}
 .app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .crm-office-flow .crm-office-section-heading {margin-bottom:8px;}
+
+/* REG-CRM-V22-ORDER-PROFILE-PROGRESS-0212 · Espacio equilibrado y progreso real, sin tarjetas extra. */
+.app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .crm-op-profile-registration {margin:16px 0 20px;line-height:20px;justify-content:center;gap:8px;}
+.app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .crm-op-profile-fields {margin-top:0;}
+.app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .crm-op-profile-fields .info-item {padding:8px 0;}
+.app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .crm-order-profile-progress {padding-top:20px;margin-top:12px;border-top:1px solid #e6eaed;}
+.app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .crm-order-profile-progress h3 {margin:0 0 12px;color:#172f46;font:700 14px/21px "Plus Jakarta Sans",sans-serif;}
+.app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .crm-order-profile-progress ol {list-style:none;padding:0;margin:0;}
+.app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .crm-order-profile-progress li {position:relative;display:flex;align-items:center;gap:10px;min-height:32px;margin:0;padding:0;color:#52697d;font:400 13px/20px Inter,sans-serif;}
+.app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .crm-order-profile-progress li:not(:last-child)::after {content:"";position:absolute;left:8px;top:24px;bottom:-8px;width:1px;background:#dce5eb;}
+.app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .crm-order-progress-marker {position:relative;z-index:1;display:grid;place-items:center;flex:0 0 17px;width:17px;height:17px;box-sizing:border-box;border:1px solid #d5e0ea;border-radius:50%;background:#fff;}
+.app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .is-done .crm-order-progress-marker {border-color:#d6e5f3;background:#eaf2fb;color:#01488e;}
+.app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .is-current .crm-order-progress-marker {border-color:#01488e;background:#01488e;}
+.app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .is-current .crm-order-progress-marker>span {width:5px;height:5px;border-radius:50%;background:#fff;}
+.app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .crm-order-profile-progress li.is-current {color:#01488e;font-weight:600;}
+.app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .crm-order-profile-progress li small {margin-left:auto;font:500 11px/16px Inter,sans-serif;color:#01488e;}
+@media screen and (min-width:841px) and (max-height:740px){
+ .app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .crm-op-profile-registration {margin:12px 0 12px;}
+ .app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .crm-op-profile-fields .info-item {padding:5px 0;}
+ .app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .crm-order-profile-progress {margin-top:8px;padding-top:12px;}
+ .app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .crm-order-profile-progress h3 {margin-bottom:6px;}
+ .app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .crm-order-profile-progress li {min-height:25px;}
+ .app-root.crm-opportunity-focus .app-body .app-main .page.crm-order-profile-v22 .crm-order-profile-progress li:not(:last-child)::after {top:21px;bottom:-4px;}
+}

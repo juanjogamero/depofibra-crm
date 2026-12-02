@@ -196,3 +196,16 @@ test('Acceso a cliente mediante icono junto a la acción principal del pedido',(
  assert.ok(!order.includes('crm-order-client-link'));
  assert.ok(css.includes('REG-CRM-V22-ORDER-CLIENT-ICON-0212'));
 });
+
+test('Perfil de pedido aprovecha el espacio con progreso de solo lectura y fecha separada',()=>{
+ const ops=read('src/pages/Operations.tsx'),css=read('src/crm-record-detail-v22.css');
+ const order=ops.slice(ops.indexOf('export function OrderDetail'),ops.indexOf('export function Commissions'));
+ const progress=order.slice(order.indexOf('className="crm-order-profile-progress"'),order.indexOf('</aside>'));
+ assert.ok(progress.includes('stages.map'));
+ assert.ok(progress.includes('stages.indexOf(o.factory)'));
+ assert.ok(progress.includes('aria-current'));
+ assert.ok(!progress.includes('onClick'));
+ assert.ok(!progress.includes('updateOrder'));
+ assert.ok(css.includes('REG-CRM-V22-ORDER-PROFILE-PROGRESS-0212'));
+ assert.ok(css.includes('margin:16px 0 20px'));
+});
