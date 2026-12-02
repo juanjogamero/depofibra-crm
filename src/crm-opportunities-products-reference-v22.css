@@ -726,3 +726,19 @@
 @media(prefers-reduced-motion:reduce) {
   .app-root .app-body.is-opportunities .page.op-products-reference-v22 :is(button,a,td) {transition:none!important;}
 }
+
+/* REG-CRM-V22-PRODUCTS-MOBILE-FIELDS · datos no ocultos en móvil */
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-client-mobile-meta {
+  display:none;
+}
+@media(max-width:760px) {
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-client-mobile-meta {
+    display:block;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+    color:#72818b;
+    font:400 12px/18px Inter,sans-serif;
+  }
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-client-copy {gap:3px;}
+}
