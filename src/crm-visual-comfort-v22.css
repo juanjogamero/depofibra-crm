@@ -35,8 +35,12 @@
 #root .app-root .app-main .page.crm-record-v22 :is(.detail-tabs,.crm-op-workspace-header,.crm-op-profile-tabs) {
  background:transparent!important;border-color:var(--crm-v22-line)!important;
 }
-#root .app-root .app-main .page :is(.panel,.focus-card,.settings-panel,.fin-panel,.inventory-chart-panel,.inventory-latest-panel,.inventory-summary-card,.agenda-pro-calendar,.agenda-pro-tasks,.agenda-pro-notes,.ri-panel,.ri-study-section,.ri-focus-overview) {
+#root .app-root .app-main .page :is(.panel,.focus-card,.settings-panel,.fin-panel,.inventory-chart-panel,.inventory-latest-panel,.inventory-summary-card:not(.is-primary),.agenda-pro-calendar,.agenda-pro-tasks,.agenda-pro-notes,.ri-panel,.ri-study-section,.ri-focus-overview) {
  background-color:var(--crm-v22-surface)!important;border-color:var(--crm-v22-line)!important;box-shadow:var(--crm-v22-panel-elevation)!important;
+}
+/* REG-CRM-V22-DASHBOARD-PRIMARY-0212 · La tarjeta destacada conserva su superficie oscura y texto claro. */
+#root .app-root .app-main .inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-summary-card.is-primary {
+ background-color:#002d59!important;border-color:#002d59!important;
 }
 #root .app-root .app-main .page :is(.crm-commission-metric) {background:var(--crm-v22-surface)!important;border-color:var(--crm-v22-line)!important;}
 #root .app-root .app-main .page .crm-commission-metric.is-primary {background:#e5eff9!important;}
