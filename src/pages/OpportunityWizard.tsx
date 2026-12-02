@@ -8,12 +8,12 @@ import OpportunityAttributeFields from './OpportunityAttributeFields';
 import './opportunity-wizard-v22.css';
 
 const steps=[
- {title:'¿Quién solicita información?',description:'Identifica al comprador y el canal por el que ha contactado.'},
+ {title:'¿Quién solicita información?',description:'Identifica al comprador y su origen de captación.'},
  {title:'¿Qué producto necesita?',description:'Selecciona la categoría y anota el producto, la capacidad y el destino.'},
  {title:'¿Qué requisitos tiene?',description:'Anota los detalles que haya facilitado el comprador. Puedes completar lo que falte más adelante.'},
  {title:'¿Cuándo hacemos el seguimiento?',description:'Revisa la solicitud y guarda el próximo seguimiento.'},
 ];
-const initialForm=()=>({name:'',channel:'WhatsApp' as Channel,originChannel:'' as Channel|'',contact:'',alias:'',conversation:'',product:'Depósito vertical base plana',capacity:'',destination:'',message:'',nextDate:today()});
+const initialForm=()=>({name:'',originChannel:'' as Channel|'',contact:'',alias:'',conversation:'',product:'Depósito vertical base plana',capacity:'',destination:'',message:'',nextDate:today()});
 
 export default function OpportunityWizard({onClose,onSaved}:{onClose:()=>void;onSaved:()=>void}){
  const {data,addOpportunity}=useCrm();
@@ -104,7 +104,7 @@ export default function OpportunityWizard({onClose,onSaved}:{onClose:()=>void;on
    if(!form.name.trim()||!form.product.trim()){setStep(!form.name.trim()?0:1);return;}
    if(savedRef.current)return;
    savedRef.current=true;
-   addOpportunity({...form,name:form.name.trim(),product:form.product.trim(),originChannel:form.originChannel||undefined,status:'Nueva',nextAction:'Responder consulta inicial',
+   addOpportunity({...form,channel:'Otro',name:form.name.trim(),product:form.product.trim(),originChannel:form.originChannel||undefined,status:'Nueva',nextAction:'Responder consulta inicial',
      categoryId:category?.id,attributeAnswers:category?.attributes.filter(a=>a.responseType&&!a.hidden&&answers[a.id]?.trim()).map(a=>({attributeId:a.id,label:a.label,value:answers[a.id]}))});
    onSaved();
  };
@@ -121,10 +121,7 @@ export default function OpportunityWizard({onClose,onSaved}:{onClose:()=>void;on
        <p className="op-wizard-description">{steps[step].description}</p>
        {step===0&&<div className="op-wizard-fields">
          <Field label="Nombre o identificador *"><input required value={form.name} onChange={e=>setField('name',e.target.value)} placeholder="Ej. Empresa o referencia de consulta"/></Field>
-         <fieldset className="op-wizard-channels"><legend>Canal de contacto</legend><div className="op-wizard-options">
-           {CHANNELS.map(channel=><label key={channel} className={'op-wizard-option'+(form.channel===channel?' is-selected':'')}><input type="radio" name="op-channel" value={channel} checked={form.channel===channel} onChange={()=>setField('channel',channel)}/>{form.channel===channel&&<Check size={14} aria-hidden="true"/>}<span>{channel}</span></label>)}
-         </div></fieldset>
-         <Field label="Origen de captación"><select value={form.originChannel} onChange={e=>setField('originChannel',e.target.value as Channel|'')}><option value="">No identificado · usar canal de contacto</option>{CHANNELS.map(c=><option key={c}>{c}</option>)}</select></Field>
+         <Field label="Origen de captación"><select value={form.originChannel} onChange={e=>setField('originChannel',e.target.value as Channel|'')}><option value="">No identificado</option>{CHANNELS.map(c=><option key={c}>{c}</option>)}</select></Field>
          <div className="op-wizard-grid"><Field label="Contacto"><input value={form.contact} onChange={e=>setField('contact',e.target.value)} placeholder="Teléfono, correo o identificador"/></Field><Field label="Alias"><input value={form.alias} onChange={e=>setField('alias',e.target.value)} placeholder="@alias"/></Field></div>
        </div>}
        {step===1&&<div className="op-wizard-fields">
@@ -139,7 +136,7 @@ export default function OpportunityWizard({onClose,onSaved}:{onClose:()=>void;on
        {step===3&&<div className="op-wizard-fields">
          <Field label="Fecha de seguimiento"><input type="date" value={form.nextDate} onChange={e=>setField('nextDate',e.target.value)}/></Field>
          <Field label="Enlace a la conversación"><input value={form.conversation} onChange={e=>setField('conversation',e.target.value)} placeholder="https://... (opcional)"/></Field>
-         <dl className="op-wizard-summary"><div><dt>Comprador</dt><dd>{form.name}</dd></div><div><dt>Canal</dt><dd>{form.channel}</dd></div><div><dt>Producto</dt><dd>{form.product}{form.capacity?' · '+form.capacity:''}</dd></div><div><dt>Destino</dt><dd>{form.destination||'Por concretar'}</dd></div></dl>
+         <dl className="op-wizard-summary"><div><dt>Comprador</dt><dd>{form.name}</dd></div><div><dt>Origen de captación</dt><dd>{form.originChannel||'No identificado'}</dd></div><div><dt>Producto</dt><dd>{form.product}{form.capacity?' · '+form.capacity:''}</dd></div><div><dt>Destino</dt><dd>{form.destination||'Por concretar'}</dd></div></dl>
          <p className="op-wizard-demo">Entorno de demostración: se guarda en este navegador. No introduzcas información sensible.</p>
        </div>}
        {error&&<p className="op-wizard-error" role="alert">{error}</p>}

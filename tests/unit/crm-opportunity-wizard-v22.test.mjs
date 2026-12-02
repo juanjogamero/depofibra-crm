@@ -11,7 +11,7 @@ test('Alta unificada desde menú, listado y ruta histórica',()=>{
  assert.ok(sales.includes('<OpportunityWizard onClose={closeCreate}'));
  assert.equal((wizard.match(/addOpportunity\(\{/g)||[]).length,1);
  assert.ok(wizard.includes('if(step<steps.length-1)'));
- for(const field of ['name','channel','originChannel','contact','alias','conversation','product','capacity','destination','message','nextDate'])assert.ok(wizard.includes('form.'+field),field);
+ for(const field of ['name','originChannel','contact','alias','conversation','product','capacity','destination','message','nextDate'])assert.ok(wizard.includes('form.'+field),field);
  assert.ok(wizard.includes('attributeAnswers:'));
  assert.ok(wizard.includes('el.showModal()'));
 });
@@ -26,4 +26,13 @@ test('El formulario indica el desplazamiento solo cuando hay campos fuera de vis
  assert.ok(wizard.includes('setPointerCapture(event.pointerId)'));
  assert.ok(css.includes('.op-wizard-scroll-rail'));
  assert.ok(css.includes('min-height:0;min-width:0'));
+});
+
+test('El alta solo solicita origen de captación, sin atribuir un canal de contacto no indicado',()=>{
+ const wizard=read('src/pages/OpportunityWizard.tsx');
+ assert.doesNotMatch(wizard,/Canal de contacto|form\.channel|op-wizard-channels|name="op-channel"/);
+ assert.ok(wizard.includes('label="Origen de captación"'));
+ assert.ok(wizard.includes("channel:'Otro'"));
+ assert.ok(wizard.includes('originChannel:form.originChannel||undefined'));
+ assert.ok(wizard.includes("<dt>Origen de captación</dt><dd>{form.originChannel||'No identificado'}</dd>"));
 });
