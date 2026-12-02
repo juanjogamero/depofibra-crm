@@ -57,7 +57,7 @@ test('Pedidos muestra aviso accionable de contenido adicional y conserva la info
 test('Oportunidad V22 adopta perfil de referencia y foco de ruta sin alterar acciones comerciales',()=>{
  const sales=read('src/pages/Sales.tsx'),app=read('src/App.tsx'),css=read('src/crm-record-detail-v22.css');
  const detail=sales.slice(sales.indexOf('export function OpportunityDetail'),sales.indexOf('type QuoteListFilter'));
- for(const marker of ['crm-op-profile','crm-op-workspace','crm-op-profile-tabs','Volver a oportunidades','Preparar presupuesto','beginEdit','deleteOpportunity(o.id)','restoreOpportunity(o.id)','addActivity(o.id,note.trim())','updateOpportunity(o.id,{status:next})','<RelatedRecords title="Historial relacionado"','<RecordBody resetKey={o.id+tab} showScrollHint>','Editar oportunidad','Requisitos técnicos','Necesidad del comprador'])assert.ok(detail.includes(marker),marker);
+ for(const marker of ['crm-op-profile','crm-op-workspace','crm-op-profile-tabs','Volver a oportunidades','Preparar presupuesto','beginEdit','deleteOpportunity(o.id)','restoreOpportunity(o.id)','addActivity(o.id,note.trim())','updateOpportunity(o.id,{status:next})','<RelatedRecords title="Historial relacionado"','<RecordBody resetKey={o.id+tab}>','Editar oportunidad','Requisitos técnicos','Necesidad del comprador'])assert.ok(detail.includes(marker),marker);
  assert.ok(app.includes('onOpportunityDetail'));
  assert.ok(app.includes('crm-opportunity-focus'));
  assert.ok(app.includes('collapsed={onOpportunityDetail?!detailExpanded:collapsed}'));
@@ -82,7 +82,8 @@ test('Oportunidad mantiene perfil fijo y seguimiento desplazable con los compone
  const sales=read('src/pages/Sales.tsx'),css=read('src/crm-record-detail-v22.css');
  const detail=sales.slice(sales.indexOf('export function OpportunityDetail'),sales.indexOf('type QuoteListFilter'));
  assert.ok(detail.includes('crm-op-profile-identity-copy'));
- assert.ok(detail.includes('<RecordBody resetKey={o.id+tab} showScrollHint>'));
+ assert.ok(detail.includes('<RecordBody resetKey={o.id+tab}>'));
+ assert.ok(!detail.includes('showScrollHint'));
  assert.ok(detail.includes('className="crm-op-followup-panel"'));
  const scoped=css.slice(css.indexOf('REG-CRM-V22-OPPORTUNITY-FIXED-PROFILE-0212'));
  assert.ok(scoped.includes('grid-template-rows:minmax(min-content,1fr)'));

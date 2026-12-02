@@ -376,7 +376,7 @@ export function OpportunityDetail(){
   <section className="crm-op-workspace" aria-label="Seguimiento de la oportunidad">
    <header className="crm-op-workspace-header"><div><span className="crm-op-workspace-kicker">Gestión comercial</span><h2>Oportunidad</h2></div><span className="crm-op-workspace-ref">{o.id}</span></header>
    <RecordTabs tabs={['Actividad','Resumen','Presupuestos']} selected={tab} onSelect={setTab} counts={{Presupuestos:quotes.length}}/>
-   <RecordBody resetKey={o.id+tab} showScrollHint>
+   <RecordBody resetKey={o.id+tab}>
     {tab==='Actividad'&&<>
      <div className="crm-op-section-heading"><h2>Próximo seguimiento</h2></div>
      <Panel title="Seguimiento comercial" className="crm-op-followup-panel"><div className="form-stack"><Field label="Estado comercial"><select disabled={Boolean(o.deletedAt)} value={o.status} onChange={e=>{
