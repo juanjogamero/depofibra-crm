@@ -23,7 +23,7 @@ test('Dashboard mantiene búsqueda por icono, fecha/hora y navegación',()=>{
   const src=read('src/pages/Dashboard.tsx');
   const top=read('src/App.tsx');
   assert.match(src,/searchRef\.current\?\.focus/);
-  assert.match(top,/depofibra:focus-dashboard-search/);
+  assert.doesNotMatch(top,/openSidebarSearch|Buscar en CRM/);
   assert.match(src,/toLocaleTimeString\('es-ES'/);
   for(const route of ['/oportunidades','/presupuestos','/clientes','/pedidos']) assert.ok(src.includes(route));
   assert.match(src,/data\.opportunities\.filter\(o=>!o\.deletedAt\)/);
