@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type PointerEvent as ReactPointerEvent, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { Check, X } from 'lucide-react';
 import { CHANNELS, type Channel, today } from '../domain';
@@ -24,6 +24,43 @@ export default function OpportunityWizard({onClose,onSaved}:{onClose:()=>void;on
  const [error,setError]=useState('');
  const dialogRef=useRef<HTMLDialogElement>(null);
  const bodyRef=useRef<HTMLDivElement>(null);
+ const contentRef=useRef<HTMLDivElement>(null);
+ const dragOffset=useRef(0);
+ const [scrollMetrics,setScrollMetrics]=useState({height:0,total:0,top:0});
+ const syncScroll=()=>{
+   const el=bodyRef.current;
+   if(!el)return;
+   const next={height:el.clientHeight,total:el.scrollHeight,top:el.scrollTop};
+   setScrollMetrics(old=>old.height===next.height&&old.total===next.total&&old.top===next.top?old:next);
+ };
+ const scrollMax=Math.max(0,scrollMetrics.total-scrollMetrics.height);
+ const hasOverflow=scrollMax>1;
+ const thumbRatio=hasOverflow?Math.min(1,Math.max(.09,scrollMetrics.height/scrollMetrics.total)):1;
+ const progress=hasOverflow?Math.max(0,Math.min(1,scrollMetrics.top/scrollMax)):0;
+ const moveScroll=(event:ReactPointerEvent<HTMLDivElement>)=>{
+   const el=bodyRef.current;
+   if(!el)return;
+   const bounds=event.currentTarget.getBoundingClientRect();
+   const travel=bounds.height*(1-thumbRatio);
+   if(travel<=0)return;
+   el.scrollTop=Math.max(0,Math.min(1,(event.clientY-bounds.top-dragOffset.current)/travel))*scrollMax;
+ };
+ const startScroll=(event:ReactPointerEvent<HTMLDivElement>)=>{
+   if(event.button!==0)return;
+   event.preventDefault();
+   const bounds=event.currentTarget.getBoundingClientRect();
+   const height=bounds.height*thumbRatio,top=bounds.height*(1-thumbRatio)*progress,y=event.clientY-bounds.top;
+   dragOffset.current=y>=top&&y<=top+height?y-top:height/2;
+   event.currentTarget.focus({preventScroll:true});
+   event.currentTarget.setPointerCapture(event.pointerId);
+   moveScroll(event);
+ };
+ const scrollKey=(event:ReactKeyboardEvent<HTMLDivElement>)=>{
+   const el=bodyRef.current;if(!el)return;
+   const offsets:Record<string,number>={ArrowDown:40,ArrowUp:-40,PageDown:el.clientHeight,PageUp:-el.clientHeight,Home:-el.scrollHeight,End:el.scrollHeight};
+   if(!(event.key in offsets))return;
+   event.preventDefault();el.scrollTop+=offsets[event.key];
+ };
  const headingRef=useRef<HTMLHeadingElement>(null);
  const savedRef=useRef(false);
  const category=data.productCategories?.find(c=>c.id===categoryId);
@@ -44,6 +81,14 @@ export default function OpportunityWizard({onClose,onSaved}:{onClose:()=>void;on
    if(bodyRef.current)bodyRef.current.scrollTop=0;
    headingRef.current?.focus({preventScroll:true});
    setError('');
+ },[step]);
+ useEffect(()=>{
+   const el=bodyRef.current,content=contentRef.current;
+   if(!el||!content)return;
+   syncScroll();
+   const observer=new ResizeObserver(syncScroll);
+   observer.observe(el);observer.observe(content);
+   return()=>observer.disconnect();
  },[step]);
  const close=()=>{
    const initial=initialForm();
@@ -69,7 +114,9 @@ export default function OpportunityWizard({onClose,onSaved}:{onClose:()=>void;on
        <div className="op-wizard-meta"><span>Registrar solicitud · Paso {step+1} de {steps.length}</span><button type="button" className="op-wizard-close" onClick={close} aria-label="Cerrar formulario"><X size={20}/></button></div>
        <div className="op-wizard-progress" role="progressbar" aria-label="Progreso del registro" aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={step+1}><span style={{width:((step+1)/steps.length*100)+'%'}}/></div>
      </header>
-     <div className="op-wizard-body" ref={bodyRef}>
+     <div className="op-wizard-scroll-frame">
+     <div className="op-wizard-body" id="op-wizard-scroll-body" ref={bodyRef} onScroll={syncScroll}>
+       <div className="op-wizard-content" ref={contentRef}>
        <h2 ref={headingRef} tabIndex={-1}>{steps[step].title}</h2>
        <p className="op-wizard-description">{steps[step].description}</p>
        {step===0&&<div className="op-wizard-fields">
@@ -96,8 +143,14 @@ export default function OpportunityWizard({onClose,onSaved}:{onClose:()=>void;on
          <p className="op-wizard-demo">Entorno de demostración: se guarda en este navegador. No introduzcas información sensible.</p>
        </div>}
        {error&&<p className="op-wizard-error" role="alert">{error}</p>}
+       </div>
+     </div>
+     {hasOverflow&&<div className="op-wizard-scroll-rail" role="scrollbar" tabIndex={0} aria-label="Desplazar formulario" aria-controls="op-wizard-scroll-body" aria-orientation="vertical" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress*100)} onPointerDown={startScroll} onPointerMove={event=>{if(event.currentTarget.hasPointerCapture(event.pointerId))moveScroll(event);}} onKeyDown={scrollKey}>
+       <span className="op-wizard-scroll-thumb" aria-hidden="true" style={{height:(thumbRatio*100)+'%',top:((1-thumbRatio)*progress*100)+'%'}}/>
+     </div>}
      </div>
      <footer className="op-wizard-footer">
+       {hasOverflow&&scrollMax-scrollMetrics.top>2&&<span className="op-wizard-scroll-hint">Más campos abajo ↓</span>}
        <button type="button" className="op-wizard-back" onClick={()=>step===0?close():setStep(old=>old-1)}>{step===0?'Cancelar':'Atrás'}</button>
        <button type="submit" className="op-wizard-next">{step===steps.length-1?'Guardar solicitud':'Siguiente'}{step===steps.length-1&&<Check size={16}/>}</button>
      </footer>

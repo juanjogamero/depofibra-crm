@@ -15,3 +15,15 @@ test('Alta unificada desde menú, listado y ruta histórica',()=>{
  assert.ok(wizard.includes('attributeAnswers:'));
  assert.ok(wizard.includes('el.showModal()'));
 });
+
+test('El formulario indica el desplazamiento solo cuando hay campos fuera de vista',()=>{
+ const wizard=read('src/pages/OpportunityWizard.tsx'),css=read('src/pages/opportunity-wizard-v22.css');
+ assert.ok(wizard.includes('const hasOverflow=scrollMax>1'));
+ assert.ok(wizard.includes('role="scrollbar"'));
+ assert.ok(wizard.includes('onScroll={syncScroll}'));
+ assert.ok(wizard.includes('new ResizeObserver(syncScroll)'));
+ assert.ok(wizard.includes('Más campos abajo'));
+ assert.ok(wizard.includes('setPointerCapture(event.pointerId)'));
+ assert.ok(css.includes('.op-wizard-scroll-rail'));
+ assert.ok(css.includes('min-height:0;min-width:0'));
+});
