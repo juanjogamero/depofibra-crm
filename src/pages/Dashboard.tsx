@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, FileText, PackageCheck, Search, Target, UsersRound, X } from 'lucide-react';
 import { useCrm } from '../store';
@@ -274,7 +274,7 @@ function LatestOpportunities({opportunities}:{opportunities:Opportunity[]}) {
     </div>
   </section>;
 }
-export default function Dashboard(){
+export default function Dashboard({headerActions}: {headerActions?: ReactNode} = {}){
   const {data,role}=useCrm();
   const [now,setNow]=useState(()=>new Date());
   useEffect(()=>{
@@ -299,10 +299,13 @@ export default function Dashboard(){
     <div className="inventory-dashboard-inner">
       <div className="inventory-dashboard-header">
         <div><h1>{greeting}, <span>{profile}</span></h1></div>
+        <div className="inventory-header-utilities">
         <div className="inventory-date-time" aria-label="Fecha y hora actuales">
           <time className="inventory-date-label" dateTime={makeKey(now.getFullYear(),now.getMonth(),now.getDate())}>{dateLabel}</time>
           <span className="inventory-date-divider" aria-hidden="true">·</span>
           <time className="inventory-hour-label" dateTime={timeLabel}>{timeLabel}</time>
+        </div>
+        {headerActions}
         </div>
       </div>
       <div className="inventory-summary-grid inventory-summary-reference" aria-label="Indicadores del CRM">
