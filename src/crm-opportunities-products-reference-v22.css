@@ -865,3 +865,155 @@
 @media(prefers-reduced-motion:reduce) {
   .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-sort svg {transition:none;}
 }
+
+
+/* REG-CRM-V22-COMMERCIAL-SHARED-0212 · Paneles de altura natural y sistema común.
+ * La superficie acaba tras el pie de tabla; la página solo desplaza si no cabe.
+ * No modifica fichas, Dashboard, datos, estados ni reglas comerciales.
+ */
+.app-root .app-body.is-opportunities .app-main:has(> .page.op-products-reference-v22) {
+  overflow-y:auto !important;
+  overflow-x:hidden !important;
+  min-height:0;
+  background:#f4f5f6 !important;
+}
+.app-root .app-body.is-opportunities .app-main > .page.page-opportunities.op-products-reference-v22 {
+  display:block !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  overflow:visible !important;
+  background:transparent !important;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-canvas {
+  flex:0 0 auto;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  overflow:visible;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-table-panel {
+  flex:0 0 auto;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  overflow:visible;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-table-scroll {
+  flex:0 0 auto;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  overflow-x:auto !important;
+  overflow-y:visible;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-data-table {
+  height:auto !important;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-data-table .op-client-name,
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-data-table .op-client-name:hover,
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-data-table .op-client-name:visited {
+  color:#2b3841 !important;
+  text-decoration:none !important;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-data-table .op-client-name:focus-visible {
+  outline:2px solid #01488e;outline-offset:3px;border-radius:3px;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-card-name:hover {
+  color:inherit !important;text-decoration:none !important;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-table-footer .crm-trash-link.is-trash {
+  display:inline-flex;align-items:center;gap:7px;
+  color:#b33d42 !important;background:#fff2f2;border:1px solid #f3d9d9;
+  border-radius:7px;padding:7px 10px;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-table-footer .crm-trash-link.is-trash:hover {
+  color:#922e33 !important;background:#fce5e6;
+}
+/* Portal de acciones: no lo corta el overflow de las celdas. */
+.op-row-action-menu {
+  position:fixed;z-index:2000;display:grid;gap:3px;width:176px;padding:6px;
+  border:1px solid #e1e6e9;border-radius:10px;background:white;
+  box-shadow:0 9px 28px rgba(27,39,49,.15);font:500 13px/19px Inter,sans-serif;
+}
+.op-row-action-menu > :is(a,button) {
+  display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px;
+  border:0;border-radius:6px;background:transparent;color:#334652;
+  font:inherit;text-decoration:none;text-align:left;cursor:pointer;
+}
+.op-row-action-menu > :is(a,button):hover,.op-row-action-menu > :is(a,button):focus-visible {
+  background:#f0f3f5;outline-offset:-2px;text-decoration:none;
+}
+.op-row-action-menu > .op-action-danger {color:#b33d42;}
+.op-row-action-menu > .op-action-danger:hover {background:#fff0f0;}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-actions-trigger {
+  cursor:pointer;
+}
+/* Las cuatro pantallas relacionadas comparten el canvas, filtros y filas;
+   se conservan todas sus columnas propias y se permite scroll horizontal
+   en pantallas estrechas para no ocultar datos de negocio. */
+.app-root .app-body.is-opportunities .page.op-reference-related .op-related-toolbar {
+  flex-wrap:wrap;align-items:center;gap:12px;
+}
+.app-root .app-body.is-opportunities .page.op-reference-related .op-related-toolbar .op-phase-tabs {
+  flex:0 1 auto;max-width:100%;overflow-x:auto;min-height:38px;scrollbar-width:thin;
+}
+.app-root .app-body.is-opportunities .page.op-reference-related .op-related-toolbar .op-searchbar {
+  flex:1 1 270px;min-width:0;justify-content:flex-end;flex-wrap:wrap;
+}
+.app-root .app-body.is-opportunities .page.op-reference-related .op-related-toolbar .op-searchbar .op-search {
+  flex:1 1 170px;max-width:260px;min-width:145px;
+}
+.app-root .app-body.is-opportunities .page.op-reference-related .op-date-range-trigger {
+  max-width:150px;
+}
+.app-root .app-body.is-opportunities .page.op-reference-related .op-data-table {
+  table-layout:auto;
+  min-width:820px;
+}
+.app-root .app-body.is-opportunities .page.op-reference-related .op-data-table :is(th,td) {
+  display:table-cell;
+  width:auto;
+}
+.app-root .app-body.is-opportunities .page.op-reference-related .op-data-table :is(.op-col-client,.commission-col-client) {
+  width:24%;min-width:170px;
+}
+.app-root .app-body.is-opportunities .page.op-reference-related .op-data-table .op-col-product {
+  width:22%;min-width:145px;
+}
+.app-root .app-body.is-opportunities .page.op-reference-related .op-data-table :is(.op-col-open,.commission-col-open) {
+  width:40px;min-width:40px;text-align:center;padding-inline:5px;
+}
+.app-root .app-body.is-opportunities .page.op-reference-related .op-data-table .op-col-id {min-width:82px;}
+.app-root .app-body.is-opportunities .page.op-reference-related .op-data-table :is(.op-col-date,.orders-col-date,.clients-col-date) {min-width:100px;}
+.app-root .app-body.is-opportunities .page.op-reference-related .op-data-table :is(.op-col-status,.orders-col-payment,.orders-col-factory,.commission-col-status) {min-width:112px;}
+.app-root .app-body.is-opportunities .page.op-reference-related .op-table-footer {
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;
+  gap:10px 18px;
+}
+.app-root .app-body.is-opportunities .page.op-reference-related .op-table-footer .crm-trash-link {margin-left:auto;}
+.app-root .app-body.is-opportunities .page.op-reference-related .op-table-footer :is(.quote-footer-note,.clients-footer-note,.orders-footer-note,.commission-footer-note) {
+  color:#75838d;font-size:11px;font-weight:400;
+}
+.app-root .app-body.is-opportunities .page.op-reference-related .commission-banners {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 20px;
+}
+.app-root .app-body.is-opportunities .page.op-reference-related .commission-banner {
+  background:#f8f9fa !important;background-image:none !important;
+  border:1px solid #e4e9ec;border-radius:12px;box-shadow:none;
+  min-height:112px;padding:16px;gap:8px;
+}
+.app-root .app-body.is-opportunities .page.op-reference-related .commission-banner::before,
+.app-root .app-body.is-opportunities .page.op-reference-related .commission-banner::after {display:none;}
+.app-root .app-body.is-opportunities .page.op-reference-related .commission-banner-value {color:#002d59;font-size:26px;}
+.app-root .app-body.is-opportunities .page.op-reference-related .commission-toolbar {
+  display:flex;align-items:center;gap:12px;flex:1 1 240px;min-width:0;
+  justify-content:flex-end;margin:0;padding:0;
+}
+@media(max-width:760px) {
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-table-footer {gap:12px;}
+  .app-root .app-body.is-opportunities .page.op-reference-related .op-related-toolbar .op-phase-tabs {width:100%;}
+  .app-root .app-body.is-opportunities .page.op-reference-related .op-related-toolbar .op-searchbar .op-search {max-width:none;flex-basis:100%;}
+  .app-root .app-body.is-opportunities .page.op-reference-related .commission-banners {grid-template-columns:1fr;gap:10px;}
+  .app-root .app-body.is-opportunities .page.op-reference-related .commission-toolbar {flex-wrap:wrap;justify-content:flex-start;}
+}
