@@ -174,6 +174,7 @@ export default function App({ onSecureLogout }: { onSecureLogout?: () => Promise
   const vpsPreview=import.meta.env.VITE_APP_MODE==='vps-preview';
   const [open,setOpen]=useState(false);
   const [collapsed,setCollapsed]=useState(false);
+  const [detailExpanded,setDetailExpanded]=useState(false);
   const [viewExited,setViewExited]=useState(()=>{try{return sessionStorage.getItem(PREVIEW_EXIT_KEY)==='1'}catch{return false}});
   const signOut=()=>{
     if (onSecureLogout) {
@@ -198,7 +199,7 @@ export default function App({ onSecureLogout }: { onSecureLogout?: () => Promise
   const onDashboard = location.pathname === '/';
   const onOpportunities = location.pathname === '/oportunidades';
   const onOpportunityDetail = /^\/oportunidades\/(?!nueva(?:\/|$))[^/]+\/?$/.test(location.pathname);
-  useEffect(()=>{if(onOpportunityDetail)setOpen(false);},[onOpportunityDetail]);
+  useEffect(()=>{setDetailExpanded(false);if(onOpportunityDetail)setOpen(false);},[onOpportunityDetail]);
   const onQuotesList = location.pathname === '/presupuestos';
   const onClientsList = location.pathname === '/clientes';
   const onOrdersList = location.pathname === '/pedidos';
@@ -218,7 +219,7 @@ export default function App({ onSecureLogout }: { onSecureLogout?: () => Promise
     <button type="button" onClick={returnToCrm}>Volver al CRM</button>
   </main></div>;
   return <div className={'app-root'+(onOpportunityDetail?' crm-opportunity-focus':'')}>
-    <Sidebar mobileOpen={open} onClose={()=>setOpen(false)} collapsed={collapsed} onToggle={()=>setCollapsed(x=>!x)}/>
+    <Sidebar mobileOpen={open} onClose={()=>setOpen(false)} collapsed={onOpportunityDetail?!detailExpanded:collapsed} onToggle={()=>onOpportunityDetail?setDetailExpanded(x=>!x):setCollapsed(x=>!x)}/>
     <div className={'app-body' + (onDashboard ? ' is-dashboard' : '') + (isCompactList ? ' is-opportunities' : '') + (onQuotesList ? ' is-quotes' : '') + (onClientsList ? ' is-clients' : '') + (onOrdersList ? ' is-orders' : '') + (onCommissionsList ? ' is-commissions' : '') + (onAgendaList ? ' is-agenda' : '') + (onResultsList ? ' is-results' : '') + (onFinance ? ' is-finance' : '') + (onCatalog ? ' is-catalog' : '') + (onConfiguration ? ' is-configuration' : '') + (onTransport ? ' is-transport' : '') + (onFactory ? ' is-factory' : '')}>
       <button type="button" className="dashboard-mobile-menu" aria-label="Abrir menú lateral" onClick={()=>setOpen(true)}><Menu size={21}/></button>
       {!onDashboard&&<div className="crm-global-utility"><CrmTopActions onSignOut={signOut} showDate/></div>}
