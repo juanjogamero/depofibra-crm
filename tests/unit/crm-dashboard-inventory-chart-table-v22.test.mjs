@@ -8,7 +8,7 @@ test('Referencia zona 2: única gráfica verde/limón con tooltip, filtros infer
   const css=read('src/crm-dashboard-inventory-v22.css');
   assert.match(src,/inventory-chart-panel inventory-chart-refined/);
   assert.match(src,/inventory-chart-legend/);
-  assert.match(src,/inventory-graph-tooltip/);
+  assert.match(src,/inventory-floating-tooltip/);
   assert.match(src,/inventory-chart-controls/);
   assert.match(src,/inventory-periods/);
   assert.match(src,/setPeriod\('weeks'\)/);
@@ -32,7 +32,7 @@ test('Referencia zona 3: pestañas funcionales filtran por estados y preservan f
   assert.match(src,/o\.status==='Por presupuestar'/);
   assert.match(src,/o\.status==='Seguimiento'/);
   assert.match(src,/o\.status==='Aceptada'\|\|o\.status==='Perdida'/);
-  assert.match(src,/const latest=filtered\.slice\(0,7\)/);
+  assert.match(src,/const latest=filtered\.slice\(0,20\)/);
   assert.match(src,/to=\{'\/oportunidades\/'\+o\.id\}/);
   assert.match(src,/aria-live="polite"/);
   assert.match(css,/inventory-table-filters/);
