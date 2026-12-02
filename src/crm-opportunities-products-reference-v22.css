@@ -1,0 +1,728 @@
+/* DEPOFIBRA CRM V22 · Oportunidades · referencia Products aportada por Dirección
+ * 02/12/2026 · PROPUESTO / SOLO PREVIEW GitHub Pages · NO PROD V21.
+ * Réplica compositiva: superficie grande y redondeada; heading + alta arriba;
+ * pestañas de navegación editorial; filtros/chips a la izquierda; buscador +
+ * controles a la derecha; tabla amplia con cabecera gris; filas blancas finas;
+ * alternancia tabla/tarjetas, exportación, fecha, filtros y papelera conservados.
+ * Color corporativo #002d59/#01488e; sin inventar costes ni datos.
+ */
+.app-root .app-body.is-opportunities .app-main {
+  background:#f1f3f5 !important;
+  background-image:none !important;
+  min-height:0;
+  overflow:hidden;
+}
+.app-root .app-body.is-opportunities .app-main > .page.page-opportunities.op-products-reference-v22 {
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  width:100%;
+  max-width:none;
+  height:100%;
+  min-height:0;
+  max-height:100%;
+  padding:clamp(16px,2.1vw,28px) !important;
+  margin:0;
+  overflow:hidden;
+  background:#f1f3f5 !important;
+  background-image:none !important;
+  font-family:Inter,Arial,sans-serif;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 * {box-sizing:border-box;}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-canvas {
+  position:relative;
+  display:flex;
+  flex:1 1 0;
+  flex-direction:column;
+  width:100%;
+  min-width:0;
+  min-height:0;
+  max-width:1600px;
+  margin:0 auto;
+  padding:clamp(19px,2vw,30px) clamp(20px,2.2vw,32px) 18px;
+  background:#fff;
+  border:1px solid #e8ebee;
+  border-radius:23px;
+  box-shadow:0 10px 30px rgba(27,38,47,.052);
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-screen-heading {
+  display:flex;
+  flex:0 0 auto;
+  align-items:flex-start;
+  justify-content:space-between;
+  min-height:0;
+  gap:20px;
+  margin:0 0 16px;
+  padding:0;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-heading-copy {
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  min-width:0;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-heading-copy h1 {
+  margin:0;
+  color:#1e2932;
+  font:700 clamp(23px,2.2vw,28px)/1.22 "Plus Jakarta Sans",Inter,sans-serif;
+  letter-spacing:-.03em;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-heading-copy p {
+  margin:0;
+  color:#8a959d;
+  font:400 12px/18px Inter,sans-serif;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-heading-actions {
+  display:flex;
+  flex:0 0 auto;
+  align-items:center;
+  gap:10px;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-new-button {
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  min-height:40px;
+  padding:9px 16px;
+  border:1px solid #01488e;
+  border-radius:999px;
+  background:#01488e;
+  color:#fff;
+  box-shadow:0 4px 11px rgba(1,72,142,.15);
+  font:600 12px/20px Inter,sans-serif;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:background .17s ease, box-shadow .17s ease, transform .17s ease;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-new-button:hover {
+  background:#002d59;
+  border-color:#002d59;
+  box-shadow:0 6px 15px rgba(0,45,89,.18);
+  transform:translateY(-1px);
+}
+/* Primera barra de pestañas igual que la referencia: texto, subrayado, línea. */
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-nav {
+  display:flex;
+  align-items:flex-end;
+  flex:0 0 auto;
+  gap:clamp(17px,2.2vw,34px);
+  width:100%;
+  min-width:0;
+  min-height:39px;
+  margin:0 0 18px;
+  padding:0;
+  border-bottom:1px solid #edf0f2;
+  background:transparent;
+  overflow-x:auto;
+  scrollbar-width:thin;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-nav > :is(a,span) {
+  display:inline-flex;
+  flex:0 0 auto;
+  align-items:center;
+  min-height:39px;
+  padding:4px 1px 11px;
+  margin-bottom:-1px;
+  color:#78858d;
+  border-bottom:2px solid transparent;
+  white-space:nowrap;
+  text-decoration:none;
+  font:500 12.5px/20px Inter,sans-serif;
+  transition:color .18s ease, border-color .18s ease;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-nav .op-reference-nav-current {
+  color:#01488e;
+  border-bottom-color:#01488e;
+  font-weight:600;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-nav a:hover {
+  color:#01488e;
+  border-bottom-color:#bdd7eb;
+}
+/* Segunda barra: presets reales / estado / búsqueda / filtros / vistas. */
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-toolbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex:0 0 auto;
+  gap:16px;
+  width:100%;
+  min-width:0;
+  margin:0 0 16px;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-segments {
+  display:flex;
+  flex:0 0 auto;
+  align-items:center;
+  min-width:0;
+  gap:8px;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-phase-tabs {
+  display:flex;
+  flex:0 0 auto;
+  align-items:center;
+  flex-wrap:nowrap;
+  gap:4px;
+  min-width:0;
+  margin:0;
+  padding:0;
+  border:0;
+  background:transparent;
+  overflow:visible;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-phase-tab {
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  flex:0 0 auto;
+  min-height:33px;
+  margin:0;
+  padding:6px 10px;
+  border:1px solid transparent;
+  border-radius:8px;
+  background:#f7f8f9;
+  color:#596771;
+  font:500 12px/18px Inter,sans-serif;
+  box-shadow:none;
+  transition:background .16s ease,color .16s ease;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-phase-tab strong {
+  display:inline;
+  width:auto;
+  min-width:0;
+  height:auto;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:#98a3aa;
+  font:500 11px/18px Inter,sans-serif;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-phase-tab.is-active {
+  border-color:#e5e9ec;
+  background:#fff;
+  color:#002d59;
+  box-shadow:0 1px 5px rgba(32,44,55,.07);
+  font-weight:600;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-phase-tab.is-active strong {
+  color:#58718b;
+  background:transparent;
+  font-weight:600;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-phase-tab:hover:not(.is-active) {
+  border-color:#eef1f3;
+  background:#eef2f5;
+  color:#01488e;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-state-select {
+  position:relative;
+  display:flex;
+  flex:0 0 auto;
+  align-items:center;
+  min-height:35px;
+  padding:0;
+  margin:0;
+  border:1px solid #e5e9ed;
+  border-radius:8px;
+  background:#fff;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-state-select select {
+  min-height:34px;
+  max-width:150px;
+  padding:6px 23px 6px 11px;
+  appearance:none;
+  border:0;
+  outline-offset:2px;
+  background:transparent;
+  color:#5d6e79;
+  font:500 12px/20px Inter,sans-serif;
+  cursor:pointer;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-state-select svg {
+  position:absolute;
+  right:8px;
+  top:calc(50% - 7px);
+  pointer-events:none;
+  color:#80919d;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-searchbar {
+  display:flex;
+  flex:1 1 auto;
+  justify-content:flex-end;
+  align-items:center;
+  min-width:0;
+  gap:10px;
+  min-height:38px;
+  margin:0;
+  padding:0;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-search {
+  display:flex;
+  flex:0 1 248px;
+  align-items:center;
+  min-width:155px;
+  width:248px;
+  max-width:248px;
+  height:38px;
+  padding:0 11px;
+  border:1px solid #e2e8ec;
+  border-radius:8px;
+  background:#f8f9fa;
+  color:#87969e;
+  box-shadow:none;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-search input {
+  min-width:0;
+  height:100%;
+  padding:0;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:#314756;
+  font:400 12px/20px Inter,sans-serif;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-search:focus-within {
+  border-color:#98bad5;
+  background:#fff;
+  box-shadow:0 0 0 3px rgba(1,72,142,.07);
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-searchbar-actions {
+  display:flex;
+  flex:0 0 auto;
+  align-items:center;
+  justify-content:flex-end;
+  gap:6px;
+  min-width:0;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 :is(.op-date-range-trigger,.op-filter-toggle,.op-export-button,.op-reset-filters) {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 auto;
+  gap:6px;
+  min-height:36px;
+  padding:7px 9px;
+  border:1px solid transparent;
+  border-radius:8px;
+  background:#fff;
+  color:#6d7f89;
+  box-shadow:none;
+  font:500 12px/20px Inter,sans-serif;
+  cursor:pointer;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-date-range-trigger {max-width:90px;}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-date-range-trigger span {
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 :is(.op-date-range-trigger,.op-filter-toggle,.op-export-button):hover {
+  background:#f4f7f9;
+  color:#01488e;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-filter-toggle.is-active,
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-date-range-trigger.has-range {
+  background:#eef4f9;
+  color:#01488e;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-export-button:disabled {
+  opacity:.45;
+  cursor:default;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reset-filters {
+  color:#01488e;
+  font-weight:600;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-views {
+  display:inline-flex;
+  align-items:center;
+  gap:2px;
+  padding:3px;
+  border:1px solid #edf0f3;
+  border-radius:9px;
+  background:#f8f9fa;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-views button {
+  display:grid;
+  place-items:center;
+  flex:0 0 31px;
+  width:31px;
+  height:31px;
+  padding:0;
+  border:0;
+  border-radius:6px;
+  background:transparent;
+  color:#8b9ba7;
+  cursor:pointer;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-views button.is-current {
+  color:#01488e;
+  background:#fff;
+  box-shadow:0 1px 5px rgba(35,51,60,.08);
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-advanced-filters {
+  position:relative;
+  z-index:12;
+  flex:0 0 auto;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:flex-end;
+  gap:12px;
+  padding:12px;
+  margin:-4px 0 13px;
+  border:1px solid #e7ecee;
+  border-radius:10px;
+  background:#fafbfc;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-date-range-control {position:relative;}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-date-popover {
+  z-index:42;
+  top:calc(100% + 8px);
+  right:0;
+  left:auto;
+  box-shadow:0 12px 30px rgba(28,48,60,.12);
+}
+/* Tabla de la referencia: gran protagonista, sin paneles interiores ni barras azules. */
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-table-panel {
+  display:flex;
+  flex:1 1 0;
+  flex-direction:column;
+  align-self:stretch;
+  width:100%;
+  min-width:0;
+  min-height:0;
+  max-height:none;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:#fff;
+  box-shadow:none;
+  overflow:hidden;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-table-scroll {
+  display:block;
+  flex:1 1 0;
+  width:100%;
+  min-width:0;
+  min-height:0;
+  max-height:none;
+  overflow-x:hidden;
+  overflow-y:auto;
+  scrollbar-color:#ccd5da transparent;
+  scrollbar-width:thin;
+  overscroll-behavior:contain;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-data-table {
+  width:100%;
+  min-width:0;
+  table-layout:fixed;
+  border-collapse:separate;
+  border-spacing:0;
+  background:#fff;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-data-table thead th {
+  position:sticky;
+  z-index:4;
+  top:0;
+  height:44px;
+  padding:11px 12px;
+  border:0;
+  border-bottom:1px solid #e9edf0;
+  background:#f3f5f7;
+  box-shadow:none;
+  color:#667681;
+  text-align:left;
+  text-transform:uppercase;
+  letter-spacing:.015em;
+  font:600 11px/18px Inter,sans-serif;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-col-client {width:29%;}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-col-product {width:27%;}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-col-city {width:14%;}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-col-status {width:15%;}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-col-date {width:12%;}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-col-open {width:3%;text-align:center;}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-data-table tbody tr {
+  height:66px;
+  cursor:pointer;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-data-table tbody td {
+  height:66px;
+  padding:10px 12px;
+  border:0;
+  border-bottom:1px solid #edf0f2;
+  background:#fff !important;
+  box-shadow:none;
+  color:#526473;
+  vertical-align:middle;
+  font:400 12px/18px Inter,sans-serif;
+  transition:background-color .18s ease;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-data-table tbody tr:hover td,
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-data-table tbody tr:focus-within td {
+  background:#f8fafb !important;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-client-cell {
+  display:flex;
+  align-items:center;
+  min-width:0;
+  gap:11px;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-client-cell .initials {
+  display:grid;
+  place-items:center;
+  flex:0 0 34px;
+  width:34px;
+  height:34px;
+  border:0;
+  border-radius:8px;
+  background:#edf2f4;
+  color:#365a72;
+  font:700 11px/16px Inter,sans-serif;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-client-copy {
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  gap:4px;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-data-table .op-client-name,
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-data-table .op-product {
+  display:block;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  color:#2b3841;
+  font:600 12.6px/18px Inter,sans-serif;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-data-table .op-client-name:hover {color:#01488e;}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-data-table :is(.op-client-sub,.op-product-sub) {
+  display:block;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  color:#929da5;
+  font:400 11px/15px Inter,sans-serif;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference {
+  color:#8a99a1;
+  font:500 11px/15px Inter,sans-serif;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-location,
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 time {
+  display:block;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  color:#607481;
+  font:400 12px/18px Inter,sans-serif;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-status-pill {
+  display:inline-flex;
+  max-width:100%;
+  align-items:center;
+  min-height:25px;
+  padding:4px 8px;
+  border:0;
+  border-radius:6px;
+  color:#576875;
+  background:#f0f3f4;
+  font:600 11px/17px Inter,sans-serif;
+  text-overflow:ellipsis;
+  overflow:hidden;
+  white-space:nowrap;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-status-pill.is-new {background:#e8f3fb;color:#235e87;}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-status-pill.is-working {background:#eef1f3;color:#526b77;}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-status-pill.is-quote {background:#fff5e8;color:#8b6a36;}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-status-pill.is-sent {background:#efedf8;color:#635989;}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-status-pill.is-won {background:#e9f5ed;color:#367353;}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-status-pill.is-lost {background:#f9eded;color:#a45e61;}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-row-open,
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .crm-trash-restore {
+  display:inline-grid;
+  place-items:center;
+  width:32px;
+  height:32px;
+  padding:0;
+  margin:0;
+  border:0;
+  border-radius:7px;
+  background:transparent;
+  color:#74858f;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 :is(.op-row-open,.crm-trash-restore):hover {
+  background:#eef3f6;
+  color:#01488e;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-table-footer {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex:0 0 auto;
+  min-height:52px;
+  margin:0;
+  padding:11px 2px 0;
+  border:0;
+  background:#fff;
+  color:#8a969e;
+  font:400 12px/18px Inter,sans-serif;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-table-footer strong {
+  font:600 12px/18px Inter,sans-serif;
+  color:#4f6574;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-load-more {
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  min-height:31px;
+  margin-left:auto;
+  padding:5px 9px;
+  border:0;
+  border-radius:7px;
+  background:transparent;
+  color:#01488e;
+  cursor:pointer;
+  font:600 12px/18px Inter,sans-serif;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-load-more:hover {background:#edf4f9;}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-table-footer .crm-trash-link {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  flex:0 0 auto;
+  min-height:32px;
+  padding:5px 8px;
+  margin:0 0 0 auto;
+  border:0;
+  border-radius:7px;
+  background:transparent;
+  color:#6a7b86;
+  font:500 12px/18px Inter,sans-serif;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-table-footer .crm-trash-link::before {display:none;}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-table-footer .crm-trash-link:hover {
+  background:#f0f3f5;
+  color:#01488e;
+}
+/* Vista tarjetas: misma información/rutas, sin otra lógica de ventas. */
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-card-list {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+  padding:8px 0 14px;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-card {
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  min-width:0;
+  padding:17px;
+  border:1px solid #e5eaed;
+  border-radius:13px;
+  background:#fff;
+  box-shadow:0 2px 8px rgba(25,41,53,.04);
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-card-head {
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-card-head .initials {
+  display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#edf2f4;color:#365a72;font-size:12px;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-card-name {
+  display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#263743;font:600 14px/21px Inter,sans-serif;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-card small {
+  color:#8a969e;font:400 12px/18px Inter,sans-serif;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-card p {
+  color:#4d6574;margin:0;font:400 13px/20px Inter,sans-serif;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-card-end {
+  display:flex;align-items:center;justify-content:space-between;gap:8px;color:#758692;font:400 12px/18px Inter,sans-serif;margin-top:auto;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-card-end time {display:inline;}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-card-actions {
+  padding-top:10px;border-top:1px solid #edf0f2;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-card-actions :is(a,button) {
+  display:inline-flex;align-items:center;gap:6px;padding:4px 0;border:0;background:transparent;color:#01488e;font:600 12px/18px Inter,sans-serif;cursor:pointer;
+}
+.app-root .app-body.is-opportunities .page.op-products-reference-v22 .sr-only {
+  position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;
+}
+@media(min-width:1200px) and (max-width:1510px) {
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-toolbar {flex-wrap:wrap;row-gap:10px;}
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-searchbar {flex:1 1 auto;}
+}
+@media(max-width:1199px) {
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-toolbar {
+    flex-direction:column;align-items:stretch;gap:12px;
+  }
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-segments {
+    width:100%;overflow-x:auto;scrollbar-width:thin;
+  }
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-searchbar {
+    justify-content:space-between;flex:0 0 auto;width:100%;
+  }
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-search {
+    flex:1 1 auto;max-width:none;
+  }
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-card-list {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+@media(max-width:960px) {
+  .app-root .app-body.is-opportunities .app-main {height:auto!important;overflow-y:auto!important;}
+  .app-root .app-body.is-opportunities .app-main > .page.page-opportunities.op-products-reference-v22 {
+    display:block;height:auto!important;max-height:none!important;min-height:100%;overflow:visible;
+  }
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-canvas {
+    min-height:calc(100vh - 60px);height:auto;overflow:visible;
+  }
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-table-panel {flex:0 0 auto;}
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-table-scroll {overflow-y:visible;}
+}
+@media(max-width:760px) {
+  .app-root .app-body.is-opportunities .app-main > .page.page-opportunities.op-products-reference-v22 {padding:12px!important;}
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-canvas {
+    padding:19px 16px 16px;border-radius:16px;
+  }
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-screen-heading {
+    flex-wrap:wrap;gap:13px;margin:0 0 12px;padding:0;
+  }
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-heading-copy h1 {font-size:23px;}
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-heading-actions {width:100%;}
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-new-button {width:100%;justify-content:center;min-height:42px;}
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-nav {gap:20px;margin-bottom:15px;}
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-toolbar {gap:11px;}
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-searchbar {flex-wrap:wrap;gap:8px;}
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-search {
+    width:100%;flex:1 1 100%;max-width:none;min-height:43px;height:43px;
+  }
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-search input {font-size:16px;}
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-searchbar-actions {
+    width:100%;justify-content:flex-start;flex-wrap:wrap;gap:7px;
+  }
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-views {margin-left:auto;}
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-card-list {grid-template-columns:1fr;}
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-data-table .op-col-city,
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-data-table .op-col-date {display:none;}
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-col-client {width:46%;}
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-col-product {width:29%;}
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-col-status {width:20%;}
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-col-open {width:5%;}
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-data-table thead th {font-size:10px;padding:8px;}
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-data-table tbody td {padding:10px 8px;font-size:12px;}
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-table-footer {
+    flex-wrap:wrap;gap:5px 9px;padding-top:12px;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .app-root .app-body.is-opportunities .page.op-products-reference-v22 :is(button,a,td) {transition:none!important;}
+}
