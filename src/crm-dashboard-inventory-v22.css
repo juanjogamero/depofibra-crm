@@ -2725,3 +2725,95 @@
   .inventory-dashboard .inventory-latest-refined .inventory-list-scroll-rail {background:Canvas;border:1px solid CanvasText;forced-color-adjust:none;}
   .inventory-dashboard .inventory-latest-refined .inventory-list-scroll-thumb {background:CanvasText;forced-color-adjust:none;}
 }
+
+
+/* REG-CRM-V22-DASHBOARD-COMMERCIAL-TABLE-0212
+ * Misma cabecera, filas y etiquetas de los listados comerciales.
+ * La barra ocupa una columna real de la retícula, nunca queda detrás del pie. */
+.inventory-dashboard .inventory-latest-refined .inventory-table-wrap {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto minmax(0,1fr);
+  column-gap:6px;
+  min-height:0;
+  padding:0;
+  overflow:hidden;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-table-wrap.has-rows-overflow {
+  grid-template-columns:minmax(0,1fr) 12px;
+  padding-right:0;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-list-head {
+  grid-column:1;grid-row:1;
+  box-sizing:border-box;
+  min-height:40px;
+  padding:10px 8px;
+  margin:0;
+  border:0;
+  border-radius:7px;
+  background:#f1f3f5;
+  color:#566570;
+  font:600 12px/18px Inter,sans-serif;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-list-head > span {min-width:0;}
+.inventory-dashboard .inventory-latest-refined .inventory-list-rows {
+  grid-column:1;grid-row:2;
+  min-width:0;min-height:0;height:100%;
+  overflow-y:auto !important;
+  scrollbar-width:none;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-list-rows:focus-visible {outline:2px solid #01488e;outline-offset:-2px;}
+.inventory-dashboard .inventory-latest-refined .inventory-list-scroll-rail {
+  grid-column:2;grid-row:2;
+  position:relative;inset:auto;align-self:stretch;
+  height:auto;min-height:0;width:12px;
+  z-index:2;
+  border-radius:8px;
+  background:#e9edf0;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-list-scroll-thumb {
+  left:2px;right:2px;background:#8195a5;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-opportunity-row,
+.inventory-dashboard .inventory-latest-refined .inventory-opportunity-row:nth-child(even) {
+  flex:0 0 auto;min-height:64px;
+  padding:10px 8px;
+  border-bottom:1px solid #edf0f2;
+  background:#fff;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-opportunity-row:hover {background:#f5f7f8;}
+.inventory-dashboard .inventory-latest-refined .inventory-contact-avatar {
+  width:32px;height:32px;flex-basis:32px;
+  border-radius:8px;background:#eef2f5;color:#426078;
+  font:600 12px/18px Inter,sans-serif;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-contact-name strong,
+.inventory-dashboard .inventory-latest-refined .inventory-product-cell strong {
+  display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  color:#2b3841;font:600 12px/18px Inter,sans-serif;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-product-cell {display:flex;flex-direction:column;gap:3px;}
+.inventory-dashboard .inventory-latest-refined .inventory-contact-name small,
+.inventory-dashboard .inventory-latest-refined .inventory-product-cell small,
+.inventory-dashboard .inventory-latest-refined .inventory-date-cell,
+.inventory-dashboard .inventory-latest-refined .inventory-date-cell small {color:#657681;font:400 12px/18px Inter,sans-serif;}
+.inventory-dashboard .inventory-latest-refined .inventory-stage {
+  white-space:normal;overflow-wrap:normal;line-height:15px;
+  padding:4px 6px;border-radius:5px;text-align:left;
+  font-size:11px;font-weight:600;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-stage-quote {background:#fff3df;color:#82521b;border-color:#f5e6ca;}
+.inventory-dashboard .inventory-latest-refined .inventory-stage-sent {background:#eeeafe;color:#5a4392;border-color:#e4def6;}
+.inventory-dashboard .inventory-latest-refined .inventory-stage-progress {background:#edf1f2;color:#536b73;border-color:#e3e9eb;}
+.inventory-dashboard .inventory-latest-refined .inventory-list-foot {flex:0 0 auto;}
+.inventory-dashboard .inventory-latest-refined.is-sparse .inventory-table-wrap {grid-template-rows:auto auto;}
+.inventory-dashboard .inventory-latest-refined.is-sparse .inventory-opportunity-row {min-height:64px;height:auto;flex:0 0 auto;}
+@media(max-width:1099px), (max-height:599px) {
+  .inventory-dashboard .inventory-latest-refined:not(.is-sparse) .inventory-list-rows {
+    height:auto;max-height:320px !important;min-height:0;
+  }
+}
+@media (forced-colors:active){
+  .inventory-dashboard .inventory-latest-refined .inventory-list-scroll-rail {background:Canvas;border:1px solid CanvasText;forced-color-adjust:none;}
+  .inventory-dashboard .inventory-latest-refined .inventory-list-scroll-thumb {background:CanvasText;forced-color-adjust:none;}
+}

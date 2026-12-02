@@ -233,12 +233,12 @@ function LatestOpportunities({opportunities}:{opportunities:Opportunity[]}) {
   const rowsRef=useRef<HTMLDivElement>(null);
   const wrapRef=useRef<HTMLDivElement>(null);
   const dragOffset=useRef(0);
-  const [scrollMetrics,setScrollMetrics]=useState({height:0,total:0,top:0,offset:0});
+  const [scrollMetrics,setScrollMetrics]=useState({height:0,total:0,top:0});
   const syncRows=()=>{
     const el=rowsRef.current,wrap=wrapRef.current;
     if(!el||!wrap)return;
-    const next={height:el.clientHeight,total:el.scrollHeight,top:el.scrollTop,offset:el.getBoundingClientRect().top-wrap.getBoundingClientRect().top};
-    setScrollMetrics(old=>old.height===next.height&&old.total===next.total&&old.top===next.top&&old.offset===next.offset?old:next);
+    const next={height:el.clientHeight,total:el.scrollHeight,top:el.scrollTop};
+    setScrollMetrics(old=>old.height===next.height&&old.total===next.total&&old.top===next.top?old:next);
   };
   const maxScroll=Math.max(0,scrollMetrics.total-scrollMetrics.height);
   const hasOverflow=scrollMetrics.height>0&&maxScroll>1;
@@ -299,16 +299,16 @@ function LatestOpportunities({opportunities}:{opportunities:Opportunity[]}) {
     </div>
     <div ref={wrapRef} className={'inventory-table-wrap'+(hasOverflow?' has-rows-overflow':'')}>
       <div className="inventory-list-head"><span>Contacto</span><span>Producto</span><span>Estado</span><span>Entrada</span></div>
-      <div className="inventory-list-rows" id="inventory-latest-rows" ref={rowsRef} onScroll={syncRows} aria-live="polite">
+      <div className="inventory-list-rows" id="inventory-latest-rows" ref={rowsRef} onScroll={syncRows} tabIndex={0} role="region" aria-label="Listado desplazable de últimas oportunidades" aria-live="polite">
         {latest.map(o=>{
           const date=receivedDate(o);
           return <Link key={o.id} to={'/oportunidades/'+o.id} className="inventory-opportunity-row">
             <span className="inventory-contact-cell">
               <span className="inventory-contact-avatar">{initials(o.name)}</span>
-              <span className="inventory-contact-name"><strong title={o.name}>{o.name}</strong></span>
+              <span className="inventory-contact-name"><strong title={o.name}>{o.name}</strong><small>{o.id}</small></span>
             </span>
-            <span className="inventory-product-cell" title={o.product+' · '+o.capacity}>{o.product}{o.capacity?' · '+o.capacity:''}</span>
-            <span className={'inventory-stage inventory-stage-'+opportunityTone(o.status)}>{o.status}</span>
+            <span className="inventory-product-cell" title={o.product+' · '+o.capacity}><strong>{o.product}</strong>{o.capacity&&<small>{o.capacity}</small>}</span>
+            <span className={'inventory-stage inventory-stage-'+opportunityTone(o.status)} title={o.status}>{o.status==='Presupuesto enviado'?'Presupuestada':o.status}</span>
             <span className="inventory-date-cell" title={date.label+(date.hour?', '+date.hour:'')}>{date.date}{date.hour?<small>{date.hour}</small>:null}</span>
           </Link>;
         })}
@@ -316,7 +316,7 @@ function LatestOpportunities({opportunities}:{opportunities:Opportunity[]}) {
           {filter==='all'?'Todavía no hay oportunidades registradas.':'No hay oportunidades en este estado.'}
         </div>}
       </div>
-      {hasOverflow&&<div className="inventory-list-scroll-rail" role="scrollbar" tabIndex={0} aria-label="Desplazar últimas oportunidades" aria-controls="inventory-latest-rows" aria-orientation="vertical" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress*100)} style={{top:scrollMetrics.offset,height:scrollMetrics.height}}
+      {hasOverflow&&<div className="inventory-list-scroll-rail" role="scrollbar" tabIndex={0} aria-label="Desplazar últimas oportunidades" aria-controls="inventory-latest-rows" aria-orientation="vertical" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress*100)}
         onPointerDown={startScroll} onPointerMove={event=>{if(event.currentTarget.hasPointerCapture(event.pointerId))moveScroll(event);}} onKeyDown={scrollKey}>
         <span className="inventory-list-scroll-thumb" aria-hidden="true" style={{height:(thumbRatio*100)+'%',top:((1-thumbRatio)*progress*100)+'%'}}/>
       </div>}
