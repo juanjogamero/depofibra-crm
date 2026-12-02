@@ -1,15 +1,15 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard, Inbox, FileText, UsersRound, PackageCheck, Wallet,
   CalendarDays, BarChart3, ChartPie, Boxes, Settings2, Truck,
   ChevronDown, Menu, X, Factory,
   HelpCircle, ChevronsLeft, ChevronsRight,
-  UserRound, LogOut, ShieldCheck
+  UserRound, LogOut, ShieldCheck, Plus, Search
 } from 'lucide-react';
 import { useCrm } from './store';
 import { AppRoutes } from './views';
-import CrmTopActions from './CrmTopActions';
+import SidebarNotifications from './SidebarNotifications';
 
 type IconType = typeof LayoutDashboard;
 type NavItem = { label: string; path: string; icon: IconType; badge?: number };
@@ -38,10 +38,12 @@ function Brand() {
 function Sidebar({ mobileOpen, onClose, collapsed, onToggle, onSignOut }: { mobileOpen: boolean; onClose: () => void; collapsed: boolean; onToggle: () => void; onSignOut: () => void }) {
   const { role, data } = useCrm();
   const location = useLocation();
+  const navigate = useNavigate();
   const navRef = useRef<HTMLDivElement>(null);
   const [activePosition, setActivePosition] = useState<{ y: number; height: number; x: number; width: number; nested: boolean } | null>(null);
   const [resultsExpanded,setResultsExpanded] = useState(location.pathname.startsWith('/resultados'));
   const [accountOpen,setAccountOpen] = useState(false);
+  const [searchRequested,setSearchRequested] = useState(false);
   const [profile,setProfile] = useState<SidebarProfile>(()=>sidebarProfile(role));
   const lastPath=useRef(location.pathname);
   useEffect(()=>{
@@ -68,6 +70,19 @@ function Sidebar({ mobileOpen, onClose, collapsed, onToggle, onSignOut }: { mobi
     return ()=>{window.removeEventListener(PROFILE_UPDATE_EVENT,update);window.removeEventListener('storage',update)};
   },[role]);
   useEffect(()=>setAccountOpen(false),[location.pathname]);
+  useEffect(()=>{
+    if(!searchRequested||location.pathname!=='/')return;
+    const frame=window.requestAnimationFrame(()=>{
+      window.dispatchEvent(new Event('depofibra:focus-dashboard-search'));
+      setSearchRequested(false);
+    });
+    return ()=>window.cancelAnimationFrame(frame);
+  },[location.pathname,searchRequested]);
+  const openSidebarSearch=()=>{
+    if(location.pathname==='/')window.dispatchEvent(new Event('depofibra:focus-dashboard-search'));
+    else{setSearchRequested(true);navigate('/');}
+    onClose();
+  };
 
   // Medimos la opción seleccionada y movemos una única pastilla entre enlaces.
   // Esto evita el parpadeo de dos fondos al cambiar de página.
@@ -132,6 +147,9 @@ function Sidebar({ mobileOpen, onClose, collapsed, onToggle, onSignOut }: { mobi
     />
     <aside className={'sidebar sidebar-reference '+(mobileOpen?'is-open ':'')+(collapsed?'is-collapsed':'')}>
       <div className="sidebar-top"><Brand/><button type="button" className="sidebar-toggle" aria-label={collapsed?'Expandir menú lateral':'Contraer menú lateral'} title={collapsed?'Expandir menú':'Contraer menú'} onClick={onToggle}>{collapsed?<ChevronsRight size={17}/>:<ChevronsLeft size={17}/>}</button><button type="button" className="sidebar-close" aria-label="Cerrar menú" onClick={onClose}><X size={19}/></button></div>
+      {role==='direccion'&&<NavLink to="/oportunidades/nueva" onClick={onClose} className="sidebar-quick-create" title="Nueva oportunidad" aria-label="Nueva oportunidad">
+        <Plus size={19} strokeWidth={2.25}/><span>Nueva oportunidad</span>
+      </NavLink>}
       <div ref={navRef} className={'nav-scroll '+(activePosition?'has-active-indicator':'')+(activePosition?.nested?' has-nested-active':'')}>
         <div
           className="nav-selection-indicator"
@@ -170,6 +188,12 @@ function Sidebar({ mobileOpen, onClose, collapsed, onToggle, onSignOut }: { mobi
             {n.badge !== undefined && n.badge>0 && <span className="nav-count">{n.badge}</span>}
           </NavLink>)}
         </div>)}
+        {g.caption===(role==='direccion'?'ESPACIO DE TRABAJO':'ÁREA DEL FABRICANTE')&&<div className="sidebar-utility-group" key={g.caption+'-utilities'}>
+          <SidebarNotifications collapsed={collapsed} closeMobile={onClose}/>
+          {role==='direccion'&&<button type="button" className="nav-link sidebar-search-action" onClick={openSidebarSearch} aria-label="Buscar en el CRM" title="Buscar en el CRM">
+            <Search size={18} strokeWidth={1.9}/><span>Buscar en CRM</span>
+          </button>}
+        </div>}
       </div>
       <div className="sidebar-bottom sidebar-account-bottom">
         {accountOpen&&<nav id="sidebar-account-menu" className="sidebar-account-menu" aria-label="Opciones de la cuenta">
@@ -258,7 +282,6 @@ export default function App({ onSecureLogout }: { onSecureLogout?: () => Promise
   return <div className="app-root">
     <Sidebar mobileOpen={open} onClose={()=>setOpen(false)} collapsed={collapsed} onToggle={()=>setCollapsed(x=>!x)} onSignOut={signOut}/>
     <div className={'app-body' + (onDashboard ? ' is-dashboard' : '') + (isCompactList ? ' is-opportunities' : '') + (onQuotesList ? ' is-quotes' : '') + (onClientsList ? ' is-clients' : '') + (onOrdersList ? ' is-orders' : '') + (onCommissionsList ? ' is-commissions' : '') + (onAgendaList ? ' is-agenda' : '') + (onResultsList ? ' is-results' : '') + (onFinance ? ' is-finance' : '') + (onCatalog ? ' is-catalog' : '') + (onConfiguration ? ' is-configuration' : '') + (onTransport ? ' is-transport' : '') + (onFactory ? ' is-factory' : '')}>
-      <CrmTopActions onSignOut={signOut}/>
       <button type="button" className="dashboard-mobile-menu" aria-label="Abrir menú lateral" onClick={()=>setOpen(true)}><Menu size={21}/></button>
       <main className="app-main" id="main-content">
         {vpsPreview&&<div className="vps-preview-banner" role="status">
