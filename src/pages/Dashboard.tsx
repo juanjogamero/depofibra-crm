@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { ArrowRight, BarChart3, CalendarClock, CalendarDays, ChevronLeft, ChevronRight, Clock3, FileText, Plus, Search, Target, X } from 'lucide-react';
+import { ArrowRight, BarChart3, Clock3, FileText, PackageCheck, Search, Target, UsersRound, X } from 'lucide-react';
 import { useCrm } from '../store';
-import { dateText, dayDiff, today, type Opportunity, type Task } from '../domain';
+import { dateText, today, type Opportunity } from '../domain';
 
 function makeKey(year:number,month:number,date:number) {
   return year+'-'+String(month+1).padStart(2,'0')+'-'+String(date).padStart(2,'0');
@@ -71,280 +71,220 @@ function QuickSearch(){
     </div>}
   </div>;
 }
-function isPending(o:Opportunity) {
-  return o.status!=='Aceptada'&&o.status!=='Perdida';
-}
-function daysOpen(o:Opportunity) {
-  return dayDiff(o.createdAt);
-}
-function isOldPending(o:Opportunity) {
-  return isPending(o)&&(daysOpen(o)>=7||Boolean(o.nextDate&&o.nextDate<today()));
-}
-function needsAttention(o:Opportunity) {
-  return isPending(o)&&(o.status==='Nueva'||o.status==='Por presupuestar'||isOldPending(o));
-}
-function priority(o:Opportunity) {
-  return o.nextDate&&o.nextDate<today()?0:isOldPending(o)?1:o.status==='Nueva'?2:o.status==='Por presupuestar'?3:4;
-}
+
 function initials(name:string) {
-  const parts=name.replace(/\s*·\s*ejemplo$/i,'').trim().split(/\s+/).filter(Boolean);
-  return parts.length>1?(parts[0][0]+parts[parts.length-1][0]).toLocaleUpperCase('es-ES'):(parts[0]||'?').slice(0,2).toLocaleUpperCase('es-ES');
+  const clean=name.replace(/\s*·\s*ejemplo$/i,'').trim().split(/\s+/).filter(Boolean);
+  return clean.length>1?(clean[0][0]+clean[clean.length-1][0]).toLocaleUpperCase('es-ES'):(clean[0]||'?').slice(0,2).toLocaleUpperCase('es-ES');
 }
-function FocusRequests({opportunities}:{opportunities:Opportunity[]}) {
-  const sorted=[...opportunities].sort((a,b)=>(b.receivedAt||b.createdAt).localeCompare(a.receivedAt||a.createdAt));
-  const attention=sorted.filter(needsAttention).sort((a,b)=>priority(a)-priority(b)||a.createdAt.localeCompare(b.createdAt));
-  const items=[...attention,...sorted.filter(o=>!attention.some(urgent=>urgent.id===o.id))].slice(0,5);
-  return <section className="focus-card focus-requests" aria-labelledby="focus-requests-title">
-    <div className="focus-card-heading">
-      <div>
-        <h2 id="focus-requests-title">Oportunidades recientes y por atender</h2>
-        <p>Las últimas entradas y las que requieren seguimiento</p>
-      </div>
-      <Link to="/oportunidades" className="focus-inline-link">Ver todas <ArrowRight size={17}/></Link>
-    </div>
-    <div className="focus-requests-list">
-      {items.map(o=>{
-        const d=receivedDate(o);
-        const overdue=isPending(o)&&Boolean(o.nextDate&&o.nextDate<today());
-        const label=overdue?'Seguimiento vencido':o.status==='Nueva'?'Sin responder':isOldPending(o)?'Pendiente antiguo':o.status;
-        return <Link to={'/oportunidades/'+o.id} className="focus-request-row" key={o.id}>
-          <span className="focus-request-avatar" aria-hidden="true">{initials(o.name)}</span>
-          <span className="focus-request-detail">
-            <strong title={o.name+' · '+o.capacity}>{o.name}{o.capacity?' · '+o.capacity:''}</strong>
-            <small title={o.product+' · '+o.id}>{o.product}{o.id?' · '+o.id:''}</small>
-          </span>
-          <span className={'focus-request-status'+(overdue||o.status==='Nueva'||isOldPending(o)?' is-urgent':'')}>{label}</span>
-          <time className="focus-request-date" dateTime={o.receivedAt||o.createdAt} title={'Entrada: '+d.label+(d.hour?' a las '+d.hour:'')}>{d.date}</time>
-          <ArrowRight className="focus-request-arrow" size={16} aria-hidden="true"/>
-        </Link>;
-      })}
-      {!items.length&&<div className="focus-empty">No hay registros para mostrar ahora mismo. ¡Estás al día!</div>}
-    </div>
-    <div className="focus-requests-foot">Vista rápida · Abre una oportunidad para consultar su seguimiento</div>
-  </section>;
+function opportunityTone(status:Opportunity['status']):string {
+  if(status==='Nueva')return 'new';
+  if(status==='Aceptada')return 'won';
+  if(status==='Perdida')return 'lost';
+  if(status==='Por presupuestar')return 'quote';
+  if(status==='Presupuesto enviado')return 'sent';
+  return 'progress';
 }
-
-function MiniCalendar({ tasks }: { tasks: Task[] }) {
-  const base = new Date(today()+'T12:00:00');
-  const [month, setMonth] = useState(() => new Date(base.getFullYear(), base.getMonth(), 1));
-  const [selected, setSelected] = useState(today);
-  const [detailsOpen, setDetailsOpen] = useState(false);
-  const year = month.getFullYear();
-  const m = month.getMonth();
-  const offset = (new Date(year,m,1).getDay()+6)%7;
-  const dayCount = new Date(year,m+1,0).getDate();
-  const positions = Math.ceil((offset + dayCount)/7)*7;
-  const pendingTasks = tasks.filter(t=>!t.done);
-  const selectedTasks = pendingTasks.filter(t=>t.due===selected);
-  const monthTitle = month.toLocaleDateString('es-ES', { month:'long', year:'numeric' });
-  const weekdays = ['L','M','X','J','V','S','D'];
-  const agendaUrl = '/agenda?fecha=' + selected;
-  const move = (delta:number) => {
-    const next = new Date(year,m+delta,1);
-    setMonth(next);
-    setSelected(makeKey(next.getFullYear(),next.getMonth(),1));
-    setDetailsOpen(false);
-  };
-  const showDate = (date:string) => {
-    setSelected(date);
-    setDetailsOpen(true);
-  };
-  return <section className="hr-right-card hr-calendar vek2-card vek2-calendar focus-calendar" aria-labelledby="hr-calendar-heading">
-    <div className="hr-panel-heading hr-calendar-head">
-      <h2 id="hr-calendar-heading">Calendario</h2>
-      <div className="hr-month-selector">
-        <button type="button" onClick={()=>move(-1)} aria-label="Mes anterior"><ChevronLeft size={16}/></button>
-        <span>{monthTitle}</span>
-        <button type="button" onClick={()=>move(1)} aria-label="Mes siguiente"><ChevronRight size={16}/></button>
-      </div>
-    </div>
-    <div className="hr-calendar-weekdays">{weekdays.map((d,i)=><span key={i}>{d}</span>)}</div>
-    <div className="hr-calendar-days" key={year+"-"+m}>
-      {Array.from({length:positions},(_,i)=>{
-        const day=i-offset+1;
-        if(day<1||day>dayCount) return <span key={'blank-'+i} aria-hidden="true"/>;
-        const date=makeKey(year,m,day);
-        const count=pendingTasks.filter(t=>t.due===date).length;
-        const classes='hr-calendar-day'+(date===today()?' is-today':'')+(date===selected?' is-selected':'');
-        return <button key={date} type="button" className={classes} onClick={()=>showDate(date)}
-          aria-label={day+' de '+monthTitle+(count?', '+count+(count===1?' tarea pendiente':' tareas pendientes'):', sin tareas pendientes')+'. Ver detalles'}
-          aria-pressed={date===selected && detailsOpen}>
-          <span>{day}</span>{count>0&&<i aria-hidden="true"/>}
-        </button>;
-      })}
-    </div>
-    {detailsOpen&&<div className="hr-calendar-inspector" role="region" aria-label={'Tareas del '+dateText(selected)}>
-      <div className="hr-calendar-inspector-head">
-        <div><small>Agenda del día</small><strong>{dateText(selected)}</strong></div>
-        <button type="button" onClick={()=>setDetailsOpen(false)} aria-label="Cerrar detalles del calendario"><X size={16}/></button>
-      </div>
-      <div className="hr-calendar-inspector-list">
-        {selectedTasks.length ? selectedTasks.slice(0,2).map(t=>
-          <Link key={t.id} to={agendaUrl} className="hr-calendar-task-link" title={'Ver la tarea en Agenda: '+t.title}>
-            <span className="hr-calendar-task-dot" aria-hidden="true"/>
-            <span className="hr-calendar-task-copy"><strong>{t.title}</strong>{t.context&&<small>{t.context}</small>}</span>
-            <ArrowRight size={13} aria-hidden="true"/>
-          </Link>
-        ) : <p className="hr-calendar-no-tasks">No hay tareas pendientes en esta fecha.</p>}
-        {selectedTasks.length>2&&<span className="hr-calendar-task-more">Y {selectedTasks.length-2} más en Agenda</span>}
-      </div>
-      <Link className="hr-calendar-open-day" to={selectedTasks.length?agendaUrl:agendaUrl+'&nueva=1'}>
-        {selectedTasks.length?'Ver todas las tareas del día':'Crear tarea para este día'} <ArrowRight size={14}/>
-      </Link>
-    </div>}
-    <div className="hr-calendar-footer">
-      <span className="hr-selected-date">{dateText(selected)}</span>
-      <Link className="focus-calendar-create" to={agendaUrl+'&nueva=1'}><Plus size={13}/>Anotar tarea</Link>
-      <Link to={agendaUrl}>Ver agenda <ArrowRight size={13}/></Link>
-    </div>
-  </section>;
-}
-
-
-
-type PeriodMode='weeks'|'days';
-function OpportunityActivity({ opportunities }: {opportunities:Opportunity[]}) {
-  const [period,setPeriod]=useState<PeriodMode>('weeks');
-  const current=new Date(today()+'T12:00:00');
-  const monday=new Date(current.getFullYear(),current.getMonth(),current.getDate());
+type ChartPeriod='weeks'|'days'|'months';
+type GraphBin={id:string;label:string;detail:string;count:number};
+function ActivityLine({opportunities}:{opportunities:Opportunity[]}) {
+  const [period,setPeriod]=useState<ChartPeriod>('weeks');
+  const [hover,setHover]=useState<number|null>(null);
+  const reference=new Date(today()+'T12:00:00');
+  const monday=new Date(reference.getFullYear(),reference.getMonth(),reference.getDate());
   monday.setDate(monday.getDate()-(monday.getDay()+6)%7);
-  const items=Array.from({length:8},(_,i)=>{
-    const start=new Date(monday);
-    if(period==='weeks')start.setDate(start.getDate()-(7-i)*7);
-    else { start.setTime(current.getTime()); start.setDate(current.getDate()-(7-i)); }
-    const end=new Date(start);end.setDate(end.getDate()+(period==='weeks'?7:1));
+  const binCount=period==='months'?6:period==='days'?6:8;
+  const bins:GraphBin[]=Array.from({length:binCount},(_,i)=>{
+    let start:Date;
+    let end:Date;
+    if(period==='months'){
+      start=new Date(reference.getFullYear(),reference.getMonth()-(binCount-1-i),1);
+      end=new Date(start.getFullYear(),start.getMonth()+1,1);
+    }else if(period==='weeks'){
+      start=new Date(monday);
+      start.setDate(monday.getDate()-(binCount-1-i)*7);
+      end=new Date(start);
+      end.setDate(start.getDate()+7);
+    }else{
+      start=new Date(reference);
+      start.setDate(reference.getDate()-((binCount-1-i)*5+4));
+      end=new Date(start);
+      end.setDate(start.getDate()+5);
+    }
+    const from=makeKey(start.getFullYear(),start.getMonth(),start.getDate());
+    const until=makeKey(end.getFullYear(),end.getMonth(),end.getDate());
     const count=opportunities.filter(o=>{
       const key=(o.receivedAt||o.createdAt).slice(0,10);
-      return key>=makeKey(start.getFullYear(),start.getMonth(),start.getDate())
-        && key<makeKey(end.getFullYear(),end.getMonth(),end.getDate());
+      return key>=from&&key<until;
     }).length;
     return {
-      id: makeKey(start.getFullYear(),start.getMonth(),start.getDate()),
-      label:period==='weeks'
-        ?start.toLocaleDateString('es-ES',{day:'numeric',month:'short'}).replace('.','')
-        :start.toLocaleDateString('es-ES',{weekday:'short'}).replace('.',''),
-      detail:start.toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'}),
+      id:from,
+      label:period==='months'
+        ?start.toLocaleDateString('es-ES',{month:'short'}).replace('.','')
+        :start.toLocaleDateString('es-ES',{day:'numeric',month:'short'}).replace('.',''),
+      detail:period==='months'
+        ?start.toLocaleDateString('es-ES',{month:'long',year:'numeric'})
+        :start.toLocaleDateString('es-ES',{day:'numeric',month:'long'})+' – '+new Date(end.getTime()-86400000).toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'}),
       count
     };
   });
-  const max=Math.max(1,...items.map(x=>x.count));
-  const sum=items.reduce((acc,item)=>acc+item.count,0);
-  return <section className="quix-panel essential-activity" aria-labelledby="essential-activity-title">
-    <div className="essential-section-header">
-      <div className="essential-heading">
-        <BarChart3 size={19} aria-hidden="true"/>
-        <div><h2 id="essential-activity-title">Entradas de oportunidades</h2><p>{period==='weeks'?'Nuevas solicitudes por semana':'Nuevas solicitudes por día'}</p></div>
+  const max=Math.max(1,...bins.map(b=>b.count));
+  const coords=bins.map((b,i)=>({
+    x:36+i*(728/Math.max(1,bins.length-1)),
+    y:190-(b.count/max)*122
+  }));
+  const graphPath=coords.reduce((path,p,i)=>{
+    if(i===0)return 'M '+p.x+' '+p.y;
+    const prev=coords[i-1];
+    const mx=(prev.x+p.x)/2;
+    return path+' C '+mx+' '+prev.y+', '+mx+' '+p.y+', '+p.x+' '+p.y;
+  },'');
+  const areaPath=graphPath+' L '+coords[coords.length-1].x+' 190 L '+coords[0].x+' 190 Z';
+  const selected=hover!==null?hover:bins.length-1;
+  const selectedPoint=coords[selected], selectedBin=bins[selected];
+  const sum=bins.reduce((n,b)=>n+b.count,0);
+  return <section className="inventory-chart-panel" aria-labelledby="inventory-chart-heading">
+    <div className="inventory-panel-heading">
+      <div>
+        <div className="inventory-title-line"><BarChart3 size={18}/><h2 id="inventory-chart-heading">Evolución de oportunidades</h2></div>
+        <p>Solicitudes recibidas en el CRM</p>
       </div>
-      <select aria-label="Periodo de actividad" value={period} onChange={event=>setPeriod(event.target.value as PeriodMode)}>
-        <option value="weeks">Últimas 8 semanas</option>
-        <option value="days">Últimos 8 días</option>
-      </select>
-    </div>
-    <div className="essential-chart-total"><strong>{sum}</strong><span>entradas en el periodo</span></div>
-    <div className="essential-chart" role="group" aria-label={'Entradas registradas: '+items.map(item=>item.detail+' '+item.count).join(', ')}>
-      <div className="essential-chart-guides" aria-hidden="true"><span/><span/><span/></div>
-      <div className="essential-chart-bars">
-        {items.map((item,i)=><div className="essential-chart-entry" key={period+item.id}
-          tabIndex={0} aria-label={item.detail+': '+item.count+(item.count===1?' oportunidad':' oportunidades')}>
-          <span className="essential-chart-value">{item.count}</span>
-          <div className="essential-chart-bar-track">
-            <span className={'essential-chart-bar'+(i===7?' is-current':'')}
-              style={{height:(item.count?Math.max(8,Math.round(item.count/max*100)):2)+'%'}}/>
-          </div>
-          <span className="essential-chart-week">{item.label}</span>
-        </div>)}
+      <div className="inventory-periods" role="group" aria-label="Periodo de la gráfica">
+        <button type="button" className={period==='weeks'?'is-current':''} aria-pressed={period==='weeks'}
+          onClick={()=>{setPeriod('weeks');setHover(null);}}>8 semanas</button>
+        <button type="button" className={period==='days'?'is-current':''} aria-pressed={period==='days'}
+          onClick={()=>{setPeriod('days');setHover(null);}}>30 días</button>
+        <button type="button" className={period==='months'?'is-current':''} aria-pressed={period==='months'}
+          onClick={()=>{setPeriod('months');setHover(null);}}>6 meses</button>
       </div>
     </div>
-    <div className="essential-chart-footer"><span>Datos registrados en el CRM</span><Link to="/oportunidades">Ver oportunidades <ArrowRight size={14}/></Link></div>
+    <div className="inventory-chart-summary"><strong>{sum}</strong><span>entradas en el periodo</span></div>
+    <div className="inventory-line-figure">
+      <svg viewBox="0 0 800 238" preserveAspectRatio="none" role="img"
+        aria-label={'Evolución de oportunidades: '+bins.map(b=>b.detail+', '+b.count).join('; ')}>
+        <defs>
+          <linearGradient id="inventory-line-area" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stopColor="#b6cb9f" stopOpacity=".36"/>
+            <stop offset="100%" stopColor="#c5d5b5" stopOpacity=".025"/>
+          </linearGradient>
+        </defs>
+        {[68,129,190].map((y,i)=><g key={y}>
+          <line x1="36" x2="764" y1={y} y2={y} stroke="#dde5e2" strokeDasharray="3 7"/>
+          <text x="7" y={y+4} fill="#81908b" fontSize="12">{i===0?max:i===1?Math.round(max/2):0}</text>
+        </g>)}
+        <path d={areaPath} fill="url(#inventory-line-area)"/>
+        <path d={graphPath} fill="none" stroke="#90a97b" strokeWidth="3" vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="round"/>
+        {coords.map((p,i)=><circle key={bins[i].id} cx={p.x} cy={p.y} r={i===selected?5.5:3.2}
+          fill={i===selected?'#335e35':'#91ae82'} stroke="#fff" strokeWidth="2"
+          vectorEffect="non-scaling-stroke"/>)}
+        <line x1={selectedPoint.x} x2={selectedPoint.x} y1={selectedPoint.y} y2="190" stroke="#96b28c" strokeDasharray="4 5"/>
+        <g transform={'translate('+Math.max(68,Math.min(700,selectedPoint.x))+','+Math.max(14,selectedPoint.y-30)+')'}>
+          <rect x="-45" y="-25" width="90" height="27" rx="8" fill="#243a32"/>
+          <text x="0" y="-7" fill="#fff" fontSize="12" fontWeight="600" textAnchor="middle">{selectedBin.count} {selectedBin.count===1?'entrada':'entradas'}</text>
+        </g>
+      </svg>
+      <div className="inventory-graph-targets">
+        {bins.map((b,i)=><button type="button" key={b.id}
+          aria-label={b.detail+': '+b.count+(b.count===1?' oportunidad':' oportunidades')}
+          className={i===selected?'is-active':''}
+          onMouseEnter={()=>setHover(i)} onMouseLeave={()=>setHover(null)}
+          onFocus={()=>setHover(i)} onBlur={()=>setHover(null)}>
+          <span>{b.label}</span>
+        </button>)}
+      </div>
+    </div>
+    <div className="inventory-chart-foot">
+      <span>{selectedBin.detail} · {selectedBin.count} {selectedBin.count===1?'solicitud':'solicitudes'}</span>
+      <Link to="/oportunidades">Ver todas <ArrowRight size={15}/></Link>
+    </div>
   </section>;
 }
-
+function LatestOpportunities({opportunities}:{opportunities:Opportunity[]}) {
+  const latest=[...opportunities].sort((a,b)=>
+    (b.receivedAt||b.createdAt).localeCompare(a.receivedAt||a.createdAt)||b.id.localeCompare(a.id)
+  ).slice(0,7);
+  return <section className="inventory-latest-panel" aria-labelledby="inventory-latest-heading">
+    <div className="inventory-panel-heading">
+      <div>
+        <div className="inventory-title-line"><Target size={18}/><h2 id="inventory-latest-heading">Últimas oportunidades</h2></div>
+        <p>Entradas más recientes, ordenadas por fecha</p>
+      </div>
+      <Link className="inventory-view-all" to="/oportunidades">Ver todas <ArrowRight size={15}/></Link>
+    </div>
+    <div className="inventory-table-wrap">
+      <div className="inventory-list-head"><span>Contacto</span><span>Producto</span><span>Estado</span><span>Entrada</span></div>
+      <div className="inventory-list-rows">
+        {latest.map(o=>{
+          const date=receivedDate(o);
+          return <Link key={o.id} to={'/oportunidades/'+o.id} className="inventory-opportunity-row">
+            <span className="inventory-contact-cell">
+              <span className="inventory-contact-avatar">{initials(o.name)}</span>
+              <span className="inventory-contact-name"><strong title={o.name}>{o.name}</strong><small>{o.id}</small></span>
+            </span>
+            <span className="inventory-product-cell" title={o.product+' · '+o.capacity}>{o.product}{o.capacity?' · '+o.capacity:''}</span>
+            <span className={'inventory-stage inventory-stage-'+opportunityTone(o.status)}>{o.status}</span>
+            <span className="inventory-date-cell" title={date.label+(date.hour?', '+date.hour:'')}>{date.date}{date.hour?<small>{date.hour}</small>:null}</span>
+          </Link>;
+        })}
+        {!latest.length&&<div className="inventory-empty">Todavía no hay oportunidades registradas.</div>}
+      </div>
+    </div>
+    <div className="inventory-list-foot"><span>Hasta {latest.length} registros recientes</span><Link to="/oportunidades">Abrir oportunidades <ArrowRight size={15}/></Link></div>
+  </section>;
+}
 export default function Dashboard(){
   const {data,role}=useCrm();
   const [now,setNow]=useState(()=>new Date());
   useEffect(()=>{
-    const timer=window.setInterval(()=>setNow(new Date()),30_000);
-    return ()=>window.clearInterval(timer);
+    const refresh=window.setInterval(()=>setNow(new Date()),30_000);
+    return ()=>window.clearInterval(refresh);
   },[]);
   const greeting=now.getHours()<12?'Buenos días':now.getHours()<20?'Buenas tardes':'Buenas noches';
-  const displayName=role==='fabrica'?'Oficina de Fábrica':'Dirección';
+  const profile=role==='fabrica'?'Oficina de Fábrica':'Dirección';
   const dateLabel=now.toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'long',year:'numeric'}).replace('.','');
   const timeLabel=now.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
-  const live=data.opportunities.filter(o=>!o.deletedAt);
-  const open=live.filter(isPending);
-  const enteredToday=live.filter(o=>(o.receivedAt||o.createdAt).slice(0,10)===today()).length;
-  const toQuote=open.filter(o=>o.status==='Por presupuestar').length;
-  const dueFollowUps=open.filter(o=>Boolean(o.nextDate && o.nextDate<=today())).length;
-  const quoteTotal=data.quotes.length;
-  const sentQuotes=data.quotes.filter(q=>q.status==='Enviado').length;
-  const pendingTasks=data.tasks.filter(t=>!t.done && t.due && t.due<=today()).length;
-  return <div className="page page-dashboard dashboard-hr dashboard-focus quix-dashboard smart-dashboard essentials-dashboard">
-    <div className="quix-dashboard-inner">
-      <header className="quix-welcome">
-        <div className="quix-welcome-copy">
-          <h1>{greeting}, <span>{displayName}</span></h1>
-          <p>Lo importante de tu actividad comercial, de un vistazo.</p>
+  const validOpportunities=data.opportunities.filter(o=>!o.deletedAt);
+  const newOpportunities=validOpportunities.filter(o=>o.status==='Nueva').length;
+  return <div className="page page-dashboard dashboard-hr dashboard-focus inventory-dashboard">
+    <div className="inventory-dashboard-inner">
+      <div className="inventory-dashboard-header">
+        <div><h1>{greeting}, <span>{profile}</span></h1><p>Tu actividad comercial, de un vistazo.</p></div>
+        <div className="inventory-date-time">
+          <time dateTime={makeKey(now.getFullYear(),now.getMonth(),now.getDate())}>{dateLabel}</time>
+          <time dateTime={timeLabel}>{timeLabel}</time>
         </div>
-        <div className="quix-welcome-actions" aria-label="Fecha y hora">
-          <time className="essential-date" dateTime={makeKey(now.getFullYear(),now.getMonth(),now.getDate())}><CalendarDays size={16}/> {dateLabel}</time>
-          <time className="essential-clock" dateTime={timeLabel}><Clock3 size={16}/> {timeLabel}</time>
-        </div>
-      </header>
-      <div className="smart-dashboard-tools">
-        <nav className="smart-dashboard-shortcuts" aria-label="Accesos rápidos del CRM">
-          <NavLink end to="/" className="smart-shortcut active">Inicio</NavLink>
-          <Link to="/oportunidades" className="smart-shortcut">Oportunidades</Link>
-          <Link to="/presupuestos" className="smart-shortcut">Presupuestos</Link>
-          <Link to="/agenda" className="smart-shortcut">Agenda</Link>
-        </nav>
-        <div className="smart-dashboard-search"><QuickSearch/></div>
       </div>
-
-      <div className="quix-overview-grid">
-        <section className="quix-panel essential-summary" aria-labelledby="essential-summary-title">
-          <div className="essential-section-header">
-            <div className="essential-heading"><Target size={19} aria-hidden="true"/><h2 id="essential-summary-title">Resumen comercial</h2></div>
-          </div>
-          <div className="essential-kpi-grid">
-            <Link to="/oportunidades" className="essential-kpi">
-              <span className="essential-kpi-top"><Target size={18}/><span>Oportunidades abiertas</span></span>
-              <strong>{open.length}</strong><span className="essential-kpi-action">Ver abiertas <ArrowRight size={14}/></span>
-            </Link>
-            <Link to="/oportunidades" className="essential-kpi">
-              <span className="essential-kpi-top"><Plus size={19}/><span>Nuevas hoy</span></span>
-              <strong>{enteredToday}</strong><span className="essential-kpi-action">Ver entradas <ArrowRight size={14}/></span>
-            </Link>
-            <Link to="/oportunidades" className="essential-kpi">
-              <span className="essential-kpi-top"><FileText size={18}/><span>Por presupuestar</span></span>
-              <strong>{toQuote}</strong><span className="essential-kpi-action">Ver pendientes <ArrowRight size={14}/></span>
-            </Link>
-            <Link to="/oportunidades" className="essential-kpi">
-              <span className="essential-kpi-top"><CalendarClock size={18}/><span>Seguimientos por atender</span></span>
-              <strong>{dueFollowUps}</strong><span className="essential-kpi-action">Ver seguimientos <ArrowRight size={14}/></span>
-            </Link>
-          </div>
-        </section>
-        <OpportunityActivity opportunities={live}/>
+      <div className="inventory-summary-grid" aria-label="Indicadores del CRM">
+        <Link to="/oportunidades" className="inventory-summary-card is-primary">
+          <div className="inventory-metric-top"><span className="inventory-metric-icon"><Target size={21}/></span><ArrowRight size={16}/></div>
+          <span className="inventory-metric-label">Oportunidades nuevas</span>
+          <strong>{newOpportunities}</strong>
+          <span className="inventory-metric-description">En estado «Nueva»</span>
+        </Link>
+        <Link to="/presupuestos" className="inventory-summary-card">
+          <div className="inventory-metric-top"><span className="inventory-metric-icon"><FileText size={21}/></span><ArrowRight size={16}/></div>
+          <span className="inventory-metric-label">Presupuestos</span>
+          <strong>{data.quotes.length}</strong>
+          <span className="inventory-metric-description">Registrados</span>
+        </Link>
+        <Link to="/clientes" className="inventory-summary-card">
+          <div className="inventory-metric-top"><span className="inventory-metric-icon"><UsersRound size={21}/></span><ArrowRight size={16}/></div>
+          <span className="inventory-metric-label">Clientes</span>
+          <strong>{data.customers.length}</strong>
+          <span className="inventory-metric-description">En el CRM</span>
+        </Link>
+        <Link to="/pedidos" className="inventory-summary-card">
+          <div className="inventory-metric-top"><span className="inventory-metric-icon"><PackageCheck size={21}/></span><ArrowRight size={16}/></div>
+          <span className="inventory-metric-label">Pedidos</span>
+          <strong>{data.orders.length}</strong>
+          <span className="inventory-metric-description">Registrados</span>
+        </Link>
       </div>
-
-      <div className="quix-bottom-grid">
-        <FocusRequests opportunities={live}/>
-        <MiniCalendar tasks={data.tasks}/>
-        <section className="quix-panel essential-quotes" aria-labelledby="essential-quotes-title">
-          <div className="essential-section-header">
-            <div className="essential-heading"><FileText size={19} aria-hidden="true"/><h2 id="essential-quotes-title">Presupuestos</h2></div>
-            <Link to="/presupuestos" className="quix-icon-link" aria-label="Ver presupuestos"><ArrowRight size={16}/></Link>
-          </div>
-          <p>Resumen de presupuestación</p>
-          <div className="essential-quote-number"><strong>{quoteTotal}</strong><span>registrados</span></div>
-          <div className="essential-quote-secondary"><span>Enviados</span><strong>{sentQuotes}</strong></div>
-          <div className="essential-quote-secondary"><span>Resto de estados</span><strong>{quoteTotal-sentQuotes}</strong></div>
-          <Link className="essential-quote-link" to="/presupuestos">Abrir presupuestos <ArrowRight size={17}/></Link>
-          {pendingTasks>0 && <Link className="essential-task-link" to="/agenda">
-            <CalendarDays size={15}/>{pendingTasks} {pendingTasks===1?'tarea pendiente':'tareas pendientes'} <ArrowRight size={15}/>
-          </Link>}
-        </section>
+      <div className="inventory-main-grid">
+        <ActivityLine opportunities={validOpportunities}/>
+        <LatestOpportunities opportunities={validOpportunities}/>
       </div>
+      <div className="inventory-dashboard-spacer" aria-hidden="true"/>
+      <div className="inventory-dashboard-search"><QuickSearch/></div>
     </div>
   </div>;
 }
