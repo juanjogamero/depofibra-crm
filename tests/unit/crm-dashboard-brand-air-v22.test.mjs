@@ -3,14 +3,16 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const read=(path)=>readFileSync(new URL('../../'+path,import.meta.url),'utf8');
 
-test('Header date/time is integrated with icons and proper breathing room',()=>{
+test('Header date/time is minimalist, text-only and without decorative boxes',()=>{
   const jsx=read('src/pages/Dashboard.tsx');
   const css=read('src/crm-dashboard-inventory-v22.css');
-  assert.match(jsx,/inventory-date-panel/);
-  assert.match(jsx,/<CalendarDays size=\{18\}/);
-  assert.match(jsx,/<Clock3 size=\{18\}/);
-  assert.match(jsx,/Fecha de hoy/);
-  assert.match(jsx,/Hora actual/);
+  assert.match(jsx,/inventory-date-time/);
+  assert.match(jsx,/inventory-date-label/);
+  assert.match(jsx,/inventory-hour-label/);
+  assert.doesNotMatch(jsx,/<CalendarDays size=\{18\}/);
+  assert.doesNotMatch(jsx,/<Clock3 size=\{18\}/);
+  assert.match(css,/REG-CRM-V22-NEUTRAL-DETAIL-20261202/);
+  assert.match(css,/background:transparent !important/);
   assert.match(css,/REG-CRM-V22-BRAND-AIR-20261202/);
   assert.match(css,/grid-template-rows:minmax\(62px,9vh\) auto minmax\(0,1fr\)/);
   assert.match(css,/\.inventory-date-divider/);
