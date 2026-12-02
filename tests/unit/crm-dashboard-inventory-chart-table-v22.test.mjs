@@ -48,6 +48,6 @@ test('Escritorio con una pantalla, sin esconder datos; móvil scroll permitido',
   assert.match(css,/overflow-y:auto/);
   assert.match(css,/@media \(max-width:1099px\), \(max-height:599px\)/);
   assert.match(app, /<Sidebar mobileOpen=/);
-  assert.doesNotMatch(app, /<CrmTopActions/);
+  assert.match(app, /dashboardActions={<CrmTopActions/);
   assert.match(css, /grid-template-columns:\s*minmax\(0,1\.08fr\) minmax\(0,1fr\)/);
 });
