@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { ArrowRight, CalendarDays, Check, CheckCircle2, ChevronDown, ChevronRight, CircleAlert, Download, FileText, Filter, MapPin, Package, Plus, Search, Shield, Truck, ExternalLink, X, Pencil, Trash2, RotateCcw, Archive, ClipboardCheck } from 'lucide-react';
+import { ArrowRight, CalendarDays, Check, CheckCircle2, ChevronDown, ChevronRight, CircleAlert, Download, FileText, Filter, LayoutGrid, List, MoreHorizontal, MapPin, Package, Plus, Search, Shield, Truck, ExternalLink, X, Pencil, Trash2, RotateCcw, Archive, ClipboardCheck } from 'lucide-react';
 import { useCrm } from '../store';
 import OpportunityAttributeFields from './OpportunityAttributeFields';
 import QuoteLineItems from '../QuoteLineItems';
@@ -13,9 +13,7 @@ const quoteStatuses:QuoteStatus[]=['Borrador','Enviado','Aceptado','Rechazado'];
 
 type OpportunityQuickFilter = 'Todas'|'Nueva'|'En gestión'|'Por presupuestar'|'Presupuesto enviado'|'Aceptada'|'Perdida';
 type OpportunitySort = 'Recientes'|'Antiguas'|'Próximo seguimiento';
-const formatRangeDate=(iso:string)=>new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'short',year:'numeric'}).format(new Date(iso+'T12:00:00'));
-
-export function Opportunities(){
+const formatRangeDate=(iso:string)=>new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'short',year:'numeric'}).foexport function Opportunities(){
  const {data,addOpportunity,restoreOpportunity}=useCrm();
  const nav=useNavigate();
  const [search,setSearch]=useState('');
@@ -30,6 +28,8 @@ export function Opportunities(){
  const [datesOpen,setDatesOpen]=useState(false);
  const [modal,setModal]=useState(false);
  const [showDeleted,setShowDeleted]=useState(false);
+ const [viewMode,setViewMode]=useState<'table'|'cards'>('table');
+ const [visibleCount,setVisibleCount]=useState(9);
  const [form,setForm]=useState({name:'',channel:'WhatsApp' as Channel,originChannel:'' as Channel|'',contact:'',alias:'',conversation:'',product:'Depósito vertical base plana',capacity:'',destination:'',message:'',nextDate:today()});
  const [quickCategoryId,setQuickCategoryId]=useState('');
  const [quickAnswers,setQuickAnswers]=useState<Record<string,string>>({});
@@ -85,58 +85,84 @@ export function Opportunities(){
  };
  const clearFilters=()=>{setSearch('');setQuick('Todas');setStatus('Todos los estados');setChannel('Todos los canales');setSort('Recientes');setOverdueOnly(false);setDateFrom('');setDateTo('')};
  const save=(e:FormEvent)=>{e.preventDefault();if(!form.name.trim()||!form.product.trim())return;const cat=data.productCategories?.find(c=>c.id===quickCategoryId);addOpportunity({...form,originChannel:form.originChannel||undefined,name:form.name.trim(),status:'Nueva',nextAction:'Responder consulta inicial',categoryId:cat?.id,attributeAnswers:cat?.attributes.filter(a=>a.responseType&&!a.hidden&&quickAnswers[a.id]?.trim()).map(a=>({attributeId:a.id,label:a.label,value:quickAnswers[a.id]}))});setModal(false);setQuickCategoryId('');setQuickAnswers({});setForm({...form,name:'',contact:'',alias:'',capacity:'',destination:'',message:''})};
- return <div className="page page-opportunities">
+ const visibleList=list.slice(0,visibleCount);
+ return <div className="page page-opportunities op-products-reference-v22">
+  <div className="op-reference-canvas">
    <div className="op-screen-heading">
      <div className="op-heading-copy">
        <h1 id="op-title">Oportunidades</h1>
-       <p>Solicitudes de clientes potenciales que entran para informarse o pedir precio.</p>
+       <p>Registro y seguimiento de solicitudes comerciales</p>
      </div>
      <div className="op-heading-actions">
-       <button type="button" className="op-export-button" onClick={exportFilteredCsv} disabled={!list.length}
-         title="Exportar las solicitudes que coinciden con los filtros en un archivo CSV"><Download size={16}/>Exportar</button>
-       <button type="button" className="op-new-button" onClick={()=>setModal(true)}><Plus size={17}/>Nueva solicitud</button>
+       <button type="button" className="op-new-button" onClick={()=>setModal(true)}><Plus size={17}/>Nueva oportunidad</button>
      </div>
    </div>
    {showDeleted&&<div className="crm-trash-notice"><Archive size={16}/> Oportunidades apartadas: puedes recuperarlas sin afectar sus presupuestos.</div>}
-   <nav className="op-phase-tabs" aria-label="Filtrar oportunidades por estado">
-     {groups.filter(g=>showDeleted||g.id!=='Perdida').map(g=><button type="button" key={g.id}
-       className={'op-phase-tab op-phase-'+g.tone+(quick===g.id?' is-active':'')}
-       aria-pressed={quick===g.id}
-       onClick={()=>{setQuick(g.id);setStatus('Todos los estados')}}>
-       <span>{g.label}</span>
-       <strong>{data.opportunities.filter(o=>Boolean(o.deletedAt)===showDeleted&&quickMatch(o.status,g.id)).length}</strong>
-     </button>)}
+   <nav className="op-reference-nav" aria-label="Secciones comerciales relacionadas">
+     <span className="op-reference-nav-current" aria-current="page">Oportunidades</span>
+     <Link to="/presupuestos">Presupuestos</Link>
+     <Link to="/clientes">Clientes</Link>
+     <Link to="/pedidos">Pedidos</Link>
    </nav>
-   <div className="op-searchbar">
-     <label className="op-search">
-       <Search size={18} aria-hidden="true"/>
-       <input type="search" value={search} aria-label="Buscar por cliente, producto, localidad o número"
-         onChange={e=>setSearch(e.target.value)} placeholder="Buscar cliente, producto o localidad"/>
-       {search&&<button type="button" aria-label="Borrar búsqueda" onClick={()=>setSearch('')}><X size={15}/></button>}
-     </label>
-     <div className="op-searchbar-actions">
-       <div className="op-date-range-control">
-         <button type="button" className={'op-date-range-trigger'+(dateFrom||dateTo?' has-range':'')} aria-expanded={datesOpen}
-           aria-controls="op-date-range-panel" onClick={()=>{setDatesOpen(v=>!v);setFiltersOpen(false);}}>
-           <CalendarDays size={17}/><span>{dateRangeLabel}</span><ChevronDown size={15}/>
-         </button>
-         {datesOpen&&<div className="op-date-popover" id="op-date-range-panel" role="group" aria-label="Filtrar solicitudes por fecha de entrada">
-           <strong>Fecha de entrada</strong>
-           <div className="op-date-fields">
-             <label><span>Desde</span><input type="date" aria-label="Entrada desde" value={dateFrom} max={dateTo||undefined} onChange={e=>setDateFrom(e.target.value)}/></label>
-             <label><span>Hasta</span><input type="date" aria-label="Entrada hasta" value={dateTo} min={dateFrom||undefined} onChange={e=>setDateTo(e.target.value)}/></label>
-           </div>
-           <div className="op-date-buttons">
-             <button type="button" onClick={()=>{setDateFrom('');setDateTo('');}}>Borrar fechas</button>
-             <button type="button" onClick={()=>setDatesOpen(false)}>Listo</button>
-           </div>
-         </div>}
+   <div className="op-reference-toolbar">
+     <div className="op-reference-segments">
+       <div className="op-phase-tabs" role="group" aria-label="Filtro rápido de oportunidades">
+         {groups.slice(0,3).map(g=><button type="button" key={g.id}
+           className={'op-phase-tab op-phase-'+g.tone+(quick===g.id?' is-active':'')}
+           aria-pressed={quick===g.id} onClick={()=>{setQuick(g.id);setStatus('Todos los estados');setVisibleCount(9);}}>
+           <span>{g.label}</span>
+           <strong>{data.opportunities.filter(o=>Boolean(o.deletedAt)===showDeleted&&quickMatch(o.status,g.id)).length}</strong>
+         </button>)}
        </div>
-       <button type="button" className={'op-filter-toggle'+(filtersOpen?' is-active':'')} aria-expanded={filtersOpen}
-         aria-controls="op-advanced-filters" onClick={()=>{setFiltersOpen(v=>!v);setDatesOpen(false);}}>
-         <Filter size={16}/>Filtros
-       </button>
-       {hasFilters&&<button type="button" className="op-reset-filters" onClick={clearFilters}>Limpiar</button>}
+       <label className="op-reference-state-select">
+         <span className="sr-only">Otros estados</span>
+         <select aria-label="Más filtros de estado" value={groups.slice(3).some(g=>g.id===quick)?quick:''}
+           onChange={e=>{setQuick((e.target.value||'Todas') as OpportunityQuickFilter);setStatus('Todos los estados');setVisibleCount(9);}}>
+           <option value="">Más estados</option>
+           {groups.slice(3).map(g=><option key={g.id} value={g.id}>{g.label}</option>)}
+         </select>
+         <ChevronDown size={14} aria-hidden="true"/>
+       </label>
+     </div>
+     <div className="op-searchbar">
+       <label className="op-search">
+         <Search size={17} aria-hidden="true"/>
+         <input type="search" value={search} aria-label="Buscar por cliente, producto, localidad o número"
+           onChange={e=>{setSearch(e.target.value);setVisibleCount(9);}} placeholder="Buscar oportunidades"/>
+         {search&&<button type="button" aria-label="Borrar búsqueda" onClick={()=>setSearch('')}><X size={15}/></button>}
+       </label>
+       <div className="op-searchbar-actions">
+         <div className="op-date-range-control">
+           <button type="button" className={'op-date-range-trigger'+(dateFrom||dateTo?' has-range':'')} aria-expanded={datesOpen}
+             aria-controls="op-date-range-panel" onClick={()=>{setDatesOpen(v=>!v);setFiltersOpen(false);}}>
+             <CalendarDays size={16}/><span>{dateFrom||dateTo?'Fechas seleccionadas':'Fecha'}</span><ChevronDown size={14}/>
+           </button>
+           {datesOpen&&<div className="op-date-popover" id="op-date-range-panel" role="group" aria-label="Filtrar solicitudes por fecha de entrada">
+             <strong>Fecha de entrada</strong>
+             <div className="op-date-fields">
+               <label><span>Desde</span><input type="date" aria-label="Entrada desde" value={dateFrom} max={dateTo||undefined} onChange={e=>{setDateFrom(e.target.value);setVisibleCount(9);}}/></label>
+               <label><span>Hasta</span><input type="date" aria-label="Entrada hasta" value={dateTo} min={dateFrom||undefined} onChange={e=>{setDateTo(e.target.value);setVisibleCount(9);}}/></label>
+             </div>
+             <div className="op-date-buttons">
+               <button type="button" onClick={()=>{setDateFrom('');setDateTo('');}}>Borrar fechas</button>
+               <button type="button" onClick={()=>setDatesOpen(false)}>Listo</button>
+             </div>
+           </div>}
+         </div>
+         <button type="button" className={'op-filter-toggle'+(filtersOpen?' is-active':'')} aria-expanded={filtersOpen}
+           aria-controls="op-advanced-filters" onClick={()=>{setFiltersOpen(v=>!v);setDatesOpen(false);}}>
+           <Filter size={16}/><span>Filtros</span>
+         </button>
+         <button type="button" className="op-export-button" onClick={exportFilteredCsv} disabled={!list.length}
+           title="Exportar las solicitudes filtradas como CSV" aria-label="Exportar oportunidades filtradas"><Download size={16}/><span>Exportar</span></button>
+         <div className="op-reference-views" role="group" aria-label="Modo de visualización">
+           <button type="button" className={viewMode==='table'?'is-current':''}
+             aria-pressed={viewMode==='table'} aria-label="Vista de tabla" title="Vista de tabla" onClick={()=>setViewMode('table')}><List size={18}/></button>
+           <button type="button" className={viewMode==='cards'?'is-current':''}
+             aria-pressed={viewMode==='cards'} aria-label="Vista de tarjetas" title="Vista de tarjetas" onClick={()=>setViewMode('cards')}><LayoutGrid size={18}/></button>
+         </div>
+         {hasFilters&&<button type="button" className="op-reset-filters" onClick={()=>{clearFilters();setVisibleCount(9);}}>Limpiar</button>}
+       </div>
      </div>
    </div>
    {filtersOpen&&<div className="op-advanced-filters" id="op-advanced-filters">
@@ -154,40 +180,55 @@ export function Opportunities(){
    </div>}
    <section className="op-table-panel" aria-labelledby="op-title">
      <div className="op-table-scroll" tabIndex={0} role="region" aria-label="Lista de oportunidades; desplazar verticalmente si hay más solicitudes">
-       <table className="op-data-table">
+       {viewMode==='table'?<table className="op-data-table">
          <thead><tr>
-           <th className="op-col-id" scope="col">N.º</th>
-           <th className="op-col-client" scope="col">Cliente</th>
+           <th className="op-col-client" scope="col">Cliente / oportunidad</th>
            <th className="op-col-product" scope="col">Producto solicitado</th>
-           <th className="op-col-city" scope="col">Localidad</th>
-           <th className="op-col-date" scope="col">Recibida</th>
+           <th className="op-col-city" scope="col">Destino</th>
            <th className="op-col-status" scope="col">Estado</th>
-           <th className="op-col-open" scope="col" aria-label="Acceso a la ficha"></th>
+           <th className="op-col-date" scope="col">Fecha entrada</th>
+           <th className="op-col-open" scope="col"><span className="sr-only">Acciones</span></th>
          </tr></thead>
-         <tbody>{list.map(o=>{
+         <tbody>{visibleList.map(o=>{
            const tone=o.status==='Nueva'?'new':o.status==='Aceptada'?'won':o.status==='Perdida'?'lost':o.status==='Por presupuestar'?'quote':o.status==='Presupuesto enviado'?'sent':'working';
            const badge=o.status==='Presupuesto enviado'?'Presupuestada':o.status;
            const received=(o.receivedAt||o.createdAt).slice(0,10);
            return <tr key={o.id} className="op-clickable-row" onClick={()=>nav('/oportunidades/'+o.id)}>
-             <td className="op-col-id"><span className="op-reference" title={o.id}>{o.id}</span></td>
              <td className="op-col-client"><div className="op-client-cell">
                <Initials name={o.name}/>
                <div className="op-client-copy"><Link to={'/oportunidades/'+o.id} onClick={e=>e.stopPropagation()} className="op-client-name">{o.name}</Link>
-                 <span className="op-client-sub">{o.channel}</span></div>
+                 <span className="op-client-sub">{o.id} · {o.channel}</span></div>
              </div></td>
              <td className="op-col-product"><div className="op-product" title={o.product}>{o.product}</div><span className="op-product-sub">{o.capacity||'Capacidad por concretar'}</span></td>
              <td className="op-col-city"><span className="op-location" title={o.destination}>{o.destination||'Por concretar'}</span></td>
-             <td className="op-col-date"><time dateTime={received}>{dateText(received)}</time></td>
              <td className="op-col-status"><span className={'op-status-pill is-'+tone} title={o.status}>{badge}</span></td>
-             <td className="op-col-open">{showDeleted?<button type="button" className="crm-trash-restore" title="Recuperar oportunidad" aria-label={'Recuperar '+o.name} onClick={e=>{e.stopPropagation();restoreOpportunity(o.id)}}><RotateCcw size={17}/></button>:<Link className="op-row-open" to={'/oportunidades/'+o.id} onClick={e=>e.stopPropagation()} aria-label={'Abrir ficha de '+o.name}><ChevronRight size={17}/></Link>}</td>
+             <td className="op-col-date"><time dateTime={received}>{dateText(received)}</time></td>
+             <td className="op-col-open">{showDeleted?<button type="button" className="crm-trash-restore" title="Recuperar oportunidad" aria-label={'Recuperar '+o.name} onClick={e=>{e.stopPropagation();restoreOpportunity(o.id)}}><RotateCcw size={17}/></button>:<Link className="op-row-open" to={'/oportunidades/'+o.id} onClick={e=>e.stopPropagation()} aria-label={'Abrir ficha de '+o.name} title="Abrir ficha"><MoreHorizontal size={20}/></Link>}</td>
            </tr>;
          })}</tbody>
-       </table>
+       </table>:<div className="op-reference-card-list">
+         {visibleList.map(o=>{
+           const tone=o.status==='Nueva'?'new':o.status==='Aceptada'?'won':o.status==='Perdida'?'lost':o.status==='Por presupuestar'?'quote':o.status==='Presupuesto enviado'?'sent':'working';
+           const received=(o.receivedAt||o.createdAt).slice(0,10);
+           return <article className="op-reference-card" key={o.id}>
+             <div className="op-reference-card-head"><Initials name={o.name}/><span className={'op-status-pill is-'+tone}>{o.status}</span></div>
+             <Link to={'/oportunidades/'+o.id} className="op-reference-card-name">{o.name}</Link>
+             <small>{o.id} · {o.channel}</small>
+             <p>{o.product}{o.capacity?' · '+o.capacity:''}</p>
+             <div className="op-reference-card-end"><span>{o.destination||'Destino por concretar'}</span><time dateTime={received}>{dateText(received)}</time></div>
+             <div className="op-reference-card-actions">{showDeleted?<button type="button" onClick={()=>restoreOpportunity(o.id)}><RotateCcw size={15}/>Recuperar</button>:<Link to={'/oportunidades/'+o.id}>Abrir ficha <ArrowRight size={15}/></Link>}</div>
+           </article>;
+         })}
+       </div>}
        {!list.length&&<Empty title="No hay solicitudes" body="Prueba otra búsqueda o cambia los filtros."/>}
      </div>
-     <footer className="op-table-footer">Mostrando <strong>{list.length}</strong> de <strong>{data.opportunities.filter(o=>Boolean(o.deletedAt)===showDeleted).length}</strong> solicitudes
-      <button className="crm-trash-link" type="button" onClick={()=>{setShowDeleted(!showDeleted);clearFilters();setQuick('Todas')}}>{showDeleted?'Volver a oportunidades':'Apartadas ('+data.opportunities.filter(o=>o.deletedAt).length+')'} <Archive size={15}/></button></footer>
+     <footer className="op-table-footer">
+       <span>Mostrando <strong>{visibleList.length}</strong> de <strong>{list.length}</strong> oportunidades filtradas</span>
+       {visibleList.length<list.length&&<button type="button" className="op-reference-load-more" onClick={()=>setVisibleCount(c=>c+9)}>Cargar más <ChevronDown size={15}/></button>}
+       <button className="crm-trash-link" type="button" onClick={()=>{setShowDeleted(!showDeleted);clearFilters();setQuick('Todas');setVisibleCount(9);}}>{showDeleted?'Volver a oportunidades':'Apartadas ('+data.opportunities.filter(o=>o.deletedAt).length+')'} <Archive size={15}/></button>
+     </footer>
    </section>
+  </div>
  {modal&&<Modal title="Registrar solicitud" subtitle="Se guarda en este navegador; no introduzcas información sensible" onClose={()=>setModal(false)}><form className="modal-form" onSubmit={save}>
    <div className="form-grid"><Field label="Nombre o identificador *"><input required value={form.name} onChange={e=>setForm({...form,name:e.target.value})} placeholder="Ej. Empresa o referencia de consulta"/></Field><Field label="Canal de contacto"><select value={form.channel} onChange={e=>setForm({...form,channel:e.target.value as Channel})}>{channels.map(c=><option key={c}>{c}</option>)}</select></Field><Field label="Origen de captación"><select value={form.originChannel} onChange={e=>setForm({...form,originChannel:e.target.value as Channel|''})}><option value="">No identificado · usar canal de contacto</option>{channels.map(c=><option key={c}>{c}</option>)}</select></Field>
    <Field label="Contacto"><input value={form.contact} onChange={e=>setForm({...form,contact:e.target.value})} placeholder="Identificador de ejemplo"/></Field><Field label="Alias"><input value={form.alias} onChange={e=>setForm({...form,alias:e.target.value})} placeholder="@alias"/></Field>
@@ -204,6 +245,12 @@ export function Opportunities(){
      values={quickAnswers} onChange={(id,value)=>setQuickAnswers(old=>({...old,[id]:value}))}/>
    <Field label="Enlace a la conversación"><input value={form.conversation} onChange={e=>setForm({...form,conversation:e.target.value})} placeholder="https://... (opcional)"/></Field><Field label="Necesidad del comprador"><textarea rows={3} value={form.message} onChange={e=>setForm({...form,message:e.target.value})}/></Field>
    <div className="modal-actions"><Button variant="outline" onClick={()=>setModal(false)}>Cancelar</Button><Button type="submit"><Check size={16}/>Guardar solicitud</Button></div><NoteDemo/>
+ </form></Modal>}
+
+ </div>;
+}
+
+/>
  </form></Modal>}
 
  </div>;
