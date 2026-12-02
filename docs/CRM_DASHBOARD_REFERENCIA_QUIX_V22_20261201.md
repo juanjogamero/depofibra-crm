@@ -109,3 +109,16 @@ Se añade la prueba estática `tests/unit/crm-dashboard-motion-v22.test.mjs` par
 **Alcance:** solo demo en rama \`feat/crm-v22-estudio-ux-20261201\` y PR #128 DRAFT; sin cambio en main/VPS V21, permisos, API, BD ni datos de clientes reales. **Estado:** implementado; pendiente del resultado final de GitHub Actions/Pages y aceptación visual de Dirección. No implica aprobación del diseño final ni despliegue operativo.
 
 **Próximo paso:** confirmar la publicación de la demo, inspeccionar DOM y validación visual/responsive cuando sea posible; Dirección decidirá si ajustar densidad o tamaño de los módulos.
+
+
+## Octava iteración: legibilidad y hover integral de la gráfica · 02/12/2026
+
+**Corrección expresa de Dirección:** el Dashboard V22 se ve comprimido y demasiado blanco; la bienvenida ocupa altura, las oportunidades muestran demasiados registros, la gráfica presenta permanentemente el globo «1 entrada», se ve borroso/deformado y el hover solo funciona sobre puntos. Pide **aplicar y desplegar directamente**, sin explicaciones de diseño.
+
+**Ejecutado únicamente en la rama V22 / PR#128 DRAFT:**
+- \`src/pages/Dashboard.tsx\`: se elimina el subtítulo de la bienvenida; se mantiene saludo, fecha/hora. La tabla de oportunidades conserva el filtro y el orden cronológico pero su lista ahora admite hasta 20 resultados internos y muestra solo unas cuatro filas a la vez con scroll dentro del panel; se retira el código identificador secundario bajo los contactos para disminuir ruido visual.
+- \`ActivityLine\`: el tooltip SVG oscuro incrustado —cuyo texto se deformaba con \`preserveAspectRatio="none"\`— se **sustituye por un tooltip HTML nítido** que se renderiza únicamente al pasar el ratón o enfocar un punto de la gráfica. El contenedor completo \`inventory-chart-stage\` escucha \`onMouseMove\` y calcula el intervalo más cercano a la posición horizontal; la guía vertical y el punto aparecen solo durante la interacción, y el tooltip se recoloca por encima o por debajo para no recortarse en los extremos. Se conservan controles de intervalo, navegación y datos basados en las fechas reales del CRM demo. La línea SVG ya no anima la longitud de trazo, eliminando el efecto visual de borrosidad durante su carga.
+- \`src/crm-dashboard-inventory-v22.css\`: nueva capa \`REG-CRM-V22-READABILITY-HOVER-0212\` con fondo exterior azul/gris suave #e9eef2, tarjetas blanco-grisáceas #f6f9fa, bordes y sombras más perceptibles sin exceso, cabecera de 43 px, paneles menos planos, tooltip HTML con fuente Inter legible y tabla con \`max-height:206px; overflow-y:auto\`. Se mantiene el diseño sin scroll **general** en el tamaño escritorio compatible; si faltan dimensiones, prevalece la accesibilidad y el scroll de página permitido.
+- Pruebas heredadas actualizadas al tooltip HTML y a 20 resultados internos. Test específico \`tests/unit/crm-dashboard-ux-feedback-v22.test.mjs\` para asegurar hover integral, ausencia de etiqueta permanente y scroll interno.
+
+**ESTADO:** cambios IMPLEMENTADOS EN CÓDIGO DE DEMO. Pendiente de comprobar el último workflow GitHub Pages, revisar DOM publicado, QA visual real en el portátil de Dirección y aceptación expresa. **No se ha cambiado** VPS V21, main, API, BD, usuarios reales, precios ni permisos. Sin compras o créditos nuevos.
