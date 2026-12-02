@@ -3,7 +3,7 @@
 .app-root .app-main > .page.page-crm-record.crm-record-v22 {
  box-sizing:border-box;display:flex;flex-direction:column;gap:0;min-width:0;
  width:auto;max-width:none;margin:8px 24px 20px;padding:24px;
- background:#fff;border:1px solid #e8edf1;border-radius:24px;
+ background:#fff!important;background-image:none!important;border:1px solid #e8edf1;border-radius:24px;
  color:#354d62;font:400 14px/21px Inter,sans-serif;
  box-shadow:0 4px 16px rgba(0,45,89,.035);
 }
@@ -14,7 +14,7 @@
 .app-root .app-main .page.crm-record-v22 .back-link:hover {color:#01488e;}
 .app-root .app-main .page.crm-record-v22 .record-hero {
  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;
- min-height:0;margin:0;padding:0 0 16px;border:0;border-radius:0;background:#fff;box-shadow:none;
+ min-height:0;margin:0;padding:0 0 16px;border:0;border-radius:0;background:#fff!important;background-image:none!important;box-shadow:none;
 }
 .app-root .app-main .page.crm-record-v22 .record-hero > div:first-child {min-width:0;flex:1 1 240px;}
 .app-root .app-main .page.crm-record-v22 .record-hero .record-identity {display:flex;align-items:center;gap:16px;}
