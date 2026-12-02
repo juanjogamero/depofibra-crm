@@ -57,7 +57,7 @@ test('Pedidos muestra aviso accionable de contenido adicional y conserva la info
 test('Oportunidad V22 adopta perfil de referencia y foco de ruta sin alterar acciones comerciales',()=>{
  const sales=read('src/pages/Sales.tsx'),app=read('src/App.tsx'),css=read('src/crm-record-detail-v22.css');
  const detail=sales.slice(sales.indexOf('export function OpportunityDetail'),sales.indexOf('type QuoteListFilter'));
- for(const marker of ['crm-op-profile','crm-op-workspace','crm-op-profile-tabs','Volver a oportunidades','Preparar presupuesto','beginEdit','deleteOpportunity(o.id)','restoreOpportunity(o.id)','addActivity(o.id,note.trim())','updateOpportunity(o.id,{status:next})','<RelatedRecords title="Historial relacionado"','<RecordBody resetKey={o.id+tab}>','Editar oportunidad','Requisitos técnicos','Necesidad del comprador'])assert.ok(detail.includes(marker),marker);
+ for(const marker of ['crm-op-profile','crm-op-workspace','crm-op-profile-tabs','Volver a oportunidades','Preparar presupuesto','beginEdit','deleteOpportunity(o.id)','restoreOpportunity(o.id)','addActivity(o.id,note.trim())','updateOpportunity(o.id,{status:next})','<RelatedRecords title="Historial relacionado"','<RecordBody resetKey={o.id+tab} showScrollHint>','Editar oportunidad','Requisitos técnicos','Necesidad del comprador'])assert.ok(detail.includes(marker),marker);
  assert.ok(app.includes('onOpportunityDetail'));
  assert.ok(app.includes('crm-opportunity-focus'));
  assert.ok(app.includes('collapsed={onOpportunityDetail?!detailExpanded:collapsed}'));
@@ -66,7 +66,7 @@ test('Oportunidad V22 adopta perfil de referencia y foco de ruta sin alterar acc
  assert.ok(css.includes('.crm-opportunity-profile-v22'));
 });
 
-test('Oportunidad mantiene menú contraído navegable y un solo scroll del área principal',()=>{
+test('Oportunidad mantiene menú contraído navegable y desplazamiento accesible',()=>{
  const app=read('src/App.tsx'),css=read('src/crm-record-detail-v22.css');
  assert.ok(app.includes('collapsed={onOpportunityDetail?!detailExpanded:collapsed}'));
  assert.ok(app.includes('onToggle={()=>onOpportunityDetail?setDetailExpanded(x=>!x):setCollapsed(x=>!x)}'));
@@ -76,4 +76,20 @@ test('Oportunidad mantiene menú contraído navegable y un solo scroll del área
  assert.ok(css.includes('overflow-y:auto!important;overscroll-behavior-y:contain'));
  assert.ok(css.includes('scrollbar-gutter:stable'));
  assert.ok(css.includes('REG-CRM-V22-OPPORTUNITY-NAV-SCROLL-0212'));
+});
+
+test('Oportunidad mantiene perfil fijo y seguimiento desplazable con los componentes comunes',()=>{
+ const sales=read('src/pages/Sales.tsx'),css=read('src/crm-record-detail-v22.css');
+ const detail=sales.slice(sales.indexOf('export function OpportunityDetail'),sales.indexOf('type QuoteListFilter'));
+ assert.ok(detail.includes('crm-op-profile-identity-copy'));
+ assert.ok(detail.includes('<RecordBody resetKey={o.id+tab} showScrollHint>'));
+ assert.ok(detail.includes('className="crm-op-followup-panel"'));
+ const scoped=css.slice(css.indexOf('REG-CRM-V22-OPPORTUNITY-FIXED-PROFILE-0212'));
+ assert.ok(scoped.includes('grid-template-rows:minmax(min-content,1fr)'));
+ assert.ok(scoped.includes('contain:size;min-height:0;height:auto;overflow:hidden'));
+ assert.ok(scoped.includes('overflow-y:auto!important;overflow-x:hidden!important'));
+ assert.ok(scoped.includes('padding:var(--record-panel-inset)'));
+ assert.ok(scoped.includes('gap:var(--record-gap)'));
+ assert.ok(scoped.includes('grid-template-columns:minmax(280px, min(32%, 360px))'));
+ assert.ok(scoped.includes('contain:none;overflow:visible'));
 });
