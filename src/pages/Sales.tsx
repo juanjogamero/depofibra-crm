@@ -1,9 +1,10 @@
-import { useState, type FormEvent } from 'react';
+import { useState, useEffect, useRef, type FormEvent } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowRight, CalendarDays, Check, CheckCircle2, ChevronDown, ChevronRight, CircleAlert, Download, FileText, Filter, LayoutGrid, List, MoreHorizontal, MapPin, Package, Plus, Search, Shield, Truck, ExternalLink, X, Pencil, Trash2, RotateCcw, Archive, ClipboardCheck } from 'lucide-react';
 import { useCrm } from '../store';
 import OpportunityAttributeFields from './OpportunityAttributeFields';
 import QuoteLineItems from '../QuoteLineItems';
+import { createPortal } from 'react-dom';
 import { CHANNELS, sourceChannel, type OpportunityStatus, type Channel, type QuoteStatus, type QuoteItemKind, type QuoteLineItem, quoteItemsSubtotal, quoteItemTotal, roundEuros, uid, decimal, money, dateText, today } from '../domain';
 import { ActionLink, Back, Button, Empty, Field, Info, Initials, Modal, NoteDemo, PageHeader, Panel, Pill, Status, Timeline } from '../ui';
 
@@ -15,8 +16,34 @@ type OpportunityQuickFilter = 'Todas'|'Nueva'|'En gestión'|'Por presupuestar'|'
 type OpportunitySort = 'Recientes'|'Antiguas'|'Próximo seguimiento';
 const formatRangeDate=(iso:string)=>new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'short',year:'numeric'}).format(new Date(iso+'T12:00:00'));
 
+
+// Menú en portal para que no se recorte en la última fila de una tabla con scroll.
+function OpportunityRowActions({id,name,onArchive}:{id:string;name:string;onArchive:()=>void}){
+ const [position,setPosition]=useState<{left:number;top:number}|null>(null);
+ const trigger=useRef<HTMLButtonElement>(null);
+ const menu=useRef<HTMLDivElement>(null);
+ useEffect(()=>{
+   if(!position)return;
+   const outside=(e:PointerEvent)=>{if(e.target instanceof Node&&!trigger.current?.contains(e.target)&&!menu.current?.contains(e.target))setPosition(null)};
+   const keyboard=(e:KeyboardEvent)=>{if(e.key==='Escape'){setPosition(null);trigger.current?.focus()}};
+   const close=()=>setPosition(null);
+   document.addEventListener('pointerdown',outside);document.addEventListener('keydown',keyboard);
+   window.addEventListener('resize',close);window.addEventListener('scroll',close,true);
+   menu.current?.querySelector('a')?.focus();
+   return()=>{document.removeEventListener('pointerdown',outside);document.removeEventListener('keydown',keyboard);window.removeEventListener('resize',close);window.removeEventListener('scroll',close,true)};
+ },[position]);
+ return <>
+  <button type="button" ref={trigger} className="op-row-open op-actions-trigger" title="Acciones" aria-label={'Acciones de '+name} aria-expanded={Boolean(position)}
+    onClick={e=>{e.stopPropagation();if(position){setPosition(null);return}const r=e.currentTarget.getBoundingClientRect();setPosition({left:Math.max(8,Math.min(r.right-176,window.innerWidth-184)),top:r.bottom+104<window.innerHeight?r.bottom+6:Math.max(8,r.top-100)})}}><MoreHorizontal size={20}/></button>
+  {position&&createPortal(<div ref={menu} className="op-row-action-menu" style={position} aria-label={'Acciones de '+name} onClick={e=>e.stopPropagation()}>
+    <Link to={'/oportunidades/'+id} onClick={()=>setPosition(null)}><ExternalLink size={16}/>Ver ficha</Link>
+    <button type="button" className="op-action-danger" onClick={()=>{setPosition(null);onArchive()}}><Trash2 size={16}/>Eliminar</button>
+  </div>,document.body)}
+ </>;
+}
+
 export function Opportunities(){
- const {data,addOpportunity,restoreOpportunity}=useCrm();
+ const {data,addOpportunity,restoreOpportunity,deleteOpportunity}=useCrm();
  const nav=useNavigate();
  const [search,setSearch]=useState('');
  const [quick,setQuick]=useState<OpportunityQuickFilter>('Todas');
@@ -204,7 +231,7 @@ export function Opportunities(){
              <td className="op-col-city"><span className="op-location" title={o.destination}>{o.destination||'Por concretar'}</span></td>
              <td className="op-col-status"><span className={'op-status-pill is-'+tone} title={o.status}>{badge}</span></td>
              <td className="op-col-date"><time dateTime={received}>{dateText(received)}</time></td>
-             <td className="op-col-open">{showDeleted?<button type="button" className="crm-trash-restore" title="Recuperar oportunidad" aria-label={'Recuperar '+o.name} onClick={e=>{e.stopPropagation();restoreOpportunity(o.id)}}><RotateCcw size={17}/></button>:<Link className="op-row-open" to={'/oportunidades/'+o.id} onClick={e=>e.stopPropagation()} aria-label={'Abrir ficha de '+o.name} title="Abrir ficha"><MoreHorizontal size={20}/></Link>}</td>
+             <td className="op-col-open">{showDeleted?<button type="button" className="crm-trash-restore" title="Recuperar oportunidad" aria-label={'Recuperar '+o.name} onClick={e=>{e.stopPropagation();restoreOpportunity(o.id)}}><RotateCcw size={17}/></button>:<OpportunityRowActions id={o.id} name={o.name} onArchive={()=>{if(window.confirm('¿Apartar esta oportunidad? Podrás recuperarla y se conservarán sus presupuestos y pedidos.'))deleteOpportunity(o.id)}}/>}</td>
            </tr>;
          })}</tbody>
        </table>:<div className="op-reference-card-list">
@@ -226,7 +253,7 @@ export function Opportunities(){
      <footer className="op-table-footer">
        <span>Mostrando <strong>{visibleList.length}</strong> de <strong>{list.length}</strong> oportunidades filtradas</span>
        {visibleList.length<list.length&&<button type="button" className="op-reference-load-more" onClick={()=>setVisibleCount(c=>c+9)}>Cargar más <ChevronDown size={15}/></button>}
-       <button className="crm-trash-link" type="button" onClick={()=>{setShowDeleted(!showDeleted);clearFilters();setQuick('Todas');setVisibleCount(9);}}>{showDeleted?'Volver a oportunidades':'Apartadas ('+data.opportunities.filter(o=>o.deletedAt).length+')'} <Archive size={15}/></button>
+       <button className={'crm-trash-link'+(!showDeleted?' is-trash':'')} type="button" onClick={()=>{setShowDeleted(!showDeleted);clearFilters();setQuick('Todas');setVisibleCount(9);}}>{showDeleted?'Volver a oportunidades':'Apartadas ('+data.opportunities.filter(o=>o.deletedAt).length+')'} {showDeleted?<RotateCcw size={15}/>:<Trash2 size={15}/>} </button>
      </footer>
    </section>
   </div>
@@ -420,11 +447,11 @@ export function Quotes(){
    document.body.appendChild(link);link.click();link.remove();
    setTimeout(()=>URL.revokeObjectURL(url),1000);
  };
- return <div className="page page-opportunities page-quotes">
+ return <div className="page page-opportunities page-quotes op-products-reference-v22 op-reference-related">
+  <div className="op-reference-canvas">
    <div className="op-screen-heading">
      <div className="op-heading-copy">
        <h1 id="quotes-title">Presupuestos</h1>
-       <p>Ofertas económicas preparadas para las solicitudes recibidas. Consulta importes, estados y seguimiento comercial.</p>
      </div>
      <div className="op-heading-actions">
        <button type="button" className="op-export-button" disabled={!quotes.length} onClick={exportQuotes}
@@ -433,6 +460,13 @@ export function Quotes(){
      </div>
    </div>
    {showTrash&&<div className="crm-trash-notice"><Archive size={16}/> Papelera recuperable. Los presupuestos enviados o rechazados sin pedido pasan aquí tras 20 días. Los aceptados y vinculados permanecen visibles.</div>}
+   <nav className="op-reference-nav" aria-label="Secciones comerciales relacionadas">
+     <Link to="/oportunidades">Oportunidades</Link>
+     <span className="op-reference-nav-current" aria-current="page">Presupuestos</span>
+     <Link to="/clientes">Clientes</Link>
+     <Link to="/pedidos">Pedidos</Link>
+   </nav>
+   <div className="op-reference-toolbar op-related-toolbar">
    <nav className="op-phase-tabs" aria-label="Filtrar presupuestos por estado">
      {groups.map(g=><button type="button" key={g.id}
        className={'op-phase-tab'+(phase===g.id?' is-active':'')}
@@ -475,6 +509,7 @@ export function Quotes(){
        </button>
        {activeFilters&&<button type="button" className="op-reset-filters" onClick={clearFilters}>Limpiar</button>}
      </div>
+   </div>
    </div>
    {filtersOpen&&<div className="op-advanced-filters" id="quotes-advanced-filters">
      <label><span>Solicitud vinculada</span>
@@ -519,18 +554,19 @@ export function Quotes(){
              <td className="quote-col-amount"><strong className="quote-amount">{decimal(q.amount)}</strong></td>
              <td className="op-col-date"><time dateTime={q.createdAt}>{dateText(q.createdAt)}</time></td>
              <td className="op-col-status"><span className={'op-status-pill is-'+tone}>{q.status}</span></td>
-             <td className="op-col-open">{showTrash?<button type="button" className="crm-trash-restore" aria-label={'Recuperar presupuesto '+q.id} title="Recuperar presupuesto" onClick={e=>{e.stopPropagation();restoreQuote(q.id)}}><RotateCcw size={17}/></button>:<Link className="op-row-open" to={'/presupuestos/'+q.id} onClick={e=>e.stopPropagation()} aria-label={'Abrir presupuesto '+q.id}><ChevronRight size={17}/></Link>}</td>
+             <td className="op-col-open">{showTrash?<button type="button" className="crm-trash-restore" aria-label={'Recuperar presupuesto '+q.id} title="Recuperar presupuesto" onClick={e=>{e.stopPropagation();restoreQuote(q.id)}}><RotateCcw size={17}/></button>:<Link className="op-row-open" to={'/presupuestos/'+q.id} onClick={e=>e.stopPropagation()} aria-label={'Abrir presupuesto '+q.id}><MoreHorizontal size={20}/></Link>}</td>
            </tr>;
          })}</tbody>
        </table>
        {!quotes.length&&<Empty title="No hay presupuestos" body="Prueba otra búsqueda o modifica los filtros."/>}
      </div>
      <footer className="op-table-footer">
-       Mostrando <strong>{quotes.length}</strong> de <strong>{data.quotes.filter(q=>Boolean(q.archivedAt)===showTrash).length}</strong> presupuestos
-       <button type="button" className="crm-trash-link" onClick={()=>{setShowTrash(v=>!v);clearFilters()}}>{showTrash?'Volver a activos':'Papelera ('+data.quotes.filter(q=>q.archivedAt).length+')'} <Archive size={15}/></button>
+       <span>Mostrando <strong>{quotes.length}</strong> de <strong>{data.quotes.filter(q=>Boolean(q.archivedAt)===showTrash).length}</strong> presupuestos</span>
+       <button type="button" className={'crm-trash-link'+(!showTrash?' is-trash':'')} onClick={()=>{setShowTrash(v=>!v);clearFilters()}}>{showTrash?'Volver a activos':'Papelera ('+data.quotes.filter(q=>q.archivedAt).length+')'} <Archive size={15}/></button>
        <span className="quote-footer-note">Los registros archivados se conservan íntegros</span>
      </footer>
    </section>
+  </div>
  </div>;
 }
 
