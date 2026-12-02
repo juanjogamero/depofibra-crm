@@ -1255,3 +1255,274 @@
   .inventory-dashboard .inventory-chart-refined .inventory-periods button,
   .inventory-dashboard .inventory-latest-refined .inventory-table-filters button {transition:none !important;}
 }
+
+
+/* REG-CRM-V22-READABILITY-HOVER-0212 · Revisión dirección (02/12/2026)
+ * Evitar tooltip deformado por SVG y hover limitado a puntos: ahora la curva
+ * es un SVG sin texto y el tooltip es HTML legible sobre toda el área interactiva.
+ * Cabecera más contenida; oportunidades con cuatro filas visibles y scroll
+ * INTERNO; superficies azul-gris suaves y sombras sobrias para reducir fatiga.
+ * Solo Dashboard de la demo V22, sin alterar datos ni otras vistas del CRM.
+ */
+.app-root .app-body.is-dashboard,
+.app-root .app-body.is-dashboard .app-main {
+  background:#e9eef2 !important;
+  background-image:none !important;
+}
+.app-root .app-body.is-dashboard .app-main > .page.page-dashboard.inventory-dashboard {
+  background:transparent !important;
+}
+.inventory-dashboard .inventory-dashboard-inner {
+  gap:clamp(12px,1.5vh,16px);
+}
+.inventory-dashboard .inventory-dashboard-header {
+  min-height:43px !important;
+  padding:0 3px;
+  gap:12px;
+}
+.inventory-dashboard .inventory-dashboard-header h1 {
+  font:700 clamp(20px,1.8vw,25px)/1.2 "Plus Jakarta Sans",Inter,sans-serif;
+  letter-spacing:-.03em;
+}
+.inventory-dashboard .inventory-dashboard-header p {display:none;}
+.inventory-dashboard .inventory-date-time time {
+  min-height:30px;
+  padding:6px 10px;
+  border-color:#dbe4ea;
+  background:#f7fafc;
+  box-shadow:0 2px 6px rgba(18,44,63,.055);
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-summary-card {
+  border-color:#dce5eb;
+  background:#f9fbfc;
+  box-shadow:0 6px 17px rgba(20,41,57,.09), 0 1px 3px rgba(20,41,57,.035);
+}
+.inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-summary-card.is-primary {
+  background:#263339;
+  border-color:#263339;
+  box-shadow:0 7px 19px rgba(16,34,46,.18);
+}
+.inventory-dashboard .inventory-main-grid > .inventory-chart-refined,
+.inventory-dashboard .inventory-main-grid > .inventory-latest-refined {
+  border-color:#d6e0e7;
+  background:#f6f9fa;
+  box-shadow:0 9px 24px rgba(15,41,60,.095),0 1px 4px rgba(15,41,60,.04);
+}
+.inventory-dashboard .inventory-main-grid .inventory-title-line h2 {
+  color:#1e3443;
+  font-weight:700;
+}
+.inventory-dashboard .inventory-main-grid .inventory-panel-heading p {
+  color:#607481;
+}
+.inventory-dashboard .inventory-chart-refined .inventory-plot {
+  padding-top:0;
+  overflow:visible;
+}
+.inventory-dashboard .inventory-chart-refined .inventory-chart-stage {
+  position:relative;
+  display:block;
+  flex:1 1 0;
+  width:100%;
+  min-height:118px;
+  overflow:visible;
+  cursor:crosshair;
+  touch-action:pan-y;
+}
+.inventory-dashboard .inventory-chart-refined .inventory-chart-stage svg {
+  display:block;
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  min-height:0;
+  max-height:none;
+  overflow:visible;
+  pointer-events:none;
+}
+.inventory-dashboard .inventory-chart-refined .inventory-chart-stage .inventory-line-path {
+  animation:none !important;
+  stroke:#4f8d7b;
+  stroke-width:2.7;
+  opacity:1;
+}
+.inventory-dashboard .inventory-chart-refined .inventory-axis-scale {
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  align-items:flex-start;
+  position:absolute;
+  top:30%;
+  left:1px;
+  height:55%;
+  pointer-events:none;
+  color:#748994;
+  font:500 11px/1 Inter,sans-serif;
+}
+.inventory-dashboard .inventory-chart-refined .inventory-floating-tooltip {
+  position:absolute;
+  z-index:5;
+  display:flex;
+  align-items:center;
+  flex-direction:column;
+  justify-content:center;
+  gap:3px;
+  min-width:126px;
+  max-width:170px;
+  padding:9px 11px;
+  border:1px solid #264a43;
+  border-radius:11px;
+  background:#24443e;
+  color:#fff;
+  box-shadow:0 8px 18px rgba(12,48,42,.22);
+  transform:translate(-50%,calc(-100% - 15px));
+  pointer-events:none;
+  text-align:center;
+}
+.inventory-dashboard .inventory-chart-refined .inventory-floating-tooltip.is-below {
+  transform:translate(-50%,14px);
+}
+.inventory-dashboard .inventory-chart-refined .inventory-floating-tooltip::after {
+  content:"";
+  position:absolute;
+  left:calc(50% - 5px);
+  bottom:-5px;
+  width:10px;height:10px;
+  background:#24443e;
+  border-right:1px solid #264a43;
+  border-bottom:1px solid #264a43;
+  transform:rotate(45deg);
+}
+.inventory-dashboard .inventory-chart-refined .inventory-floating-tooltip.is-below::after {
+  top:-5px;bottom:auto;
+  border-right:0;border-bottom:0;
+  border-top:1px solid #264a43;
+  border-left:1px solid #264a43;
+}
+.inventory-dashboard .inventory-chart-refined .inventory-floating-tooltip strong {
+  white-space:nowrap;
+  font:700 12px/17px Inter,sans-serif;
+  color:#fff;
+}
+.inventory-dashboard .inventory-chart-refined .inventory-floating-tooltip small {
+  display:block;
+  max-width:150px;
+  font:400 10.5px/14px Inter,sans-serif;
+  color:#d5e4de;
+  line-height:1.3;
+}
+.inventory-dashboard .inventory-chart-refined .inventory-graph-targets {
+  flex:0 0 30px;
+  min-height:30px;
+  padding-top:1px;
+}
+.inventory-dashboard .inventory-chart-refined .inventory-graph-targets button {
+  min-height:26px;
+  font-size:11px;
+  color:#597584;
+}
+.inventory-dashboard .inventory-chart-refined .inventory-chart-legend {
+  color:#426d60;
+}
+.inventory-dashboard .inventory-chart-refined .inventory-legend-dot {
+  background:#559881;
+  box-shadow:0 0 0 3px #dcebe3;
+}
+.inventory-dashboard .inventory-chart-refined .inventory-chart-controls {
+  border-color:#dce5e9;
+}
+.inventory-dashboard .inventory-chart-refined .inventory-periods button.is-current {
+  background:#1e465b;
+  border-color:#1e465b;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-table-filters button {
+  background:#eef3f6;
+  border-color:#e0e7ed;
+  color:#526a78;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-table-filters button.is-active {
+  background:#254a60;
+  border-color:#254a60;
+  color:#fff;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-table-wrap {
+  background:transparent;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-list-head {
+  color:#4e6877;
+  border-color:#dce5ec;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-list-rows {
+  flex:1 1 0;
+  min-height:0;
+  max-height:206px;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-color:#a9bfcc #e8eff3;
+  scrollbar-width:thin;
+  border-radius:8px;
+  background:#f9fbfc;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-opportunity-row {
+  min-height:49px;
+  padding:8px 6px;
+  background:transparent;
+  border-bottom:1px solid #e0e9ef;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-opportunity-row:hover {
+  background:#eaf3f7;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-contact-avatar {
+  background:#dce9eb;
+  color:#345868;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-list-foot {
+  border-color:#dce5e9;
+  margin-top:auto;
+}
+@media(min-width:1100px) and (min-height:600px) {
+  .inventory-dashboard .inventory-dashboard-inner {
+    grid-template-rows:43px auto minmax(0,1fr);
+    gap:clamp(9px,1.3vh,13px);
+  }
+  .inventory-dashboard .inventory-dashboard-header {
+    min-height:0 !important;
+    height:43px !important;
+  }
+  .inventory-dashboard .inventory-main-grid > .inventory-chart-refined,
+  .inventory-dashboard .inventory-main-grid > .inventory-latest-refined {
+    padding:clamp(12px,1.3vw,17px);
+  }
+  .inventory-dashboard .inventory-latest-refined .inventory-list-rows {
+    max-height:206px;
+  }
+  .inventory-dashboard .inventory-chart-refined .inventory-chart-stage {
+    min-height:85px;
+  }
+}
+@media(max-width:1099px), (max-height:599px) {
+  .inventory-dashboard .inventory-latest-refined .inventory-list-rows {
+    max-height:210px;
+  }
+  .inventory-dashboard .inventory-chart-refined .inventory-chart-stage {
+    min-height:185px;
+  }
+}
+@media(max-width:700px) {
+  .inventory-dashboard .inventory-dashboard-header {
+    min-height:0 !important;
+  }
+  .inventory-dashboard .inventory-floating-tooltip {
+    min-width:112px;
+    max-width:135px;
+  }
+}
+@media(hover:hover) and (pointer:fine) {
+  .inventory-dashboard .inventory-main-grid > .inventory-chart-refined:hover,
+  .inventory-dashboard .inventory-main-grid > .inventory-latest-refined:hover {
+    box-shadow:0 12px 30px rgba(15,41,60,.13),0 2px 7px rgba(15,41,60,.06);
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .inventory-dashboard .inventory-floating-tooltip {transition:none;}
+}
