@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { useCrm } from './store';
 import Dashboard from './pages/Dashboard';
@@ -5,7 +6,7 @@ import { Opportunities, OpportunityNew, OpportunityDetail, Quotes, QuoteNew, Quo
 import { Clients, ClientDetail, Orders, OrderDetail, Commissions, FactoryHome } from './pages/Operations';
 import { Agenda, Results, Finance, Catalog, Configuration, TransportCalculator } from './pages/Management';
 
-export function AppRoutes() {
+export function AppRoutes({dashboardActions}: {dashboardActions?: ReactNode} = {}) {
   const {role}=useCrm();
   if(role==='fabrica')return <Routes>
     <Route path="/fabrica" element={<FactoryHome/>}/>
@@ -15,7 +16,7 @@ export function AppRoutes() {
     <Route path="*" element={<Navigate replace to="/fabrica"/>}/>
   </Routes>;
   return <Routes>
-    <Route path="/" element={<Dashboard/>}/>
+    <Route path="/" element={<Dashboard headerActions={dashboardActions}/>}/>
     <Route path="/oportunidades" element={<Opportunities/>}/>
     <Route path="/oportunidades/nueva" element={<OpportunityNew/>}/>
     <Route path="/oportunidades/:id" element={<OpportunityDetail/>}/>
