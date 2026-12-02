@@ -743,9 +743,9 @@
 .inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-gauge {
   position:absolute;
   right:11px;
-  top:72px;
+  top:68px;
   width:min(49%,140px);
-  height:83px;
+  height:73px;
   pointer-events:none;
 }
 .inventory-dashboard .inventory-summary-grid.inventory-summary-reference .inventory-metric-gauge svg {
