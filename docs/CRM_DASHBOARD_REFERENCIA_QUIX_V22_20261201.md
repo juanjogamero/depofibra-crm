@@ -122,3 +122,19 @@ Se añade la prueba estática `tests/unit/crm-dashboard-motion-v22.test.mjs` par
 - Pruebas heredadas actualizadas al tooltip HTML y a 20 resultados internos. Test específico \`tests/unit/crm-dashboard-ux-feedback-v22.test.mjs\` para asegurar hover integral, ausencia de etiqueta permanente y scroll interno.
 
 **ESTADO:** cambios IMPLEMENTADOS EN CÓDIGO DE DEMO. Pendiente de comprobar el último workflow GitHub Pages, revisar DOM publicado, QA visual real en el portátil de Dirección y aceptación expresa. **No se ha cambiado** VPS V21, main, API, BD, usuarios reales, precios ni permisos. Sin compras o créditos nuevos.
+
+
+## Novena iteración: espacio, paleta azul y fecha/hora · 02/12/2026
+
+**Corrección expresa de Dirección:** la última captura muestra cuatro KPIs sin aire, saludo demasiado cerca de la parte superior y de la primera tarjeta, fecha/hora en dos pastillas genéricas, tabla de oportunidades con una franja vacía bajo cuatro filas (a pesar de más registros) y colores verde lima/rosa que no casan con la identidad visual. Dirección pide aplicar y desplegar directamente la modificación en https://juanjogamero.github.io/depofibra-crm/ux-v22/ .
+
+**Implementado solamente en rama demo** \`feat/crm-v22-estudio-ux-20261201\` / PR #128 DRAFT:
+- \`src/pages/Dashboard.tsx\`: fecha/hora ahora comparten un módulo de información con iconos de calendario/reloj, etiquetas y fecha completa; actualización del reloj cada 30 segundos permanece. Gráfica de oportunidades y arcos KPI cambian a tonos azules de marca. Los conteos de oportunidades/clientes/pedidos/presupuestos siguen procediendo de los datos existentes del CRM demo; no se crean fichas o contactos ficticios.
+- Nueva capa aislada \`REG-CRM-V22-BRAND-AIR-20261202\` al final de \`src/crm-dashboard-inventory-v22.css\`: fondo #eaf2fb, titulares azul oscuro #002d59, acentos #01488e, secundarios azules suaves; radios, márgenes y sombras equilibrados en paneles. Saludo y fecha/hora disponen de más espacio arriba, abajo y entre elementos. Cuatro tarjetas KPI mantienen una fila de escritorio y el azul corporativo sustituye al verde y rosa de la referencia.
+- **Corrección de franja vacía:** se elimina el antiguo límite de \`max-height:206px\` de la lista; \`.inventory-list-rows\` ahora consume el alto libre del panel, con filas de altura flexible y \`overflow-y:auto\` cuando hay demasiadas oportunidades. El listado sigue ordenado por fecha, filtrable y enlazado a fichas. Ninguna oportunidad artificial se añade para «rellenar».
+- El layout del escritorio compatible mantiene tres filas (bienvenida; cuatro KPIs; gráfica + oportunidades) y scroll solo interno en tabla si es necesario. Para alturas reducidas, zoom y móviles sigue permitiendo desplazamiento de página en lugar de recortar registros.
+- Prueba nueva \`tests/unit/crm-dashboard-brand-air-v22.test.mjs\` para paleta, fecha/hora y comportamiento de lista.
+
+**Estado:** PROPUESTO / IMPLEMENTADO SOLO EN CÓDIGO V22. La publicación y CI del último HEAD han de verificarse, así como una evaluación visual/hover en navegador y la aceptación de Dirección. No hay merge, aprobación de producción, cambios en VPS V21, BD, API, permisos, clientes reales ni gasto.
+
+**Siguiente paso:** comprobar el workflow GitHub Pages y la demo publicada; recoger correcciones visuales del propietario antes de considerar aprobada la fase.
