@@ -3,7 +3,8 @@
    Mantener identidad, semántica de estados, tipografía y reglas de negocio. Solo demo V22. */
 :root {
  --crm-v22-canvas:#ffffff;
- --crm-v22-workspace:#faf8f4;
+ --crm-v22-workspace:#ffffff;
+ --crm-v22-record-heading:#eaf2fb;
  --crm-v22-surface:#ffffff;
  --crm-v22-table-head:#edf4fa;
  --crm-v22-line:#cddae6;
@@ -120,8 +121,8 @@
  #root .app-root .app-main .page :is(.panel,.op-reference-canvas,.agenda-min-surface) {box-shadow:none!important;}
 }
 
-/* REG-CRM-V22-WARM-COMPACT-DETAIL-0212 · Blanco cálido en zona de trabajo,
-   perfil blanco y separación por borde. Densidad sin reducir tipografía. */
+/* REG-CRM-V22-WARM-COMPACT-DETAIL-0212 · Se conserva la compactación aprobada para revisión.
+   La propuesta de blanco cálido se sustituye por REG-CRM-V22-WHITE-RECORD-HEADER-0212. */
 #root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-workspace {border-left:0;}
 #root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-workspace-header {margin-bottom:12px;}
 #root .app-root .app-main .page.crm-opportunity-profile-v22 .detail-tabs {margin-bottom:14px!important;}
@@ -160,4 +161,38 @@
 @media(max-width:600px){
  #root .app-root .app-main .page.crm-opportunity-detail .crm-op-note-compose {grid-template-columns:minmax(0,1fr);}
  #root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-workspace .panel {padding:14px!important;}
+}
+
+/* REG-CRM-V22-WHITE-RECORD-HEADER-0212 · Blanco neutro en ambas columnas.
+   El color solo identifica la cabecera de trabajo, sin teñir toda la ficha. */
+#root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-profile {
+ border-right:1px solid #cddae6!important;
+}
+#root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-workspace-header {
+ background:var(--crm-v22-record-heading)!important;
+ padding:12px 16px;margin:0;
+ border:1px solid #d5e3ef;border-bottom:0;border-radius:12px 12px 0 0;
+ box-sizing:border-box;
+}
+#root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-workspace-header h2 {color:#002d59;}
+#root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-workspace>.detail-tabs {
+ background:var(--crm-v22-record-heading)!important;
+ padding:0 12px!important;margin:0 0 14px!important;
+ border:1px solid #d5e3ef!important;border-top:0!important;
+ border-radius:0 0 12px 12px!important;
+ gap:16px!important;
+}
+#root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-workspace>.detail-tabs button {
+ min-height:38px;padding:6px 6px 8px;white-space:nowrap;
+}
+#root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-workspace .panel {
+ border-color:#cddae6!important;
+ box-shadow:0 2px 6px rgba(0,45,89,.06)!important;
+}
+@media(max-width:840px){
+ #root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-profile {border-right:0!important;border-bottom:1px solid #cddae6!important;}
+}
+@media(max-width:600px){
+ #root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-workspace-header {padding:10px 12px;}
+ #root .app-root .app-main .page.crm-opportunity-profile-v22 .crm-op-workspace>.detail-tabs {gap:10px!important;padding-inline:8px!important;}
 }
