@@ -2701,3 +2701,27 @@
     transition:none !important;
   }
 }
+
+
+/* REG-CRM-V22-DASHBOARD-LATEST-SCROLL-0212 · Barra persistente solo con desbordamiento.
+ * El encabezado, los filtros y el pie conservan su posición. */
+.inventory-dashboard .inventory-latest-refined .inventory-table-wrap {position:relative;}
+.inventory-dashboard .inventory-latest-refined .inventory-table-wrap.has-rows-overflow {
+  padding-right:16px;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-list-rows {scrollbar-width:none;overscroll-behavior:contain;}
+.inventory-dashboard .inventory-latest-refined .inventory-list-rows::-webkit-scrollbar {width:0;height:0;}
+.inventory-dashboard .inventory-latest-refined .inventory-list-scroll-rail {
+  position:absolute;right:0;width:12px;border-radius:8px;
+  background:#e9edf0;cursor:pointer;touch-action:none;user-select:none;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-list-scroll-thumb {
+  position:absolute;left:3px;right:3px;border-radius:6px;background:#879bab;pointer-events:none;
+}
+.inventory-dashboard .inventory-latest-refined .inventory-list-scroll-rail:hover .inventory-list-scroll-thumb,
+.inventory-dashboard .inventory-latest-refined .inventory-list-scroll-rail:focus-visible .inventory-list-scroll-thumb {background:#01488e;}
+.inventory-dashboard .inventory-latest-refined .inventory-list-scroll-rail:focus-visible {outline:2px solid #01488e;outline-offset:2px;}
+@media (forced-colors:active){
+  .inventory-dashboard .inventory-latest-refined .inventory-list-scroll-rail {background:Canvas;border:1px solid CanvasText;forced-color-adjust:none;}
+  .inventory-dashboard .inventory-latest-refined .inventory-list-scroll-thumb {background:CanvasText;forced-color-adjust:none;}
+}

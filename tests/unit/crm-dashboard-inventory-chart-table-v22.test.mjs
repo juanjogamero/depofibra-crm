@@ -51,3 +51,16 @@ test('Escritorio con una pantalla, sin esconder datos; móvil scroll permitido',
   assert.match(app, /dashboardActions={<CrmTopActions/);
   assert.match(css, /grid-template-columns:\s*minmax\(0,1\.08fr\) minmax\(0,1fr\)/);
 });
+
+
+test('Últimas oportunidades tiene un indicador visible, proporcional y arrastrable solo con desbordamiento',()=>{
+  const src=read('src/pages/Dashboard.tsx'),css=read('src/crm-dashboard-inventory-v22.css');
+  assert.match(src,/const hasOverflow=scrollMetrics.height>0&&maxScroll>1/);
+  assert.match(src,/\{hasOverflow&&<div className="inventory-list-scroll-rail" role="scrollbar"/);
+  assert.match(src,/onScroll=\{syncRows\}/);
+  assert.match(src,/new ResizeObserver\(syncRows\)/);
+  assert.match(src,/setPointerCapture\(event.pointerId\)/);
+  assert.match(src,/onKeyDown=\{scrollKey\}/);
+  assert.match(css,/\.inventory-table-wrap\.has-rows-overflow/);
+  assert.match(css,/\.inventory-list-scroll-thumb/);
+});
