@@ -186,8 +186,8 @@ function ActivityLine({opportunities}:{opportunities:Opportunity[]}) {
         <div className="inventory-axis-scale" aria-hidden="true">
           <span>{max}</span><span>{Math.round(max/2)}</span><span>0</span>
         </div>
-        {selectedPoint&&selectedBin&&<div className="inventory-floating-tooltip"
-          style={{left:(selectedPoint.x/800*100)+'%',top:(selectedPoint.y/226*100)+'%'}}
+        {selectedPoint&&selectedBin&&<div className={'inventory-floating-tooltip'+(selectedPoint.y<103?' is-below':'')}
+          style={{left:'clamp(74px, '+(selectedPoint.x/800*100)+'%, calc(100% - 74px))',top:(selectedPoint.y/226*100)+'%'}}
           aria-hidden="true">
           <strong>{selectedBin.count} {selectedBin.count===1?'oportunidad':'oportunidades'}</strong>
           <small>{selectedBin.detail}</small>
