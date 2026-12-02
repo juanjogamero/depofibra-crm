@@ -26,7 +26,7 @@ test('El centro lateral conserva los avisos reales y el marcado como leído',()=
   assert.match(source, /markOrderAlertRead\(notice\.alertId\)/);
   assert.match(source, /createPortal/);
   assert.match(source, /aria-expanded=\{open\}/);
-  assert.match(source, /event\.key === 'Escape'/);
+  assert.match(source, /e\.key === 'Escape'/);
 });
 
 test('Búsqueda, roles y salida conservan sus rutas sin controles en la cabecera',()=>{
