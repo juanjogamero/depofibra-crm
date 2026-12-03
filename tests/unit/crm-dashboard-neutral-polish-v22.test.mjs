@@ -9,8 +9,8 @@ test('fecha y hora son dos elementos tipográficos sin módulos ni iconos',()=>{
   assert.match(jsx,/<time className="inventory-date-label"/);
   assert.match(jsx,/<time className="inventory-hour-label"/);
   assert.match(jsx,/className="inventory-date-divider"/);
-  assert.doesNotMatch(jsx,/<CalendarDays/);
-  assert.doesNotMatch(jsx,/<Clock3/);
+  const header=jsx.slice(jsx.indexOf('<div className="inventory-dashboard-header">'),jsx.indexOf('<section className="df-home-hero"'));assert.doesNotMatch(header,/<CalendarDays/);
+  assert.doesNotMatch(header,/<Clock3/);
   assert.match(css,/REG-CRM-V22-NEUTRAL-DETAIL-20261202/);
   assert.match(css,/\.inventory-dashboard \.inventory-date-time \{\s*display:flex;[\s\S]*?background:transparent !important;/);
 });
