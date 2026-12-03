@@ -32,3 +32,18 @@ test('Inicio V24 usa fotografía local y accesos existentes; tareas reales no fi
  assert.ok(src.includes('to="/resultados"'));
  assert.ok(views.includes('path="/resultados/*"'));
 });
+
+test('Cabecera editorial integra fotografía, contraste y accesos sin corte curvo',()=>{
+ const src=read('src/pages/Dashboard.tsx');
+ const css=read('src/crm-visual-comfort-v22.css').split('REG-CRM-V24-CABECERA-EDITORIAL-0312')[1];
+ const hero=css.slice(0,css.indexOf('.inventory-summary-grid'));
+ assert.ok(hero.includes('isolation:isolate'));
+ assert.ok(hero.includes('.df-home-hero::before'));
+ assert.ok(hero.includes('linear-gradient(90deg,#002d59'));
+ assert.ok(hero.includes('object-fit:cover'));
+ assert.ok(!css.includes('border-radius:110px 0 0 0'));
+ assert.ok(!css.includes('border-radius:44px 0 0 0'));
+ assert.ok(src.includes('dueTasks===0?'));
+ assert.ok(src.includes('className="df-home-agenda"'));
+ assert.ok(!src.includes('DEPOFIBRA · ESPACIO DE TRABAJO'));
+});
