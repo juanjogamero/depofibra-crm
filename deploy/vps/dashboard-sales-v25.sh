@@ -2,7 +2,7 @@
 # Actualiza exclusivamente frontend CRM: Dashboard V25. Ejecutar en el VPS por Dirección.
 # No modifica PostgreSQL, API, correo, usuarios, credenciales ni allowlist.
 set -Eeuo pipefail
-SHA=fa03be2e727c5b699e096ff7329d3b7969be6a28
+SHA=ad258b042ce927d32afc4a8f691e5746b2082da7
 BRANCH=feat/crm-v23-configuracion-ux-20261203
 CONF=/etc/nginx/sites-available/depofibra-panel
 OLD="" # Se identifica la versión activa antes de compilar.
