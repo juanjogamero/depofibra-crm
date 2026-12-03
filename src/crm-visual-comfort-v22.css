@@ -940,7 +940,8 @@
 #root .app-root .df-dashboard-home-v24 .inventory-summary-grid.inventory-summary-reference{
  grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;min-height:0!important;
 }
-#root .app-root .app-main .df-dashboard-home-v24 .inventory-summary-grid.inventory-summary-reference .inventory-summary-card{
+#root .app-root .app-main .df-dashboard-home-v24 .inventory-summary-grid.inventory-summary-reference .inventory-summary-card,
+#root .app-root .app-main .df-dashboard-home-v24 .inventory-summary-grid.inventory-summary-reference .inventory-summary-card.is-primary{
  --home-metric-bg:#e9f2fc;--home-metric-accent:#01488e;--home-metric-icon:#d6e8fa;
  position:relative;display:flex;flex-direction:column;gap:5px;height:auto!important;min-height:136px!important;max-height:none!important;
  padding:13px 15px!important;border-radius:16px;border:1px solid #d5e0e9!important;
