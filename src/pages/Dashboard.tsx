@@ -314,9 +314,8 @@ export default function Dashboard({headerActions}: {headerActions?: ReactNode} =
       </div>
       <section className="df-home-hero" aria-labelledby="df-home-title">
         <div className="df-home-hero-copy">
-          <span className="df-home-eyebrow">DEPOFIBRA · ESPACIO DE TRABAJO</span>
           <h2 id="df-home-title">Resumen comercial</h2>
-          <p>Oportunidades, presupuestos y pedidos en un solo lugar.</p>
+          <p>{dueTasks===0?'No hay tareas vencidas ni previstas para hoy.':dueTasks===1?'1 tarea para hoy o atrasada.':`${dueTasks} tareas para hoy o atrasadas.`} <Link to="/agenda" className="df-home-agenda">Ver agenda <ArrowRight size={14}/></Link></p>
           <div className="df-home-hero-actions">
             <Link to="/oportunidades/nueva" className="df-home-create"><Plus size={18}/> Nueva oportunidad</Link>
             <Link to="/presupuestos/nuevo" className="df-home-quote"><FileText size={17}/> Nuevo presupuesto</Link>
