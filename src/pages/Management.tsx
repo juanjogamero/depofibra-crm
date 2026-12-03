@@ -2,7 +2,7 @@ import { request } from '../../secure/api';
 import { AccountManagement } from '../AccountManagement';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, NavLink, useLocation, useSearchParams } from 'react-router-dom';
-import { CalendarDays, Check, ChevronRight, ChevronLeft, CircleAlert, Plus, Search, X, UserRound, LockKeyhole, ClipboardList, Truck, Database, ArrowRight, Bell, Clock3, Pin, Pencil, Trash2, BookOpen, Mail, MessageCircle, Download } from 'lucide-react';
+import { ArrowLeft, UsersRound, CalendarDays, Check, ChevronRight, ChevronLeft, CircleAlert, Plus, Search, X, UserRound, LockKeyhole, ClipboardList, Truck, Database, ArrowRight, Bell, Clock3, Pin, Pencil, Trash2, BookOpen, Mail, MessageCircle, Download } from 'lucide-react';
 import { useCrm } from '../store';
 import { CHANNELS, type Channel, dt, money, decimal, dateText, today } from '../domain';
 import { Button, Empty, Field, Modal, Panel } from '../ui';
@@ -321,10 +321,10 @@ export function Configuration(){
     {id:'perfil',label:'Mi perfil',icon:UserRound},
     {id:'seguridad',label:'Acceso y seguridad',icon:LockKeyhole},
     ...(admin?[
-      ...(realMode?[{id:'usuarios',label:'Usuarios y permisos',icon:UserRound}]:[]),
+      ...(realMode?[{id:'usuarios',label:'Usuarios y permisos',icon:UsersRound}]:[]),
       {id:'actividad',label:'Registro de actividad',icon:ClipboardList},
       {id:'transporte',label:'Tarifas de transporte',icon:Truck},
-      {id:'datos',label:'Datos locales',icon:Database}
+      {id:'datos',label:realMode?'Datos y exportación':'Datos locales',icon:Database}
     ]:[])
   ];
   const allowed=sections.some(s=>s.id===section);
@@ -340,7 +340,7 @@ export function Configuration(){
     }catch{setError('El navegador no permite guardar este perfil en el navegador.')}
   };
 
-  return <div className="page page-opportunities crm-workspace page-settings">
+  return <div className="page page-opportunities crm-workspace page-settings df-settings-redesign">
     <header className="op-screen-heading">
       <div className="op-heading-copy">
         <h1>Cuenta y configuración</h1>
@@ -350,11 +350,15 @@ export function Configuration(){
     </header>
     <div className="settings-workspace">
       <nav className="settings-sections" aria-label="Secciones de la cuenta y configuración">
-        <p className="settings-sections-label">TU CUENTA</p>
-        {sections.map(({id,label,icon:Icon})=><NavLink key={id} to={'/configuracion/'+id}
-          className={({isActive})=>'settings-section-link'+(isActive?' active':'')}>
-          <Icon size={17}/><span>{label}</span><ChevronRight size={15}/>
-        </NavLink>)}
+        <div className="df-settings-brand"><img src="https://depofibra.com/images/depofibra_brand_assets/favicon-depofibra-humo-v6-192.png" alt="" width={32} height={32}/><strong>Depofibra</strong></div>
+        <Link className="df-settings-back" to={role==='fabrica'?'/fabrica':'/'}><ArrowLeft size={18}/>Volver a la plataforma</Link>
+        {[{title:'Tu cuenta',items:sections.slice(0,2)},{title:'Administración',items:sections.slice(2)}].filter(g=>g.items.length).map(g=><div className="df-settings-group" key={g.title}>
+          <p className="settings-sections-label">{g.title}</p>
+          {g.items.map(({id,label,icon:Icon})=><NavLink key={id} to={'/configuracion/'+id} end
+            className={({isActive})=>'settings-section-link'+(isActive||(id==='perfil'&&section==='perfil')?' active':'')} aria-current={section===id?'page':undefined}>
+            <Icon size={18}/><span>{label}</span>
+          </NavLink>)}
+        </div>)}
       </nav>
       <div className="settings-main">
       {!allowed&&<section className="settings-panel"><h2>Sección no disponible</h2>

@@ -1,5 +1,6 @@
-import {useEffect,useState,type FormEvent,type CSSProperties} from 'react';
+import {useEffect,useRef,useState,type FormEvent,type CSSProperties} from 'react';
 import {request,ApiError} from '../secure/api';
+import { UsersRound, Plus, Search, X, CheckCircle2, LockKeyhole } from 'lucide-react';
 
 type Profile={username:string;email:string|null;email_verified_at:string|null;email_alerts_enabled:boolean;mailEnabled:boolean;alertsEnabled:boolean};
 type User={id:string;username:string;email:string|null;role:'direccion'|'oficina';active:boolean;email_verified_at:string|null;last_login_at:string|null};
@@ -19,6 +20,16 @@ export function AccountManagement({section}:{section:'seguridad'|'usuarios'|'act
  const [users,setUsers]=useState<User[]>([]);
  const [events,setEvents]=useState<Activity[]>([]);
  const [filter,setFilter]=useState('');
+ const [userSearch,setUserSearch]=useState('');
+ const [userStatus,setUserStatus]=useState('all');
+ const [inviting,setInviting]=useState(false);
+ const inviteDialog=useRef<HTMLDialogElement>(null);
+ useEffect(()=>{
+  const dialog=inviteDialog.current;
+  if(!dialog)return;
+  if(inviting&&!dialog.open)dialog.showModal();
+  else if(!inviting&&dialog.open)dialog.close();
+ },[inviting]);
  const [email,setEmail]=useState('');
  const [username,setUsername]=useState('');
  const [password,setPassword]=useState('');
@@ -44,11 +55,14 @@ export function AccountManagement({section}:{section:'seguridad'|'usuarios'|'act
   finally{setBusy(false);setPassword('');}
  };
  const submitLink=(e:FormEvent)=>{e.preventDefault();void run(()=>post('/api/account/link',{email,password}),'Solicitud registrada. Revisa el buzón; el correo no queda verificado hasta confirmar el enlace.');};
- const create=(e:FormEvent)=>{e.preventDefault();void run(async()=>{await post('/api/admin/users',{email,username});setEmail('');setUsername('');},'Cuenta creada. Invitación en cola; pendiente de recepción y activación por su titular.');};
- return <section className="settings-panel" style={{minWidth:0}}>
-  <div className="settings-panel-head"><h2>{section==='seguridad'?'Acceso y seguridad':section==='usuarios'?'Usuarios y permisos':'Registro de actividad'}</h2><p>{section==='seguridad'?'Correo verificado, recuperación y avisos del sistema.':section==='usuarios'?'Cuentas individuales de Oficina. No pueden acceder a datos financieros ni administración.':'Últimos 200 eventos del servidor; filtra por cuenta. No contiene contraseñas ni valores privados de los campos.'}</p></div>
+ const create=(e:FormEvent)=>{e.preventDefault();void run(async()=>{await post('/api/admin/users',{email,username});setEmail('');setUsername('');setInviting(false);},'Cuenta creada. Invitación en cola; pendiente de recepción y activación por su titular.');};
+ const statusOf=(u:User)=>!u.active?"suspended":u.email_verified_at?"verified":"pending";
+ const visibleUsers=users.filter(u=>(userStatus==="all"||statusOf(u)===userStatus)&&`${u.username} ${u.email||""}`.toLocaleLowerCase("es-ES").includes(userSearch.trim().toLocaleLowerCase("es-ES")));
+ const closeInvite=()=>{if(!busy){setInviting(false);setEmail("");setUsername("");setError("");}};
+ return <section className={"settings-panel"+(section==="usuarios"?" df-users-panel":"")} style={{minWidth:0}}>
+  <div className="settings-panel-head">{section==="usuarios"&&<span className="df-users-heading-icon" aria-hidden="true"><UsersRound size={25}/></span>}<div><h2>{section==='seguridad'?'Acceso y seguridad':section==='usuarios'?'Usuarios y permisos':'Registro de actividad'}</h2><p>{section==='seguridad'?'Correo verificado, recuperación y avisos del sistema.':section==='usuarios'?'Cuentas individuales de Oficina. No pueden acceder a datos financieros ni administración.':'Últimos 200 eventos del servidor; filtra por cuenta. No contiene contraseñas ni valores privados de los campos.'}</p></div>{section==='usuarios'&&<button type="button" className="df-user-primary" disabled={busy||loading||!profile?.mailEnabled} onClick={()=>{setError('');setNotice('');setInviting(true)}}><Plus size={18}/>Invitar usuario</button>}</div>
   {loading&&<p role="status">Cargando datos del servidor…</p>}
-  {error&&<p className="settings-error" role="alert">{error}</p>}
+  {error&&!inviting&&<p className="settings-error" role="alert">{error}</p>}
   {notice&&<p className="settings-success" role="status">{notice}</p>}
   {section==='seguridad'&&profile&&<>
    <p><strong>Usuario:</strong> {profile.username}</p>
@@ -63,16 +77,27 @@ export function AccountManagement({section}:{section:'seguridad'|'usuarios'|'act
    <div className="settings-feature-row"><div><strong>Notificaciones comerciales</strong><p>Nuevas oportunidades, seguimientos, tareas y vencimiento de presupuestos enviados y cambios de fase de pedidos.</p><small>{profile.alertsEnabled?'Servicio habilitado en servidor':'Servicio global pendiente de activación'}</small></div><label><input type="checkbox" checked={profile.email_alerts_enabled} disabled={busy||!profile.email_verified_at||!profile.alertsEnabled} onChange={e=>void run(()=>post('/api/account/alerts',{enabled:e.target.checked}),'Preferencia guardada.')}/> Recibir avisos</label></div>
   </>}
   {section==='usuarios'&&<>
-   <form onSubmit={create} style={{paddingBottom:24}}>
-    <h3>Invitar a Oficina</h3><p>La persona recibirá un enlace para elegir su contraseña. No se crean administradores ni se comparte la contraseña de Dirección.</p>
-    <label>Nombre de usuario<input style={field} value={username} required minLength={3} maxLength={64} pattern="[a-zA-Z0-9_.-]+" onChange={e=>setUsername(e.target.value)}/></label>
-    <label>Correo electrónico<input style={field} type="email" required maxLength={254} value={email} onChange={e=>setEmail(e.target.value)}/></label>
-    <button style={action} disabled={busy||!profile?.mailEnabled}>Crear usuario de Oficina</button>
-   </form>
-   <div style={{overflowX:'auto'}}><table style={{width:'100%',borderCollapse:'collapse'}}><thead><tr><th>Usuario</th><th>Perfil</th><th>Estado</th><th>Último acceso</th><th>Acciones</th></tr></thead><tbody>
-   {users.map(u=><tr key={u.id}><td>{u.username}<br/><small>{u.email||'Sin correo'}</small></td><td>{u.role==='direccion'?'Dirección':'Oficina'}</td><td>{!u.active?'Suspendido':u.email_verified_at?'Activo · verificado':'Pendiente de verificar'}</td><td>{format(u.last_login_at)}</td><td>{u.role==='oficina'&&<><button type="button" style={secondary} disabled={busy} onClick={()=>{if(window.confirm(u.active?'¿Suspender la cuenta y revocar sus sesiones?':'¿Reactivar esta cuenta?'))void run(()=>post('/api/admin/users/'+u.id,{action:u.active?'disable':'enable'}),'Estado actualizado.');}}>{u.active?'Suspender':'Reactivar'}</button>{u.active&&!u.email_verified_at&&<button style={secondary} disabled={busy||!profile?.mailEnabled} onClick={()=>void run(()=>post('/api/admin/users/'+u.id,{action:'invite'}),'Invitación solicitada; se evita el envío repetido inmediato.')}>Reenviar invitación</button>}</>}</td></tr>)}
-   </tbody></table></div>
-   {!loading&&!users.length&&<p>No hay cuentas registradas.</p>}
+   {profile&&!profile.mailEnabled&&<p role="status">El servicio de correo está desactivado. No se pueden enviar invitaciones.</p>}
+   <div className="df-users-controls">
+    <label className="df-user-search"><Search size={18} aria-hidden="true"/><input type="search" aria-label="Buscar usuario o correo electrónico" placeholder="Buscar usuario o correo electrónico…" value={userSearch} onChange={e=>setUserSearch(e.target.value)}/></label>
+    <select aria-label="Filtrar por estado" value={userStatus} onChange={e=>setUserStatus(e.target.value)}><option value="all">Todos los estados</option><option value="verified">Activo · verificado</option><option value="pending">Pendiente de verificar</option><option value="suspended">Suspendido</option></select>
+   </div>
+   <div className="df-users-table-wrap" role="region" aria-label="Listado de usuarios" tabIndex={0}><table className="df-users-table"><thead><tr><th scope="col">Usuario</th><th scope="col">Perfil</th><th scope="col">Estado</th><th scope="col">Último acceso</th><th scope="col">Acciones</th></tr></thead><tbody>
+   {visibleUsers.map(u=><tr key={u.id}><td><strong>{u.username}</strong><small>{u.email||'Sin correo'}</small></td><td>{u.role==='direccion'?'Dirección':'Oficina'}</td><td><span className={'df-user-status '+statusOf(u)}>{statusOf(u)==='verified'&&<CheckCircle2 size={15} aria-hidden="true"/>}{!u.active?'Suspendido':u.email_verified_at?'Activo · verificado':'Pendiente de verificar'}</span></td><td>{format(u.last_login_at)}</td><td>{u.role==='oficina'?<div className="df-user-actions"><button type="button" className="df-user-secondary" disabled={busy} onClick={()=>{if(window.confirm(u.active?'¿Suspender la cuenta y revocar sus sesiones?':'¿Reactivar esta cuenta?'))void run(()=>post('/api/admin/users/'+u.id,{action:u.active?'disable':'enable'}),'Estado actualizado.');}}>{u.active?'Suspender':'Reactivar'}</button>{u.active&&!u.email_verified_at&&<button type="button" className="df-user-secondary" disabled={busy||!profile?.mailEnabled} onClick={()=>void run(()=>post('/api/admin/users/'+u.id,{action:'invite'}),'Invitación solicitada; se evita el envío repetido inmediato.')}>Reenviar invitación</button>}</div>:<span className="df-user-protected">Cuenta protegida</span>}</td></tr>)}
+   </tbody></table>
+   {!loading&&!error&&!visibleUsers.length&&<p className="df-users-empty">{users.length?'No hay usuarios que coincidan con los filtros.':'No hay cuentas registradas.'}</p>}
+   </div>
+   <dialog ref={inviteDialog} className="df-invite-dialog" aria-labelledby="df-invite-title" onCancel={e=>{e.preventDefault();closeInvite();}}>
+    <div className="df-invite-head"><h2 id="df-invite-title">Invitar usuario de Oficina</h2><button type="button" className="df-user-secondary" aria-label="Cerrar invitación" disabled={busy} onClick={closeInvite}><X size={20}/></button></div>
+    <p>La persona recibirá un enlace para elegir su contraseña. No se crean administradores ni se comparte la contraseña de Dirección.</p>
+    <form onSubmit={create} aria-busy={busy}>
+     <label>Nombre de usuario<input autoFocus autoComplete="off" value={username} required minLength={3} maxLength={64} pattern="[a-zA-Z0-9_.\\-]+" disabled={busy} onChange={e=>setUsername(e.target.value)}/></label>
+     <label>Correo electrónico<input autoComplete="off" type="email" required maxLength={254} value={email} disabled={busy} onChange={e=>setEmail(e.target.value)}/></label>
+     <p className="df-invite-permission"><LockKeyhole size={16}/> Perfil Oficina · Sin acceso a finanzas ni administración.</p>
+     {error&&inviting&&<p className="settings-error" role="alert">{error}</p>}
+     <div className="df-invite-actions"><button type="button" className="df-user-secondary" disabled={busy} onClick={closeInvite}>Cancelar</button><button type="submit" className="df-user-primary" disabled={busy||!profile?.mailEnabled}>{busy?'Creando…':'Crear usuario de Oficina'}</button></div>
+    </form>
+   </dialog>
   </>}
   {section==='actividad'&&<>
    <label>Filtrar por usuario<select style={field} value={filter} onChange={e=>setFilter(e.target.value)}><option value="">Todos</option>{[...new Set(events.map(e=>e.username))].sort().map(u=><option key={u}>{u}</option>)}</select></label>
