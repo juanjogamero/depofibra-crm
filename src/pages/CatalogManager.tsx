@@ -154,7 +154,8 @@ export default function CatalogManager(){
   setEditor(null);
  };
  const close=()=>setEditor(null);
- return <div className="page page-opportunities crm-workspace page-catalog catalog3">
+ return <div className="page page-opportunities crm-workspace page-catalog catalog3 crm-catalog-editorial-v23">
+  <div className="df-tools-canvas">
   <header className="catalog3-heading">
    <div><h1>Catálogo</h1><p>Organiza las categorías, productos y precios para preparar presupuestos.</p></div>
    <Link to="/presupuestos/nuevo" className="catalog3-link">Preparar presupuesto <ChevronRight size={16}/></Link>
@@ -170,7 +171,7 @@ export default function CatalogManager(){
     <div className="catalog3-category-scroll">
      {visibleCategories.map(c=><button type="button" key={c.id}
       className={'catalog3-category'+(selected?.id===c.id?' is-active':'')}
-      aria-pressed={selected?.id===c.id} onClick={()=>openCategory(c.id)}>
+      aria-pressed={selected?.id===c.id} onClick={()=>{setSelectedId(c.id);setQuery('');}}>
       <span>{c.name}</span>
       <small>{data.products.filter(p=>p.categoryId===c.id).length}</small>
      </button>)}
@@ -279,6 +280,7 @@ export default function CatalogManager(){
      </footer>
     </>}
    </section>
+  </div>
   </div>
   {editor==='category'&&<Modal title={editingCategoryId?'Editar categoría':'Nueva categoría'} onClose={close}>
    <form className="catalog3-modal-form" onSubmit={saveCategory}>
