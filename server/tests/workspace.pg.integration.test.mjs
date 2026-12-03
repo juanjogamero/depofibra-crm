@@ -135,6 +135,7 @@ test('PostgreSQL 18 real: workspace original, sesión, persistencia, RBAC, CSRF,
     await api.close();
     // Borrado EXCLUSIVAMENTE en base efímera CI: sin tocar VPS.
     if(directId || officeId){
+      if((await admin.query("SELECT to_regclass('crm.activity_log') AS t")).rows[0].t)await admin.query('DELETE FROM crm.activity_log');
       await admin.query('DELETE FROM crm.business_workspace_events');
       await admin.query('DELETE FROM crm.business_workspace');
       await admin.query("DELETE FROM crm.sessions WHERE user_id IN (SELECT id FROM crm.users WHERE username IN ($1,$2))",[director,office]);

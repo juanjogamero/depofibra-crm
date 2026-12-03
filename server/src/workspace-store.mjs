@@ -1,4 +1,4 @@
-import { newOpportunityIds, queueEvent } from './notifications.mjs';
+import { newOpportunityIds, orderTransitions, queueEvent } from './notifications.mjs';
 import { createHash } from 'node:crypto';
 
 export const COLLECTIONS = Object.freeze([
@@ -132,6 +132,7 @@ export async function saveWorkspace(pool, actorId, expectedVersion, input) {
     );
     if (alertsEnabled) {
       for (const id of newIds) await queueEvent(client, 'new_opportunity', id);
+      for(const event of orderTransitions(previous?.rows[0]?.state,input))await queueEvent(client,event.kind,event.entityId);
     }
     await client.query('COMMIT');
     return { version };

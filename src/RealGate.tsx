@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent, type CSSProperties } from 'react';
 import App from './App';
+import { OfficeWorkspace } from './AccountManagement';
 import { CrmProvider } from './store';
 import { ApiError, request } from '../secure/api';
 import type { RealIdentity } from './real-workspace';
@@ -33,6 +34,31 @@ export default function RealGate() {
   const [password, setPassword] = useState('');
   const [working, setWorking] = useState(false);
   const [error, setError] = useState('');
+  const [mailNotice,setMailNotice]=useState('');
+  const [link,setLink]=useState(()=>{const match=/^#\/(recuperar|verificar)\/([A-Za-z0-9_-]{43})$/.exec(window.location.hash);return match?{kind:match[1],token:match[2]}:null;});
+  const [forgot,setForgot]=useState(false);
+  const [confirm,setConfirm]=useState('');
+  useEffect(()=>{if(link)window.history.replaceState(null,'',window.location.pathname+window.location.search+'#/');},[link]);
+  const mailSubmit=async(event:FormEvent<HTMLFormElement>)=>{
+    event.preventDefault();setWorking(true);setError('');setMailNotice('');
+    try{
+      if(link){
+        if(link.kind==='recuperar'&&password!==confirm)throw new Error('mismatch');
+        const result=await request<{purpose:string}>('/api/account/redeem',{method:'POST',body:JSON.stringify({token:link.token,password:link.kind==='recuperar'?password:undefined})});
+        setLink(null);setForgot(false);
+        if(result.purpose==='verify'){
+          setMailNotice('Correo verificado. Ya puedes iniciar sesión con tu correo.');
+        }else{
+          setIdentity(null);setPhase('guest');setMailNotice('Contraseña establecida. Inicia sesión con tu correo.');
+        }
+      }else{
+        await request('/api/account/reset-request',{method:'POST',body:JSON.stringify({email:username})});
+        setMailNotice('Si la cuenta está habilitada y el correo verificado, recibirás un enlace.');
+        setForgot(false);
+      }
+    }catch(e){setError(e instanceof Error&&e.message==='mismatch'?'Las contraseñas no coinciden.':'No se ha podido completar la solicitud. Comprueba el enlace o vuelve a solicitarlo.');}
+    finally{setWorking(false);setPassword('');setConfirm('');}
+  };
 
   useEffect(() => {
     let active = true;
@@ -75,18 +101,32 @@ export default function RealGate() {
     }
   };
 
-  if (phase === 'ready' && identity?.role === 'direccion') {
+  if (!link && !forgot && !mailNotice && phase === 'ready' && identity?.role === 'direccion') {
     return <CrmProvider key={identity.username} realIdentity={identity}>
       <App onSecureLogout={logout}/>
     </CrmProvider>;
   }
+  if(!link&&!forgot&&!mailNotice&&phase==='ready'&&identity?.role==='oficina')return <OfficeWorkspace username={identity.username} logout={logout}/>;
   return <main style={center}>
     <section style={box} aria-label="Acceso al CRM Depofibra">
       <img
         src="https://depofibra.com/images/depofibra_brand_assets/depofibra-logo-horizontal.png?v=20261113"
         width={200} alt="Depofibra" style={{ maxWidth: '100%', height: 'auto' }}
       />
-      {phase === 'checking' ? <p>Comprobando tu sesión segura…</p>
+      {mailNotice ? <><h1>Solicitud de cuenta</h1><p role="status">{mailNotice}</p><button style={action} onClick={()=>{setMailNotice('');window.location.reload();}}>Continuar</button></>
+      : link || forgot ? <>
+        <h1>{link?.kind==='verificar'?'Verificar correo':link?'Establecer contraseña':'Recuperar contraseña'}</h1>
+        <form onSubmit={mailSubmit}>
+          {link?.kind==='recuperar'?<>
+            <label>Nueva contraseña<input style={field} type="password" autoComplete="new-password" minLength={14} maxLength={1024} required value={password} onChange={e=>setPassword(e.target.value)}/></label>
+            <label>Repetir contraseña<input style={field} type="password" autoComplete="new-password" minLength={14} maxLength={1024} required value={confirm} onChange={e=>setConfirm(e.target.value)}/></label>
+            <p>Mínimo 14 caracteres. No reutilices la contraseña de Gmail.</p>
+          </>:link?<p>Confirma que controlas el buzón asociado al CRM.</p>:<label>Correo electrónico<input style={field} type="email" autoComplete="email" maxLength={254} required value={username} onChange={e=>setUsername(e.target.value)}/></label>}
+          {error&&<p role="alert" style={{color:'#a11919'}}>{error}</p>}
+          <button style={action} disabled={working}>{working?'Procesando…':link?'Confirmar':'Solicitar enlace'}</button>
+        </form>
+        <button type="button" style={{...action,background:'#eaf2fb',color:'#002d59',marginTop:12}} onClick={()=>{setLink(null);setForgot(false);setError('');setPassword('');setConfirm('');}}>Volver al acceso</button>
+      </> : phase === 'checking' ? <p>Comprobando tu sesión segura…</p>
       : phase === 'fault' ? <>
         <h1>Conexión no disponible</h1>
         <p>El servidor no ha confirmado la sesión. No se cargarán datos de demostración.</p>
@@ -114,6 +154,7 @@ export default function RealGate() {
             {working ? 'Comprobando…' : 'Entrar al CRM'}
           </button>
         </form>
+        <button type="button" style={{...action,background:'#eaf2fb',color:'#002d59',marginTop:12}} onClick={()=>{setForgot(true);setError('');setPassword('');}}>He olvidado mi contraseña</button>
       </>}
     </section>
   </main>;

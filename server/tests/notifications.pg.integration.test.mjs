@@ -56,6 +56,7 @@ test('PG efímero: correo verificado, login heredado y outbox durable sin duplic
     await api.close();
     if(userId){
       await admin.query('DELETE FROM crm.email_outbox WHERE user_id=$1',[userId]);
+      if((await admin.query("SELECT to_regclass('crm.activity_log') AS t")).rows[0].t)await admin.query('DELETE FROM crm.activity_log');
       await admin.query('DELETE FROM crm.business_workspace_events');
       await admin.query('DELETE FROM crm.business_workspace');
       await admin.query('DELETE FROM crm.sessions WHERE user_id=$1',[userId]);

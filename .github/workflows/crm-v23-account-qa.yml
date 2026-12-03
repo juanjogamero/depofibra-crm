@@ -1,0 +1,83 @@
+name: CRM V23 - cuentas, auditoría y correo (CI aislada)
+on:
+  push:
+    branches:
+      - feat/crm-v23-cuentas-seguras-20261203
+  pull_request:
+    branches:
+      - feat/crm-v23-cuentas-seguras-20261203
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backend-postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_DB: depofibra_crm_v2
+          POSTGRES_PASSWORD: ci_synthetic_not_for_vps
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d depofibra_crm_v2"
+          --health-interval 5s --health-timeout 5s --health-retries 15
+    env:
+      PGPASSWORD: ci_synthetic_not_for_vps
+      NODE_ENV: test
+      CRM_INTEGRATION_TEST: '1'
+      TEST_ADMIN_DATABASE_URL: postgresql://postgres:ci_synthetic_not_for_vps@127.0.0.1:5432/depofibra_crm_v2
+      CRM_DATABASE_URL: postgresql://depofibra_v2_api:ci_synthetic_not_for_vps@127.0.0.1:5432/depofibra_crm_v2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Sintaxis scripts VPS (sin ejecutar)
+        run: bash -n deploy/vps/install-v23.sh && bash -n deploy/vps/configure-v23-mail.sh
+      - name: Validar sintaxis JavaScript
+        run: find server/src server/tests -name '*.mjs' -print0 | xargs -0 -n1 node --check
+      - name: Instalar dependencias solo runner
+        run: npm install --prefix server --no-audit --no-fund
+      - name: Migraciones SQL sobre PostgreSQL efímero
+        run: |
+          psql -X -h 127.0.0.1 -U postgres -v ON_ERROR_STOP=1 -d depofibra_crm_v2 -c "CREATE ROLE depofibra_v2_owner NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE"
+          psql -X -h 127.0.0.1 -U postgres -v ON_ERROR_STOP=1 -d depofibra_crm_v2 -c "ALTER DATABASE depofibra_crm_v2 OWNER TO depofibra_v2_owner"
+          psql -X -h 127.0.0.1 -U postgres -v ON_ERROR_STOP=1 -d depofibra_crm_v2 -c "CREATE ROLE depofibra_v2_api LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD 'ci_synthetic_not_for_vps'"
+          for migration in 001_auth.sql 002_runtime_grants.sql 003_opportunities.sql 004_business_workspace.sql 005_accounts_notifications.sql 006_account_management.sql; do
+            psql -X -h 127.0.0.1 -U postgres -v ON_ERROR_STOP=1 -d depofibra_crm_v2 -f "server/sql/$migration"
+          done
+      - name: Backend y PostgreSQL real de CI, sin emails
+        run: cd server && node --test --test-concurrency=1 tests/*.test.mjs
+      - name: Comprobar cola vacía y sin datos residuales
+        run: |
+          psql -X -h 127.0.0.1 -U postgres -v ON_ERROR_STOP=1 -d depofibra_crm_v2 -c "DO \$\$ BEGIN
+            IF (SELECT count(*) FROM crm.email_outbox) <> 0
+            THEN RAISE EXCEPTION 'Quedaron emails en cola CI'; END IF;
+          END \$\$;"
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Instalar dependencia de frontend
+        run: npm install --ignore-scripts --include=optional --no-audit --no-fund
+      - name: Rollup Linux
+        run: |
+          if ! node -e "require('@rollup/rollup-linux-x64-gnu')"; then
+            ROLLUP_VERSION=$(node -p "require('./node_modules/rollup/package.json').version")
+            npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund "@rollup/rollup-linux-x64-gnu@$ROLLUP_VERSION"
+          fi
+      - name: Unitarias y build del CRM real en runner aislado
+        run: |
+          npm run test:unit
+          npm run build:real
+          npm run build:secure
