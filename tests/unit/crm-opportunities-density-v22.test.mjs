@@ -18,3 +18,16 @@ test('Oportunidades permite desplazarse por todos los registros sin pulsar Carga
 });
 
 test('Oportunidades usa una única barra nativa',()=>{const source=read('src/pages/Sales.tsx');assert.ok(!source.includes('className="op-scroll-rail"'));assert.ok(source.includes('ref={listScrollRef} className="op-table-scroll"'));});
+
+
+test('Oportunidades mantiene el mismo margen superior de escritorio que Clientes y Pedidos',()=>{
+ const css=read('src/crm-opportunities-products-reference-v22.css');
+ const common=css.match(/\.app-root \.app-body\.is-opportunities \.app-main > \.page\.page-opportunities\.op-products-reference-v22\s*\{([^}]+)\}/)?.[1];
+ const desktop=css.match(/\.app-root \.app-body\.is-opportunities \.app-main > \.page\.page-opportunities\.op-products-reference-v22:not\(\.op-reference-related\)\s*\{([^}]+)\}/)?.[1];
+ assert.ok(common&&desktop);
+ const outer=common.match(/\bpadding:\s*([^;]+);/)?.[1];
+ const top=desktop.match(/\bpadding-top:\s*([^;]+);/)?.[1];
+ assert.ok(outer);
+ assert.equal(top,outer);
+ assert.match(desktop,/overflow:hidden\s*!important/);
+});
