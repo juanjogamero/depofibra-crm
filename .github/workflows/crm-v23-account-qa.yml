@@ -38,6 +38,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Sintaxis scripts VPS (sin ejecutar)
+        run: bash -n deploy/vps/install-v23.sh && bash -n deploy/vps/configure-v23-mail.sh
       - name: Validar sintaxis JavaScript
         run: find server/src server/tests -name '*.mjs' -print0 | xargs -0 -n1 node --check
       - name: Instalar dependencias solo runner
