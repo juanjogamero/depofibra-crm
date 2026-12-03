@@ -73,6 +73,7 @@ import './settings-redesign-v23.css';
 import './crm-dashboard-sales-v25.css';
 import './crm-quote-results-v26.css';
 import './crm-agenda-fit-v27.css';
+import './crm-phone-v28.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
