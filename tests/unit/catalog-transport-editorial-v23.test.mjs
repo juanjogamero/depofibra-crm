@@ -27,8 +27,8 @@ test('Catálogo mantiene tres pestañas, cambio de categoría dentro de atributo
  assert.ok(catalog.includes("onClick={()=>setMode('products')}"));
  for(const field of ['saveCategory','saveProduct','saveAttribute','salePriceConfigured','catalog3-table-scroll'])assert.ok(catalog.includes(field));
 });
-test('Calculadora conserva controles, estado y cautela; ajustes Maps después del cálculo',()=>{
+test('Calculadora conserva controles, estado y cautela; ajustes Maps antes y fuera de la tarjeta',()=>{
  const transport=read('src/pages/TransportRouteCalculator.tsx');
- assert.ok(transport.indexOf('<section className="transport-fast"')<transport.indexOf('<section className="transport-maps-standalone"'));
+ assert.ok(transport.indexOf('<section className="transport-maps-standalone"')<transport.indexOf('<section className="transport-fast"'));
  for(const token of ['onSubmit={calculate}','setKilometres','setDiameter','setSpecial','copyEstimate','onClick={clear}','tariffs.distanceLimit','Sin IVA ni descarga','aria-live="polite"','Configurar Google Maps'])assert.ok(transport.includes(token));
 });
