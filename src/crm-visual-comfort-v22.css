@@ -297,6 +297,160 @@
  #root .app-root .page.crm-results-minimal-v22 .ri-report-context-nav button {flex:1;}
 }
 
+
+/* REG-CRM-V23-RESULTADOS-EDITORIAL-0312 · Misma superficie y retícula que los listados comerciales.
+   No altera los componentes de datos, controles de exportación, mapa ni permisos. */
+#root .app-root .app-body.is-results .app-main>.page.crm-results-editorial-v23{
+ max-width:none!important;width:100%!important;padding:clamp(16px,2.1vw,28px)!important;
+ background:transparent!important;align-items:stretch;gap:0;box-sizing:border-box;
+}
+#root .app-root .page.crm-results-editorial-v23 .ri-results-canvas{
+ position:relative;display:flex;flex-direction:column;flex:1 1 auto;min-height:0;min-width:0;
+ width:100%;max-width:1600px;margin:0 auto;padding:clamp(20px,2.1vw,32px);
+ box-sizing:border-box;background:#fff;border:1px solid #cddae6;border-radius:24px;
+ box-shadow:0 6px 24px rgba(27,39,49,.05);gap:0;
+}
+#root .app-root .page.crm-results-editorial-v23 .ri-header{
+ align-items:flex-start;justify-content:space-between;margin:0 0 14px;padding:0;gap:12px;
+}
+#root .app-root .page.crm-results-editorial-v23 .ri-header h1{
+ color:#1e2932;font:700 clamp(23px,2.2vw,28px)/1.22 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.03em;
+}
+#root .app-root .page.crm-results-editorial-v23 .ri-header-subtitle{
+ margin:6px 0 0;color:#586b7c;font:400 13px/19px Inter,sans-serif;
+}
+#root .app-root .page.crm-results-editorial-v23 .ri-export-button{
+ flex:0 0 auto;min-height:40px;padding:9px 16px;gap:7px;border-radius:999px;
+ background:#01488e;color:white;border:1px solid #01488e;font:600 12px/20px Inter,sans-serif;
+ box-shadow:0 4px 11px rgba(1,72,142,.15);
+}
+#root .app-root .page.crm-results-editorial-v23 .ri-export-button:hover{
+ background:#002d59;color:white;border-color:#002d59;
+}
+#root .app-root .page.crm-results-editorial-v23 .ri-reports-nav{
+ display:flex;align-items:flex-end;gap:clamp(14px,1.7vw,27px);flex:0 0 auto;
+ min-width:0;width:100%;min-height:39px;margin:0 0 15px;padding:0;
+ border:0;border-bottom:1px solid #dce5ed;border-radius:0;overflow-x:auto;overflow-y:hidden;
+ scrollbar-width:thin;scrollbar-color:#879bb0 transparent;
+}
+#root .app-root .page.crm-results-editorial-v23 .ri-reports-nav-item{
+ flex:0 0 auto;min-height:39px;box-sizing:border-box;padding:4px 1px 11px;
+ margin:0;color:#61717f;background:transparent;border:0;border-bottom:2px solid transparent;
+ border-radius:0;font:500 13px/20px Inter,sans-serif;white-space:nowrap;box-shadow:none;
+}
+#root .app-root .page.crm-results-editorial-v23 .ri-reports-nav-item.is-active{
+ color:#01488e;font-weight:600;background:transparent;border-bottom-color:#01488e;
+}
+#root .app-root .page.crm-results-editorial-v23 .ri-reports-nav-item:hover{color:#01488e;background:transparent}
+#root .app-root .page.crm-results-editorial-v23 .ri-toolbar-workspace{
+ display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;
+ gap:12px;margin:0 0 12px;padding:0;border:0;background:transparent;
+}
+#root .app-root .page.crm-results-editorial-v23 .ri-toolbar-actions{min-width:0;gap:12px;}
+#root .app-root .page.crm-results-editorial-v23 .ri-toolbar .ri-report-selector{display:none;}
+#root .app-root .page.crm-results-editorial-v23 .ri-period-pills{
+ display:flex;flex-wrap:wrap;gap:3px;padding:3px;border:0;border-radius:8px;background:#f1f3f5;
+}
+#root .app-root .page.crm-results-editorial-v23 .ri-period-pills button{
+ min-height:33px;padding:6px 11px;border:1px solid transparent;border-radius:6px;
+ color:#596771;font:500 12px/18px Inter,sans-serif;background:transparent;white-space:nowrap;
+}
+#root .app-root .page.crm-results-editorial-v23 .ri-period-pills button.is-active{
+ background:white;color:#01488e;border-color:#e0e6ec;font-weight:600;box-shadow:0 1px 3px #002d5914;
+}
+#root .app-root .page.crm-results-editorial-v23 .ri-toolbar .ri-data-context{
+ flex:0 1 auto;min-width:0;margin:0;color:#61717f;font:400 12px/18px Inter,sans-serif;
+}
+#root .app-root .page.crm-results-editorial-v23 .ri-report-context{
+ display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+ padding:0 0 12px;margin:0 0 16px;min-height:0;background:transparent;
+ border:0;border-bottom:1px solid #e1e8ef;border-radius:0;box-shadow:none;
+}
+#root .app-root .page.crm-results-editorial-v23 .ri-report-context-copy{min-width:0;flex:1 1 240px;}
+#root .app-root .page.crm-results-editorial-v23 .ri-report-context-copy h2{
+ margin:0 0 3px;color:#172f46;font:700 18px/25px "Plus Jakarta Sans",Inter,sans-serif;
+}
+#root .app-root .page.crm-results-editorial-v23 .ri-report-context-copy p{color:#586b7c;font:400 13px/19px Inter,sans-serif;}
+#root .app-root .page.crm-results-editorial-v23 .ri-report-context-nav{width:auto;display:flex;align-items:center;gap:6px;}
+#root .app-root .page.crm-results-editorial-v23 .ri-report-position{color:#61717f;font:500 12px/18px Inter,sans-serif;white-space:nowrap;padding:0 5px;}
+#root .app-root .page.crm-results-editorial-v23 .ri-report-context-nav button{
+ min-height:34px;padding:6px 9px;border:1px solid #dce5ed;border-radius:7px;background:white;
+ color:#01488e;white-space:nowrap;font:500 12px/18px Inter,sans-serif;
+}
+#root .app-root .page.crm-results-editorial-v23 .ri-report-context-nav button:disabled{opacity:.45;}
+#root .app-root .page.crm-results-editorial-v23 .ri-active-content{min-width:0;padding:0 4px 0 0;scrollbar-width:thin;}
+#root .app-root .page.crm-results-editorial-v23 :is(.ri-focus-overview,.ri-geo-card,.ri-study-section,.ri-trend-report,.ri-integration-panel,.ri-panel,.ri-product-card,.ri-distribution-card,.ri-digital-report,.ri-activity-board,.ri-overview-signals,.ri-results-secondary,.ri-digital-source-panel){
+ border:1px solid #dce5ed!important;border-radius:10px;background:white!important;box-shadow:none!important;
+ margin-bottom:16px;
+}
+#root .app-root .page.crm-results-editorial-v23 :is(.ri-focus-head,.ri-panel-head,.ri-study-head,.ri-rich-head,.ri-activity-head,.ri-geo-head,.ri-digital-head){
+ padding:15px 16px 13px;border-bottom-color:#e1e8ef;
+}
+#root .app-root .page.crm-results-editorial-v23 :is(.ri-focus-head h2,.ri-panel-head h2,.ri-study-head h2,.ri-rich-head h3,.ri-activity-head h2,.ri-geo-title h2,.ri-digital-head h2){
+ color:#1e2932;font:700 15px/21px "Plus Jakarta Sans",Inter,sans-serif;
+}
+#root .app-root .page.crm-results-editorial-v23 :is(.ri-focus-stats,.ri-study-strip,.ri-geo-pro-strip,.ri-digital-metrics){background:#fff;border-color:#e1e8ef;}
+#root .app-root .page.crm-results-editorial-v23 .ri-focus-stats{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;
+}
+#root .app-root .page.crm-results-editorial-v23 .ri-focus-stat{
+ padding:16px 18px;min-height:105px;border-color:#e1e8ef;background:#fff;
+}
+#root .app-root .page.crm-results-editorial-v23 .ri-focus-stat strong{color:#172f46;font:700 clamp(24px,2.1vw,30px)/1.2 "Plus Jakarta Sans",Inter,sans-serif;}
+#root .app-root .page.crm-results-editorial-v23 .ri-focus-stat:hover{background:#f6f9fc;}
+#root .app-root .page.crm-results-editorial-v23 :is(.ri-study-strip strong,.ri-trend-metric strong,.ri-geo-pro-strip strong,.ri-digital-metrics strong){color:#172f46;}
+#root .app-root .page.crm-results-editorial-v23 .ri-overview-signals{padding:10px 14px;margin-bottom:16px;gap:10px 20px;}
+#root .app-root .page.crm-results-editorial-v23 .ri-study-table thead th,
+#root .app-root .page.crm-results-editorial-v23 .ri-channel-table-head{
+ background:#eaf2fb!important;color:#354d62;font:600 11px/18px Inter,sans-serif;letter-spacing:.015em;text-transform:uppercase;
+}
+#root .app-root .page.crm-results-editorial-v23 .ri-study-table :is(th,td){padding:11px 12px;border-bottom-color:#e2e8ef;}
+#root .app-root .page.crm-results-editorial-v23 .ri-study-table tbody tr:not(.ri-study-total):not(.ri-study-highlight){background:white;}
+#root .app-root .page.crm-results-editorial-v23 .ri-study-table tbody tr:hover:not(.ri-study-total):not(.ri-study-highlight){background:#f6f9fc;}
+#root .app-root .page.crm-results-editorial-v23 .ri-study-search{border-radius:999px;background:white;border-color:#dce5ed;}
+#root .app-root .page.crm-results-editorial-v23 .ri-study-sort select{border-color:#dce5ed;background:white;}
+#root .app-root .page.crm-results-editorial-v23 .ri-geo-pro .ri-geo-maparea{background:#f6f9fc;}
+#root .app-root .page.crm-results-editorial-v23 .ri-workspace-footer{
+ margin:8px 0 0;padding:12px 0 0;border-top:1px solid #e1e8ef;background:white;
+ color:#586b7c;font:400 12px/18px Inter,sans-serif;
+}
+#root .app-root .page.crm-results-editorial-v23 :is(a,button,select,input,summary):focus-visible{outline:2px solid #4b9ce7;outline-offset:2px;}
+#root .app-root .page.crm-results-editorial-v23 .ri-reports-nav-item:focus-visible{outline-offset:-3px;}
+@media screen and (min-width:841px) and (min-height:700px){
+ #root .app-root .page.crm-results-editorial-v23 .ri-results-canvas{flex:1 1 0%;overflow:hidden;}
+ #root .app-root .page.crm-results-editorial-v23 .ri-active-content{flex:1 1 auto;min-height:80px;overflow-y:auto!important;}
+}
+@container crm-content (max-width:850px){
+ #root .app-root .page.crm-results-editorial-v23 .ri-focus-stats{grid-template-columns:repeat(2,minmax(0,1fr));}
+ #root .app-root .page.crm-results-editorial-v23 .ri-focus-stat:nth-child(2){border-right:0;}
+ #root .app-root .page.crm-results-editorial-v23 .ri-focus-stat:nth-child(-n+2){border-bottom:1px solid #e1e8ef;}
+}
+@media(max-width:840px){
+ #root .app-root .app-body.is-results .app-main>.page.crm-results-editorial-v23{padding:12px!important;}
+ #root .app-root .page.crm-results-editorial-v23 .ri-results-canvas{padding:16px;border-radius:16px;}
+ #root .app-root .page.crm-results-editorial-v23 .ri-reports-nav{display:none;}
+ #root .app-root .page.crm-results-editorial-v23 .ri-toolbar .ri-report-selector{display:inline-flex;}
+ #root .app-root .page.crm-results-editorial-v23 .ri-focus-stats{grid-template-columns:repeat(2,minmax(0,1fr));}
+ #root .app-root .page.crm-results-editorial-v23 .ri-focus-stat{padding:13px 12px;min-height:0;}
+ #root .app-root .page.crm-results-editorial-v23 .ri-report-context-copy{flex-basis:100%;}
+ #root .app-root .page.crm-results-editorial-v23 .ri-report-context-nav{width:100%;justify-content:flex-end;}
+ #root .app-root .page.crm-results-editorial-v23 .ri-report-context-nav button{flex:0 0 auto;}
+ #root .app-root .page.crm-results-editorial-v23 .ri-active-content{padding-right:0;}
+}
+@media(max-width:600px){
+ #root .app-root .app-body.is-results .app-main>.page.crm-results-editorial-v23{padding:12px 12px 78px!important;}
+ #root .app-root .page.crm-results-editorial-v23 .ri-results-canvas{padding:14px;}
+ #root .app-root .page.crm-results-editorial-v23 .ri-header{gap:10px;}
+ #root .app-root .page.crm-results-editorial-v23 .ri-header-copy{flex:1 1 100%;}
+ #root .app-root .page.crm-results-editorial-v23 .ri-toolbar-actions{width:100%;}
+ #root .app-root .page.crm-results-editorial-v23 .ri-period-pills button{padding-inline:7px;}
+ #root .app-root .page.crm-results-editorial-v23 .ri-toolbar .ri-report-selector{width:100%;}
+ #root .app-root .page.crm-results-editorial-v23 .ri-study-table-scroll{overflow-x:auto;}
+}
+@media(prefers-reduced-motion:reduce){
+ #root .app-root .page.crm-results-editorial-v23 :is(.ri-reports-nav-item,.ri-focus-stat,.ri-export-button){transition:none;}
+}
+
 /* REG-CRM-V22-ADAPTIVE-RHYTHM-0212 · Repartir el espacio libre sin añadir contenido.
    La navegación expandida conserva su desbordamiento de seguridad.
    Las fichas con más contenido (pedido y progreso) usan una escala más prudente. */

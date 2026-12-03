@@ -126,7 +126,7 @@ export function ResultsExecutiveOverview({data,period,summary,mode='summary'}:{d
           note={summary.orders.length+' pedidos como base'} icon={<TrendingUp size={17}/>} href="/pedidos"/>
       </div>
     </div>
-    <footer className="ri-focus-foot"><span>Datos locales de demostración; no representan facturación ni rentabilidad real.</span>
+    <footer className="ri-focus-foot"><span>{import.meta.env.VITE_APP_MODE==='real'?'Datos comerciales del servidor; no representan facturación ni rentabilidad real.':'Datos locales de demostración; no representan facturación ni rentabilidad real.'}</span>
       {todayTasks>0&&<Link to="/agenda">{todayTasks} {todayTasks===1?'tarea vencida':'tareas vencidas'} en agenda <ArrowRight size={14}/></Link>}
     </footer>
     </>}

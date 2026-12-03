@@ -12,3 +12,22 @@ test('Resultados V22: nueve informes, filtros y datos conservados en una retícu
  assert.ok(read('src/pages/ResultsDecisionPanels.tsx').includes('to="/resultados/quotes"'));
  assert.ok(read('src/pages/ResultsResearchPanels.tsx').includes('to="/oportunidades">Ver oportunidades'));
 });
+
+
+test('Resultados V23 comparte superficie comercial, pestañas antes de filtros y exportación accesible',()=>{
+ const s=read('src/pages/ResultsInsights.tsx'),css=read('src/crm-visual-comfort-v22.css');
+ const block=css.split('/* REG-CRM-V23-RESULTADOS-EDITORIAL-0312')[1].split('/* REG-CRM-V22-ADAPTIVE-RHYTHM-0212')[0];
+ assert.ok(s.includes('crm-results-editorial-v23'));
+ assert.ok(s.includes('className="ri-results-canvas"'));
+ assert.ok(s.indexOf('className="ri-reports-nav"')<s.indexOf('className="ri-toolbar ri-toolbar-workspace"'));
+ assert.ok(s.indexOf('<ResultsExport data=')<s.indexOf('className="ri-reports-nav"'));
+ assert.ok(s.includes('aria-label="Cambiar de informe"'));
+ assert.ok(s.includes('goToReport(e.target.value)'));
+ assert.ok(block.includes('padding:clamp(16px,2.1vw,28px)!important'));
+ assert.ok(block.includes('max-width:1600px'));
+ assert.ok(block.includes('border-radius:24px'));
+ assert.ok(block.includes('overflow-y:auto!important'));
+ assert.ok(block.includes('overflow-x:auto'));
+ assert.ok(block.includes('.ri-toolbar .ri-report-selector{display:inline-flex;}'));
+ assert.ok(read('src/pages/ResultsDecisionPanels.tsx').includes('Datos comerciales del servidor; no representan facturación ni rentabilidad real.'));
+});
