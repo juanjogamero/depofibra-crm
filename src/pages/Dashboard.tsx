@@ -322,8 +322,9 @@ export default function Dashboard({headerActions}: {headerActions?: ReactNode} =
             <Link to="/presupuestos/nuevo" className="df-home-quote"><FileText size={17}/> Nuevo presupuesto</Link>
           </div>
         </div>
+        {/* Foto: Quentin Martinez / Pexels 29749221, licencia Pexels. Archivo local instalado en VPS. */}
         <div className="df-home-hero-media" aria-hidden="true">
-          <img src="https://depofibra.com/images/productos/depositos-tipos.jpg" alt="" referrerPolicy="no-referrer" decoding="async" onError={e=>{e.currentTarget.hidden=true}}/>
+          <img src="/dashboard/olivar-andaluz.jpg" alt="" referrerPolicy="no-referrer" decoding="async" onError={e=>{e.currentTarget.hidden=true}}/>
         </div>
       </section>
       <div className="inventory-summary-grid inventory-summary-reference" aria-label="Indicadores del CRM">
