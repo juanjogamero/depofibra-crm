@@ -1,3 +1,4 @@
+import * as accounts from './accounts.mjs';
 import { createServer } from 'node:http';
 import { loadWorkspace, saveWorkspace } from './workspace-store.mjs';
 import { validateOpportunity, validateChange } from './opportunities.mjs';
@@ -34,6 +35,8 @@ async function jsonBody(req, maxBytes = 8192) {
 export function createApiServer(store, origin) {
   if (!origin || !origin.startsWith('https://')) throw new Error('CRM_ORIGIN debe ser HTTPS');
   const loginAttempts = [];
+  const accountAttempts = [];
+  function limitAccount(){const now=Date.now();while(accountAttempts.length&&accountAttempts[0]<now-60000)accountAttempts.shift();if(accountAttempts.length>=12)return false;accountAttempts.push(now);return true;}
   return createServer(async (req, res) => {
     try {
       const path = new URL(req.url || '/', 'http://localhost').pathname;
@@ -58,7 +61,7 @@ export function createApiServer(store, origin) {
           ? payload.identifier.trim().toLowerCase()
           : typeof payload?.username === 'string' ? payload.username.trim().toLowerCase() : null;
         const password = payload?.password;
-        if (typeof identifier !== 'string' || !(/^[a-z0-9_.-]{3,64}$/.test(identifier)
+        if (typeof identifier !== 'string' || identifier.length>254 || !(/^[a-z0-9_.-]{3,64}$/.test(identifier)
             || /^[a-z0-9._%+!-]+@[a-z0-9.-]+[.][a-z]{2,}$/.test(identifier))
             || typeof password !== 'string' || password.length > 1024 || !password) {
           return reply(res, 400, { error: 'datos_invalidos' });
@@ -74,8 +77,19 @@ export function createApiServer(store, origin) {
           return reply(res, 401, { error: 'acceso_denegado' });
         }
         const session = makeSession();
-        await store.successfulLogin(user.id, session.hash, SESSION_SECONDS);
+        const logged=await store.successfulLogin(user.id, session.hash, SESSION_SECONDS, user.password_hash);
+        if(logged===false)return reply(res,401,{error:'acceso_denegado'});
         return reply(res, 200, { username: user.username, role: user.role }, { 'Set-Cookie': sessionCookie(session.token) });
+      }
+      if(isPost && ['/api/account/reset-request','/api/account/redeem'].includes(path)){
+        if(!limitAccount())return reply(res,429,{error:'demasiados_intentos'},{'Retry-After':'60'});
+        const input=await jsonBody(req);
+        if(path.endsWith('reset-request')){
+          await accounts.requestReset(store.pool,input);
+          return reply(res,200,{ok:true});
+        }
+        const result=await accounts.redeemToken(store.pool,input);
+        return reply(res,200,result,result.purpose==='verify'?{}:{'Set-Cookie':clearSessionCookie()});
       }
       const cookie = readSessionCookie(req.headers.cookie);
       const hash = cookie ? tokenHash(cookie) : null;
@@ -89,6 +103,30 @@ export function createApiServer(store, origin) {
       if (isPost && path === '/api/logout') {
         if (hash) await store.logout(hash);
         return reply(res, 200, { ok: true }, { 'Set-Cookie': clearSessionCookie() });
+      }
+      if(path.startsWith('/api/account/')||path.startsWith('/api/admin/')||path==='/api/office/orders'){
+        const principal=hash?await store.session(hash):null;
+        if(!principal)return reply(res,401,{error:'sin_sesion'});
+        if(path.startsWith('/api/admin/')&&principal.role!=='direccion')return reply(res,403,{error:'sin_permiso'});
+        if(req.method==='GET'&&path==='/api/account/profile')return reply(res,200,await accounts.accountOverview(store.pool,principal));
+        if(isPost&&path==='/api/account/link'){
+          if(!limitAccount())return reply(res,429,{error:'demasiados_intentos'});
+          await accounts.linkEmail(store.pool,principal,await jsonBody(req));return reply(res,200,{ok:true});
+        }
+        if(isPost&&path==='/api/account/alerts'){
+          await accounts.setAlerts(store.pool,principal,await jsonBody(req));return reply(res,200,{ok:true});
+        }
+        if(req.method==='GET'&&path==='/api/admin/users')return reply(res,200,{users:await accounts.listUsers(store.pool)});
+        if(isPost&&path==='/api/admin/users')return reply(res,201,await accounts.createOffice(store.pool,principal,await jsonBody(req)));
+        if(isPost&&path.startsWith('/api/admin/users/')){
+          await accounts.manageOffice(store.pool,principal,path.slice('/api/admin/users/'.length),await jsonBody(req));return reply(res,200,{ok:true});
+        }
+        if(req.method==='GET'&&path==='/api/admin/activity')return reply(res,200,{items:await accounts.activity(store.pool)});
+        if(req.method==='GET'&&path==='/api/office/orders'){
+          if(principal.role!=='oficina')return reply(res,403,{error:'sin_permiso'});
+          return reply(res,200,await accounts.officeView(store.pool));
+        }
+        return reply(res,404,{error:'no_encontrado'});
       }
       // El CRM original conserva sus pantallas, pero solo Dirección puede
       // consultar y modificar su espacio real persistido. No hay datos demo.
@@ -143,6 +181,7 @@ export function createApiServer(store, origin) {
       }
       return reply(res, 404, { error: 'no_encontrado' });
     } catch (error) {
+      if(error?.code==='23505')return reply(res,409,{error:'conflicto'});
       if (error?.status) return reply(res, error.status, { error: 'solicitud_invalida' });
       // No emitir datos privados, SQL ni credenciales en respuestas o trazas públicas.
       console.error('Error interno de API', error?.code || error?.name || 'Error');

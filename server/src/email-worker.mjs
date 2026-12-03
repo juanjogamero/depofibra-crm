@@ -1,6 +1,7 @@
 // Ejecutar por temporizador systemd separado, nunca en el navegador.
 // PRECONDICIÓN: migración 005, buzón verificado y configuración SMTP por env
 // fuera de Git. No arranca desde main.mjs ni envía en el despliegue actual.
+import { processAccountMail } from './accounts.mjs';
 import nodemailer from 'nodemailer';
 import { Database } from './database.mjs';
 import { dueItems, queueEvent } from './notifications.mjs';
@@ -119,15 +120,20 @@ async function dispatch(pool, mail) {
   return total;
 }
 async function main() {
-  if (process.env.CRM_ALERTS_ENABLED !== '1') {
+  if (process.env.CRM_ALERTS_ENABLED !== '1' && process.env.CRM_ACCOUNT_MAIL_ENABLED !== '1') {
     throw new Error('El envío está DESACTIVADO. Requiere aprobación y CRM_ALERTS_ENABLED=1');
   }
   const mail = smtpTransport(); // validación antes de cualquier cambio de cola
   const database = new Database();
   try {
     await database.health();
-    await enqueueDue(database.pool);
-    const total = await dispatch(database.pool, mail);
+    if(process.env.CRM_ACCOUNT_MAIL_ENABLED==='1') {
+      const origin=process.env.CRM_ORIGIN;
+      if(!origin||!/^https:\/\/[^/]+$/.test(origin))throw new Error('CRM_ORIGIN requerido');
+      await processAccountMail(database.pool,mail,origin);
+    }
+    let total=0;
+    if(process.env.CRM_ALERTS_ENABLED==='1'){await enqueueDue(database.pool);total=await dispatch(database.pool,mail);}
     console.log('Proceso de avisos finalizado. Intentos de entrega:', total);
   } finally {
     mail.transport.close();

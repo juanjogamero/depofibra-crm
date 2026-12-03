@@ -60,10 +60,11 @@ export class Database {
       [userId]
     );
   }
-  async successfulLogin(userId, tokenHash, seconds) {
+  async successfulLogin(userId, tokenHash, seconds, expectedHash) {
     const client = await this.pool.connect();
     try {
       await client.query('BEGIN');
+      if(expectedHash!==undefined){const u=(await client.query('SELECT active,password_hash FROM crm.users WHERE id=$1 FOR UPDATE',[userId])).rows[0];if(!u?.active||u.password_hash!==expectedHash){await client.query('ROLLBACK');return false;}}
       await client.query(
         'UPDATE crm.users SET failed_attempts=0, locked_until=NULL, last_login_at=now() WHERE id=$1',
         [userId]
@@ -74,6 +75,7 @@ export class Database {
       );
       await client.query("INSERT INTO crm.audit(actor_id,action) VALUES($1,'login_ok')", [userId]);
       await client.query('COMMIT');
+      return true;
     } catch (error) {
       await client.query('ROLLBACK');
       throw error;
