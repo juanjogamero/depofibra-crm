@@ -2,7 +2,7 @@
 # Actualiza exclusivamente frontend CRM V23. Ejecutar en el VPS por Dirección.
 # No modifica PostgreSQL, API, correo, usuarios, credenciales ni allowlist.
 set -Eeuo pipefail
-SHA=5f1c2a071a4b31fcff1ef1c84406ad7a2eda239e
+SHA=4adeea8c4129a440948a9336f4f4755e9c4f463f
 BRANCH=feat/crm-v23-configuracion-ux-20261203
 CONF=/etc/nginx/sites-available/depofibra-panel
 OLD="" # Se identifica la versión activa antes de compilar.
