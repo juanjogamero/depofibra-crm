@@ -15,7 +15,7 @@ test('Invitación modal conserva POST, bloqueo de SMTP y acciones exclusivas de 
 test('Configuración conserva menú global y navegación móvil sin reemplazarlos',()=>{
  const app=readFileSync(new URL('../../src/App.tsx',import.meta.url),'utf8');
  const css=readFileSync(new URL('../../src/settings-redesign-v23.css',import.meta.url),'utf8');
- for(const snippet of ['<Sidebar mobileOpen=','<BottomBar/>','className="dashboard-mobile-menu"','className="crm-global-utility"'])assert.ok(app.includes(snippet),snippet);
+ for(const snippet of ['<Sidebar mobileOpen=','<BottomBar phone={phone} open={open} onMenu={()=>setOpen(x=>!x)}/>','className="dashboard-mobile-menu"','className="crm-global-utility"'])assert.ok(app.includes(snippet),snippet);
  assert.ok(!app.includes('!onConfiguration&&'));
  assert.ok(!app.includes('df-settings-shell'));
  assert.ok(css.includes('.df-settings-tabs'));
