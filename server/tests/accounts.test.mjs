@@ -14,7 +14,7 @@ test('Oficina no puede administrar cuentas ni acceder al workspace',async()=>{
  const server=createApiServer({session:async()=>({id:'x',role:'oficina'})},'https://crm.example.test');
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  try{
-  for(const path of ['/api/admin/users','/api/admin/activity','/api/workspace']){
+  for(const path of ['/api/admin/users','/api/admin/activity','/api/workspace','/api/opportunities']){
    const response=await fetch('http://127.0.0.1:'+server.address().port+path,{headers:{Cookie:'crm_session='+token}});
    assert.equal(response.status,403);
   }

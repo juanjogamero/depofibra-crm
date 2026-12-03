@@ -33,7 +33,7 @@ export async function linkEmail(pool,principal,input) {
  if(typeof input?.password!=='string'||input.password.length>1024)throw invalid();
  return tx(pool,async c=>{
   const u=await own(c,principal.id);
-  if(u.email_verified_at||!await verifyPassword(input.password,u.password_hash))throw invalid(403);
+  if(u.role!=='direccion'||u.email_verified_at||!await verifyPassword(input.password,u.password_hash))throw invalid(403);
   if(u.email&&u.email!==email)throw invalid(409); // Initial association only; no self-service change of verified identity.
   await c.query('UPDATE crm.users SET email=$2 WHERE id=$1',[u.id,email]);
   await queue(c,u.id,'verify');
@@ -41,8 +41,8 @@ export async function linkEmail(pool,principal,input) {
  });
 }
 export async function requestReset(pool,input) {
- if(!enabled())return;
  const email=normalizeEmail(input?.email);
+ if(!enabled())throw invalid(503);
  await tx(pool,async c=>{
   const u=(await c.query('SELECT id FROM crm.users WHERE email=$1 AND active AND email_verified_at IS NOT NULL FOR UPDATE',[email])).rows[0];
   if(u)await queue(c,u.id,'reset');
@@ -143,7 +143,7 @@ export async function processAccountMail(pool,mail,origin) {
    const u=(await c.query('SELECT * FROM crm.users WHERE id=$1 FOR UPDATE',[hint.user_id])).rows[0];
    const j=(await c.query('SELECT * FROM crm.account_mail_jobs WHERE id=$1 AND processed_at IS NULL AND attempts<5 AND next_attempt_at<=now() FOR UPDATE',[hint.id])).rows[0];
    if(!j)return false;
-   if(!u?.active||!u.email||(j.purpose==='reset'?!u.email_verified_at:!!u.email_verified_at)){
+   if(!u?.active||!u.email||(j.purpose==='reset'?!u.email_verified_at:!!u.email_verified_at)||Date.now()-new Date(j.created_at).getTime()>(j.purpose==='reset'?30*60*1000:24*60*60*1000)){
     await c.query('UPDATE crm.account_mail_jobs SET processed_at=now() WHERE id=$1',[j.id]);return true;
    }
    const t=makeSession();
