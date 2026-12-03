@@ -12,7 +12,7 @@ export default function ResultsTrendReport({points,caption,period}:{points:Point
  const sumLeads=points.reduce((a,b)=>a+b.leads,0),sumQuotes=points.reduce((a,b)=>a+b.quotes,0);
  const maxima=Math.max(1,...points.flatMap(x=>[x.leads,x.quotes]));
  const maxTick=Math.max(1,Math.ceil(maxima/4)*4);
- const w=950,h=286,top=22,bottom=241,left=46,right=25,plotWidth=w-left-right,plotHeight=bottom-top;
+ const w=950,h=350,top=25,bottom=290,left=70,right=55,plotWidth=w-left-right,plotHeight=bottom-top;
  const xy=(i:number,value:number)=>[left+(points.length>1?i/(points.length-1)*plotWidth:plotWidth/2),bottom-value/maxTick*plotHeight];
  const path=(metric:'leads'|'quotes')=>points.map((p,i)=>{
   const [x,y]=xy(i,p[metric]);return (i===0?'M':'L')+x.toFixed(1)+' '+y.toFixed(1);

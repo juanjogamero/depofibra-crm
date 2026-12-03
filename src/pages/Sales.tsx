@@ -626,9 +626,10 @@ export function QuoteNew(){
      status:sent?'Enviado':'Borrador',message:'',validUntil:validUntil||undefined});
    nav('/oportunidades/'+encodeURIComponent(opId)+'?tab=presupuestos');
  };
- return <div className="page page-crm-form page-quote-catalog crm-quote-multi">
+ return <div className="page page-crm-form page-quote-catalog crm-quote-multi crm-quote-editorial-v26">
+  <div className="crm-quote-canvas">
   <Back to={opId?'/oportunidades/'+encodeURIComponent(opId)+'?tab=presupuestos':'/oportunidades'} label="Volver a la oportunidad"/>
-  <PageHeader eyebrow="NUEVO PRESUPUESTO" title="Preparar presupuesto"
+  <PageHeader eyebrow="NUEVO PRESUPUESTO" title="Crear presupuesto"
     subtitle="Añade todos los productos y servicios. Los precios se guardan por partida y el total se calcula sin IVA."/>
   <form onSubmit={save} className="quote-builder">
    <div className="builder-main">
@@ -649,7 +650,7 @@ export function QuoteNew(){
          const category=(data.productCategories||[]).find(cat=>cat.id===selectedProduct?.categoryId);
          const commonAttrs=category?.attributes.filter(attr=>attr.value.trim()&&!attr.hidden)||[];
          const lineValid=line.quantity.trim()!==''&&line.unitPrice.trim()!==''&&Number(line.quantity)>0&&Number(line.unitPrice)>=0;
-         return <article key={line.id} className="crm-quote-line">
+         return <article key={line.id} className={"crm-quote-line crm-quote-line-"+line.kind}>
           <div className="crm-quote-line-header">
            <strong>{index+1}. {quoteKindLabel[line.kind]}</strong>
            <button type="button" onClick={()=>setLines(prev=>prev.filter(x=>x.id!==line.id))}
@@ -707,6 +708,8 @@ export function QuoteNew(){
        <div><span>Servicios y otros</span><strong>{decimal(validLines?quoteItemsSubtotal(parsed.filter(x=>x.kind==='service'||x.kind==='other')):0)}</strong></div>
        <div className="is-total"><span>Total sin IVA</span><strong>{decimal(subtotal)}</strong></div>
       </div>
+    </Panel>
+    <Panel title="Datos internos">
       <div className="crm-quote-private-fields">
        <Field label="Comisión acordada (€) · solo uso interno"><input type="number" required min="0" step=".01" value={commission} onChange={e=>setCommission(e.target.value)}/></Field>
        <Field label="Porte orientativo de coste interno (€) · no suma al total"><input type="number" min="0" step=".01" value={transport} onChange={e=>setTransport(e.target.value)}/></Field>
@@ -722,6 +725,7 @@ export function QuoteNew(){
     </Panel>
    </div>
   </form>
+  </div>
  </div>;
 }
 

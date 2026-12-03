@@ -132,7 +132,7 @@ function ChannelDonut({channels}:{channels:{channel:Channel;total:number;wins:nu
           </circle>;
         })}
         <text x="120" y="109" textAnchor="middle" className="ri-donut-total">{active.total}</text>
-        <text x="120" y="129" textAnchor="middle" className="ri-donut-caption">{active.channel}</text>
+        <text x="120" y="129" textAnchor="middle" className="ri-donut-caption">consultas</text>
         <text x="120" y="147" textAnchor="middle" className="ri-donut-percent">{Math.round(active.total/total*100)}% de consultas</text>
       </svg>
       <div className="ri-donut-legend" role="group" aria-label="Seleccionar canal">
@@ -249,7 +249,7 @@ export default function ResultsInsights(){
   const selectedReport=sections.find(section=>section.id===view)||sections[0];
   const currentReportIndex=sections.findIndex(section=>section.id===view);
   const goToReport=(id:string)=>navigate(id==='overview'?'/resultados':'/resultados/'+id);
-  return <div className="page page-opportunities page-results page-results-insights ri-gsc crm-results-minimal-v22 crm-results-editorial-v23">
+  return <div className="page page-opportunities page-results page-results-insights ri-gsc crm-results-minimal-v22 crm-results-editorial-v23 crm-results-readable-v26">
     <div className="ri-results-canvas">
     <header className="ri-header">
       <div className="ri-header-copy">
