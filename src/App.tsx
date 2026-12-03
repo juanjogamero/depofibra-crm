@@ -166,6 +166,7 @@ function Sidebar({ mobileOpen, onClose, collapsed, onToggle }: { mobileOpen: boo
 }
 function BottomBar({phone,open,onMenu}: {phone:boolean;open:boolean;onMenu:()=>void}) {
   const {role}=useCrm();
+  const location=useLocation();
   const items=role==='fabrica'?[
     {to:'/fabrica',label:'Fábrica',icon:Factory},
     {to:'/pedidos',label:'Pedidos',icon:PackageCheck}
@@ -175,7 +176,8 @@ function BottomBar({phone,open,onMenu}: {phone:boolean;open:boolean;onMenu:()=>v
     {to:'/pedidos',label:'Pedidos',icon:PackageCheck},
     {to:'/agenda',label:'Agenda',icon:CalendarDays}
   ];
-  return <nav className="bottom-bar" aria-label="Navegación principal">{items.map(x=><NavLink to={x.to} end={x.to==='/'} key={x.to} className={({isActive})=>isActive?'bottom-active':''}><x.icon size={20}/><span>{x.label}</span></NavLink>)}{phone&&<button type="button" aria-expanded={open} aria-controls="crm-main-navigation" onClick={onMenu}><Menu size={20}/><span>Más</span></button>}</nav>;
+  const secondaryPage=!items.some(x=>x.to==='/'?location.pathname==='/':location.pathname===x.to||location.pathname.startsWith(x.to+'/'));
+  return <nav className="bottom-bar" aria-label="Navegación principal">{items.map(x=><NavLink to={x.to} end={x.to==='/'} key={x.to} className={({isActive})=>isActive?'bottom-active':''}><x.icon size={20}/><span>{x.label}</span></NavLink>)}{phone&&<button type="button" aria-expanded={open} aria-controls="crm-main-navigation" className={secondaryPage?'bottom-active':''} onClick={onMenu}><Menu size={20}/><span>Más</span></button>}</nav>;
 }
 export default function App({ onSecureLogout }: { onSecureLogout?: () => Promise<void> } = {}) {
   const {storageError,savePending}=useCrm();

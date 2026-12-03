@@ -113,7 +113,7 @@ export function OfficeWorkspace({username,logout}:{username:string;logout:()=>Pr
  const [loading,setLoading]=useState(true);
  const load=async()=>{setLoading(true);setError('');try{setOrders((await request<{orders:Order[]}>('/api/office/orders')).orders);}catch(e){setError(message(e));}finally{setLoading(false);}};
  useEffect(()=>{void load();},[]);
- return <main className="page crm-workspace" style={{padding:24,maxWidth:1100,margin:'auto'}}>
+ return <main className="page crm-workspace crm-office-mobile" style={{padding:24,maxWidth:1100,margin:'auto'}}>
   <header className="op-screen-heading"><div><h1>Oficina · pedidos</h1><p>{username} · Consulta operativa limitada</p></div><button style={secondary} onClick={()=>void logout()}>Cerrar sesión</button></header>
   <section className="settings-panel"><h2>Seguimiento de pedidos</h2><p>Vista de solo lectura. Sin importes, comisiones, contacto del cliente ni acceso a Configuración de Dirección.</p>
   <button style={secondary} disabled={loading} onClick={()=>void load()}>Actualizar</button>

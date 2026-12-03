@@ -107,7 +107,7 @@ export default function RealGate() {
     </CrmProvider>;
   }
   if(!link&&!forgot&&!mailNotice&&phase==='ready'&&identity?.role==='oficina')return <OfficeWorkspace username={identity.username} logout={logout}/>;
-  return <main style={center}>
+  return <main className="crm-real-login" style={center}>
     <section style={box} aria-label="Acceso al CRM Depofibra">
       <img
         src="https://depofibra.com/images/depofibra_brand_assets/depofibra-logo-horizontal.png?v=20261113"
