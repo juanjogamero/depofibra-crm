@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, FileText, PackageCheck, Search, Target, UsersRound, X, Plus, CalendarDays, Boxes, Truck, BarChart3, ClipboardList, ChevronDown } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ArrowRight, ArrowUpRight, FileText, Search, X, Plus, CalendarDays } from 'lucide-react';
 import { useCrm } from '../store';
 import { dateText, today, money, type Opportunity, type CrmState } from '../domain';
 
@@ -280,7 +280,7 @@ type DashboardPeriod='all'|'month'|'30days';
 const numberText=(n:number)=>n.toLocaleString('es-ES');
 const amountText=(n:number)=>money(n);
 
-function CommercialReport({data,opportunities}:{data:CrmState;opportunities:Opportunity[]}) {
+function CommercialReport({data,opportunities:validOpportunities}:{data:CrmState;opportunities:Opportunity[]}) {
  const [period,setPeriod]=useState<DashboardPeriod>('all');
  const [lineView,setLineView]=useState(false);
  const current=today();
@@ -291,7 +291,7 @@ function CommercialReport({data,opportunities}:{data:CrmState;opportunities:Oppo
  const inPeriod=(date:string)=>period==='all'||(date.slice(0,10)>=from&&date.slice(0,10)<=current);
  const quotes=data.quotes.filter(q=>inPeriod(q.createdAt));
  const orders=data.orders.filter(o=>inPeriod(o.createdAt));
- const received=opportunities.filter(o=>inPeriod(o.receivedAt||o.createdAt));
+ const received=validOpportunities.filter(o=>inPeriod(o.receivedAt||o.createdAt));
  const delivered=orders.filter(o=>o.factory==='Entregado').length;
  const bars=[
   {label:'Oportunidades',value:received.length,color:'blue'},
@@ -322,7 +322,7 @@ function CommercialReport({data,opportunities}:{data:CrmState;opportunities:Oppo
      <button type="button" aria-pressed={lineView} className="df-sales-mode" onClick={()=>setLineView(v=>!v)}>{lineView?'Ver barras':'Evolución'}</button>
     </div>
    </div>
-   {lineView?<ActivityLine opportunities={opportunities}/>:<div className="df-sales-bar-body">
+   {lineView?<ActivityLine opportunities={validOpportunities}/>:<div className="df-sales-bar-body">
     <div className="df-sales-bars" role="group" aria-label="Número de registros por categoría">
      {bars.map(b=><div className="df-sales-bar-column" key={b.label}>
       <div className="df-sales-bar-track"><div className={'df-sales-bar-fill is-'+b.color} style={{height:(b.value/max*100)+'%'}}/><span className="df-sales-bar-value" style={{bottom:'min('+String(b.value/max*100)+'%, calc(100% - 25px))'}}>{numberText(b.value)}</span></div>
