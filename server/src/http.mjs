@@ -121,10 +121,11 @@ export function createApiServer(store, origin) {
         if(isPost&&path.startsWith('/api/admin/users/')){
           await accounts.manageOffice(store.pool,principal,path.slice('/api/admin/users/'.length),await jsonBody(req));return reply(res,200,{ok:true});
         }
+        if(isPost&&path==='/api/admin/export')return reply(res,200,await accounts.recordExport(store.pool,principal));
         if(req.method==='GET'&&path==='/api/admin/activity')return reply(res,200,{items:await accounts.activity(store.pool)});
         if(req.method==='GET'&&path==='/api/office/orders'){
           if(principal.role!=='oficina')return reply(res,403,{error:'sin_permiso'});
-          return reply(res,200,await accounts.officeView(store.pool));
+          return reply(res,200,await accounts.officeView(store.pool,principal));
         }
         return reply(res,404,{error:'no_encontrado'});
       }

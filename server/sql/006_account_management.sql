@@ -5,6 +5,8 @@ DO $$ BEGIN
  THEN RAISE EXCEPTION 'Base o versión inesperada'; END IF;
 END $$;
 SET LOCAL ROLE depofibra_v2_owner;
+ALTER TABLE crm.email_outbox DROP CONSTRAINT email_outbox_kind_check;
+ALTER TABLE crm.email_outbox ADD CONSTRAINT email_outbox_kind_check CHECK(kind IN ('new_opportunity','opportunity_due','task_due','quote_expiry','order_started','order_ready','order_shipped','order_delivered'));
 CREATE TABLE crm.account_mail_jobs (
  id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
  user_id uuid NOT NULL REFERENCES crm.users(id),

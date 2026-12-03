@@ -41,6 +41,8 @@ export function emailText(kind, dueDate) {
       text: 'Se ha registrado una nueva oportunidad. Entra al panel privado para revisarla.'
     };
   }
+  const orderLabels={order_started:'Fabricación iniciada',order_ready:'Pedido preparado',order_shipped:'Pedido en tránsito',order_delivered:'Pedido entregado'};
+  if(Object.hasOwn(orderLabels,kind))return {subject:'Depofibra CRM · '+orderLabels[kind],text:'Se ha registrado un cambio de fase de pedido. Consulta el panel privado para comprobarlo.'};
   const label = kind === 'opportunity_due' ? 'seguimiento comercial'
     : kind === 'quote_expiry' ? 'presupuesto con vigencia a punto de terminar' : 'tarea pendiente';
   return {

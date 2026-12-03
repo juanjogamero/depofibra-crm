@@ -129,9 +129,21 @@ export function officeOrders(state) {
   id:o.id,product:o.product,capacity:o.capacity,factory:o.factory,deliveryDate:o.deliveryDate
  }));
 }
-export async function officeView(pool) {
- const r=await pool.query('SELECT state FROM crm.business_workspace WHERE workspace_id=1');
- return {orders:officeOrders(r.rows[0]?.state)};
+export async function officeView(pool,principal) {
+ return tx(pool,async c=>{
+  const u=await own(c,principal.id);if(u.role!=='oficina')throw invalid(403);
+  const r=await c.query('SELECT state FROM crm.business_workspace WHERE workspace_id=1');
+  await audit(c,u,'orders_viewed','orders');
+  return {orders:officeOrders(r.rows[0]?.state)};
+ });
+}
+export async function recordExport(pool,principal) {
+ return tx(pool,async c=>{
+  const u=await own(c,principal.id);if(u.role!=='direccion')throw invalid(403);
+  const r=await c.query('SELECT version,state FROM crm.business_workspace WHERE workspace_id=1');
+  await audit(c,u,'workspace_exported','workspace');
+  return {version:Number(r.rows[0]?.version||0),state:r.rows[0]?.state||null};
+ });
 }
 export async function processAccountMail(pool,mail,origin) {
  let processed=0;

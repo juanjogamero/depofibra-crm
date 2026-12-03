@@ -53,6 +53,17 @@ test('V23 PG: enlace verificado, invitación, reset de un solo uso, caducidad, s
   assert.equal((await call('/api/workspace',{version:0,state},emailCookie,'PUT')).status,200);
   const orders=await (await call('/api/office/orders',undefined,officeCookie)).json();
   assert.deepEqual(orders.orders,[{id:'PED-QA',product:'PRFV',capacity:'10000',factory:'Pendiente',deliveryDate:''}]);
+  const alertFlag=process.env.CRM_ALERTS_ENABLED;
+  try{
+   process.env.CRM_ALERTS_ENABLED='1';
+   assert.equal((await call('/api/account/alerts',{enabled:true},emailCookie)).status,200);
+   const second={...state,orders:[{...state.orders[0],factory:'Confirmando detalles'}]};
+   assert.equal((await call('/api/workspace',{version:1,state:second},emailCookie,'PUT')).status,200);
+   const third={...second,orders:[{...second.orders[0],factory:'En fabricación'}]};
+   assert.equal((await call('/api/workspace',{version:2,state:third},emailCookie,'PUT')).status,200);
+   assert.equal((await call('/api/workspace',{version:3,state:third},emailCookie,'PUT')).status,200);
+   assert.equal(Number((await admin.query("SELECT count(*) AS n FROM crm.email_outbox WHERE user_id=$1 AND kind='order_started'",[dirId])).rows[0].n),1);
+  }finally{if(alertFlag===undefined)delete process.env.CRM_ALERTS_ENABLED;else process.env.CRM_ALERTS_ENABLED=alertFlag;}
   const unknown=await call('/api/account/reset-request',{email:'unknown@example.invalid'});
   const known=await call('/api/account/reset-request',{email:'office-v23@example.invalid'});
   assert.deepEqual(await unknown.json(),await known.json());

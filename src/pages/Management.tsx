@@ -1,3 +1,4 @@
+import { request } from '../../secure/api';
 import { AccountManagement } from '../AccountManagement';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, NavLink, useLocation, useSearchParams } from 'react-router-dom';
@@ -290,16 +291,17 @@ export function Configuration(){
   const [saved,setSaved]=useState(false);
   const [error,setError]=useState('');
   const [backupSaved,setBackupSaved]=useState(false);
-  const exportFullBackup=()=>{
+  const exportFullBackup=async()=>{
     setBackupSaved(false);setError('');
     if(!window.confirm('Esta copia contiene datos internos y personales (clientes, pedidos, notas y precios). ¿Descargarla para conservarla en un lugar privado y seguro?'))return;
     try{
+      const serverExport=realMode?await request<{version:number;state:typeof data|null}>('/api/admin/export',{method:'POST'}):null;
       const payload={
         schema:realMode?'depofibra-crm-export-servidor-v1':'depofibra-crm-backup-local-v1',
         exportedAt:new Date().toISOString(),
         source:realMode?'Exportación de la sesión cargada desde PostgreSQL; no sustituye backup del servidor':'Navegador local; NO es base de datos de producción',
         warning:'Archivo confidencial. No compartir, publicar ni subir sin control de accesos.',
-        data
+        data:serverExport?.state??data
       };
       const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
       const url=URL.createObjectURL(blob);

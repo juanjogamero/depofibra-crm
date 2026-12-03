@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { localDateMadrid,nextDate,newOpportunityIds,dueItems } from '../src/notifications.mjs';
+import { localDateMadrid,nextDate,newOpportunityIds,dueItems,orderTransitions } from '../src/notifications.mjs';
 
 test('hora española, cambio de mes y de año sin avisos falsos', () => {
   assert.equal(localDateMadrid(new Date('2026-12-01T00:30:00Z')), '2026-12-01');
@@ -30,4 +30,11 @@ test('fechas de seguimiento y tareas próximas, sin caducidad presupuesta invent
     {kind:'quote_expiry',entityId:'QT-2',dueDate:'2026-12-02'},
     {kind:'task_due',entityId:'TS-1',dueDate:'2026-12-01'}
   ]);
+});
+
+test('avisos de pedidos solo por transición nueva válida, sin importar históricos',()=>{
+ const previous={orders:[{id:'P1',factory:'Confirmando detalles'},{id:'P2',factory:'Preparado'},{id:'P3',factory:'Entregado'},{id:'P4',factory:'Pendiente'}]};
+ const next={orders:[{id:'P1',factory:'En fabricación'},{id:'P2',factory:'En tránsito'},{id:'P3',factory:'Entregado'},{id:'P4',factory:'Entregado'},{id:'P5',factory:'Entregado'}]};
+ assert.deepEqual(orderTransitions(previous,next),[{kind:'order_started',entityId:'P1'},{kind:'order_shipped',entityId:'P2'}]);
+ assert.deepEqual(orderTransitions(next,next),[]);
 });

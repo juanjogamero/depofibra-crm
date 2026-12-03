@@ -26,6 +26,21 @@ export function newOpportunityIds(previousState, nextState) {
       && !x.deletedAt && !previous.has(x.id))
     .map(x => x.id))];
 }
+// No crear alertas por importar registros antiguos o guardar sin cambios.
+const orderKinds=Object.freeze({
+ 'En fabricación':'order_started','Preparado':'order_ready','En tránsito':'order_shipped','Entregado':'order_delivered'
+});
+const phases=['Pendiente','Confirmando detalles','En fabricación','Preparado','En tránsito','Entregado'];
+export function orderTransitions(previousState,nextState) {
+ const prior=new Map((previousState?.orders||[]).filter(o=>o&&typeof o.id==='string').map(o=>[o.id,o.factory]));
+ const events=[];
+ for(const o of nextState?.orders||[]){
+  if(!o||typeof o.id!=='string'||!uuidLike.test(o.id)||!prior.has(o.id))continue;
+  const before=phases.indexOf(prior.get(o.id)),after=phases.indexOf(o.factory);
+  if(before>=0&&after===before+1&&Object.hasOwn(orderKinds,o.factory))events.push({kind:orderKinds[o.factory],entityId:o.id});
+ }
+ return events;
+}
 export function dueItems(state, today = localDateMadrid()) {
   const dates = new Set([today, nextDate(today)]);
   const result = [];
@@ -55,7 +70,7 @@ export function dueItems(state, today = localDateMadrid()) {
 // Las consultas deben ejecutarse dentro de la misma transacción del cambio
 // que originó el aviso.
 export async function queueEvent(client, kind, entityId, dueDate = null) {
-  if (!['new_opportunity', 'opportunity_due', 'task_due', 'quote_expiry'].includes(kind)
+  if (!['new_opportunity', 'opportunity_due', 'task_due', 'quote_expiry','order_started','order_ready','order_shipped','order_delivered'].includes(kind)
     || !uuidLike.test(entityId)) throw new Error('Tipo de evento inválido');
   const keyPrefix = kind === 'new_opportunity' ? 'new' : kind;
   const eventPart = dueDate ? `:${dueDate}` : '';
