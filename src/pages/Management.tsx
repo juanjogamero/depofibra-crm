@@ -248,7 +248,8 @@ function readDemoProfile(role: DemoRole): DemoProfile {
 
 export function TransportCalculator(){
   const {data}=useCrm();
-  return <div className="page page-opportunities crm-workspace page-transport">
+  return <div className="page page-opportunities crm-workspace page-transport crm-transport-editorial-v23">
+    <div className="df-tools-canvas">
     <header className="op-screen-heading">
       <div className="op-heading-copy">
         <h1>Calculadora de transporte</h1>
@@ -256,6 +257,7 @@ export function TransportCalculator(){
       </div>
     </header>
     <TransportRouteCalculator tariffs={data.transport}/>
+    </div>
   </div>;
 }
 
