@@ -847,11 +847,11 @@
 #root .app-root .page.crm-transport-editorial-v23 .transport-fast-breakdown strong{color:#253746;font-weight:600;}
 #root .app-root .page.crm-transport-editorial-v23 .transport-fast-clear{color:#01488e;font:600 12px/18px Inter,sans-serif;}
 #root .app-root .page.crm-transport-editorial-v23 .transport-maps-standalone{
- margin:16px 0 0;padding:0;border:1px solid #dce5ed;border-radius:8px;background:#fff!important;box-shadow:none!important;
+ margin:0 0 12px;padding:0;border:0;border-radius:0;background:transparent!important;box-shadow:none!important;
 }
-#root .app-root .page.crm-transport-editorial-v23 .transport-fast-bottom{padding:8px 14px;border-top:0;}
+#root .app-root .page.crm-transport-editorial-v23 .transport-fast-bottom{padding:0;border-top:0;}
 #root .app-root .page.crm-transport-editorial-v23 .transport-fast-key-trigger{min-height:36px;color:#01488e;font:600 12px/18px Inter,sans-serif;}
-#root .app-root .page.crm-transport-editorial-v23 .transport-fast-key-panel{padding:16px;background:#fff;}
+#root .app-root .page.crm-transport-editorial-v23 .transport-fast-key-panel{padding:16px;background:#fff;border:1px solid #dce5ed;border-radius:8px;}
 #root .app-root .page.crm-transport-editorial-v23 .transport-fast-key-panel p{color:#586b7c;font:400 12px/18px Inter,sans-serif;}
 #root .app-root .page:is(.crm-catalog-editorial-v23,.crm-transport-editorial-v23) :is(button,a,input,select,textarea,[tabindex]):focus-visible{
  outline:2px solid #4b9ce7!important;outline-offset:2px;
