@@ -16,7 +16,7 @@ test('PostgreSQL 18: oportunidades requieren sesión y dejan eventos auditables'
   let server,recordId;
   try{
     await admin.query(
-      "INSERT INTO crm.users(username,password_hash,role) VALUES($1,$2,'oficina')",
+      "INSERT INTO crm.users(username,password_hash,role) VALUES($1,$2,'direccion')",
       [username,hash]);
     server=createApiServer(db,'https://crm.example.test');
     await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));

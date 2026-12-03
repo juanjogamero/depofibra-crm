@@ -1,3 +1,4 @@
+import { AccountManagement } from '../AccountManagement';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, NavLink, useLocation, useSearchParams } from 'react-router-dom';
 import { CalendarDays, Check, ChevronRight, ChevronLeft, CircleAlert, Plus, Search, X, UserRound, LockKeyhole, ClipboardList, Truck, Database, ArrowRight, Bell, Clock3, Pin, Pencil, Trash2, BookOpen, Mail, MessageCircle, Download } from 'lucide-react';
@@ -318,6 +319,7 @@ export function Configuration(){
     {id:'perfil',label:'Mi perfil',icon:UserRound},
     {id:'seguridad',label:'Acceso y seguridad',icon:LockKeyhole},
     ...(admin?[
+      ...(realMode?[{id:'usuarios',label:'Usuarios y permisos',icon:UserRound}]:[]),
       {id:'actividad',label:'Registro de actividad',icon:ClipboardList},
       {id:'transporte',label:'Tarifas de transporte',icon:Truck},
       {id:'datos',label:'Datos locales',icon:Database}
@@ -404,8 +406,7 @@ export function Configuration(){
           <div className="settings-form-grid">
             <Field label="Nombre visible"><input required maxLength={80} value={profile.displayName} autoComplete="off"
               onChange={e=>{setProfile({...profile,displayName:e.target.value});setSaved(false)}}/></Field>
-            <Field label="Correo de contacto (opcional)"><input type="email" maxLength={120} value={profile.email} autoComplete="off"
-              placeholder="Sin configurar" onChange={e=>{setProfile({...profile,email:e.target.value});setSaved(false)}}/></Field>
+            {realMode?<Field label="Correo de acceso"><Link to="/configuracion/seguridad" className="settings-inline-link">Gestionar correo verificado</Link></Field>:<Field label="Correo de contacto (opcional)"><input type="email" maxLength={120} value={profile.email} autoComplete="off" placeholder="Sin configurar" onChange={e=>{setProfile({...profile,email:e.target.value});setSaved(false)}}/></Field>}
             <Field label="Cargo o descripción"><input maxLength={90} value={profile.position} autoComplete="off"
               onChange={e=>{setProfile({...profile,position:e.target.value});setSaved(false)}}/></Field>
             <Field label="Tipo de vista"><input disabled value={realMode?'Dirección · sesión validada por servidor':admin?'Dirección · administrador (simulado)':'Oficina de Fábrica · colaborador (simulado)'} /></Field>
@@ -423,7 +424,8 @@ export function Configuration(){
           </select>
         </div>}
       </section>}
-      {allowed&&section==='seguridad'&&<section className="settings-panel">
+      {realMode&&allowed&&(section==='seguridad'||section==='usuarios'||section==='actividad')&&<AccountManagement key={section} section={section}/>}
+      {!realMode&&allowed&&section==='seguridad'&&<section className="settings-panel">
         <div className="settings-panel-head"><h2>Acceso y seguridad</h2>
           <p>{realMode?'El inicio de sesión y su revocación se validan con PostgreSQL. La recuperación de contraseña y gestión de dispositivos siguen pendientes.':'La recuperación de contraseñas y la gestión de sesiones se habilitarán al conectar un sistema de cuentas seguro.'}</p></div>
         <div className="settings-feature-row"><div><strong>Restablecer contraseña</strong>
@@ -434,7 +436,7 @@ export function Configuration(){
           <span className="settings-pending-label">Pendiente</span></div>
         <p className="settings-note"><CircleAlert size={17}/>Nunca se pedirán ni guardarán contraseñas en el almacenamiento local del navegador.</p>
       </section>}
-      {allowed&&section==='actividad'&&<section className="settings-panel">
+      {!realMode&&allowed&&section==='actividad'&&<section className="settings-panel">
         <div className="settings-panel-head"><h2>Registro de actividad · administración</h2>
           <p>{realMode?'El servidor registra autenticación y revisiones del espacio de trabajo, pero todavía no dispone de un visor por operación.':'Auditoría prevista para el perfil administrador. Todavía no existe un registro central fiable.'}</p></div>
         <div className="settings-audit-empty">

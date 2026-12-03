@@ -158,7 +158,7 @@ export function createApiServer(store, origin) {
         if (!hash) return reply(res, 401, { error: 'sin_sesion' });
         const principal = await store.session(hash);
         if (!principal) return reply(res, 401, { error: 'sin_sesion' });
-        if (!['direccion','oficina'].includes(principal.role)) {
+        if (principal.role !== 'direccion') {
           return reply(res, 403, { error: 'sin_permiso' });
         }
         if (req.method==='GET' && path==='/api/opportunities') {
