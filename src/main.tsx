@@ -70,6 +70,7 @@ import './crm-estudio-ux-v22.css';
 import './crm-record-detail-v22.css';
 import './crm-visual-comfort-v22.css';
 import './settings-redesign-v23.css';
+import './crm-dashboard-sales-v25.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
