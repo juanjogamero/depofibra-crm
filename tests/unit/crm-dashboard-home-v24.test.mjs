@@ -14,10 +14,12 @@ test('Inicio V24 conserva cuatro indicadores reales y la gráfica solo bajo dema
  for(const token of ['#e9f2fc','#fcf4e8','#edf7f3','#f1eefb','@container df-home (max-width:830px)'])assert.ok(css.includes(token),token);
 });
 
-test('Inicio V24 usa imagen de la web y accesos existentes; tareas reales no ficticias',()=>{
+test('Inicio V24 usa fotografía local y accesos existentes; tareas reales no ficticias',()=>{
  const src=read('src/pages/Dashboard.tsx');
  const views=read('src/views.tsx');
- assert.ok(src.includes('https://depofibra.com/images/productos/depositos-tipos.jpg'));
+ assert.ok(src.includes('src="/dashboard/olivar-andaluz.jpg"'));
+ assert.ok(src.includes('Quentin Martinez / Pexels 29749221'));
+ assert.ok(!src.includes('depositos-tipos.jpg'));
  assert.ok(src.includes('referrerPolicy="no-referrer"'));
  assert.ok(src.includes('data.tasks.filter(t=>!t.done)'));
  assert.ok(src.includes('pendingTasks.slice(0,5).map'));
