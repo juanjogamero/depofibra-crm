@@ -887,3 +887,198 @@
  #root .app-root .page.crm-catalog-editorial-v23 .catalog3-heading-actions button{width:auto;flex:1 1 140px;}
  #root .app-root .page.crm-transport-editorial-v23 :is(.transport-fast-row,.transport-fast-inputs){grid-template-columns:minmax(0,1fr);gap:12px;}
 }
+
+
+/* REG-CRM-V24-INICIO-VISUAL-0312 — únicamente Inicio, referencia aprobada.
+   El lienzo general sigue gris; cifras, filtros, rutas y acciones originales.
+   Una gráfica disponible bajo demanda, porcentajes de clientes/pedidos en texto. */
+#root .app-root>.app-body.is-dashboard>.app-main:has(>.df-dashboard-home-v24){
+ display:block!important;min-height:0!important;height:auto!important;overflow-y:auto!important;overflow-x:hidden!important;
+}
+#root .app-root>.app-body.is-dashboard>.app-main>.page.df-dashboard-home-v24{
+ display:block!important;box-sizing:border-box;width:100%!important;max-width:none!important;
+ min-width:0!important;height:auto!important;max-height:none!important;
+ overflow:visible!important;margin:0!important;padding:clamp(14px,1.7vw,26px) clamp(16px,2.1vw,30px) 28px!important;
+ background:transparent!important;
+}
+#root .app-root .df-dashboard-home-v24 .inventory-dashboard-inner{
+ display:flex!important;flex-direction:column;gap:14px;min-height:0!important;height:auto!important;max-height:none!important;
+ max-width:1600px;container-type:inline-size;container-name:df-home;
+}
+#root .app-root .df-dashboard-home-v24 .inventory-dashboard-header{min-height:34px!important;height:auto!important;padding:0 2px;gap:12px;}
+#root .app-root .df-dashboard-home-v24 .inventory-dashboard-header h1{font-size:clamp(19px,1.7vw,25px);}
+#root .app-root .df-dashboard-home-v24 .df-home-hero{
+ position:relative;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);overflow:hidden;
+ min-height:176px;border-radius:20px;background:#002d59;
+ background-image:linear-gradient(112deg,#01488e 0%,#002d59 69%);border:1px solid #c8d8e6;
+}
+#root .app-root .df-dashboard-home-v24 .df-home-hero-copy{
+ position:relative;z-index:1;align-self:center;min-width:0;padding:clamp(20px,2.5vw,36px);
+}
+#root .app-root .df-dashboard-home-v24 .df-home-eyebrow{display:block;color:#c5def3;font:600 10px/16px Inter,sans-serif;letter-spacing:.11em;}
+#root .app-root .df-dashboard-home-v24 .df-home-hero h2{
+ margin:7px 0 6px;color:#fff;font:700 clamp(25px,2.7vw,38px)/1.15 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.04em;
+}
+#root .app-root .df-dashboard-home-v24 .df-home-hero p{margin:0;color:#e3effb;font:400 14px/21px Inter,sans-serif;}
+#root .app-root .df-dashboard-home-v24 .df-home-hero-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px;}
+#root .app-root .df-dashboard-home-v24 .df-home-hero-actions a{
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:9px 13px;border-radius:9px;
+ font:600 12px/20px Inter,sans-serif;white-space:normal;
+}
+#root .app-root .df-dashboard-home-v24 .df-home-create{background:#fff;color:#01488e;border:1px solid #fff;}
+#root .app-root .df-dashboard-home-v24 .df-home-quote{background:transparent;color:#fff;border:1px solid #b9d4ed;}
+#root .app-root .df-dashboard-home-v24 .df-home-create:hover{background:#eaf2fb;}
+#root .app-root .df-dashboard-home-v24 .df-home-quote:hover{background:rgba(255,255,255,.1);}
+#root .app-root .df-dashboard-home-v24 .df-home-hero-media{
+ position:relative;min-width:0;min-height:100%;overflow:hidden;background:linear-gradient(135deg,#dcecfb,#f9fcff);
+ border-radius:110px 0 0 0;isolation:isolate;
+}
+#root .app-root .df-dashboard-home-v24 .df-home-hero-media img{
+ position:absolute;inset:0;width:100%;height:100%;padding:8px 10px;object-fit:contain;object-position:center;
+ mix-blend-mode:multiply;
+}
+#root .app-root .df-dashboard-home-v24 .inventory-summary-grid.inventory-summary-reference{
+ grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;min-height:0!important;
+}
+#root .app-root .app-main .df-dashboard-home-v24 .inventory-summary-grid.inventory-summary-reference .inventory-summary-card{
+ --home-metric-bg:#e9f2fc;--home-metric-accent:#01488e;--home-metric-icon:#d6e8fa;
+ position:relative;display:flex;flex-direction:column;gap:5px;height:auto!important;min-height:136px!important;max-height:none!important;
+ padding:13px 15px!important;border-radius:16px;border:1px solid #d5e0e9!important;
+ background:var(--home-metric-bg)!important;color:#173451!important;box-shadow:none!important;
+}
+#root .app-root .app-main .df-dashboard-home-v24 .inventory-summary-grid.inventory-summary-reference .inventory-summary-card:nth-child(2){
+ --home-metric-bg:#fcf4e8;--home-metric-accent:#885414;--home-metric-icon:#f7e7c9;
+}
+#root .app-root .app-main .df-dashboard-home-v24 .inventory-summary-grid.inventory-summary-reference .inventory-summary-card:nth-child(3){
+ --home-metric-bg:#edf7f3;--home-metric-accent:#176c57;--home-metric-icon:#d5eee3;
+}
+#root .app-root .app-main .df-dashboard-home-v24 .inventory-summary-grid.inventory-summary-reference .inventory-summary-card:nth-child(4){
+ --home-metric-bg:#f1eefb;--home-metric-accent:#605098;--home-metric-icon:#e5ddfa;
+}
+#root .app-root .app-main .df-dashboard-home-v24 .inventory-summary-grid.inventory-summary-reference .inventory-summary-card .inventory-metric-top{
+ flex:0 0 auto;min-height:30px;margin:0!important;
+}
+#root .app-root .app-main .df-dashboard-home-v24 .inventory-summary-grid.inventory-summary-reference .inventory-summary-card .inventory-metric-icon{
+ width:35px;height:35px;border-radius:11px;background:var(--home-metric-icon)!important;color:var(--home-metric-accent)!important;box-shadow:none!important;
+}
+#root .app-root .app-main .df-dashboard-home-v24 .inventory-summary-grid.inventory-summary-reference .inventory-summary-card .inventory-metric-arrow{
+ background:rgba(255,255,255,.6)!important;border-color:rgba(60,80,100,.10)!important;color:var(--home-metric-accent)!important;box-shadow:none!important;
+}
+#root .app-root .app-main .df-dashboard-home-v24 .inventory-summary-grid.inventory-summary-reference .inventory-summary-card .inventory-metric-body{
+ min-height:44px;flex:1 1 auto;gap:6px;margin:0;
+}
+#root .app-root .app-main .df-dashboard-home-v24 .inventory-summary-grid.inventory-summary-reference .inventory-summary-card .inventory-metric-core{
+ max-width:none;gap:3px;padding:0;align-self:center;
+}
+#root .app-root .app-main .df-dashboard-home-v24 .inventory-summary-grid.inventory-summary-reference .inventory-summary-card .inventory-metric-label{
+ color:var(--home-metric-accent)!important;font:600 12px/17px Inter,sans-serif;white-space:normal;
+}
+#root .app-root .app-main .df-dashboard-home-v24 .inventory-summary-grid.inventory-summary-reference .inventory-summary-card .inventory-metric-core>strong{
+ color:#172f46!important;font-size:clamp(25px,2.3vw,32px);line-height:1.13;
+}
+#root .app-root .app-main .df-dashboard-home-v24 .inventory-summary-grid.inventory-summary-reference .inventory-summary-card .inventory-metric-footer{
+ flex-wrap:wrap;gap:5px;min-height:22px;border-top:0!important;padding:0;margin:0;
+}
+#root .app-root .app-main .df-dashboard-home-v24 .inventory-summary-grid.inventory-summary-reference .inventory-summary-card .inventory-metric-chip{
+ background:var(--home-metric-icon)!important;color:var(--home-metric-accent)!important;padding:4px 7px;border-radius:6px;
+}
+#root .app-root .app-main .df-dashboard-home-v24 .inventory-summary-grid.inventory-summary-reference .inventory-summary-card .inventory-metric-description{
+ color:#536b7d!important;white-space:normal;font-size:10px;
+}
+#root .app-root .app-main .df-dashboard-home-v24 .inventory-summary-grid.inventory-summary-reference .inventory-metric-gauge{
+ position:static;inset:auto;display:flex;align-items:center;justify-content:flex-end;flex:0 0 auto;width:auto;max-width:45%;height:auto;margin:0;
+}
+#root .app-root .app-main .df-dashboard-home-v24 .inventory-summary-grid.inventory-summary-reference .inventory-metric-gauge svg{display:none;}
+#root .app-root .app-main .df-dashboard-home-v24 .inventory-summary-grid.inventory-summary-reference .inventory-metric-gauge>span{
+ position:static;display:flex;align-items:flex-end;text-align:right;gap:0;white-space:normal;line-height:1.2;
+}
+#root .app-root .app-main .df-dashboard-home-v24 .inventory-summary-grid.inventory-summary-reference .inventory-metric-gauge>span strong{font-size:14px;color:#354d62;}
+#root .app-root .app-main .df-dashboard-home-v24 .inventory-summary-grid.inventory-summary-reference .inventory-metric-gauge>span small{color:#536b7d;font-size:10px;}
+#root .app-root .df-dashboard-home-v24 .df-home-work-grid{
+ display:grid!important;grid-template-columns:minmax(0,1.65fr) minmax(0,1.12fr) minmax(0,.85fr);gap:12px;
+ height:auto!important;min-height:0!important;align-items:stretch;
+}
+#root .app-root .df-dashboard-home-v24 .df-home-work-grid>.inventory-latest-refined,
+#root .app-root .df-dashboard-home-v24 .df-home-work-grid>.inventory-latest-refined.is-sparse,
+#root .app-root .df-dashboard-home-v24 .df-home-panel{
+ min-width:0;min-height:0!important;height:auto!important;max-height:none!important;align-self:stretch;
+ padding:15px!important;border:1px solid #dce5ed!important;border-radius:15px;
+ background:#fff!important;box-shadow:0 2px 8px rgba(0,45,89,.035)!important;
+}
+#root .app-root .df-dashboard-home-v24 .df-home-work-grid .inventory-panel-heading{min-height:0;margin:0 0 10px;gap:8px;flex-wrap:wrap;}
+#root .app-root .df-dashboard-home-v24 .df-home-work-grid .inventory-title-line h2,
+#root .app-root .df-dashboard-home-v24 .df-home-panel-head h2{
+ margin:0;color:#1c3043;font:700 15px/21px "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em;
+}
+#root .app-root .df-dashboard-home-v24 .df-home-work-grid .inventory-table-filters{margin-bottom:8px;gap:3px;flex-wrap:wrap;}
+#root .app-root .df-dashboard-home-v24 .df-home-work-grid .inventory-table-filters button{font-size:10px;padding-inline:5px;}
+#root .app-root .df-dashboard-home-v24 .df-home-work-grid .inventory-table-wrap{flex:1 1 auto;min-height:0;grid-template-rows:auto minmax(0,1fr);}
+#root .app-root .df-dashboard-home-v24 .df-home-work-grid .inventory-list-rows{height:auto!important;min-height:0!important;max-height:215px!important;overflow-y:auto!important;}
+#root .app-root .df-dashboard-home-v24 .df-home-work-grid .inventory-list-foot{margin-top:8px;}
+#root .app-root .df-dashboard-home-v24 .df-home-panel{display:flex;flex-direction:column;gap:8px;}
+#root .app-root .df-dashboard-home-v24 .df-home-panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+#root .app-root .df-dashboard-home-v24 .df-home-panel-head h2{display:flex;gap:6px;align-items:center;}
+#root .app-root .df-dashboard-home-v24 .df-home-panel-head h2 svg{color:#01488e;flex-shrink:0;}
+#root .app-root .df-dashboard-home-v24 .df-home-panel-head>a{display:flex;align-items:center;gap:4px;color:#01488e;font:600 11px/17px Inter,sans-serif;}
+#root .app-root .df-dashboard-home-v24 .df-home-panel-sub{margin:0;color:#586b7c;font:400 11px/17px Inter,sans-serif;}
+#root .app-root .df-dashboard-home-v24 .df-home-task-list{display:flex;flex-direction:column;min-width:0;}
+#root .app-root .df-dashboard-home-v24 .df-home-task{
+ display:flex;align-items:center;gap:8px;min-height:49px;min-width:0;padding:9px 0;border-bottom:1px solid #e6edf2;
+}
+#root .app-root .df-dashboard-home-v24 .df-home-task:last-child{border-bottom:0;}
+#root .app-root .df-dashboard-home-v24 .df-home-task:hover{background:#f6f9fc;}
+#root .app-root .df-dashboard-home-v24 .df-home-task-dot{flex:0 0 9px;width:9px;height:9px;border:2px solid #9db5ca;border-radius:50%;}
+#root .app-root .df-dashboard-home-v24 .df-home-task-copy{flex:1 1 0;min-width:0;display:grid;gap:3px;}
+#root .app-root .df-dashboard-home-v24 .df-home-task-copy strong{overflow-wrap:anywhere;color:#253746;font:600 12px/17px Inter,sans-serif;}
+#root .app-root .df-dashboard-home-v24 .df-home-task-copy small{color:#586b7c;font:400 11px/15px Inter,sans-serif;overflow-wrap:anywhere;}
+#root .app-root .df-dashboard-home-v24 .df-home-due{flex:0 0 auto;max-width:42%;padding:4px 6px;border-radius:6px;background:#edf2f7;color:#52697d;font:600 10px/15px Inter,sans-serif;}
+#root .app-root .df-dashboard-home-v24 .df-home-due.is-overdue{background:#fbe7e7;color:#9e3535;}
+#root .app-root .df-dashboard-home-v24 .df-home-due.is-today{background:#fff0d9;color:#85521b;}
+#root .app-root .df-dashboard-home-v24 .df-home-empty{color:#586b7c;font:400 12px/18px Inter,sans-serif;margin:12px 0;}
+#root .app-root .df-dashboard-home-v24 .df-home-shortcut-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;flex:1 1 auto;}
+#root .app-root .df-dashboard-home-v24 .df-home-shortcut{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:9px;min-height:80px;
+ padding:10px 6px;border-radius:10px;color:#01488e;background:#eaf2fb;
+ font:600 12px/17px Inter,sans-serif;overflow-wrap:anywhere;
+}
+#root .app-root .df-dashboard-home-v24 .df-home-shortcut.is-teal{color:#176c57;background:#e7f5ef;}
+#root .app-root .df-dashboard-home-v24 .df-home-shortcut.is-violet{color:#605098;background:#eeeafb;}
+#root .app-root .df-dashboard-home-v24 .df-home-shortcut.is-amber{color:#885414;background:#fcf2e1;}
+#root .app-root .df-dashboard-home-v24 .df-home-shortcut:hover{outline:1px solid currentColor;outline-offset:-1px;}
+#root .app-root .df-dashboard-home-v24 .df-home-chart-disclosure{border:1px solid #dce5ed;border-radius:12px;background:#fff;overflow:hidden;}
+#root .app-root .df-dashboard-home-v24 .df-home-chart-disclosure>summary{
+ display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:42px;padding:10px 15px;cursor:pointer;list-style:none;color:#01488e;font:600 12px/18px Inter,sans-serif;
+}
+#root .app-root .df-dashboard-home-v24 .df-home-chart-disclosure>summary::-webkit-details-marker{display:none;}
+#root .app-root .df-dashboard-home-v24 .df-home-chart-disclosure[open]>summary svg{transform:rotate(180deg);}
+#root .app-root .df-dashboard-home-v24 .df-home-chart-disclosure>.inventory-chart-refined{
+ min-height:280px!important;height:auto!important;max-height:none!important;border:0;border-top:1px solid #dce5ed;border-radius:0;box-shadow:none!important;
+}
+#root .app-root .df-dashboard-home-v24 .df-home-chart-disclosure .inventory-chart-stage{min-height:175px;height:190px;}
+#root .app-root .df-dashboard-home-v24 :is(.df-home-hero-actions a,.df-home-task,.df-home-shortcut,.df-home-chart-disclosure>summary):focus-visible{outline:2px solid #4b9ce7;outline-offset:3px;}
+@container df-home (max-width:1130px){
+ #root .app-root .df-dashboard-home-v24 .df-home-work-grid{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);}
+ #root .app-root .df-dashboard-home-v24 .df-home-work-grid>.inventory-latest-refined{grid-row:span 2;}
+ #root .app-root .df-dashboard-home-v24 .df-home-shortcut-grid{grid-template-columns:repeat(4,minmax(0,1fr));}
+ #root .app-root .df-dashboard-home-v24 .df-home-shortcut{font-size:10px;min-height:72px;}
+}
+@container df-home (max-width:830px){
+ #root .app-root .df-dashboard-home-v24 .df-home-hero{grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr);}
+ #root .app-root .df-dashboard-home-v24 .inventory-summary-grid.inventory-summary-reference{grid-template-columns:repeat(2,minmax(0,1fr));}
+ #root .app-root .df-dashboard-home-v24 .df-home-work-grid{grid-template-columns:minmax(0,1fr);}
+ #root .app-root .df-dashboard-home-v24 .df-home-work-grid>.inventory-latest-refined{grid-row:auto;}
+}
+@container df-home (max-width:520px){
+ #root .app-root .df-dashboard-home-v24 .df-home-hero{grid-template-columns:minmax(0,1fr);}
+ #root .app-root .df-dashboard-home-v24 .df-home-hero-media{min-height:120px;border-radius:44px 0 0 0;}
+ #root .app-root .df-dashboard-home-v24 .df-home-hero-copy{padding:20px;}
+ #root .app-root .df-dashboard-home-v24 .df-home-shortcut-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+ #root .app-root .df-dashboard-home-v24 .df-home-shortcut{font-size:12px;}
+ #root .app-root .app-main .df-dashboard-home-v24 .inventory-summary-grid.inventory-summary-reference .inventory-summary-card{min-height:132px!important;padding:11px!important;}
+}
+@container df-home (max-width:350px){
+ #root .app-root .df-dashboard-home-v24 .inventory-summary-grid.inventory-summary-reference{grid-template-columns:minmax(0,1fr);}
+}
+@media(max-width:840px){
+ #root .app-root>.app-body.is-dashboard>.app-main>.page.df-dashboard-home-v24{padding:12px 12px 78px!important;}
+}
