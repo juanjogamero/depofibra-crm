@@ -202,7 +202,7 @@ export default function App({ onSecureLogout }: { onSecureLogout?: () => Promise
   const onOrderDetail = /^\/pedidos\/[^/]+\/?$/.test(location.pathname);
   const onProfileDetail=onOpportunityDetail||onClientDetail||onOrderDetail;
   const onFocusedRecord=onOpportunityDetail||onQuoteDetail||onClientDetail||onOrderDetail;
-  useEffect(()=>{setDetailExpanded(false);if(onFocusedRecord)setOpen(false);},[location.pathname,onFocusedRecord]);
+  useEffect(()=>{setDetailExpanded(false);if(onFocusedRecord||location.pathname.startsWith('/configuracion'))setOpen(false);},[location.pathname,onFocusedRecord]);
   const onQuotesList = location.pathname === '/presupuestos';
   const onClientsList = location.pathname === '/clientes';
   const onOrdersList = location.pathname === '/pedidos';
@@ -221,10 +221,10 @@ export default function App({ onSecureLogout }: { onSecureLogout?: () => Promise
     <p>El CRM está oculto en esta pestaña. El cierre seguro de sesiones estará disponible cuando se active el acceso con usuarios y contraseñas.</p>
     <button type="button" onClick={returnToCrm}>Volver al CRM</button>
   </main></div>;
-  return <div className={'app-root'+(onProfileDetail?' crm-opportunity-focus':'')+(onCommissionsList?' crm-commissions-focus':'')+(onAgendaList?' crm-agenda-focus':'')}>
-    <Sidebar mobileOpen={open} onClose={()=>setOpen(false)} collapsed={onFocusedRecord?!detailExpanded:collapsed} onToggle={()=>onFocusedRecord?setDetailExpanded(x=>!x):setCollapsed(x=>!x)}/>
+  return <div className={'app-root'+(onConfiguration?' df-settings-shell':'')+(onProfileDetail?' crm-opportunity-focus':'')+(onCommissionsList?' crm-commissions-focus':'')+(onAgendaList?' crm-agenda-focus':'')}>
+    {!onConfiguration&&<Sidebar mobileOpen={open} onClose={()=>setOpen(false)} collapsed={onFocusedRecord?!detailExpanded:collapsed} onToggle={()=>onFocusedRecord?setDetailExpanded(x=>!x):setCollapsed(x=>!x)}/>}
     <div className={'app-body' + (onDashboard ? ' is-dashboard' : '') + (isCompactList ? ' is-opportunities' : '') + (onQuotesList ? ' is-quotes' : '') + (onClientsList ? ' is-clients' : '') + (onOrdersList ? ' is-orders' : '') + (onCommissionsList ? ' is-commissions' : '') + (onAgendaList ? ' is-agenda' : '') + (onResultsList ? ' is-results' : '') + (onFinance ? ' is-finance' : '') + (onCatalog ? ' is-catalog' : '') + (onConfiguration ? ' is-configuration' : '') + (onTransport ? ' is-transport' : '') + (onFactory ? ' is-factory' : '')}>
-      <button type="button" className="dashboard-mobile-menu" aria-label="Abrir menú lateral" onClick={()=>setOpen(true)}><Menu size={21}/></button>
+      {!onConfiguration&&<button type="button" className="dashboard-mobile-menu" aria-label="Abrir menú lateral" onClick={()=>setOpen(true)}><Menu size={21}/></button>}
       {!onDashboard&&<div className="crm-global-utility"><CrmTopActions onSignOut={signOut} showDate/></div>}
       <main className="app-main" id="main-content">
         {vpsPreview&&<div className="vps-preview-banner" role="status">
@@ -238,7 +238,7 @@ export default function App({ onSecureLogout }: { onSecureLogout?: () => Promise
         <AppRoutes dashboardActions={<CrmTopActions onSignOut={signOut}/>}/>
       </main>
     </div>
-    <BottomBar/>
-    <div className="help-chip" title="Ayuda de la plataforma · Conexiones de servidor pendientes"><HelpCircle size={16}/></div>
+    {!onConfiguration&&<BottomBar/>}
+    {!onConfiguration&&<div className="help-chip" title="Ayuda de la plataforma · Conexiones de servidor pendientes"><HelpCircle size={16}/></div>}
   </div>;
 }

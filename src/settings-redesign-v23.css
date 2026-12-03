@@ -62,3 +62,21 @@
 @media(prefers-reduced-motion:reduce){.df-settings-redesign *{scroll-behavior:auto!important}}
 
 .df-invite-dialog:not([open]){display:none!important}
+
+/* Configuración es un área autónoma: un solo menú, sin el lateral general. */
+#root .app-root.df-settings-shell>.app-body.is-configuration{flex:1 1 100%;width:100%!important;min-width:0!important;margin:0!important;padding:0!important}
+#root .app-root.df-settings-shell .app-main{padding:0!important;min-height:0}
+#root .app-root.df-settings-shell .app-main>.page.df-settings-redesign{box-sizing:border-box;grid-template-columns:250px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:22px 28px;padding:0 28px 0 0!important;margin:0!important;min-height:100%}
+#root .app-root.df-settings-shell .df-settings-redesign>.op-screen-heading{padding-top:26px}
+#root .app-root.df-settings-shell .df-settings-redesign .settings-sections{border-radius:0!important;padding:24px 12px!important;min-height:100%;margin:0!important}
+#root .app-root.df-settings-shell .df-settings-redesign .settings-main{padding-bottom:26px!important}
+.df-settings-redesign .df-settings-brand{padding:0 10px 24px}
+.df-settings-redesign .df-settings-brand img{display:block;width:min(100%,190px);height:auto;object-fit:contain;filter:brightness(0) invert(1)}
+@media(max-width:850px){
+ #root .app-root.df-settings-shell .app-main>.page.df-settings-redesign{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr;padding:0 16px 16px!important;gap:15px}
+ #root .app-root.df-settings-shell .df-settings-redesign .settings-sections{min-height:0;margin-inline:-16px!important;padding:16px!important}
+ #root .app-root.df-settings-shell .df-settings-redesign>.op-screen-heading{padding-top:0}
+ #root .app-root.df-settings-shell .df-settings-redesign .settings-main{padding-bottom:0!important}
+ .df-settings-redesign .df-settings-brand{padding:0 8px 12px}
+ .df-settings-redesign .df-settings-brand img{width:160px}
+}

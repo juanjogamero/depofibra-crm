@@ -350,7 +350,7 @@ export function Configuration(){
     </header>
     <div className="settings-workspace">
       <nav className="settings-sections" aria-label="Secciones de la cuenta y configuración">
-        <div className="df-settings-brand"><img src="https://depofibra.com/images/depofibra_brand_assets/favicon-depofibra-humo-v6-192.png" alt="" width={32} height={32}/><strong>Depofibra</strong></div>
+        <div className="df-settings-brand"><img src="https://depofibra.com/images/depofibra_brand_assets/depofibra-logo-horizontal.png?v=20261113" srcSet="https://depofibra.com/images/depofibra_brand_assets/depofibra-logo-horizontal@2x.png?v=20261113 2x" alt="Depofibra" width={512} height={84}/></div>
         <Link className="df-settings-back" to={role==='fabrica'?'/fabrica':'/'}><ArrowLeft size={18}/>Volver a la plataforma</Link>
         {[{title:'Tu cuenta',items:sections.slice(0,2)},{title:'Administración',items:sections.slice(2)}].filter(g=>g.items.length).map(g=><div className="df-settings-group" key={g.title}>
           <p className="settings-sections-label">{g.title}</p>
