@@ -23,7 +23,7 @@ test('V28 mantiene rutas, acciones y navegación de teléfono sin contraer el me
  for(const path of ['/oportunidades','/pedidos','/agenda','/resultados','/finanzas','/catalogo','/transporte','/configuracion']){
    assert.ok(app.includes(path)||read('src/views.tsx').includes(path));
  }
- for(const selector of ['.bottom-bar','.op-data-table tbody tr','.crm-op-profile','.crm-quote-line-fields','.crm-commissions-minimal-v22','.agenda-min-grid','.ri-report-selector','.ri-geo-svg','.fin-analytics-grid','.catalog3-drawer','.transport-fast-main','.df-settings-tabs','.modal-scrim']){
+ for(const selector of ['.bottom-bar','.op-data-table tbody tr','.crm-op-profile','.crm-quote-line-fields','.crm-commissions-minimal-v22','.agenda-min-grid','.ri-report-selector','.ri-geo-svg','.fin-analytics-grid','.catalog3-drawer','.transport-fast-main','.df-settings-tabs','.modal-scrim','.crm-real-login','.crm-office-mobile']){
    assert.ok(css.includes(selector),selector);
  }
 });
