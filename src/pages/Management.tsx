@@ -2,7 +2,7 @@ import { request } from '../../secure/api';
 import { AccountManagement } from '../AccountManagement';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, NavLink, useLocation, useSearchParams } from 'react-router-dom';
-import { CalendarDays, Check, ChevronRight, ChevronLeft, CircleAlert, Plus, Search, X, UserRound, LockKeyhole, ClipboardList, Truck, Database, ArrowRight, Bell, Clock3, Pin, Pencil, Trash2, BookOpen, Mail, MessageCircle, Download } from 'lucide-react';
+import { ArrowLeft, UsersRound, CalendarDays, Check, ChevronRight, ChevronLeft, CircleAlert, Plus, Search, X, UserRound, LockKeyhole, ClipboardList, Truck, Database, ArrowRight, Bell, Clock3, Pin, Pencil, Trash2, BookOpen, Mail, MessageCircle, Download } from 'lucide-react';
 import { useCrm } from '../store';
 import { CHANNELS, type Channel, dt, money, decimal, dateText, today } from '../domain';
 import { Button, Empty, Field, Modal, Panel } from '../ui';
@@ -248,7 +248,8 @@ function readDemoProfile(role: DemoRole): DemoProfile {
 
 export function TransportCalculator(){
   const {data}=useCrm();
-  return <div className="page page-opportunities crm-workspace page-transport">
+  return <div className="page page-opportunities crm-workspace page-transport crm-transport-editorial-v23">
+    <div className="df-tools-canvas">
     <header className="op-screen-heading">
       <div className="op-heading-copy">
         <h1>Calculadora de transporte</h1>
@@ -256,6 +257,7 @@ export function TransportCalculator(){
       </div>
     </header>
     <TransportRouteCalculator tariffs={data.transport}/>
+    </div>
   </div>;
 }
 
@@ -321,10 +323,10 @@ export function Configuration(){
     {id:'perfil',label:'Mi perfil',icon:UserRound},
     {id:'seguridad',label:'Acceso y seguridad',icon:LockKeyhole},
     ...(admin?[
-      ...(realMode?[{id:'usuarios',label:'Usuarios y permisos',icon:UserRound}]:[]),
+      ...(realMode?[{id:'usuarios',label:'Usuarios y permisos',icon:UsersRound}]:[]),
       {id:'actividad',label:'Registro de actividad',icon:ClipboardList},
       {id:'transporte',label:'Tarifas de transporte',icon:Truck},
-      {id:'datos',label:'Datos locales',icon:Database}
+      {id:'datos',label:realMode?'Datos y exportación':'Datos locales',icon:Database}
     ]:[])
   ];
   const allowed=sections.some(s=>s.id===section);
@@ -340,7 +342,7 @@ export function Configuration(){
     }catch{setError('El navegador no permite guardar este perfil en el navegador.')}
   };
 
-  return <div className="page page-opportunities crm-workspace page-settings">
+  return <div className="page page-opportunities crm-workspace page-settings df-settings-redesign">
     <header className="op-screen-heading">
       <div className="op-heading-copy">
         <h1>Cuenta y configuración</h1>
@@ -349,11 +351,10 @@ export function Configuration(){
       <span className="settings-demo-flag">{realMode?'Acceso autenticado · PostgreSQL':'Acceso local · cuentas sin activar'}</span>
     </header>
     <div className="settings-workspace">
-      <nav className="settings-sections" aria-label="Secciones de la cuenta y configuración">
-        <p className="settings-sections-label">TU CUENTA</p>
-        {sections.map(({id,label,icon:Icon})=><NavLink key={id} to={'/configuracion/'+id}
-          className={({isActive})=>'settings-section-link'+(isActive?' active':'')}>
-          <Icon size={17}/><span>{label}</span><ChevronRight size={15}/>
+      <nav className="df-settings-tabs" aria-label="Secciones de la cuenta y configuración">
+        {sections.map(({id,label,icon:Icon})=><NavLink key={id} to={'/configuracion/'+id} end
+          className={()=>'df-settings-tab'+(section===id?' active':'')} aria-current={section===id?'page':undefined}>
+          <Icon size={16} aria-hidden="true"/><span>{label}</span>
         </NavLink>)}
       </nav>
       <div className="settings-main">

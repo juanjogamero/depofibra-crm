@@ -1,0 +1,369 @@
+/* V28 · Experiencia de teléfono. No hay reglas fuera de la consulta táctil.
+   Las pantallas de ordenador/portátil conservan la composición anterior. */
+@media screen and (max-width:767px) and (hover:none) and (pointer:coarse), screen and (max-width:950px) and (max-height:500px) and (hover:none) and (pointer:coarse) {
+  #root .app-root {
+    --phone-gutter:12px;
+    --phone-nav-height:68px;
+    height:100dvh!important; min-height:0!important; max-height:100dvh!important;
+    display:flex!important; overflow:hidden!important;
+  }
+  #root .app-root>.app-body {
+    display:flex!important; flex-direction:column!important;
+    flex:1 1 0%!important; width:100%!important; min-width:0!important;
+    height:100%!important; min-height:0!important; max-height:100%!important;
+    overflow:hidden!important; margin:0!important;
+  }
+  #root .app-root>.app-body>.app-main,
+  #root .app-root>.app-body.is-dashboard>.app-main:has(>.df-dashboard-sales-v25),
+  #root .app-root>.app-body.is-results>.app-main:has(>.crm-results-readable-v26) {
+    display:block!important; flex:1 1 0%!important;
+    width:100%!important; min-width:0!important; min-height:0!important;
+    height:auto!important; max-height:none!important;
+    overflow-x:hidden!important; overflow-y:auto!important;
+    padding:0 0 calc(var(--phone-nav-height) + env(safe-area-inset-bottom) + 10px)!important;
+    scroll-padding-bottom:16px; overscroll-behavior-y:contain;
+  }
+  #root .app-root>.app-body>.dashboard-mobile-menu {display:none!important;}
+  #root .app-root>.app-body>.crm-global-utility {
+    flex:0 0 auto!important; min-height:56px!important;
+    padding:6px 12px!important; background:#fff!important;
+    border-bottom:1px solid #dfe6ed; z-index:40; width:100%;
+  }
+  #root .app-root .crm-minimal-utilities {width:100%; justify-content:space-between; gap:8px;}
+  #root .app-root .crm-utility-date {font-size:12px; line-height:17px; gap:4px 8px; flex-wrap:wrap;}
+  #root .app-root .crm-minimal-utilities .crm-topbar-group {flex:none;gap:4px;}
+  #root .app-root .crm-minimal-utilities :is(.crm-topbar-bell,.crm-topbar-avatar-button) {
+    min-width:44px; min-height:44px;
+  }
+  #root .app-root .crm-minimal-utilities .crm-topbar-popover {
+    position:fixed; top:60px; right:8px; left:8px; bottom:auto;
+    width:auto!important; max-width:none!important;
+    max-height:calc(100dvh - 146px); overflow-y:auto; z-index:76;
+  }
+  #root .app-root>.bottom-bar {
+    display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);
+    position:fixed!important; inset:auto 0 0!important; z-index:65;
+    min-height:var(--phone-nav-height); padding:5px 5px calc(5px + env(safe-area-inset-bottom))!important;
+    border-top:1px solid #d9e3ed; border-radius:0; background:#fff;
+    box-shadow:0 -3px 14px #002d5908;
+  }
+  #root .app-root>.bottom-bar :is(a,button) {
+    display:flex!important; flex-direction:column; align-items:center; justify-content:center;
+    gap:4px; min-width:0; min-height:50px; border:0; background:transparent;
+    border-radius:10px; padding:5px 2px; color:#486075;
+    font:600 10.5px/14px Inter,sans-serif; text-decoration:none; text-align:center;
+  }
+  #root .app-root>.bottom-bar :is(.bottom-active,[aria-expanded=true]) {color:#01488e;background:#eaf2fb;}
+  #root .app-root>.bottom-bar svg {width:22px;height:22px;flex:none;}
+  #root .app-root>.nav-backdrop {display:none!important;position:fixed;inset:0;z-index:85;background:#002d5966;}
+  #root .app-root>.nav-backdrop.is-visible {display:block!important;}
+  #root .app-root>.sidebar.sidebar-reference {
+    position:fixed!important; inset:0 auto 0 0!important; z-index:90!important;
+    width:min(340px,88vw)!important; max-width:100%;height:100dvh!important;
+    transform:translateX(-105%); visibility:hidden; pointer-events:none; overflow:hidden;
+    display:flex!important; flex-direction:column!important; background:#002d59;
+  }
+  #root .app-root>.sidebar.sidebar-reference.is-open {transform:translateX(0);visibility:visible;pointer-events:auto;}
+  #root .app-root>.sidebar.sidebar-reference .sidebar-top {min-height:72px;flex:none;padding:14px 14px 10px!important;}
+  #root .app-root>.sidebar.sidebar-reference .sidebar-close {display:grid!important;place-items:center;min-width:44px;min-height:44px;}
+  #root .app-root>.sidebar.sidebar-reference .sidebar-toggle {display:none!important;}
+  #root .app-root>.sidebar.sidebar-reference .nav-scroll {
+    flex:1 1 auto;min-height:0;overflow-y:auto!important;overflow-x:hidden;
+    padding:8px 12px calc(20px + env(safe-area-inset-bottom))!important;
+  }
+  #root .app-root>.sidebar.sidebar-reference .nav-link {
+    min-height:48px!important; font-size:14px!important; padding:10px 12px!important; gap:12px;
+  }
+  #root .app-root>.sidebar.sidebar-reference .ri-sidebar-toggle {min-width:44px;min-height:44px;}
+  #root .app-root>.sidebar.sidebar-reference .sidebar-quick-create {min-height:46px;font-size:14px;}
+  #root .app-root>.sidebar.sidebar-reference .nav-caption {font-size:11px;letter-spacing:.045em;}
+  #root .app-root .app-main>.page,
+  #root .app-root .app-body.is-results .app-main>.page.crm-results-readable-v26,
+  #root .app-root .app-main>.page.df-settings-redesign,
+  #root .app-root .app-body.is-agenda .app-main>.page.page-agenda.agenda-pro.crm-agenda-minimal-v22,
+  #root .app-root>.app-body.is-dashboard>.app-main>.page.df-dashboard-sales-v25 {
+    box-sizing:border-box; width:100%!important; min-width:0!important; max-width:none!important;
+    height:auto!important; min-height:0!important; max-height:none!important;
+    margin:0!important; padding:14px var(--phone-gutter) 18px!important; overflow:visible!important;
+  }
+  #root .app-root .page :is(.op-reference-canvas,.agenda-min-surface,.crm-quote-canvas,.ri-results-canvas,.df-tools-canvas,.fin-editorial-canvas) {
+    width:100%;min-width:0;max-width:100%; height:auto!important;min-height:0!important;
+    padding:12px!important; border-radius:12px!important;box-shadow:none!important;
+  }
+  #root .app-root .page :is(.op-screen-heading,.page-header,.ri-header,.fin-heading,.catalog3-heading) {
+    display:flex!important; flex-direction:column; align-items:stretch!important;
+    gap:10px!important; height:auto!important; min-height:0!important; margin-bottom:16px!important;
+  }
+  #root .app-root .page :is(.op-screen-heading,.page-header,.ri-header,.fin-heading,.catalog3-heading) h1 {
+    font:700 23px/1.28 "Plus Jakarta Sans",Inter,sans-serif!important;letter-spacing:-.03em;
+    white-space:normal!important;overflow-wrap:anywhere;
+  }
+  #root .app-root .page :is(.op-heading-copy,.header-actions,.op-heading-actions,.page-header>div) {min-width:0;max-width:100%;}
+  #root .app-root .page :is(.header-actions,.op-heading-actions,.crm-record-actions) {display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start!important;margin:0;}
+  #root .app-root .page :is(.btn,.op-new-button,.catalog3-primary,.catalog3-outline,.ri-export-button,.fin-export) {
+    min-height:44px!important;max-width:100%;font-size:14px!important;line-height:20px!important;
+    white-space:normal!important; padding:9px 13px!important; border-radius:9px;
+  }
+  #root .app-root .page .op-heading-actions>.op-new-button {width:100%;justify-content:center;}
+  #root .app-root :is(.page,.modal,.catalog3-drawer) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select,textarea) {
+    box-sizing:border-box; min-width:0!important; max-width:100%;min-height:44px!important;
+    font-size:16px!important;line-height:1.35!important;
+  }
+  #root .app-root :is(.page,.modal,.catalog3-drawer) :is(input[type=checkbox],input[type=radio]) {width:20px;min-width:20px;height:20px;accent-color:#01488e;}
+  #root .app-root :is(.page,.modal) :is(.field-label,.form-field>label) {font-size:13px!important;line-height:19px;}
+  #root .app-root :is(.page,.modal) :is(.form-grid,.form-grid-2,.form-grid-3,.quote-builder,.detail-grid,.crm-order-overview-grid,.crm-op-followup-grid) {
+    grid-template-columns:minmax(0,1fr)!important;gap:12px!important;
+  }
+  #root .app-root .page :is(.panel,.settings-panel,.fin-panel,.ri-panel,.ri-study-section,.agenda-pro-calendar,.agenda-pro-tasks,.agenda-pro-notes) {
+    min-width:0;max-width:100%;box-shadow:none!important;border-radius:10px!important;
+  }
+  #root .app-root .page :is(.panel,.settings-panel) {padding:14px!important;}
+  #root .app-root .page :is(.panel-head,.settings-panel-head) {flex-wrap:wrap;gap:8px;}
+  #root .app-root .page :is(.back-link,.crm-record-secondary,.crm-record-danger) {min-height:44px;display:inline-flex;align-items:center;}
+  #root .app-root :is(button,a,input,select,textarea,[tabindex]):focus-visible {outline:2px solid #3986d2;outline-offset:2px;}
+  #root .app-root .page :is(.op-reference-nav,.detail-tabs,.crm-op-profile-tabs,.df-settings-tabs,.catalog3-tabs,.agenda-min-tabs,.fin-period-tabs,.ri-period-pills) {
+    display:flex!important; flex-wrap:wrap!important; gap:5px!important; width:100%;max-width:100%;min-width:0;
+    height:auto!important;min-height:0!important; overflow:visible!important;
+  }
+  #root .app-root .page :is(.op-reference-nav,.detail-tabs,.crm-op-profile-tabs,.df-settings-tabs,.catalog3-tabs,.agenda-min-tabs,.fin-period-tabs,.ri-period-pills) :is(a,button) {
+    min-height:44px!important;flex:0 1 auto;max-width:100%;font-size:13px!important;line-height:18px!important;
+    padding:8px 10px!important;white-space:normal!important;text-align:center;
+  }
+  /* Inicio: métricas de dos en dos, informes en una sola columna. */
+  #root .app-root .df-dashboard-sales-v25 .df-sales-topbar {
+    display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:4px 0 12px;
+  }
+  #root .app-root .df-dashboard-sales-v25 .inventory-header-utilities {order:-1;width:100%;justify-content:space-between;}
+  #root .app-root .df-dashboard-sales-v25 .inventory-dashboard-search {position:relative;inset:auto;width:100%!important;max-width:none;transform:none;}
+  #root .app-root .df-dashboard-sales-v25 .inventory-dashboard-search .focus-search-field {min-height:46px;}
+  #root .app-root .df-dashboard-sales-v25 .inventory-dashboard-header {align-items:stretch;flex-direction:column;gap:12px;}
+  #root .app-root .df-dashboard-sales-v25 .df-sales-heading-actions {justify-content:flex-start;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+  #root .app-root .df-dashboard-sales-v25 .df-sales-heading-actions a {min-height:44px;font-size:13px;white-space:normal;text-align:center;}
+  #root .app-root .df-dashboard-sales-v25 .inventory-summary-grid.inventory-summary-reference {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+  #root .app-root .app-main .df-dashboard-sales-v25 .inventory-summary-grid.inventory-summary-reference .inventory-summary-card {padding:12px!important;min-height:124px!important;}
+  #root .app-root .app-main .df-dashboard-sales-v25 .inventory-summary-grid.inventory-summary-reference .inventory-summary-card.df-sales-spark {padding-bottom:38px!important;}
+  #root .app-root .app-main .df-dashboard-sales-v25 .inventory-summary-grid.inventory-summary-reference .inventory-metric-label {font-size:13px;line-height:17px;}
+  #root .app-root .app-main .df-dashboard-sales-v25 .inventory-summary-grid.inventory-summary-reference .inventory-metric-core>strong {font-size:23px;line-height:1.2;}
+  #root .app-root .app-main .df-dashboard-sales-v25 .inventory-summary-grid.inventory-summary-reference .df-sales-amount .inventory-metric-core>strong {font-size:20px;}
+  #root .app-root .app-main .df-dashboard-sales-v25 .inventory-summary-grid.inventory-summary-reference .inventory-metric-arrow {width:36px;height:36px;flex-basis:36px;}
+  #root .app-root .df-dashboard-sales-v25 :is(.df-sales-report-row,.df-sales-bottom-row,.df-sales-bar-body) {grid-template-columns:minmax(0,1fr)!important;}
+  #root .app-root .df-dashboard-sales-v25 .df-sales-panel {padding:14px!important;}
+  #root .app-root .df-dashboard-sales-v25 .df-sales-bar-track {height:140px;}
+  #root .app-root .df-dashboard-sales-v25 .df-sales-ring-body {grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;}
+  #root .app-root .df-dashboard-sales-v25 .df-sales-panel-controls :is(select,button),
+  #root .app-root .df-dashboard-sales-v25 .inventory-table-filters button {min-height:44px;font-size:12px;}
+  #root .app-root .df-dashboard-sales-v25 .df-sales-bottom-row .inventory-list-rows {max-height:none!important;overflow:visible!important;}
+  #root .app-root .df-dashboard-sales-v25 .inventory-opportunity-row {min-height:62px!important;white-space:normal;}
+  #root .app-root .df-dashboard-sales-v25 .inventory-table-wrap {min-width:0;max-width:100%;overflow-x:auto;}
+  /* Listados: misma información y acciones, en fichas por registro. */
+  #root .app-root .app-body.is-opportunities .page.op-products-reference-v22 :is(.op-reference-canvas,.op-table-panel,.op-scroll-frame) {
+    height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;flex:0 0 auto!important;
+  }
+  #root .app-root .app-body.is-opportunities .page.op-products-reference-v22 :is(.op-reference-toolbar,.op-related-toolbar,.op-reference-segments) {
+    display:flex!important;flex-wrap:wrap!important;gap:8px;min-width:0;max-width:100%;
+  }
+  #root .app-root .app-body.is-opportunities .page.op-products-reference-v22 :is(.op-search,.op-reference-state-select) {
+    width:100%!important;min-width:0!important;max-width:none!important;min-height:44px!important;flex:1 1 100%;
+  }
+  #root .app-root .app-body.is-opportunities .page.op-products-reference-v22 :is(.op-reference-segments,.op-reference-views) button {min-height:44px;font-size:13px;}
+  #root .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-table-scroll {
+    min-width:0!important;max-width:100%;height:auto!important;min-height:0!important;
+    max-height:none!important;overflow:visible!important;
+  }
+  #root .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-data-table {
+    display:block!important;min-width:0!important;width:100%!important;max-width:100%!important;
+    height:auto!important;table-layout:auto!important;border-collapse:separate!important;
+  }
+  #root .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-data-table thead {
+    position:relative;display:block!important;min-width:0;width:100%;
+  }
+  #root .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-data-table thead tr {display:block!important;height:auto!important;}
+  #root .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-data-table thead th {
+    position:absolute!important;width:1px!important;min-width:0!important;height:1px!important;padding:0!important;
+    overflow:hidden!important;clip-path:inset(50%);white-space:nowrap!important;border:0!important;
+  }
+  #root .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-data-table thead th:has(.op-reference-sort) {
+    position:static!important;display:flex!important;justify-content:flex-end;clip-path:none;overflow:visible!important;
+    width:100%!important;height:auto!important;padding:4px 0 8px!important;background:transparent!important;
+  }
+  #root .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-sort {min-height:44px;font-size:13px;}
+  #root .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-data-table tbody {
+    display:grid!important;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0;width:100%;
+  }
+  #root .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-data-table tbody tr {
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;
+    align-items:start;position:relative;min-width:0;width:100%!important;height:auto!important;min-height:0!important;
+    padding:14px!important;background:#fff!important;border:1px solid #dfe7ef!important;border-radius:11px!important;
+    box-shadow:none!important;
+  }
+  #root .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-data-table tbody td {
+    display:flex!important;flex-direction:column;align-items:flex-start!important;justify-content:flex-start;
+    position:static!important;min-width:0!important;width:auto!important;max-width:100%!important;
+    min-height:0!important;height:auto!important;padding:0!important;border:0!important;background:transparent!important;
+    gap:3px;white-space:normal!important;overflow:visible!important;text-align:left!important;font-size:13px!important;line-height:19px;
+  }
+  #root .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-data-table tbody td:is(.op-col-client,.commission-col-client,.op-col-product) {
+    grid-column:1/-1;
+  }
+  #root .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-data-table tbody td:is(.op-col-client,.commission-col-client) {
+    order:-3; padding-right:40px!important;
+  }
+  #root .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-data-table tbody .op-col-product {order:-2;}
+  #root .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-data-table tbody .op-col-open {
+    position:absolute!important;top:8px;right:8px;width:auto!important;max-width:44px!important;
+  }
+  #root .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-data-table tbody .commission-col-open {
+    grid-column:1/-1;align-items:stretch!important;
+  }
+  #root .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-data-table tbody :is(.op-row-open,.crm-trash-restore,.crm-commission-collect) {
+    min-height:44px!important;min-width:44px!important;
+  }
+  #root .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-data-table tbody :is(.op-client-name,.op-product,.op-location,.op-client-sub,.op-product-sub,.orders-delivery,.op-status-pill,.orders-status,.commission-state) {
+    max-width:100%!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere;
+  }
+  #root .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-data-table tbody .op-client-name {font-size:15px!important;line-height:21px;}
+  #root .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-data-table tbody .op-client-mobile-meta {display:none!important;}
+  #root .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-data-table tbody td::before {color:#526779;font:500 11.5px/16px Inter,sans-serif;}
+  #root .app-root .op-data-table tbody .op-col-id::before {content:"Referencia";}
+  #root .app-root .op-data-table tbody .op-col-city::before,#root .app-root .op-data-table tbody .clients-col-location::before {content:"Destino";}
+  #root .app-root .op-data-table tbody .op-col-date::before,#root .app-root .op-data-table tbody .orders-col-date::before {content:"Fecha";}
+  #root .app-root .op-data-table tbody .clients-col-date::before {content:"Alta";}
+  #root .app-root .op-data-table tbody .quote-col-amount::before {content:"Importe ofertado";}
+  #root .app-root .op-data-table tbody .orders-col-payment::before {content:"Pago";}
+  #root .app-root .op-data-table tbody .orders-col-factory::before {content:"Preparación / entrega";}
+  #root .app-root .op-data-table tbody .commission-col-agreed::before {content:"Acordado";}
+  #root .app-root .op-data-table tbody .commission-col-paid::before {content:"Cobrado";}
+  #root .app-root .op-data-table tbody .commission-col-due::before {content:"Pendiente";}
+  #root .app-root .op-data-table tbody .commission-col-status::before {content:"Estado";}
+  #root .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-table-footer {height:auto!important;min-height:0!important;flex-wrap:wrap;gap:8px;}
+  #root .app-root .app-body.is-opportunities .page.op-products-reference-v22 .op-reference-card-list {grid-template-columns:minmax(0,1fr)!important;}
+  /* Fichas y formularios: todos los datos accesibles en un único desplazamiento. */
+  #root .app-root .app-main>.page.crm-opportunity-profile-v22 {
+    display:flex!important;flex-direction:column!important;gap:12px;
+    height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;
+  }
+  #root .app-root .page.crm-opportunity-profile-v22 :is(.crm-op-profile,.crm-op-workspace,.crm-op-profile-fields),
+  #root .app-root .page.crm-record-v22 :is(.crm-record-body-frame,.crm-record-body-scroll,.crm-record-body-content) {
+    width:100%!important;min-width:0!important;max-width:none!important;height:auto!important;min-height:0!important;
+    max-height:none!important;flex:0 0 auto!important;overflow:visible!important;
+  }
+  #root .app-root .page.crm-opportunity-profile-v22 .crm-op-profile {padding:14px!important;border-radius:10px!important;border:1px solid #dfe7ef!important;}
+  #root .app-root .page.crm-opportunity-profile-v22 .crm-op-workspace {padding:0!important;}
+  #root .app-root .page.crm-record-v22 .crm-record-scroll-rail {display:none!important;}
+  #root .app-root .page.crm-record-v22 .record-hero {flex-direction:column;align-items:stretch;gap:12px;}
+  #root .app-root .page.crm-record-v22 .record-hero h1,#root .app-root .page.crm-opportunity-profile-v22 .crm-op-profile-identity h1 {font-size:22px!important;white-space:normal;overflow-wrap:anywhere;}
+  #root .app-root .page.crm-record-v22 .info-grid {grid-template-columns:minmax(0,1fr)!important;}
+  #root .app-root .page.crm-record-v22 .crm-record-stages {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px;}
+  #root .app-root .page.crm-record-v22 .crm-record-stages li::after {display:none!important;}
+  #root .app-root .page.crm-record-v22 .crm-op-profile-actions {flex-wrap:wrap;gap:8px;}
+  #root .app-root .page.crm-record-v22 .crm-op-profile-primary {width:100%;justify-content:center;}
+  #root .app-root .crm-quote-editorial-v26 :is(.quote-builder,.crm-quote-line-fields,.crm-quote-private-fields) {grid-template-columns:minmax(0,1fr)!important;}
+  #root .app-root .crm-quote-editorial-v26 .crm-quote-line-fields>* {grid-column:1/-1!important;}
+  #root .app-root .crm-quote-editorial-v26 .crm-quote-line-total {align-items:flex-start!important;background:#f4f8fc;padding:10px!important;border-radius:8px;}
+  #root .app-root .crm-quote-editorial-v26 .crm-quote-add-row {display:grid;grid-template-columns:minmax(0,1fr);gap:8px;}
+  #root .app-root .crm-quote-editorial-v26 .crm-quote-add-row button {min-height:44px!important;}
+  #root .app-root .crm-quote-editorial-v26 .builder-side .btn {width:100%;justify-content:center;}
+  /* Comisiones / Finanzas */
+  #root .app-root .page.crm-commissions-minimal-v22 .crm-commission-metric {min-width:0;min-height:86px;padding:12px!important;white-space:normal;}
+  #root .app-root .page.crm-commissions-minimal-v22 :has(>.crm-commission-metric) {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px;}
+  #root .app-root .page.page-finance :is(.fin-analytics-grid,.fin-settlement-overview,.fin-cash-context,.fin-month-detail) {grid-template-columns:minmax(0,1fr)!important;gap:10px;}
+  #root .app-root .page.page-finance .fin-metrics {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px;}
+  #root .app-root .page.page-finance .fin-metric {padding:12px!important;min-width:0;min-height:96px;}
+  #root .app-root .page.page-finance .fin-metric>strong {font-size:20px!important;overflow-wrap:anywhere;}
+  #root .app-root .page.page-finance :is(.fin-toolbar,.fin-period-utilities,.fin-panel-head,.fin-order-filters) {flex-wrap:wrap;gap:8px;}
+  #root .app-root .page.page-finance :is(.fin-order-filters,.fin-series) button {min-height:44px;font-size:13px;}
+  #root .app-root .page.page-finance :is(.fin-chart-scroll,.fin-order-scroll) {max-width:100%;min-width:0;overflow-x:auto!important;}
+  #root .app-root .page.page-finance .fin-chart-area {min-width:0;max-width:100%;height:auto!important;}
+  /* Agenda */
+  #root .app-root .page.crm-agenda-minimal-v22 .agenda-min-grid {grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto;gap:14px;align-items:start;flex:none;}
+  #root .app-root .page.crm-agenda-minimal-v22 :is(.agenda-min-workspace,.agenda-min-surface,.agenda-pro-calendar,.agenda-pro-notes,.agenda-pro-tasks,.agenda-pro-task-rows,.agenda-pro-note-list) {
+    width:100%;max-width:none!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;flex:none;
+  }
+  #root .app-root .page.crm-agenda-minimal-v22 .agenda-min-workspace {border-left:0;padding-left:0;}
+  #root .app-root .page.crm-agenda-minimal-v22 :is(.agenda-pro-day,.agenda-pro-blank) {height:44px!important;min-height:44px!important;font-size:14px;}
+  #root .app-root .page.crm-agenda-minimal-v22 :is(.agenda-pro-month button,.agenda-min-link,.agenda-pro-pills button,.agenda-pro-note-add,.agenda-pro-note-top button) {min-height:44px!important;}
+  #root .app-root .page.crm-agenda-minimal-v22 .agenda-pro-task-search {width:100%;min-width:0;}
+  #root .app-root .page.crm-agenda-minimal-v22 .agenda-pro-task-row {flex-wrap:wrap;gap:8px;padding:12px;}
+  /* Resultados: selector de informes, mapa con proporción original y gráficos desplazables. */
+  #root .app-root .page.crm-results-readable-v26 .ri-reports-nav {display:none!important;}
+  #root .app-root .page.crm-results-readable-v26 .ri-toolbar .ri-report-selector {display:flex!important;width:100%;min-width:0;flex-direction:column;gap:6px;}
+  #root .app-root .page.crm-results-readable-v26 .ri-report-selector select {width:100%;min-width:0;}
+  #root .app-root .page.crm-results-readable-v26 :is(.ri-toolbar,.ri-toolbar-actions) {flex-wrap:wrap;gap:8px;width:100%;}
+  #root .app-root .page.crm-results-readable-v26 :is(.ri-active-content,.ri-results-canvas,.ri-geo-sidebar) {height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;}
+  #root .app-root .page.crm-results-readable-v26 .ri-geo-pro .ri-geo-body {grid-template-columns:minmax(0,1fr)!important;}
+  #root .app-root .page.crm-results-readable-v26 .ri-geo-pro .ri-geo-maparea {overflow-x:auto!important;overflow-y:hidden;max-width:100%;}
+  #root .app-root .page.crm-results-readable-v26 .ri-geo-pro .ri-geo-svg {width:100%;min-width:480px;max-width:none;aspect-ratio:850/520;height:auto!important;}
+  #root .app-root .page.crm-results-readable-v26 .ri-map-zones-table {max-height:none!important;overflow:visible!important;}
+  #root .app-root .page.crm-results-readable-v26 .ri-trend-chart-scroll {padding:12px 8px;overflow-x:auto!important;}
+  #root .app-root .page.crm-results-readable-v26 .ri-trend-chart {min-width:620px;max-width:none;aspect-ratio:950/350;}
+  #root .app-root .page.crm-results-readable-v26 :is(.ri-study-table-scroll,.ri-activity-scroll,.ri-channel-table) {min-width:0;max-width:100%;overflow-x:auto!important;}
+  #root .app-root .page.crm-results-readable-v26 :is(.ri-study-strip,.ri-geo-pro-strip,.ri-digital-metrics,.ri-focus-stats,.ri-command-values) {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px;}
+  /* Catálogo, atributos y edición de producto. */
+  #root .app-root .page-catalog.catalog3 :is(.catalog3-layout,.catalog3-layout.is-category-overview) {grid-template-columns:minmax(0,1fr)!important;gap:12px;}
+  #root .app-root .page-catalog.catalog3 :is(.catalog3-sidebar,.catalog3-workspace) {width:100%;min-width:0;max-width:100%;min-height:0;height:auto!important;max-height:none!important;}
+  #root .app-root .page-catalog.catalog3 .catalog3-category-scroll {max-height:180px;overflow-y:auto;overflow-x:hidden;}
+  #root .app-root .page-catalog.catalog3 :is(.catalog3-category,.catalog3-overview-row,.catalog3-text-action) {min-height:44px;white-space:normal;}
+  #root .app-root .page-catalog.catalog3 :is(.catalog3-panel-heading,.catalog3-path,.catalog3-heading-actions,.catalog3-attribute-quick,.catalog3-search-row) {flex-wrap:wrap;gap:8px;min-width:0;}
+  #root .app-root .page-catalog.catalog3 .catalog3-overview-row {display:flex;flex-wrap:wrap;gap:6px;min-width:0;}
+  #root .app-root .page-catalog.catalog3 .catalog3-table-scroll {min-width:0;max-width:100%;overflow-x:auto!important;}
+  #root .app-root .page-catalog.catalog3 .catalog3-table :is(td,th) {font-size:13px;line-height:19px;}
+  #root .app-root .page-catalog.catalog3 .catalog3-drawer {width:100%!important;max-width:100%!important;height:100dvh;max-height:100dvh;}
+  #root .app-root .page-catalog.catalog3 .catalog3-drawer-fields {min-height:0;overflow-y:auto;}
+  #root .app-root .page-catalog.catalog3 .catalog3-drawer-footer {padding-bottom:calc(12px + env(safe-area-inset-bottom));}
+  #root .app-root .page-catalog.catalog3 .catalog3-drawer-footer button {min-height:44px;}
+  /* Transporte y configuración: formularios y acciones en flujo natural. */
+  #root .app-root .page-transport :is(.transport-fast-main,.transport-fast-inputs,.transport-fast-row,.transport-fast-tariff-grid) {grid-template-columns:minmax(0,1fr)!important;gap:12px;}
+  #root .app-root .page-transport :is(.transport-fast-route-actions,.transport-fast-result-actions,.transport-fast-choice,.transport-fast-bottom) {flex-wrap:wrap;gap:8px;}
+  #root .app-root .page-transport :is(.transport-fast-route-actions a,.transport-fast-result-actions button,.transport-fast-choice button,.transport-fast-key-trigger) {min-height:44px;font-size:14px;}
+  #root .app-root .page-transport :is(.transport-fast-form,.transport-fast-estimate,.transport-fast-key-panel) {width:100%;max-width:100%;min-width:0;}
+  #root .app-root .page.df-settings-redesign .settings-panel {padding:14px!important;}
+  #root .app-root .page.df-settings-redesign .df-settings-tabs {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}
+  #root .app-root .page.df-settings-redesign .df-settings-tab {justify-content:flex-start!important;white-space:normal;min-width:0;}
+  #root .app-root .page.df-settings-redesign :is(.settings-actions,.settings-panel-head,.df-users-panel .settings-panel-head) {flex-wrap:wrap;gap:8px;}
+  #root .app-root .page.df-settings-redesign :is(.settings-panel,.settings-main,.settings-workspace) {min-width:0;max-width:100%;}
+  /* Diálogos por encima de navegación; contenido y cierre siempre alcanzables. */
+  #root .modal-scrim {position:fixed;inset:0;z-index:110!important;padding:8px!important;align-items:center;}
+  #root .modal {width:100%!important;max-width:100%;max-height:calc(100dvh - 16px)!important;border-radius:14px;overflow:hidden;}
+  #root .modal-head {flex:none;padding:14px!important;align-items:center;}
+  #root .modal-head button {min-width:44px;min-height:44px;}
+  #root .modal-content {padding:14px!important;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;}
+  #root .modal-actions {display:flex;flex-wrap:wrap;gap:8px;position:sticky;bottom:0;background:#fff;padding:10px 0 calc(4px + env(safe-area-inset-bottom));}
+  #root .modal-actions button {flex:1 1 125px;min-height:44px;font-size:14px;}
+  #root .app-root .page :is(.crm-record-related-scroll,.catalog3-table-scroll,.fin-order-scroll,.ri-study-table-scroll) {
+    overscroll-behavior-x:contain;scrollbar-width:thin;
+  }
+  /* Acceso real y espacio de Oficina: sin ampliar permisos ni cambiar sesión. */
+  #root>.crm-real-login {
+    box-sizing:border-box;min-height:100dvh;padding:14px!important;
+    align-content:center;overflow-wrap:anywhere;
+  }
+  #root>.crm-real-login>section {
+    box-sizing:border-box;width:min(100%,420px)!important;
+    padding:22px!important;border-radius:12px!important;
+  }
+  #root>.crm-real-login h1 {font:700 23px/1.3 "Plus Jakarta Sans",Inter,sans-serif;margin:20px 0 10px;}
+  #root>.crm-real-login :is(p,label) {font-size:14px;line-height:1.55;}
+  #root>.crm-real-login :is(input,button) {min-height:46px;font-size:16px!important;}
+  #root>.crm-office-mobile {
+    box-sizing:border-box;width:100%!important;max-width:none!important;padding:14px!important;
+  }
+  #root>.crm-office-mobile .op-screen-heading {flex-wrap:wrap;gap:12px;align-items:flex-start;}
+  #root>.crm-office-mobile h1 {font:700 23px/1.3 "Plus Jakarta Sans",Inter,sans-serif;}
+  #root>.crm-office-mobile :is(p,button,td) {font-size:14px;line-height:20px;}
+  #root>.crm-office-mobile button {min-height:44px;}
+  #root>.crm-office-mobile .settings-panel {padding:14px!important;min-width:0;box-shadow:none;}
+  #root>.crm-office-mobile table {display:block;width:100%!important;min-width:0;}
+  #root>.crm-office-mobile thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+  #root>.crm-office-mobile tbody {display:grid;grid-template-columns:minmax(0,1fr);gap:10px;}
+  #root>.crm-office-mobile tbody tr {
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px;
+    background:white;border:1px solid #dfe7ef;border-radius:9px;
+  }
+  #root>.crm-office-mobile td {display:flex;flex-direction:column;gap:3px;padding:0!important;border:0!important;overflow-wrap:anywhere;white-space:normal;}
+  #root>.crm-office-mobile td:nth-child(2) {grid-column:1/-1;order:-1;font-weight:650;}
+  #root>.crm-office-mobile td::before {color:#526779;font:500 11.5px/16px Inter,sans-serif;}
+  #root>.crm-office-mobile td:nth-child(1)::before {content:"Referencia";}
+  #root>.crm-office-mobile td:nth-child(3)::before {content:"Capacidad";}
+  #root>.crm-office-mobile td:nth-child(4)::before {content:"Estado";}
+  #root>.crm-office-mobile td:nth-child(5)::before {content:"Entrega prevista";}
+}

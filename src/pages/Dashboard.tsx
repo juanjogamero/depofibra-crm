@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, FileText, PackageCheck, Search, Target, UsersRound, X } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ArrowRight, ArrowUpRight, FileText, Search, X, Plus, CalendarDays } from 'lucide-react';
 import { useCrm } from '../store';
-import { dateText, today, type Opportunity } from '../domain';
+import { dateText, today, money, type Opportunity, type CrmState } from '../domain';
 
 function makeKey(year:number,month:number,date:number) {
   return year+'-'+String(month+1).padStart(2,'0')+'-'+String(date).padStart(2,'0');
@@ -276,129 +276,183 @@ function LatestOpportunities({opportunities}:{opportunities:Opportunity[]}) {
     </div>
   </section>;
 }
+type DashboardPeriod='all'|'month'|'30days';
+const numberText=(n:number)=>n.toLocaleString('es-ES');
+const amountText=(n:number)=>money(n);
+
+function CommercialReport({data,opportunities:validOpportunities}:{data:CrmState;opportunities:Opportunity[]}) {
+ const [period,setPeriod]=useState<DashboardPeriod>('all');
+ const [lineView,setLineView]=useState(false);
+ const current=today();
+ const from=period==='month'?current.slice(0,7)+'-01':period==='30days'?(()=>{
+  const d=new Date(current+'T12:00:00');d.setDate(d.getDate()-29);
+  return makeKey(d.getFullYear(),d.getMonth(),d.getDate());
+ })():'';
+ const inPeriod=(date:string)=>period==='all'||(date.slice(0,10)>=from&&date.slice(0,10)<=current);
+ const quotes=data.quotes.filter(q=>inPeriod(q.createdAt));
+ const orders=data.orders.filter(o=>inPeriod(o.createdAt));
+ const received=validOpportunities.filter(o=>inPeriod(o.receivedAt||o.createdAt));
+ const delivered=orders.filter(o=>o.factory==='Entregado').length;
+ const bars=[
+  {label:'Oportunidades',value:received.length,color:'blue'},
+  {label:'Presupuestos',value:quotes.length,color:'light'},
+  {label:'Pedidos',value:orders.length,color:'navy'},
+  {label:'Entregados',value:delivered,color:'teal'}
+ ];
+ const max=Math.max(1,...bars.map(b=>b.value));
+ const amount=orders.reduce((sum,o)=>sum+(Number.isFinite(o.amount)?o.amount:0),0);
+ const phases=[
+  {label:'En curso',count:orders.filter(o=>o.factory!=='Pendiente'&&o.factory!=='Entregado').length,color:'#01488e'},
+  {label:'Pendientes',count:orders.filter(o=>o.factory==='Pendiente').length,color:'#b7d5f1'},
+  {label:'Entregados',count:delivered,color:'#409b88'}
+ ];
+ let offset=0;
+ const arcData=phases.filter(p=>p.count>0).map(p=>{
+  const share=100*p.count/Math.max(1,orders.length);
+  const gap=phases.filter(p=>p.count>0).length>1?Math.min(2.4,share*.25):0;
+  const segment={...p,offset:offset+gap/2,length:Math.max(0,share-gap)};
+  offset+=share;return segment;
+ });
+ return <div className="df-sales-report-row">
+  <section className="df-sales-panel df-sales-activity" aria-labelledby="df-activity-title">
+   <div className="df-sales-panel-head">
+    <div><h2 id="df-activity-title">Actividad comercial</h2><p>{lineView?'Solicitudes por fecha':'Registros por fecha de alta'}</p></div>
+    <div className="df-sales-panel-controls">
+     {!lineView&&<select aria-label="Periodo de actividad y pedidos" value={period} onChange={e=>setPeriod(e.target.value as DashboardPeriod)}><option value="all">Todo el periodo</option><option value="month">Este mes</option><option value="30days">30 días</option></select>}
+     <button type="button" aria-pressed={lineView} className="df-sales-mode" onClick={()=>setLineView(v=>!v)}>{lineView?'Ver barras':'Evolución'}</button>
+    </div>
+   </div>
+   {lineView?<ActivityLine opportunities={validOpportunities}/>:<div className="df-sales-bar-body">
+    <div className="df-sales-bars" role="group" aria-label="Número de registros por categoría">
+     {bars.map(b=><div className="df-sales-bar-column" key={b.label}>
+      <div className="df-sales-bar-track"><div className={'df-sales-bar-fill is-'+b.color} style={{height:(b.value/max*100)+'%'}}/><span className="df-sales-bar-value" style={{bottom:'min('+String(b.value/max*100)+'%, calc(100% - 25px))'}}>{numberText(b.value)}</span></div>
+      <span className="df-sales-bar-label">{b.label}</span>
+     </div>)}
+    </div>
+    <div className="df-sales-activity-total">
+     <span>Importe de pedidos</span><strong>{amountText(amount)}</strong><small>Importe registrado · no es beneficio</small>
+     <Link to="/resultados">Ver resultados <ArrowUpRight size={14}/></Link>
+    </div>
+   </div>}
+  </section>
+  <section className="df-sales-panel df-sales-orders" aria-labelledby="df-orders-title">
+   <div className="df-sales-panel-head"><div><h2 id="df-orders-title">Estado de pedidos</h2><p>{period==='all'?'Todos los pedidos':period==='month'?'Altas de este mes':'Altas de los últimos 30 días'}</p></div><Link className="df-sales-panel-link" to="/pedidos">Ver pedidos <ArrowUpRight size={14}/></Link></div>
+   <div className="df-sales-ring-body">
+    <div className="df-sales-ring" role="img" aria-label={orders.length+' pedidos. '+phases.map(p=>p.label+': '+p.count).join(', ')}>
+     <svg viewBox="0 0 180 180" aria-hidden="true">
+      <circle cx="90" cy="90" r="67" fill="none" stroke="#edf1f5" strokeWidth="23"/>
+      {arcData.map(a=><circle key={a.label} cx="90" cy="90" r="67" fill="none" stroke={a.color} strokeWidth="23" pathLength="100" strokeDasharray={a.length+' '+(100-a.length)} strokeDashoffset={-a.offset} transform="rotate(-90 90 90)"/>)}
+     </svg>
+     <div><strong>{numberText(orders.length)}</strong><span>Pedidos totales</span></div>
+    </div>
+    <div className="df-sales-ring-legend">{phases.map(p=><div key={p.label}><strong>{numberText(p.count)}</strong><span><i style={{background:p.color}}/>{p.label}</span></div>)}</div>
+   </div>
+  </section>
+ </div>;
+}
+
+function Destinations({data}:{data:CrmState}){
+ const customers=new Map(data.customers.map(c=>[c.id,c]));
+ const groups=new Map<string,{label:string;count:number}>();
+ for(const o of data.orders){
+  const destination=o.customerId?customers.get(o.customerId)?.destination.trim():'';
+  const label=destination||'Sin destino vinculado';
+  const key=fold(label);
+  const previous=groups.get(key);
+  groups.set(key,{label:previous?.label||label,count:(previous?.count||0)+1});
+ }
+ const rows=[...groups.values()].sort((a,b)=>b.count-a.count||a.label.localeCompare(b.label,'es'));
+ const top=rows.slice(0,4);
+ if(rows.length>4)top.push({label:'Otros destinos',count:rows.slice(4).reduce((n,r)=>n+r.count,0)});
+ const total=data.orders.reduce((sum,o)=>sum+(Number.isFinite(o.amount)?o.amount:0),0);
+ return <section className="df-sales-panel df-sales-destinations" aria-labelledby="df-destinations-title">
+  <div className="df-sales-panel-head"><div><h2 id="df-destinations-title">Pedidos por destino</h2><p>Según cliente vinculado · todos los pedidos</p></div><Link className="df-sales-panel-link" to="/clientes">Clientes <ArrowUpRight size={14}/></Link></div>
+  <div className="df-sales-destination-total"><strong>{amountText(total)}</strong><span>Importe total de pedidos registrados</span></div>
+  <div className="df-sales-destination-list">
+   {top.map(r=><div className="df-sales-destination-row" key={r.label}><div><span title={r.label}>{r.label}</span><strong>{r.count}</strong></div><div className="df-sales-destination-track"><span style={{width:(100*r.count/Math.max(1,data.orders.length))+'%'}}/></div></div>)}
+   {!top.length&&<p className="df-sales-empty">Aún no hay pedidos registrados.</p>}
+  </div>
+ </section>;
+}
 export default function Dashboard({headerActions}: {headerActions?: ReactNode} = {}){
-  const {data,role}=useCrm();
+  const {data}=useCrm();
   const [now,setNow]=useState(()=>new Date());
   useEffect(()=>{
     const refresh=window.setInterval(()=>setNow(new Date()),30_000);
     return ()=>window.clearInterval(refresh);
   },[]);
-  const greeting=now.getHours()<12?'Buenos días':now.getHours()<20?'Buenas tardes':'Buenas noches';
-  const profile=role==='fabrica'?'Oficina de Fábrica':'Dirección';
   const dateLabel=now.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   const timeLabel=now.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
   const validOpportunities=data.opportunities.filter(o=>!o.deletedAt);
   const newOpportunities=validOpportunities.filter(o=>o.status==='Nueva').length;
   const todayEntries=validOpportunities.filter(o=>(o.receivedAt||o.createdAt).slice(0,10)===today()).length;
   const sentQuotes=data.quotes.filter(q=>q.status==='Enviado').length;
-  // Solo vínculos explícitos customerId: no asociar compradores por similitud de nombre.
   const relatedCustomerIds=new Set(data.orders.map(o=>o.customerId).filter((id):id is string=>Boolean(id)));
   const linkedCustomers=data.customers.filter(c=>relatedCustomerIds.has(c.id)).length;
-  const customerOrderPercent=data.customers.length?Math.round(100*linkedCustomers/data.customers.length):0;
   const deliveredOrders=data.orders.filter(o=>o.factory==='Entregado').length;
   const deliveredPercent=data.orders.length?Math.round(100*deliveredOrders/data.orders.length):0;
-  return <div className="page page-dashboard dashboard-hr dashboard-focus inventory-dashboard">
-    <div className="inventory-dashboard-inner">
-      <div className="inventory-dashboard-header">
-        <div><h1>{greeting}, <span>{profile}</span></h1></div>
-        <div className="inventory-header-utilities">
-        <div className="inventory-date-time" aria-label="Fecha y hora actuales">
-          <time className="inventory-date-label" dateTime={makeKey(now.getFullYear(),now.getMonth(),now.getDate())}>{dateLabel}</time>
-          <span className="inventory-date-divider" aria-hidden="true">·</span>
-          <time className="inventory-hour-label" dateTime={timeLabel}>{timeLabel}</time>
-        </div>
-        {headerActions}
-        </div>
+  const orderTotal=data.orders.reduce((sum,o)=>sum+(Number.isFinite(o.amount)?o.amount:0),0);
+  const dueTasks=data.tasks.filter(t=>!t.done&&t.due<=today()).length;
+  const monthCounts=Array.from({length:6},(_,i)=>{
+   const d=new Date(now.getFullYear(),now.getMonth()-5+i,1);
+   const month=makeKey(d.getFullYear(),d.getMonth(),1).slice(0,7);
+   return data.orders.filter(o=>o.createdAt.slice(0,7)===month).length;
+  });
+  const peak=Math.max(1,...monthCounts);
+  const points=monthCounts.map((n,i)=>[i*48,48-n/peak*40]);
+  const spark=points.map(([x,y],i)=>(i?'L':'M')+x+' '+y).join(' ');
+  return <div className="page page-dashboard dashboard-hr dashboard-focus inventory-dashboard df-dashboard-sales-v25">
+   <div className="inventory-dashboard-inner">
+    <div className="df-sales-topbar">
+     <div className="inventory-dashboard-search"><QuickSearch/></div>
+     <div className="inventory-header-utilities">
+      <div className="inventory-date-time" aria-label="Fecha y hora actuales">
+       <time className="inventory-date-label" dateTime={makeKey(now.getFullYear(),now.getMonth(),now.getDate())}>{dateLabel}</time>
+       <span className="inventory-date-divider" aria-hidden="true">·</span>
+       <time className="inventory-hour-label" dateTime={timeLabel}>{timeLabel}</time>
       </div>
-      <div className="inventory-summary-grid inventory-summary-reference" aria-label="Indicadores del CRM">
-        <Link to="/oportunidades" className="inventory-summary-card is-primary">
-          <div className="inventory-metric-top">
-            <span className="inventory-metric-icon"><Target size={19} strokeWidth={2}/></span>
-            <span className="inventory-metric-arrow" aria-hidden="true"><ArrowUpRight size={16}/></span>
-          </div>
-          <div className="inventory-metric-body">
-            <div className="inventory-metric-core">
-            <span className="inventory-metric-label">Oportunidades nuevas</span>
-            <strong>{newOpportunities.toLocaleString('es-ES')}</strong>
-          </div>
-          </div>
-          <div className="inventory-metric-footer">
-            <span className="inventory-metric-chip">{todayEntries} hoy</span>
-            <span className="inventory-metric-description">Entradas registradas</span>
-          </div>
-        </Link>
-        <Link to="/resultados/quotes" className="inventory-summary-card">
-          <div className="inventory-metric-top">
-            <span className="inventory-metric-icon"><FileText size={19} strokeWidth={2}/></span>
-            <span className="inventory-metric-arrow" aria-hidden="true"><ArrowUpRight size={16}/></span>
-          </div>
-          <div className="inventory-metric-body">
-            <div className="inventory-metric-core">
-            <span className="inventory-metric-label">Presupuestos</span>
-            <strong>{data.quotes.length.toLocaleString('es-ES')}</strong>
-          </div>
-          </div>
-          <div className="inventory-metric-footer">
-            <span className="inventory-metric-chip">{sentQuotes} enviados</span>
-            <span className="inventory-metric-description">Del total registrado</span>
-          </div>
-        </Link>
-        <Link to="/clientes" className="inventory-summary-card has-gauge gauge-lime">
-          <div className="inventory-metric-top">
-            <span className="inventory-metric-icon"><UsersRound size={19} strokeWidth={2}/></span>
-            <span className="inventory-metric-arrow" aria-hidden="true"><ArrowUpRight size={16}/></span>
-          </div>
-          <div className="inventory-metric-body">
-            <div className="inventory-metric-core">
-            <span className="inventory-metric-label">Clientes</span>
-            <strong>{data.customers.length.toLocaleString('es-ES')}</strong>
-          </div>
-          <div className="inventory-metric-gauge" role="img"
-               aria-label={customerOrderPercent+' por ciento de clientes con pedido vinculado'}>
-            <svg viewBox="0 0 150 88" aria-hidden="true" focusable="false">
-              <path d="M 13 74 A 62 62 0 0 1 137 74" fill="none" stroke="#e1eaf2" strokeWidth="12" strokeLinecap="round"/>
-              <path d="M 13 74 A 62 62 0 0 1 137 74" fill="none" stroke="#397fba" strokeWidth="12" strokeLinecap="round"
-                pathLength={100} strokeDasharray={customerOrderPercent+' 100'}/>
-            </svg>
-            <span><strong>{customerOrderPercent}%</strong><small>Con pedido</small></span>
-          </div>
-          </div>
-          <div className="inventory-metric-footer">
-            <span className="inventory-metric-chip">{linkedCustomers} vinculados</span>
-            <span className="inventory-metric-description">A pedidos del CRM</span>
-          </div>
-        </Link>
-        <Link to="/pedidos" className="inventory-summary-card has-gauge gauge-rose">
-          <div className="inventory-metric-top">
-            <span className="inventory-metric-icon"><PackageCheck size={19} strokeWidth={2}/></span>
-            <span className="inventory-metric-arrow" aria-hidden="true"><ArrowUpRight size={16}/></span>
-          </div>
-          <div className="inventory-metric-body">
-            <div className="inventory-metric-core">
-            <span className="inventory-metric-label">Pedidos</span>
-            <strong>{data.orders.length.toLocaleString('es-ES')}</strong>
-          </div>
-          <div className="inventory-metric-gauge" role="img"
-               aria-label={deliveredPercent+' por ciento de pedidos entregados'}>
-            <svg viewBox="0 0 150 88" aria-hidden="true" focusable="false">
-              <path d="M 13 74 A 62 62 0 0 1 137 74" fill="none" stroke="#e0eaf4" strokeWidth="12" strokeLinecap="round"/>
-              <path d="M 13 74 A 62 62 0 0 1 137 74" fill="none" stroke="#8db5df" strokeWidth="12" strokeLinecap="round"
-                pathLength={100} strokeDasharray={deliveredPercent+' 100'}/>
-            </svg>
-            <span><strong>{deliveredPercent}%</strong><small>Entregados</small></span>
-          </div>
-          </div>
-          <div className="inventory-metric-footer">
-            <span className="inventory-metric-chip">{deliveredOrders} entregados</span>
-            <span className="inventory-metric-description">Pedidos registrados</span>
-          </div>
-        </Link>
-      </div>
-      <div className="inventory-main-grid">
-        <ActivityLine opportunities={validOpportunities}/>
-        <LatestOpportunities opportunities={validOpportunities}/>
-      </div>
-      <div className="inventory-dashboard-search"><QuickSearch/></div>
+      {headerActions}
+     </div>
     </div>
+    <div className="inventory-dashboard-header">
+     <div><h1>Dashboard</h1><p>Resumen de la actividad comercial de Depofibra.</p></div>
+     <div className="df-sales-heading-actions">
+      <Link to="/agenda" className="df-sales-agenda"><CalendarDays size={16}/> Agenda{dueTasks>0&&<span>{dueTasks}</span>}</Link>
+      <Link to="/presupuestos/nuevo"><FileText size={16}/> Presupuesto</Link>
+      <Link to="/oportunidades/nueva" className="df-sales-add"><Plus size={17}/> Oportunidad</Link>
+     </div>
+    </div>
+    <div className="inventory-summary-grid inventory-summary-reference" aria-label="Indicadores del CRM">
+     <Link to="/oportunidades" className="inventory-summary-card is-primary">
+      <div className="inventory-metric-top"><span className="inventory-metric-label">Oportunidades nuevas</span><span className="inventory-metric-arrow" aria-hidden="true"><ArrowUpRight size={16}/></span></div>
+      <div className="inventory-metric-body"><div className="inventory-metric-core"><strong>{numberText(newOpportunities)}</strong><span className="inventory-metric-chip">{todayEntries} hoy</span></div></div>
+      <div className="inventory-metric-footer"><span className="inventory-metric-description">En estado Nueva</span></div>
+     </Link>
+     <Link to="/resultados/quotes" className="inventory-summary-card">
+      <div className="inventory-metric-top"><span className="inventory-metric-label">Presupuestos</span><span className="inventory-metric-arrow" aria-hidden="true"><ArrowUpRight size={16}/></span></div>
+      <div className="inventory-metric-body"><div className="inventory-metric-core"><strong>{numberText(data.quotes.length)}</strong><span className="inventory-metric-chip">{sentQuotes} enviados</span></div></div>
+      <div className="inventory-metric-footer"><span className="inventory-metric-description">Del total registrado</span></div>
+     </Link>
+     <Link to="/pedidos" className="inventory-summary-card df-sales-amount">
+      <div className="inventory-metric-top"><span className="inventory-metric-label">Ventas confirmadas</span><span className="inventory-metric-arrow" aria-hidden="true"><ArrowUpRight size={16}/></span></div>
+      <div className="inventory-metric-body"><div className="inventory-metric-core"><strong>{amountText(orderTotal)}</strong></div></div>
+      <div className="inventory-metric-footer"><span className="inventory-metric-description">{linkedCustomers} de {data.customers.length} clientes con pedido</span></div>
+     </Link>
+     <Link to="/pedidos" className="inventory-summary-card df-sales-spark">
+      <div className="inventory-metric-top"><span className="inventory-metric-label">Pedidos entregados</span><span className="inventory-metric-arrow" aria-hidden="true"><ArrowUpRight size={16}/></span></div>
+      <div className="inventory-metric-body"><div className="inventory-metric-core"><strong>{data.orders.length?deliveredPercent+'%':'—'}</strong><span className="inventory-metric-chip">{deliveredOrders} de {data.orders.length}</span></div></div>
+      <div className="inventory-metric-footer"><span className="inventory-metric-description">Altas de pedidos · 6 meses</span></div>
+      <svg className="df-sales-sparkline" viewBox="0 0 240 52" preserveAspectRatio="none" role="img" aria-label={'Pedidos registrados en los últimos seis meses: '+monthCounts.join(', ')}>
+       <defs><linearGradient id="df-sales-spark-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#9ccaf1" stopOpacity=".6"/><stop offset="100%" stopColor="#e9f5ed" stopOpacity=".7"/></linearGradient></defs>
+       <path d={spark+' L240 52 L0 52 Z'} fill="url(#df-sales-spark-fill)"/><path d={spark} stroke="#166eb4" strokeWidth="1.8" vectorEffect="non-scaling-stroke" fill="none"/>
+      </svg>
+     </Link>
+    </div>
+    <CommercialReport data={data} opportunities={validOpportunities}/>
+    <div className="inventory-main-grid df-sales-bottom-row">
+     <LatestOpportunities opportunities={validOpportunities}/>
+     <Destinations data={data}/>
+    </div>
+   </div>
   </div>;
 }

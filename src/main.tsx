@@ -69,6 +69,11 @@ import './crm-opportunities-products-reference-v22.css';
 import './crm-estudio-ux-v22.css';
 import './crm-record-detail-v22.css';
 import './crm-visual-comfort-v22.css';
+import './settings-redesign-v23.css';
+import './crm-dashboard-sales-v25.css';
+import './crm-quote-results-v26.css';
+import './crm-agenda-fit-v27.css';
+import './crm-phone-v28.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

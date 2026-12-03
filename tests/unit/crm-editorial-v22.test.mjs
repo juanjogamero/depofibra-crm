@@ -7,7 +7,8 @@ const read = (file) => readFileSync(new URL('../../' + file, import.meta.url), '
 test('el estilo editorial V22 precede a fichas y al ajuste de confort visual compartido', () => {
   const main = read('src/main.tsx');
   const imports = [...main.matchAll(/import '\.\/([^']+\.css)';/g)].map((hit) => hit[1]);
-  assert.deepEqual(imports.slice(-3), ['crm-estudio-ux-v22.css','crm-record-detail-v22.css','crm-visual-comfort-v22.css']);
+  assert.deepEqual(imports.slice(-8), ['crm-estudio-ux-v22.css','crm-record-detail-v22.css','crm-visual-comfort-v22.css','settings-redesign-v23.css','crm-dashboard-sales-v25.css','crm-quote-results-v26.css','crm-agenda-fit-v27.css','crm-phone-v28.css']);
+  assert.match(read('src/settings-redesign-v23.css'), /\.page\.df-settings-redesign/);
   assert.match(read('src/crm-visual-comfort-v22.css'), /REG-CRM-V22-VISUAL-COMFORT-0212/);
   const detail = read('src/crm-record-detail-v22.css');
   assert.match(detail, /\.page\.page-crm-record\.crm-record-v22/);

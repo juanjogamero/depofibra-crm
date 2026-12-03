@@ -1,0 +1,79 @@
+/* V27 — Agenda: el contenido, no el alto de la ventana, define la superficie. */
+.app-root.crm-agenda-focus>.app-body.is-agenda>.app-main {
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  min-height:0!important;
+}
+.app-root.crm-agenda-focus .app-body.is-agenda .app-main>.page.page-agenda.agenda-pro.crm-agenda-minimal-v22 {
+  flex:0 0 auto!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+#root .app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-min-surface {
+  flex:0 0 auto;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible;
+  box-shadow:none!important;
+}
+#root .app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-min-grid {
+  flex:0 0 auto;
+  grid-template-rows:auto;
+  align-items:start;
+  min-height:0;
+  overflow:visible;
+}
+#root .app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-min-workspace {
+  min-height:0;
+  overflow:visible;
+  align-self:start;
+}
+#root .app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 :is(.agenda-pro-tasks,.agenda-pro-notes) {
+  flex:0 0 auto;
+  min-height:0;
+  height:auto;
+  max-height:none!important;
+  overflow:visible;
+  box-shadow:none!important;
+}
+#root .app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 :is(.agenda-pro-task-rows,.agenda-pro-note-list) {
+  flex:0 0 auto;
+  min-height:0;
+  max-height:none!important;
+  overflow:visible!important;
+  overscroll-behavior:auto;
+}
+#root .app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-calendar {
+  box-shadow:none!important;
+}
+#root .app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-empty {
+  margin:0;
+  padding:26px 16px;
+  color:#526779;
+  line-height:1.55;
+}
+#root .app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-task-text {
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+@media(min-width:1100px) and (min-height:650px) {
+  #root .app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-min-grid {
+    grid-template-columns:minmax(290px, .85fr) minmax(0, 1.65fr);
+  }
+  #root .app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 :is(.agenda-pro-day,.agenda-pro-blank) {
+    height:clamp(42px, 3.2vw, 52px);
+    min-height:42px;
+  }
+}
+@media(max-width:1099px), (max-height:649px) {
+  #root .app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-min-grid {
+    grid-template-columns:minmax(0,1fr);
+  }
+  #root .app-root.crm-agenda-focus .page.crm-agenda-minimal-v22 .agenda-pro-calendar {
+    max-width:none;
+    width:100%;
+  }
+}

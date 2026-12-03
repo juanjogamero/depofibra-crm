@@ -132,7 +132,7 @@ function ChannelDonut({channels}:{channels:{channel:Channel;total:number;wins:nu
           </circle>;
         })}
         <text x="120" y="109" textAnchor="middle" className="ri-donut-total">{active.total}</text>
-        <text x="120" y="129" textAnchor="middle" className="ri-donut-caption">{active.channel}</text>
+        <text x="120" y="129" textAnchor="middle" className="ri-donut-caption">consultas</text>
         <text x="120" y="147" textAnchor="middle" className="ri-donut-percent">{Math.round(active.total/total*100)}% de consultas</text>
       </svg>
       <div className="ri-donut-legend" role="group" aria-label="Seleccionar canal">
@@ -249,13 +249,21 @@ export default function ResultsInsights(){
   const selectedReport=sections.find(section=>section.id===view)||sections[0];
   const currentReportIndex=sections.findIndex(section=>section.id===view);
   const goToReport=(id:string)=>navigate(id==='overview'?'/resultados':'/resultados/'+id);
-  return <div className="page page-opportunities page-results page-results-insights ri-gsc crm-results-minimal-v22">
+  return <div className="page page-opportunities page-results page-results-insights ri-gsc crm-results-minimal-v22 crm-results-editorial-v23 crm-results-readable-v26">
+    <div className="ri-results-canvas">
     <header className="ri-header">
       <div className="ri-header-copy">
         <h1>Resultados</h1>
+        <p className="ri-header-subtitle">Actividad comercial, rendimiento y evolución de Depofibra.</p>
       </div>
-      <div className="ri-data-context"><span className="ri-status-dot"/> {import.meta.env.VITE_APP_MODE==='real'?'CRM privado · Fuentes web sin conectar':'Demo local · Fuentes web sin conectar'}</div>
+      <ResultsExport data={data} snapshot={insights} period={period} series={times.points}/>
     </header>
+    <nav className="ri-reports-nav" aria-label="Accesos directos a informes">
+      {sections.map(section=><Link key={section.id}
+        to={section.id==='overview'?'/resultados':'/resultados/'+section.id}
+        className={'ri-reports-nav-item'+(view===section.id?' is-active':'')}
+        aria-current={view===section.id?'page':undefined}>{section.label}</Link>)}
+    </nav>
     <div className="ri-toolbar ri-toolbar-workspace">
       <div className="ri-toolbar-actions">
         <div className="ri-period-pills" role="group" aria-label="Periodo de análisis">
@@ -271,21 +279,15 @@ export default function ResultsInsights(){
           </select>
         </label>
       </div>
-      <ResultsExport data={data} snapshot={insights} period={period} series={times.points}/>
+      <div className="ri-data-context"><span className="ri-status-dot" aria-hidden="true"/> {import.meta.env.VITE_APP_MODE==='real'?'CRM privado · Fuentes web sin conectar':'Demo local · Fuentes web sin conectar'}</div>
     </div>
-    <nav className="ri-reports-nav" aria-label="Accesos directos a informes">
-      {sections.map(section=><Link key={section.id}
-        to={section.id==='overview'?'/resultados':'/resultados/'+section.id}
-        className={'ri-reports-nav-item'+(view===section.id?' is-active':'')}
-        aria-current={view===section.id?'page':undefined}>{section.label}</Link>)}
-    </nav>
     <div className="ri-report-context" aria-label="Informe actual">
       <div className="ri-report-context-copy">
-        <span>INFORME {currentReportIndex+1} DE {sections.length}</span>
         <h2>{selectedReport.label}</h2>
         <p>{selectedReport.description}</p>
       </div>
       <div className="ri-report-context-nav" role="group" aria-label="Cambiar de informe">
+        <span className="ri-report-position" aria-label={`Informe ${currentReportIndex+1} de ${sections.length}`}>{currentReportIndex+1} / {sections.length}</span>
         <button type="button" disabled={currentReportIndex<=0} aria-label="Informe anterior"
           onClick={()=>goToReport(sections[Math.max(0,currentReportIndex-1)].id)}><ChevronLeft size={17}/> Anterior</button>
         <button type="button" disabled={currentReportIndex>=sections.length-1} aria-label="Informe siguiente"
@@ -404,5 +406,6 @@ export default function ResultsInsights(){
     </>}
     </div>
     <footer className="ri-footer ri-workspace-footer">{import.meta.env.VITE_APP_MODE==='real'?'Datos comerciales del servidor, sin conciliación contable.':'Datos del navegador, sin conciliación contable.'} Antes de tomar decisiones sobre campañas o inversión, comprueba la calidad de las consultas, los cierres, el coste de captación y la rentabilidad real.</footer>
+    </div>
   </div>;
 }

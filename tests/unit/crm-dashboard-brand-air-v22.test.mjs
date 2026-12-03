@@ -36,8 +36,9 @@ test('Dashboard primarily uses Depofibra blues, not reference lime/pink',()=>{
   assert.match(css,/background:#eaf2fb !important/);
   assert.match(css,/background:#002d59/);
   assert.match(css,/background:#01488e/);
-  assert.match(jsx,/stroke="#397fba"/);
-  assert.match(jsx,/stroke="#8db5df"/);
+  const current=read('src/crm-dashboard-sales-v25.css');
+  assert.match(current,/background:#01488e!important/);
+  assert.match(current,/background:#b3d6f3/);
   assert.match(jsx,/stroke="#166eb4"/);
   assert.match(css,/box-shadow:0 10px 26px rgba\(0,45,89/);
 });

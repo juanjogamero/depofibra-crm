@@ -3,13 +3,13 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const read=(path)=>readFileSync(new URL('../../'+path,import.meta.url),'utf8');
 
-test('Dashboard inventario tiene SOLO cuatro indicadores, gráfica y últimas oportunidades',()=>{
+test('Dashboard comercial conserva cuatro indicadores, actividad y últimas oportunidades',()=>{
   const src=read('src/pages/Dashboard.tsx');
   const css=read('src/crm-dashboard-inventory-v22.css');
   assert.match(src,/inventory-dashboard/);
   assert.match(src,/Oportunidades nuevas/);
   assert.match(src,/newOpportunities=validOpportunities\.filter\(o=>o\.status==='Nueva'\)/);
-  for(const name of ['Presupuestos','Clientes','Pedidos'])assert.ok(src.includes(name));
+  for(const name of ['Presupuestos','Ventas confirmadas','Pedidos entregados','Clientes'])assert.ok(src.includes(name));
   assert.match(src,/<ActivityLine opportunities=\{validOpportunities\}\/>/);
   assert.match(src,/<LatestOpportunities opportunities=\{validOpportunities\}\/>/);
   assert.doesNotMatch(src,/<MiniCalendar|<FocusRequests|<OpportunityActivity|<FollowUpSummary/);

@@ -39,7 +39,7 @@ function exportFinance(rows:MonthRow[],orders:Order[],periodLabel:string){
  const records=[
   ['Resumen mensual ('+periodLabel+')'],['Mes','Comisiones generadas (€)','Cobros con fecha (€)','Pedidos','Importe de pedidos (€)'],
   ...rows.map(r=>[r.month,r.generated,r.collected,r.orders,r.volume]),
-  [],['Detalle de pedidos del periodo (registros locales, sin sincronización)'],
+  [],[import.meta.env.VITE_APP_MODE==='real'?'Detalle de pedidos del periodo (registros del servidor)':'Detalle de pedidos del periodo (registros locales, sin sincronización)'],
   ['Pedido','Fecha del pedido','Producto','Comisión generada (€)','Cobrado acumulado de este pedido (€)','Pendiente actual (€)','Estado de cobro'],
   ...orders.map(o=>[o.id,o.createdAt,o.product+' · '+o.capacity,o.commission,o.commissionPaid,Math.max(0,o.commission-o.commissionPaid),orderStatus(o)])
  ];
@@ -171,11 +171,12 @@ export default function FinanceAnalytics(){
   .slice().sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
  const pendingCount=selectedOrders.filter(o=>orderStatus(o)!=='paid').length;
  const avg=selectedOrders.length?generated/selectedOrders.length:0;
- return <div className="page page-opportunities crm-workspace page-finance finance-analytics">
+ return <div className="page page-opportunities crm-workspace page-finance finance-analytics crm-finance-editorial-v23">
+  <div className="fin-editorial-canvas">
   <header className="op-screen-heading fin-heading">
-   <div className="op-heading-copy"><span className="fin-eyebrow">CONTROL PRIVADO DE DIRECCIÓN</span>
+   <div className="op-heading-copy">
     <h1>Finanzas</h1>
-    <p>Comisiones por periodos, cobros y pendientes. Datos guardados en este navegador.</p>
+    <p>Comisiones, cobros y pendientes por periodo. Control privado de Dirección.</p>
    </div>
    <div className="op-heading-actions"><Link to="/comisiones" className="op-new-button"><Wallet size={16}/>Mis comisiones</Link></div>
   </header>
@@ -192,7 +193,7 @@ export default function FinanceAnalytics(){
     <label>Mes <input type="month" aria-label="Seleccionar mes concreto" value={customMonth}
       onChange={e=>{if(!e.target.value)return;setCustomMonth(e.target.value);setPeriod('custom');setChosen(null)}}/></label>
     <button type="button" className="fin-export" onClick={()=>exportFinance(rows,selectedOrders,label)}
-      title="Descargar datos de comisiones filtrados sin nombres ni teléfonos"><Download size={16}/>CSV</button>
+      title="Descargar datos de comisiones filtrados sin nombres ni teléfonos"><Download size={16}/>Exportar CSV</button>
    </div>
   </div>
   <div className="fin-period-summary"><CalendarDays size={15}/><span>Periodo: <b>{label}</b></span>
@@ -246,12 +247,13 @@ export default function FinanceAnalytics(){
     </table>
     {!filteredOrders.length&&<p className="fin-empty">No hay pedidos con estos filtros. Prueba otro periodo o estado de cobro.</p>}
    </div>
-   <footer className="fin-order-foot">{filteredOrders.length} de {selectedOrders.length} pedidos del periodo · Los importes provienen de registros locales y son privados; no equivalen a contabilidad verificada.</footer>
+   <footer className="fin-order-foot">{filteredOrders.length} de {selectedOrders.length} pedidos del periodo · {import.meta.env.VITE_APP_MODE==='real'?'Registros del servidor':'Registros locales'}; importes privados, sin conciliación contable.</footer>
   </section>
   <div className="fin-data-note"><Info size={18}/><p>
    <strong>Cómo interpretar estas cifras:</strong> las comisiones generadas se atribuyen al mes del pedido, no al de su cobro.
    Los cobros fechados se registran para nuevas liquidaciones; las anteriores mantienen su importe, pero no se reparten por meses sin justificante.
    Las comisiones no son beneficio neto; faltan costes y gastos verificados. Los importes de pedidos no constituyen facturación propia.
   </p><Link to="/comisiones">Ver comisiones <ArrowRight size={15}/></Link></div>
+  </div>
  </div>;
 }
