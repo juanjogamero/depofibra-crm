@@ -60,7 +60,7 @@ test('Oportunidad V22 adopta perfil de referencia y foco de ruta sin alterar acc
  for(const marker of ['crm-op-profile','crm-op-workspace','crm-op-profile-tabs','Volver a oportunidades','Preparar presupuesto','beginEdit','deleteOpportunity(o.id)','restoreOpportunity(o.id)','addActivity(o.id,note.trim())','updateOpportunity(o.id,{status:next})','<RelatedRecords title="Historial relacionado"','<RecordBody resetKey={o.id+tab+(tab===\'Presupuestos\'?(selectedQuote?.id||\'\'):\'\')}>','Editar oportunidad','Requisitos técnicos','Necesidad del comprador'])assert.ok(detail.includes(marker),marker);
  assert.ok(app.includes('onOpportunityDetail'));
  assert.ok(app.includes('crm-opportunity-focus'));
- assert.ok(app.includes('collapsed={onFocusedRecord?!detailExpanded:collapsed}'));
+ assert.ok(app.includes('collapsed={phone?false:onFocusedRecord?!detailExpanded:collapsed}'));
  assert.ok(!css.includes('.app-root.crm-opportunity-focus>.sidebar,'));
  assert.ok(css.includes('overflow-y:auto!important'));
  assert.ok(css.includes('.crm-opportunity-profile-v22'));
@@ -68,7 +68,7 @@ test('Oportunidad V22 adopta perfil de referencia y foco de ruta sin alterar acc
 
 test('Oportunidad mantiene menú contraído navegable y desplazamiento accesible',()=>{
  const app=read('src/App.tsx'),css=read('src/crm-record-detail-v22.css');
- assert.ok(app.includes('collapsed={onFocusedRecord?!detailExpanded:collapsed}'));
+ assert.ok(app.includes('collapsed={phone?false:onFocusedRecord?!detailExpanded:collapsed}'));
  assert.ok(app.includes('onToggle={()=>onFocusedRecord?setDetailExpanded(x=>!x):setCollapsed(x=>!x)}'));
  assert.ok(app.includes('setDetailExpanded(false)'));
  assert.ok(css.includes('.app-root:not(.crm-opportunity-focus) .app-main:has(> .page.crm-record-v22)'));
