@@ -42,11 +42,11 @@ done
 [[ -n "$OLD" ]] || { echo "La raíz activa no corresponde a V26/V27 previstas; cancelar sin cambios." >&2; exit 1; }
 if [[ "$OLD" == /var/www/depofibra-crm-v2-real-v26-quote-results-20261203T124250Z ]]; then
   DESKTOP_BASE=V26
-  SHA=0a104bed1b046ad1a2e504533081d7c62cab718b
+  SHA=8003c32f4a279b0ea32eabf208e0bf5bc6e87d4b
   BRANCH=feat/crm-v28-mobile-v26-baseline-20261203
 else
   DESKTOP_BASE=V27
-  SHA=a8a3190d470a70efc0af7356456226694523c304
+  SHA=0ee7def0267755e1273079c1528533d2ff47d476
   BRANCH=feat/crm-v23-configuracion-ux-20261203
 fi
 DEST=/var/www/depofibra-crm-v2-real-v28-mobile-${DESKTOP_BASE,,}-$STAMP
