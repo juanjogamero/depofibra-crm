@@ -2,7 +2,7 @@
    Criterios: Carbon Design System (capas), Atlassian Elevation (separación y sombras).
    Mantener identidad, semántica de estados, tipografía y reglas de negocio. Solo demo V22. */
 :root {
- --crm-v22-canvas:#ffffff;
+ --crm-v22-canvas:#f5f6f7; /* 03/12/2026: gris neutro sutil solicitado por Dirección. */
  --crm-v22-workspace:#ffffff;
  --crm-v22-record-heading:#eaf2fb;
  --crm-v22-surface:#ffffff;
