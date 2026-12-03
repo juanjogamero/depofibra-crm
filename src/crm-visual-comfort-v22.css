@@ -690,3 +690,200 @@
 }
 @media(max-width:360px){#root .app-root .page.crm-finance-editorial-v23 .fin-metrics{grid-template-columns:minmax(0,1fr);}}
 @media(prefers-reduced-motion:reduce){#root .app-root .page.crm-finance-editorial-v23 .fin-bar{transition:none;}}
+
+
+/* REG-CRM-V23-CATALOGO-TRANSPORTE-0312 · retícula común de Resultados/Finanzas.
+   Presentación aislada; no cambia precios, tarifas, fórmulas, permisos ni datos. */
+#root .app-root .app-body.is-catalog .app-main>.page.crm-catalog-editorial-v23,
+#root .app-root .app-body.is-transport .app-main>.page.crm-transport-editorial-v23{
+ box-sizing:border-box;display:flex!important;flex-direction:column;align-items:stretch;
+ min-width:0;width:100%!important;max-width:none!important;margin:0!important;
+ padding:clamp(16px,2.1vw,28px)!important;background:transparent!important;background-image:none!important;
+ gap:0;overflow-x:hidden;overflow-y:auto!important;scrollbar-width:thin;scrollbar-color:#879bb0 transparent;
+}
+#root .app-root .page:is(.crm-catalog-editorial-v23,.crm-transport-editorial-v23) .df-tools-canvas{
+ box-sizing:border-box;flex:0 0 auto;display:flex;flex-direction:column;min-width:0;width:100%;max-width:1600px;
+ margin:0 auto;padding:clamp(20px,2.1vw,32px);border:1px solid #cddae6;border-radius:24px;
+ background:#fff;box-shadow:0 6px 24px rgba(27,39,49,.05);
+}
+#root .app-root .page.crm-catalog-editorial-v23 .catalog3-heading,
+#root .app-root .page.crm-transport-editorial-v23 .op-screen-heading{
+ display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;
+ margin:0 0 16px;padding:0;min-height:0;border:0;background:transparent!important;box-shadow:none;
+}
+#root .app-root .page.crm-catalog-editorial-v23 .catalog3-heading h1,
+#root .app-root .page.crm-transport-editorial-v23 .op-heading-copy h1{
+ margin:0;color:#1e2932;font:700 clamp(23px,2.2vw,28px)/1.22 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.03em;
+}
+#root .app-root .page.crm-catalog-editorial-v23 .catalog3-heading p,
+#root .app-root .page.crm-transport-editorial-v23 .op-heading-copy p{
+ margin:6px 0 0;color:#586b7c;font:400 13px/19px Inter,sans-serif;
+}
+#root .app-root .page.crm-catalog-editorial-v23 .catalog3-link{
+ min-height:40px;padding:9px 16px;border:1px solid #dce5ed;border-radius:8px;
+ background:#fff;color:#01488e;font:600 12px/20px Inter,sans-serif;
+}
+#root .app-root .page.crm-catalog-editorial-v23 .catalog3-tabs{
+ display:flex;gap:14px;min-height:42px;margin:0 0 16px;padding:0;
+ border:0;border-bottom:1px solid #dce5ed;border-radius:0;background:transparent!important;overflow-x:auto;
+}
+#root .app-root .page.crm-catalog-editorial-v23 .catalog3-tabs button{
+ flex:0 0 auto;min-height:42px;padding:9px 10px 12px;border:0;border-radius:0;
+ background:transparent!important;color:#586b7c;font:500 13px/20px Inter,sans-serif;white-space:nowrap;box-shadow:none!important;
+}
+#root .app-root .page.crm-catalog-editorial-v23 .catalog3-tabs button.is-active{color:#01488e;font-weight:600;}
+#root .app-root .page.crm-catalog-editorial-v23 .catalog3-tabs button.is-active::after{height:2px;background:#01488e;}
+#root .app-root .page.crm-catalog-editorial-v23 .catalog3-layout{
+ flex:0 0 auto;display:grid;grid-template-columns:minmax(180px,230px) minmax(0,1fr);gap:16px;align-items:start;
+}
+#root .app-root .page.crm-catalog-editorial-v23 .catalog3-layout.is-category-overview{display:block;}
+#root .app-root .page.crm-catalog-editorial-v23 :is(.catalog3-sidebar,.catalog3-workspace){
+ min-width:0;max-height:none;align-self:start;border:1px solid #dce5ed!important;border-radius:10px;
+ background:#fff!important;box-shadow:none!important;
+}
+#root .app-root .page.crm-catalog-editorial-v23 .catalog3-sidebar{padding:12px 8px;}
+#root .app-root .page.crm-catalog-editorial-v23 .catalog3-sidebar-title>span{color:#586b7c;font:600 11px/17px Inter,sans-serif;}
+#root .app-root .page.crm-catalog-editorial-v23 .catalog3-category-scroll{max-height:480px;}
+#root .app-root .page.crm-catalog-editorial-v23 .catalog3-category{
+ min-height:42px;padding:9px 8px;border-left:2px solid transparent;border-radius:6px;background:#fff;color:#354d62;
+}
+#root .app-root .page.crm-catalog-editorial-v23 .catalog3-category>span{font:500 13px/19px Inter,sans-serif;overflow-wrap:anywhere;}
+#root .app-root .page.crm-catalog-editorial-v23 .catalog3-category>small{color:#586b7c;font:500 12px/18px Inter,sans-serif;}
+#root .app-root .page.crm-catalog-editorial-v23 .catalog3-category.is-active{
+ background:#eaf2fb!important;border-left-color:#01488e;color:#01488e;
+}
+#root .app-root .page.crm-catalog-editorial-v23 .catalog3-category.is-active>span{font-weight:600;}
+#root .app-root .page.crm-catalog-editorial-v23 .catalog3-path{
+ padding:12px 16px 0;color:#586b7c;font:500 12px/18px Inter,sans-serif;flex-wrap:wrap;
+}
+#root .app-root .page.crm-catalog-editorial-v23 .catalog3-panel-heading{padding:16px;gap:12px;}
+#root .app-root .page.crm-catalog-editorial-v23 .catalog3-panel-heading h2{
+ color:#1e2932;font:700 17px/24px "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:normal;
+}
+#root .app-root .page.crm-catalog-editorial-v23 :is(.catalog3-subtitle,.catalog3-section-eyebrow,.catalog3-overview-count,.catalog3-attribute-summary){
+ color:#586b7c;font:400 12px/18px Inter,sans-serif;
+}
+#root .app-root .page.crm-catalog-editorial-v23 .catalog3-primary{
+ min-height:40px;padding:9px 14px;border:1px solid #01488e;border-radius:8px;
+ background:#01488e!important;color:#fff;font:600 12px/20px Inter,sans-serif;white-space:normal;
+}
+#root .app-root .page.crm-catalog-editorial-v23 .catalog3-primary:hover{background:#002d59!important;}
+#root .app-root .page.crm-catalog-editorial-v23 .catalog3-outline{
+ min-height:40px;padding:9px 12px;border:1px solid #dce5ed;border-radius:8px;
+ background:#fff;color:#01488e;font:600 12px/20px Inter,sans-serif;
+}
+#root .app-root .page.crm-catalog-editorial-v23 .catalog3-search-row{padding:0 16px 14px;}
+#root .app-root .page.crm-catalog-editorial-v23 .catalog3-search-row>label{max-width:440px;height:40px;border-color:#dce5ed;border-radius:8px;}
+#root .app-root .page.crm-catalog-editorial-v23 .catalog3-search-row input{font:400 13px/19px Inter,sans-serif;color:#253746;}
+#root .app-root .page.crm-catalog-editorial-v23 .catalog3-attribute-quick{
+ margin:0 16px 14px;padding:10px 12px;border:1px solid #e1e8ef;border-radius:8px;
+ background:#f6f9fc!important;box-shadow:none!important;flex-wrap:wrap;gap:8px;
+}
+#root .app-root .page.crm-catalog-editorial-v23 .catalog3-attribute-quick span{color:#586b7c;font:400 12px/18px Inter,sans-serif;}
+#root .app-root .page.crm-catalog-editorial-v23 .catalog3-overview-list{max-height:none;overflow:visible;}
+#root .app-root .page.crm-catalog-editorial-v23 .catalog3-overview-row{
+ min-height:56px;padding:11px 16px;border-bottom:1px solid #e2e8ef;background:#fff;color:#586b7c;
+}
+#root .app-root .page.crm-catalog-editorial-v23 .catalog3-overview-name strong{color:#253746;font:600 13px/19px Inter,sans-serif;}
+#root .app-root .page.crm-catalog-editorial-v23 .catalog3-overview-name small{color:#586b7c;font:400 12px/18px Inter,sans-serif;}
+#root .app-root .page.crm-catalog-editorial-v23 .catalog3-table-scroll{max-height:none;overflow-x:auto;overflow-y:visible;scrollbar-width:thin;}
+#root .app-root .page.crm-catalog-editorial-v23 .catalog3-table th{
+ background:#eaf2fb!important;color:#354d62;padding:11px 12px;font:600 11px/18px Inter,sans-serif;border-bottom-color:#dce5ed;
+}
+#root .app-root .page.crm-catalog-editorial-v23 .catalog3-table td{
+ color:#253746;padding:13px 12px;font:400 13px/19px Inter,sans-serif;border-bottom-color:#e2e8ef;
+}
+#root .app-root .page.crm-catalog-editorial-v23 .catalog3-table td small{color:#586b7c;font:400 12px/18px Inter,sans-serif;}
+#root .app-root .page.crm-catalog-editorial-v23 :is(.catalog3-table tbody tr,.catalog3-overview-row){background:#fff!important;}
+#root .app-root .page.crm-catalog-editorial-v23 :is(.catalog3-table tbody tr,.catalog3-overview-row):hover{background:#f6f9fc!important;}
+#root .app-root .page.crm-catalog-editorial-v23 :is(.catalog3-footer,.catalog3-attribute-foot,.catalog3-no-rows){
+ padding:12px 16px;background:#fff;color:#586b7c;font:400 12px/18px Inter,sans-serif;
+}
+#root .app-root .page.crm-transport-editorial-v23 .transport-fast{
+ border:1px solid #dce5ed!important;border-radius:10px;background:#fff!important;box-shadow:none!important;
+}
+#root .app-root .page.crm-transport-editorial-v23 .transport-fast-main{
+ grid-template-columns:minmax(0,1.35fr) minmax(255px,.85fr);align-items:stretch;
+}
+#root .app-root .page.crm-transport-editorial-v23 :is(.transport-fast-form,.transport-fast-estimate){padding:clamp(16px,2vw,24px);}
+#root .app-root .page.crm-transport-editorial-v23 .transport-fast-form{background:#fff!important;}
+#root .app-root .page.crm-transport-editorial-v23 .transport-fast-step-label{display:flex;align-items:center;gap:9px;margin:0 0 14px;}
+#root .app-root .page.crm-transport-editorial-v23 .transport-fast-step-label span{
+ display:grid;place-items:center;flex:0 0 26px;height:26px;border-radius:6px;color:#01488e;background:#eaf2fb;font:600 11px/16px Inter,sans-serif;
+}
+#root .app-root .page.crm-transport-editorial-v23 .transport-fast-step-label strong{color:#1e2932;font:700 15px/21px "Plus Jakarta Sans",Inter,sans-serif;}
+#root .app-root .page.crm-transport-editorial-v23 :is(.transport-fast-origin,.transport-fast-field small,.transport-fast-result-description,.transport-fast-caution){
+ color:#586b7c;font:400 12px/18px Inter,sans-serif;
+}
+#root .app-root .page.crm-transport-editorial-v23 :is(.transport-fast-field>span,.transport-fast-diameter legend,.transport-fast-special){
+ color:#354d62;font:500 13px/19px Inter,sans-serif;
+}
+#root .app-root .page.crm-transport-editorial-v23 .transport-fast :is(input:not([type=checkbox]),select),
+#root .app-root .page.crm-transport-editorial-v23 .transport-fast-key-panel input{
+ box-sizing:border-box;width:100%;min-width:0;height:42px;padding:9px 12px;
+ border:1px solid #dce5ed;border-radius:8px;background:#fff;color:#253746;font:400 13px/19px Inter,sans-serif;
+}
+#root .app-root .page.crm-transport-editorial-v23 :is(.transport-fast-primary,.transport-fast-copy){
+ min-height:40px;padding:9px 14px;border:1px solid #01488e;border-radius:8px;background:#01488e!important;
+ color:#fff;font:600 12px/20px Inter,sans-serif;
+}
+#root .app-root .page.crm-transport-editorial-v23 :is(.transport-fast-primary,.transport-fast-copy):hover:not(:disabled){background:#002d59!important;}
+#root .app-root .page.crm-transport-editorial-v23 .transport-fast-choice button{
+ min-height:42px;border-color:#dce5ed;color:#354d62;background:white;font:500 12px/18px Inter,sans-serif;
+}
+#root .app-root .page.crm-transport-editorial-v23 .transport-fast-choice button.selected{
+ background:#eaf2fb;color:#01488e;border-color:#7eaed0;font-weight:600;
+}
+#root .app-root .page.crm-transport-editorial-v23 .transport-fast-estimate{
+ background:#f6f9fc!important;border-color:#dce5ed;
+}
+#root .app-root .page.crm-transport-editorial-v23 .transport-fast-estimate-header{color:#354d62;font:600 13px/19px Inter,sans-serif;}
+#root .app-root .page.crm-transport-editorial-v23 .transport-fast-total{
+ margin:15px 0 8px;color:#002d59;font:700 clamp(26px,3vw,36px)/1.2 "Plus Jakarta Sans",Inter,sans-serif;
+}
+#root .app-root .page.crm-transport-editorial-v23 .transport-fast-total.is-empty{font-size:clamp(22px,2.2vw,27px);color:#586b7c;}
+#root .app-root .page.crm-transport-editorial-v23 .transport-fast-breakdown{margin-top:0;padding-top:8px;border-color:#dce5ed;}
+#root .app-root .page.crm-transport-editorial-v23 .transport-fast-breakdown>div{color:#586b7c;font:400 13px/19px Inter,sans-serif;padding:10px 0;flex-wrap:wrap;}
+#root .app-root .page.crm-transport-editorial-v23 .transport-fast-breakdown strong{color:#253746;font-weight:600;}
+#root .app-root .page.crm-transport-editorial-v23 .transport-fast-clear{color:#01488e;font:600 12px/18px Inter,sans-serif;}
+#root .app-root .page.crm-transport-editorial-v23 .transport-maps-standalone{
+ margin:16px 0 0;padding:0;border:1px solid #dce5ed;border-radius:8px;background:#fff!important;box-shadow:none!important;
+}
+#root .app-root .page.crm-transport-editorial-v23 .transport-fast-bottom{padding:8px 14px;border-top:0;}
+#root .app-root .page.crm-transport-editorial-v23 .transport-fast-key-trigger{min-height:36px;color:#01488e;font:600 12px/18px Inter,sans-serif;}
+#root .app-root .page.crm-transport-editorial-v23 .transport-fast-key-panel{padding:16px;background:#fff;}
+#root .app-root .page.crm-transport-editorial-v23 .transport-fast-key-panel p{color:#586b7c;font:400 12px/18px Inter,sans-serif;}
+#root .app-root .page:is(.crm-catalog-editorial-v23,.crm-transport-editorial-v23) :is(button,a,input,select,textarea,[tabindex]):focus-visible{
+ outline:2px solid #4b9ce7!important;outline-offset:2px;
+}
+@container crm-content (max-width:950px){
+ #root .app-root .page.crm-catalog-editorial-v23 .catalog3-layout{grid-template-columns:minmax(0,1fr);}
+ #root .app-root .page.crm-catalog-editorial-v23 .catalog3-category-scroll{flex-direction:row;overflow-x:auto;max-height:none;gap:5px;padding:0 0 5px;}
+ #root .app-root .page.crm-catalog-editorial-v23 .catalog3-category{flex:0 0 auto;width:auto;max-width:220px;}
+ #root .app-root .page.crm-transport-editorial-v23 .transport-fast-main{grid-template-columns:minmax(0,1fr);}
+ #root .app-root .page.crm-transport-editorial-v23 .transport-fast-estimate{border-left:0;border-top:1px solid #dce5ed;}
+}
+@media(max-width:840px){
+ #root .app-root .app-body.is-catalog .app-main>.page.crm-catalog-editorial-v23,
+ #root .app-root .app-body.is-transport .app-main>.page.crm-transport-editorial-v23{padding:12px!important;height:auto!important;max-height:none!important;overflow:visible!important;}
+ #root .app-root .page:is(.crm-catalog-editorial-v23,.crm-transport-editorial-v23) .df-tools-canvas{padding:16px;border-radius:16px;}
+ #root .app-root .page.crm-catalog-editorial-v23 .catalog3-layout{grid-template-columns:minmax(0,1fr);}
+ #root .app-root .page.crm-catalog-editorial-v23 .catalog3-category-scroll{flex-direction:row;overflow-x:auto;max-height:none;}
+ #root .app-root .page.crm-catalog-editorial-v23 .catalog3-category{flex:0 0 auto;width:auto;max-width:220px;}
+ #root .app-root .page.crm-transport-editorial-v23 .transport-fast-main{grid-template-columns:minmax(0,1fr);}
+ #root .app-root .page.crm-transport-editorial-v23 .transport-fast-estimate{border-left:0;border-top:1px solid #dce5ed;}
+ #root .app-root .page.crm-transport-editorial-v23 .transport-fast :is(input:not([type=checkbox]),select),
+ #root .app-root .page.crm-catalog-editorial-v23 .catalog3-search-row input,
+ #root .app-root .page.crm-transport-editorial-v23 .transport-fast-key-panel input{font-size:16px;}
+}
+@media(max-width:600px){
+ #root .app-root .app-body.is-catalog .app-main>.page.crm-catalog-editorial-v23,
+ #root .app-root .app-body.is-transport .app-main>.page.crm-transport-editorial-v23{padding:12px 12px 78px!important;}
+ #root .app-root .page:is(.crm-catalog-editorial-v23,.crm-transport-editorial-v23) .df-tools-canvas{padding:14px;}
+ #root .app-root .page.crm-catalog-editorial-v23 .catalog3-tabs{gap:4px;}
+ #root .app-root .page.crm-catalog-editorial-v23 .catalog3-tabs button{padding-inline:7px;}
+ #root .app-root .page.crm-catalog-editorial-v23 .catalog3-overview-row{gap:8px;padding:10px;}
+ #root .app-root .page.crm-catalog-editorial-v23 .catalog3-heading-actions{width:100%;}
+ #root .app-root .page.crm-catalog-editorial-v23 .catalog3-heading-actions button{width:auto;flex:1 1 140px;}
+ #root .app-root .page.crm-transport-editorial-v23 :is(.transport-fast-row,.transport-fast-inputs){grid-template-columns:minmax(0,1fr);gap:12px;}
+}
