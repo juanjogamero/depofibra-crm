@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, FileText, PackageCheck, Search, Target, UsersRound, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, FileText, PackageCheck, Search, Target, UsersRound, X, Plus, CalendarDays, Boxes, Truck, BarChart3, ClipboardList, ChevronDown } from 'lucide-react';
 import { useCrm } from '../store';
 import { dateText, today, type Opportunity } from '../domain';
 
@@ -297,7 +297,9 @@ export default function Dashboard({headerActions}: {headerActions?: ReactNode} =
   const customerOrderPercent=data.customers.length?Math.round(100*linkedCustomers/data.customers.length):0;
   const deliveredOrders=data.orders.filter(o=>o.factory==='Entregado').length;
   const deliveredPercent=data.orders.length?Math.round(100*deliveredOrders/data.orders.length):0;
-  return <div className="page page-dashboard dashboard-hr dashboard-focus inventory-dashboard">
+  const pendingTasks=data.tasks.filter(t=>!t.done).slice().sort((a,b)=>a.due.localeCompare(b.due)||a.id.localeCompare(b.id));
+  const dueTasks=pendingTasks.filter(t=>t.due<=today()).length;
+  return <div className="page page-dashboard dashboard-hr dashboard-focus inventory-dashboard df-dashboard-home-v24">
     <div className="inventory-dashboard-inner">
       <div className="inventory-dashboard-header">
         <div><h1>{greeting}, <span>{profile}</span></h1></div>
@@ -310,6 +312,20 @@ export default function Dashboard({headerActions}: {headerActions?: ReactNode} =
         {headerActions}
         </div>
       </div>
+      <section className="df-home-hero" aria-labelledby="df-home-title">
+        <div className="df-home-hero-copy">
+          <span className="df-home-eyebrow">DEPOFIBRA · ESPACIO DE TRABAJO</span>
+          <h2 id="df-home-title">Resumen comercial</h2>
+          <p>Oportunidades, presupuestos y pedidos en un solo lugar.</p>
+          <div className="df-home-hero-actions">
+            <Link to="/oportunidades/nueva" className="df-home-create"><Plus size={18}/> Nueva oportunidad</Link>
+            <Link to="/presupuestos/nuevo" className="df-home-quote"><FileText size={17}/> Nuevo presupuesto</Link>
+          </div>
+        </div>
+        <div className="df-home-hero-media" aria-hidden="true">
+          <img src="https://depofibra.com/images/productos/depositos-tipos.jpg" alt="" referrerPolicy="no-referrer" decoding="async" onError={e=>{e.currentTarget.hidden=true}}/>
+        </div>
+      </section>
       <div className="inventory-summary-grid inventory-summary-reference" aria-label="Indicadores del CRM">
         <Link to="/oportunidades" className="inventory-summary-card is-primary">
           <div className="inventory-metric-top">
@@ -394,10 +410,33 @@ export default function Dashboard({headerActions}: {headerActions?: ReactNode} =
           </div>
         </Link>
       </div>
-      <div className="inventory-main-grid">
-        <ActivityLine opportunities={validOpportunities}/>
+      <div className="inventory-main-grid df-home-work-grid">
         <LatestOpportunities opportunities={validOpportunities}/>
+        <section className="df-home-panel df-home-tasks" aria-labelledby="df-home-tasks-title">
+          <div className="df-home-panel-head"><h2 id="df-home-tasks-title"><ClipboardList size={19}/> Tareas pendientes</h2><Link to="/agenda">Ver agenda <ArrowRight size={14}/></Link></div>
+          <p className="df-home-panel-sub">{pendingTasks.length} pendientes · {dueTasks} para hoy o atrasadas</p>
+          <div className="df-home-task-list">
+            {pendingTasks.slice(0,5).map(t=><Link className="df-home-task" key={t.id} to={'/agenda?fecha='+encodeURIComponent(t.due)}>
+              <span className="df-home-task-dot" aria-hidden="true"/><span className="df-home-task-copy"><strong>{t.title}</strong>{t.context&&<small>{t.context}</small>}</span>
+              <span className={'df-home-due'+(t.due<today()?' is-overdue':t.due===today()?' is-today':'')}>{t.due<today()?'Atrasada':t.due===today()?'Hoy':dateText(t.due)}</span>
+            </Link>)}
+            {!pendingTasks.length&&<p className="df-home-empty">No tienes tareas pendientes.</p>}
+          </div>
+        </section>
+        <section className="df-home-panel df-home-shortcuts" aria-labelledby="df-home-shortcuts-title">
+          <div className="df-home-panel-head"><h2 id="df-home-shortcuts-title">Accesos rápidos</h2></div>
+          <div className="df-home-shortcut-grid">
+            <Link to="/catalogo" className="df-home-shortcut is-blue"><Boxes size={24}/><span>Catálogo</span></Link>
+            <Link to="/transporte" className="df-home-shortcut is-teal"><Truck size={24}/><span>Calcular transporte</span></Link>
+            <Link to="/resultados" className="df-home-shortcut is-violet"><BarChart3 size={24}/><span>Resultados</span></Link>
+            <Link to="/agenda" className="df-home-shortcut is-amber"><CalendarDays size={24}/><span>Agenda</span></Link>
+          </div>
+        </section>
       </div>
+      <details className="df-home-chart-disclosure">
+        <summary>Ver evolución de oportunidades <ChevronDown size={16}/></summary>
+        <ActivityLine opportunities={validOpportunities}/>
+      </details>
       <div className="inventory-dashboard-search"><QuickSearch/></div>
     </div>
   </div>;
