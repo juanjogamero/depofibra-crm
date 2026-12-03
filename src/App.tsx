@@ -16,6 +16,17 @@ type NavItem = { label: string; path: string; icon: IconType; badge?: number };
 type Group = { caption: string; links: NavItem[] };
 
 const PREVIEW_EXIT_KEY = 'depofibra-crm-preview-closed-v1';
+const PHONE_MEDIA = 'screen and (max-width:767px) and (hover:none) and (pointer:coarse), screen and (max-width:950px) and (max-height:500px) and (hover:none) and (pointer:coarse)';
+function usePhoneLayout() {
+  const [phone,setPhone]=useState(()=>window.matchMedia(PHONE_MEDIA).matches);
+  useEffect(()=>{
+    const media=window.matchMedia(PHONE_MEDIA);
+    const sync=()=>setPhone(media.matches);
+    sync();media.addEventListener('change',sync);
+    return ()=>media.removeEventListener('change',sync);
+  },[]);
+  return phone;
+}
 
 function Brand() {
   return <NavLink className="brand" to="/" aria-label="Depofibra CRM — Ir al inicio">
@@ -106,7 +117,7 @@ function Sidebar({ mobileOpen, onClose, collapsed, onToggle }: { mobileOpen: boo
       tabIndex={mobileOpen?0:-1}
       onClick={onClose}
     />
-    <aside className={'sidebar sidebar-reference '+(mobileOpen?'is-open ':'')+(collapsed?'is-collapsed':'')}>
+    <aside id="crm-main-navigation" className={'sidebar sidebar-reference '+(mobileOpen?'is-open ':'')+(collapsed?'is-collapsed':'')}>
       <div className="sidebar-top"><Brand/><button type="button" className="sidebar-toggle" aria-label={collapsed?'Expandir menú lateral':'Contraer menú lateral'} title={collapsed?'Expandir menú':'Contraer menú'} onClick={onToggle}>{collapsed?<ChevronsRight size={17}/>:<ChevronsLeft size={17}/>}</button><button type="button" className="sidebar-close" aria-label="Cerrar menú" onClick={onClose}><X size={19}/></button></div>
       {role==='direccion'&&<NavLink to="/oportunidades?nueva=1" onClick={onClose} className="sidebar-quick-create" title="Nueva oportunidad" aria-label="Nueva oportunidad">
         <Plus size={19} strokeWidth={2.25}/><span>Nueva oportunidad</span>
@@ -153,7 +164,7 @@ function Sidebar({ mobileOpen, onClose, collapsed, onToggle }: { mobileOpen: boo
     </aside>
   </>;
 }
-function BottomBar() {
+function BottomBar({phone,open,onMenu}: {phone:boolean;open:boolean;onMenu:()=>void}) {
   const {role}=useCrm();
   const items=role==='fabrica'?[
     {to:'/fabrica',label:'Fábrica',icon:Factory},
@@ -164,13 +175,20 @@ function BottomBar() {
     {to:'/pedidos',label:'Pedidos',icon:PackageCheck},
     {to:'/agenda',label:'Agenda',icon:CalendarDays}
   ];
-  return <nav className="bottom-bar">{items.map(x=><NavLink to={x.to} end={x.to==='/'} key={x.to} className={({isActive})=>isActive?'bottom-active':''}><x.icon size={20}/><span>{x.label}</span></NavLink>)}</nav>;
+  return <nav className="bottom-bar" aria-label="Navegación principal">{items.map(x=><NavLink to={x.to} end={x.to==='/'} key={x.to} className={({isActive})=>isActive?'bottom-active':''}><x.icon size={20}/><span>{x.label}</span></NavLink>)}{phone&&<button type="button" aria-expanded={open} aria-controls="crm-main-navigation" onClick={onMenu}><Menu size={20}/><span>Más</span></button>}</nav>;
 }
 export default function App({ onSecureLogout }: { onSecureLogout?: () => Promise<void> } = {}) {
   const {storageError,savePending}=useCrm();
   // Aviso obligatorio en el artefacto de PRUEBAS para VPS; nunca equivale a login real.
   const vpsPreview=import.meta.env.VITE_APP_MODE==='vps-preview';
   const [open,setOpen]=useState(false);
+  const phone=usePhoneLayout();
+  useEffect(()=>{
+    if(!phone||!open)return;
+    const close=(e:KeyboardEvent)=>{if(e.key==='Escape')setOpen(false)};
+    window.addEventListener('keydown',close);
+    return ()=>window.removeEventListener('keydown',close);
+  },[phone,open]);
   const [collapsed,setCollapsed]=useState(false);
   const [detailExpanded,setDetailExpanded]=useState(false);
   const [viewExited,setViewExited]=useState(()=>{try{return sessionStorage.getItem(PREVIEW_EXIT_KEY)==='1'}catch{return false}});
@@ -222,7 +240,7 @@ export default function App({ onSecureLogout }: { onSecureLogout?: () => Promise
     <button type="button" onClick={returnToCrm}>Volver al CRM</button>
   </main></div>;
   return <div className={'app-root'+(onProfileDetail?' crm-opportunity-focus':'')+(onCommissionsList?' crm-commissions-focus':'')+(onAgendaList?' crm-agenda-focus':'')}>
-    <Sidebar mobileOpen={open} onClose={()=>setOpen(false)} collapsed={onFocusedRecord?!detailExpanded:collapsed} onToggle={()=>onFocusedRecord?setDetailExpanded(x=>!x):setCollapsed(x=>!x)}/>
+    <Sidebar mobileOpen={open} onClose={()=>setOpen(false)} collapsed={phone?false:onFocusedRecord?!detailExpanded:collapsed} onToggle={()=>onFocusedRecord?setDetailExpanded(x=>!x):setCollapsed(x=>!x)}/>
     <div className={'app-body' + (onDashboard ? ' is-dashboard' : '') + (isCompactList ? ' is-opportunities' : '') + (onQuotesList ? ' is-quotes' : '') + (onClientsList ? ' is-clients' : '') + (onOrdersList ? ' is-orders' : '') + (onCommissionsList ? ' is-commissions' : '') + (onAgendaList ? ' is-agenda' : '') + (onResultsList ? ' is-results' : '') + (onFinance ? ' is-finance' : '') + (onCatalog ? ' is-catalog' : '') + (onConfiguration ? ' is-configuration' : '') + (onTransport ? ' is-transport' : '') + (onFactory ? ' is-factory' : '')}>
       <button type="button" className="dashboard-mobile-menu" aria-label="Abrir menú lateral" onClick={()=>setOpen(true)}><Menu size={21}/></button>
       {!onDashboard&&<div className="crm-global-utility"><CrmTopActions onSignOut={signOut} showDate/></div>}
@@ -238,7 +256,7 @@ export default function App({ onSecureLogout }: { onSecureLogout?: () => Promise
         <AppRoutes dashboardActions={<CrmTopActions onSignOut={signOut}/>}/>
       </main>
     </div>
-    <BottomBar/>
+    <BottomBar phone={phone} open={open} onMenu={()=>setOpen(x=>!x)}/>
     <div className="help-chip" title="Ayuda de la plataforma · Conexiones de servidor pendientes"><HelpCircle size={16}/></div>
   </div>;
 }
