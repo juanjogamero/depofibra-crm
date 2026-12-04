@@ -31,5 +31,16 @@ test('V34.2 mantiene bruma equilibrada sin glass',()=>{
  assert.equal((css.match(/radial-gradient\(ellipse/g)||[]).length,13);
  for(const color of ['#b3c5d6','#a8bdcf','#afc2d4']) assert.ok(css.includes(color),color);
  assert.ok(css.includes('@media (max-width:767px)'));
- assert.ok(!/(?:^|[;{}])\s*(?:padding|margin|width|height|display|position|grid-template-columns|border-radius)\s*:/.test(css));
+ assert.ok(!/(?:^|[;{}])\s*(?:padding|margin|width|height|display|position|grid-template-columns|border-radius)\s*:/.test(css.split('/* REG-CRM-V35-CABECERA-INTEGRADA')[0]));
+});
+
+test('V35 integra las utilidades superiores sin franja ni controles nuevos',()=>{
+ const css=read('src/crm-atmosphere-v32.css').split('/* REG-CRM-V35-CABECERA-INTEGRADA')[1];
+ const app=read('src/App.tsx');
+ assert.ok(css);
+ assert.match(css,/\.app-body:has\(>\.crm-global-utility\)\s*\{[^}]*background-image:var\(--crm-atmosphere-image\)!important/);
+ assert.match(css,/\.app-body:has\(>\.crm-global-utility\)>\.app-main#main-content\s*\{\s*background:transparent!important/);
+ assert.match(css,/\.app-body>\.crm-global-utility\s*\{\s*background:transparent!important;\s*background-image:none!important;\s*border:0!important;\s*box-shadow:none!important/);
+ assert.ok(app.includes('!onDashboard&&<div className="crm-global-utility"><CrmTopActions onSignOut={signOut} showDate/>'));
+ assert.ok(!/backdrop-filter|position\s*:\s*(fixed|absolute)|display\s*:\s*none/.test(css));
 });
