@@ -1,8 +1,16 @@
-/* REG-CRM-V34-CORPORATIVO-NEUTRO · Retorno a superficies sólidas.
-   Fondo neutro uniforme; sin manchas ni efecto cristal. */
+/* REG-CRM-V34-1-BRUMA-NEUTRA · Atmósfera gris azulada suave.
+   Nubes amplias desaturadas, superficies sólidas, sin efecto cristal. */
 #root {
   --crm-atmosphere-base:#f1f3f5;
-  --crm-atmosphere-image:none;
+  --crm-atmosphere-image:
+    radial-gradient(ellipse 42% 34% at 15% 14%,#d1dce7 0%,#e0e6ed 30%,transparent 100%),
+    radial-gradient(ellipse 38% 30% at 79% 9%,#dce1e7 0%,#e8ebee 32%,transparent 100%),
+    radial-gradient(ellipse 35% 29% at 91% 43%,#cbd7e3 0%,#dce3eb 32%,transparent 100%),
+    radial-gradient(ellipse 36% 31% at 36% 49%,#d6dfe7 0%,#e4e9ee 38%,transparent 100%),
+    radial-gradient(ellipse 40% 32% at 7% 75%,#d0d9e3 0%,#e1e6eb 29%,transparent 100%),
+    radial-gradient(ellipse 45% 36% at 69% 86%,#cfd9e4 0%,#e0e6ed 35%,transparent 100%),
+    radial-gradient(ellipse 32% 26% at 96% 98%,#d5dee7 0%,transparent 100%),
+    radial-gradient(ellipse 40% 32% at 55% 22%,#fafbfc 0%,transparent 100%);
 }
 #root .app-root>.app-body {
   background:var(--crm-atmosphere-base)!important;
@@ -37,6 +45,16 @@
 }
 #root>.crm-office-mobile .settings-panel {
   background-color:#fff!important;
+}
+@media (max-width:767px){
+  #root {
+    --crm-atmosphere-image:
+      radial-gradient(ellipse 85% 22% at 12% 9%,#d1dce7 0%,#e3e8ed 40%,transparent 100%),
+      radial-gradient(ellipse 78% 25% at 99% 29%,#dce1e7 0%,#e8ebee 36%,transparent 100%),
+      radial-gradient(ellipse 80% 25% at 5% 53%,#cbd7e3 0%,#e1e6ed 35%,transparent 100%),
+      radial-gradient(ellipse 84% 26% at 95% 77%,#d0dbe5 0%,#e2e7ed 38%,transparent 100%),
+      radial-gradient(ellipse 82% 23% at 9% 100%,#d5dee7 0%,transparent 100%);
+  }
 }
 @media (forced-colors:active), print {
   #root {
