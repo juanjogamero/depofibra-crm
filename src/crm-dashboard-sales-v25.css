@@ -46,11 +46,34 @@
 #root .app-root .app-main .df-dashboard-sales-v25 .inventory-summary-grid.inventory-summary-reference .inventory-summary-card.is-primary{
  background:#01488e!important;background-image:linear-gradient(125deg,#002f60 0%,#01488e 65%,#0b5b9e 100%)!important;color:#fff!important;border-color:#01488e!important;
 }
-#root .app-root .df-dashboard-sales-v25 .inventory-summary-card.is-primary::before,
-#root .app-root .df-dashboard-sales-v25 .inventory-summary-card.is-primary::after{
- content:"";position:absolute;pointer-events:none;z-index:-1;border-radius:50%;width:200px;height:180px;right:-74px;bottom:-98px;background:rgba(255,255,255,.075);
+/* V31.1 · Condensación: dos gotas transparentes de contorno orgánico, sin imágenes ni movimiento. */
+#root .app-root .app-main .df-dashboard-sales-v25 .inventory-summary-grid.inventory-summary-reference .inventory-summary-card.is-primary::before,
+#root .app-root .app-main .df-dashboard-sales-v25 .inventory-summary-grid.inventory-summary-reference .inventory-summary-card.is-primary::after{
+ content:"";position:absolute;pointer-events:none;z-index:-1;
+ background:radial-gradient(ellipse at 29% 21%,rgba(233,250,255,.38) 0%,rgba(233,250,255,.12) 10%,transparent 29%),
+ radial-gradient(ellipse at 74% 84%,rgba(103,201,245,.25),transparent 46%),
+ linear-gradient(145deg,rgba(217,243,255,.14),rgba(0,30,70,.15) 52%,rgba(156,220,250,.20));
+ border:1px solid rgba(195,237,255,.21);
+ box-shadow:inset 2px 3px 6px rgba(223,247,255,.19),inset -3px -4px 8px rgba(0,25,61,.19),3px 6px 12px rgba(0,29,65,.16);
 }
-#root .app-root .df-dashboard-sales-v25 .inventory-summary-card.is-primary::after{right:-112px;bottom:-125px;width:255px;height:230px;background:rgba(255,255,255,.055);}
+#root .app-root .app-main .df-dashboard-sales-v25 .inventory-summary-grid.inventory-summary-reference .inventory-summary-card.is-primary::before{
+ width:clamp(54px,27%,108px);height:auto;aspect-ratio:1.04;
+ border-radius:59% 43% 52% 47% / 64% 51% 49% 36%;
+ right:5%;bottom:7%;transform:rotate(22deg);
+}
+#root .app-root .app-main .df-dashboard-sales-v25 .inventory-summary-grid.inventory-summary-reference .inventory-summary-card.is-primary::after{
+ width:clamp(20px,9%,35px);height:auto;aspect-ratio:1.03;
+ border-radius:52% 46% 62% 40% / 58% 42% 60% 41%;
+ right:36%;bottom:26%;transform:rotate(-18deg);
+}
+@container df-sales (max-width:450px){
+ #root .app-root .app-main .df-dashboard-sales-v25 .inventory-summary-grid.inventory-summary-reference .inventory-summary-card.is-primary::after{display:none;}
+ #root .app-root .app-main .df-dashboard-sales-v25 .inventory-summary-grid.inventory-summary-reference .inventory-summary-card.is-primary::before{width:26%;right:4%;bottom:5%;opacity:.72;}
+}
+@media (forced-colors:active){
+ #root .app-root .app-main .df-dashboard-sales-v25 .inventory-summary-grid.inventory-summary-reference .inventory-summary-card.is-primary::before,
+ #root .app-root .app-main .df-dashboard-sales-v25 .inventory-summary-grid.inventory-summary-reference .inventory-summary-card.is-primary::after{display:none;}
+}
 #root .app-root .app-main .df-dashboard-sales-v25 .inventory-summary-grid.inventory-summary-reference .inventory-metric-top{
  flex:0 0 auto;min-height:26px;margin:0!important;gap:6px;align-items:flex-start;
 }
