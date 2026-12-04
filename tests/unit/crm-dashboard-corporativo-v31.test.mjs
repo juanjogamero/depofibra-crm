@@ -23,13 +23,13 @@ test('V31 respeta movimiento reducido y alto contraste; no anima el fondo',()=>{
  assert.ok(finish.includes('button[aria-pressed="true"]'));
 });
 
-test('V34.1 recupera bruma neutra sin glass',()=>{
+test('V34.2 mantiene bruma equilibrada sin glass',()=>{
  const css=read('src/crm-atmosphere-v32.css'), main=read('src/main.tsx');
  assert.ok(main.indexOf("import './crm-atmosphere-v32.css'")>main.indexOf("import './crm-phone-v28.css'"));
- for(const marker of ['--crm-atmosphere-base:#f1f3f5','--crm-atmosphere-image:none','.app-main#main-content,','#root:has(>.crm-office-mobile)','.app-main#main-content>.page,','.page.crm-record-v22 .crm-op-workspace','background:transparent!important','background-color:#fff!important','@media (forced-colors:active), print','--crm-atmosphere-base:Canvas']) assert.ok(css.includes(marker),marker);
+ for(const marker of ['--crm-atmosphere-base:#e9edf1','--crm-atmosphere-image:none','.app-main#main-content,','#root:has(>.crm-office-mobile)','.app-main#main-content>.page,','.page.crm-record-v22 .crm-op-workspace','background:transparent!important','background-color:#fff!important','@media (forced-colors:active), print','--crm-atmosphere-base:Canvas']) assert.ok(css.includes(marker),marker);
  for(const marker of ['backdrop-filter','--df-glass','@keyframes','.crm-real-login']) assert.ok(!css.includes(marker),marker);
  assert.equal((css.match(/radial-gradient\(ellipse/g)||[]).length,13);
- for(const color of ['#d1dce7','#cbd7e3','#cfd9e4']) assert.ok(css.includes(color),color);
+ for(const color of ['#b3c5d6','#a8bdcf','#afc2d4']) assert.ok(css.includes(color),color);
  assert.ok(css.includes('@media (max-width:767px)'));
  assert.ok(!/(?:^|[;{}])\s*(?:padding|margin|width|height|display|position|grid-template-columns|border-radius)\s*:/.test(css));
 });
