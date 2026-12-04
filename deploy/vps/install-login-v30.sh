@@ -1,13 +1,21 @@
 #!/usr/bin/env bash
-# V30.3: login sin marco y responsive sobre V30.2 publicada. API/BD intactas.
+# V30.4: réplica de referencia sobre V30.2/V30.3. API/BD intactas.
 set -Eeuo pipefail
 HERE=$(cd -- "$(dirname -- "$0")" && pwd)
 SOURCE=$(cd -- "$HERE/../.." && pwd)
 CONF=/etc/nginx/sites-available/depofibra-panel
-OLD=/var/www/depofibra-crm-v2-real-v30-2-gradient-20261204T073652Z
+# Admitir solo la V30.2 confirmada o la V30.3 si Dirección la instaló.
+sudo -v
+mapfile -t ROOTS < <(sudo sed -nE 's/^[[:space:]]*root[[:space:]]+([^;[:space:]]+);[[:space:]]*$/\1/p' "$CONF")
+mapfile -t CANDIDATES < <(printf '%s\n' "${ROOTS[@]}" | grep -E '^/var/www/depofibra-crm-v2-real-v(30-2-gradient-20261204T073652Z|30-3-fullscreen-[0-9]{8}T[0-9]{6}Z)$' || true)
+if (( ${#CANDIDATES[@]} != 1 )); then
+  echo 'Raíz V30.2/V30.3 no reconocida; no se modificará Nginx.' >&2
+  exit 1
+fi
+OLD=${CANDIDATES[0]}
 STAMP=$(date -u +%Y%m%dT%H%M%SZ)
-DEST=/var/www/depofibra-crm-v2-real-v30-3-fullscreen-$STAMP
-BACKUP=/var/backups/depofibra/v30-3-fullscreen-previa-$STAMP
+DEST=/var/www/depofibra-crm-v2-real-v30-4-welcome-$STAMP
+BACKUP=/var/backups/depofibra/v30-4-welcome-previa-$STAMP
 CHANGED=0
 cleanup() {
   rc=$?
@@ -66,7 +74,7 @@ npm run build:real
 mapfile -t ASSETS < <(grep -oE '/assets/[^" ]+\.(js|css)' dist-real/index.html | sort -u)
 (( ${#ASSETS[@]} > 0 ))
 guard
-read -r -p 'Compilación y pruebas correctas. ¿Activar SOLO diseño de acceso V30.3 Fullscreen? Escribe SI: ' APPROVAL
+read -r -p 'Compilación y pruebas correctas. ¿Activar SOLO diseño de acceso V30.4 Welcome? Escribe SI: ' APPROVAL
 [[ "$APPROVAL" == SI ]]
 guard
 sudo test ! -e "$DEST"
@@ -92,5 +100,5 @@ for asset in "${ASSETS[@]}"; do "${CURL[@]}" -fsS "$URL$asset" >/dev/null; done
 health
 sudo grep -Fq 'limit_req zone=depofibra_auth_v30 burst=4 nodelay;' "$CONF"
 CHANGED=0
-printf '\nFRONTEND_LOGIN_V30_3_FULLSCREEN_ACTIVADO\nCommit: %s\nFrontend: %s\nCopia Nginx: %s/nginx.conf\n' "$(git rev-parse HEAD)" "$DEST" "$BACKUP"
+printf '\nFRONTEND_LOGIN_V30_4_WELCOME_ACTIVADO\nCommit: %s\nFrontend: %s\nCopia Nginx: %s/nginx.conf\n' "$(git rev-parse HEAD)" "$DEST" "$BACKUP"
 echo 'Pendiente comprobar login, recuperación, errores y acceso desde móvil/escritorio; sin registrar clientes reales.'
