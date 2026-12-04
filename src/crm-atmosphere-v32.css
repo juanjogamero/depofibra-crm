@@ -73,58 +73,108 @@
   #root {--crm-atmosphere-base:#fff;}
 }
 
-/* REG-CRM-V33-LIQUID-GLASS · Acabado óptico web, sin cambios de geometría.
-   Cristal satinado para contenido; cristal más claro para navegación.
-   No se añaden capas interactivas ni se cambian estados, radios o tamaños. */
+
+/* REG-CRM-V33-LIQUID-GLASS · V33.1 cristal visible.
+   El lienzo V32.2 queda intacto. Los selectores con #main-content superan
+   las antiguas reglas blancas !important sin alterar la geometría. */
 @media screen and (forced-colors:none) {
-  #root .app-root {
-    --df-glass-panel:linear-gradient(145deg,rgba(255,255,255,.92),rgba(239,247,255,.78));
-    --df-glass-edge:rgba(255,255,255,.92);
-    --df-glass-shadow:inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(61,106,153,.12),0 4px 14px rgba(0,45,89,.09);
+  #root {
+    --df-glass-panel:linear-gradient(145deg,rgba(255,255,255,.62) 0%,rgba(244,251,255,.38) 42%,rgba(225,239,254,.48) 76%,rgba(255,255,255,.68) 100%);
+    --df-glass-edge:rgba(255,255,255,.94);
+    --df-glass-shadow:inset 0 1px 1px rgba(255,255,255,.98),inset 1px 0 0 rgba(255,255,255,.68),inset 0 -2px 3px rgba(53,100,150,.13),0 1px 2px rgba(0,45,89,.12),0 8px 24px rgba(0,45,89,.13);
+    --df-glass-fill:#e9f1f9;
+    --df-glass-inner:rgba(255,255,255,.48);
+    --df-glass-row:rgba(255,255,255,.38);
+    --df-glass-row-alt:rgba(247,251,255,.52);
   }
-  /* Superficies externas: las tablas y los campos conservan sus fondos. */
-  #root .app-root .app-main .df-dashboard-sales-v25 .inventory-summary-grid.inventory-summary-reference .inventory-summary-card:not(.is-primary),
-  #root .app-root .app-main .df-dashboard-sales-v25 .df-sales-panel,
-  #root .app-root .app-main .df-dashboard-sales-v25 .df-sales-bottom-row>.inventory-latest-refined,
-  #root .app-root .app-body .app-main .page :is(.op-reference-canvas,.agenda-min-surface,.op-table-panel,.crm-quote-canvas,.fin-editorial-canvas,.df-tools-canvas),
-  #root .app-root .app-body .app-main .page.crm-record-v22 .panel,
-  #root .app-root .app-main .df-settings-redesign .settings-panel,
-  #root .app-root .app-body .app-main .page.crm-results-editorial-v23 :is(.ri-focus-overview,.ri-geo-card,.ri-study-section,.ri-trend-report,.ri-integration-panel,.ri-panel,.ri-product-card,.ri-distribution-card,.ri-digital-report,.ri-activity-board,.ri-overview),
-  #root .app-root .app-body .app-main .page.crm-finance-editorial-v23 .fin-panel,
-  #root .app-root .app-body .app-main .page.crm-catalog-editorial-v23 :is(.catalog3-sidebar,.catalog3-workspace),
-  #root .app-root .app-body .app-main .crm-quote-editorial-v26 .panel {
-    background-color:#f5f9fe!important;
+
+  /* Paneles hoja de Inicio: incluye la gráfica que seguía siendo blanca. */
+  #root #main-content .df-dashboard-sales-v25 .inventory-summary-card:not(.is-primary),
+  #root #main-content .df-dashboard-sales-v25 :is(.df-sales-panel,.inventory-chart-refined,.inventory-latest-refined),
+  #root #main-content .page :is(.op-reference-canvas,.agenda-min-surface,.crm-quote-canvas,.fin-editorial-canvas,.df-tools-canvas),
+  #root #main-content .page.crm-record-v22 :is(.record-hero,.crm-op-profile,.panel),
+  #root #main-content .df-settings-redesign .settings-panel,
+  #root #main-content .page.crm-results-editorial-v23 :is(.ri-focus-overview,.ri-geo-card,.ri-study-section,.ri-trend-report,.ri-integration-panel,.ri-panel,.ri-product-card,.ri-distribution-card,.ri-digital-report,.ri-activity-board,.ri-overview),
+  #root #main-content .page.crm-finance-editorial-v23 .fin-panel,
+  #root #main-content .page.crm-catalog-editorial-v23 :is(.catalog3-sidebar,.catalog3-workspace),
+  #root #main-content .crm-quote-editorial-v26 .panel,
+  #root>.crm-office-mobile .settings-panel {
+    background-color:var(--df-glass-fill)!important;
     background-image:var(--df-glass-panel)!important;
     background-clip:padding-box;
     border-color:var(--df-glass-edge)!important;
     box-shadow:var(--df-glass-shadow)!important;
   }
-  /* Solo el lienzo exterior pierde su relleno sólido cuando hay filtro.
-     Sin filtro se mantiene un acabado opaco de respaldo. */
+
   @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))) {
-    #root .app-root .app-main .df-dashboard-sales-v25 .inventory-summary-grid.inventory-summary-reference .inventory-summary-card:not(.is-primary),
-    #root .app-root .app-main .df-dashboard-sales-v25 .df-sales-panel,
-    #root .app-root .app-main .df-dashboard-sales-v25 .df-sales-bottom-row>.inventory-latest-refined,
-    #root .app-root .app-body .app-main .page :is(.op-reference-canvas,.agenda-min-surface,.crm-quote-canvas,.fin-editorial-canvas,.df-tools-canvas),
-    #root .app-root .app-main .df-settings-redesign .settings-panel {
-      background-color:transparent!important;
-      -webkit-backdrop-filter:blur(12px) saturate(125%);
-      backdrop-filter:blur(12px) saturate(125%);
+    #root {
+      --df-glass-fill:transparent;
+    }
+    #root #main-content .df-dashboard-sales-v25 .inventory-summary-card:not(.is-primary),
+    #root #main-content .df-dashboard-sales-v25 :is(.df-sales-panel,.inventory-chart-refined,.inventory-latest-refined),
+    #root #main-content .page :is(.op-reference-canvas,.agenda-min-surface,.crm-quote-canvas,.fin-editorial-canvas,.df-tools-canvas),
+    #root #main-content .df-settings-redesign .settings-panel,
+    #root #main-content .page.crm-record-v22 :is(.record-hero,.crm-op-profile) {
+      -webkit-backdrop-filter:blur(18px) saturate(155%);
+      backdrop-filter:blur(18px) saturate(155%);
     }
   }
-  /* El menú conserva sus colores y estados actuales; solo reflejo óptico. */
-  #root .app-root>.sidebar.sidebar-reference {
-    background-image:linear-gradient(145deg,rgba(255,255,255,.10),transparent 42%,rgba(104,161,212,.10))!important;
-    box-shadow:inset -1px 0 0 rgba(255,255,255,.35), 3px 0 14px rgba(0,45,89,.06)!important;
+
+  /* Evitar cristal sobre cristal: superficies interiores ligeras, no otro filtro. */
+  #root #main-content .page.crm-record-v22,
+  #root #main-content .page.crm-record-v22 .crm-op-workspace,
+  #root #main-content .op-reference-canvas :is(.op-table-panel,.op-data-table,.op-table-scroll) {
+    background-color:transparent!important;
+    background-image:none!important;
   }
-  #root .app-root .app-main .df-dashboard-sales-v25 .inventory-summary-grid.inventory-summary-reference .inventory-summary-card.is-primary {
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,32,70,.20),0 5px 16px rgba(0,45,89,.18)!important;
+  #root #main-content .op-reference-canvas .op-table-panel {
+    box-shadow:none!important;
+  }
+  #root #main-content .op-reference-canvas .op-data-table tbody tr:not(:hover):not(:focus-within):not([aria-selected="true"]):not(.selected):not(.is-selected) {
+    background-color:transparent!important;
+  }
+  #root #main-content .op-reference-canvas .op-data-table tbody tr:not(:hover):not(:focus-within):not([aria-selected="true"]):not(.selected):not(.is-selected) td {
+    background-color:var(--df-glass-row)!important;
+  }
+  #root #main-content .op-reference-canvas .op-data-table tbody tr:nth-child(even):not(:hover):not(:focus-within):not([aria-selected="true"]):not(.selected):not(.is-selected) td {
+    background-color:var(--df-glass-row-alt)!important;
+  }
+  #root #main-content .op-reference-canvas .op-data-table thead th,
+  #root #main-content .op-reference-canvas .op-table-footer,
+  #root #main-content .df-dashboard-sales-v25 .inventory-list-head {
+    background-color:var(--df-glass-inner)!important;
+  }
+  #root #main-content .df-dashboard-sales-v25 .inventory-opportunity-row:not(:hover):not(:focus-within) {
+    background-color:var(--df-glass-row)!important;
+  }
+
+  /* Navegación azul: reflejos de borde y luz, sin cambiar texto/estados ni
+     crear un contexto de posicionamiento que afecte al menú emergente. */
+  #root .app-root>.sidebar.sidebar-reference {
+    background-image:radial-gradient(ellipse at 8% 0%,rgba(144,197,245,.24),transparent 48%),linear-gradient(155deg,rgba(255,255,255,.15),transparent 35%,rgba(77,139,201,.18) 82%,rgba(255,255,255,.10))!important;
+    box-shadow:inset -1px 0 0 rgba(219,240,255,.58),inset 1px 1px 0 rgba(255,255,255,.24),3px 0 18px rgba(0,45,89,.12)!important;
+  }
+  #root #main-content .df-dashboard-sales-v25 .inventory-summary-card.is-primary {
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.62),inset 1px 0 0 rgba(207,239,255,.30),inset 0 -2px 4px rgba(0,32,70,.22),0 7px 19px rgba(0,45,89,.20)!important;
+  }
+  #root #main-content .df-dashboard-sales-v25 .inventory-summary-card:not(.is-primary):hover {
+    box-shadow:var(--df-glass-shadow),0 5px 12px rgba(0,45,89,.07)!important;
   }
 }
 @media screen and (forced-colors:none) and (prefers-reduced-transparency:reduce) {
-  #root .app-root {
+  #root {
     --df-glass-panel:linear-gradient(#fff,#fff);
+    --df-glass-fill:#fff;
     --df-glass-shadow:none;
     --df-glass-edge:#c5d5e5;
+    --df-glass-inner:#f1f5f9;
+    --df-glass-row:#fff;
+    --df-glass-row-alt:#f6f9fc;
+  }
+  #root #main-content .df-dashboard-sales-v25 :is(.inventory-summary-card,.df-sales-panel,.inventory-chart-refined,.inventory-latest-refined),
+  #root #main-content .page :is(.op-reference-canvas,.agenda-min-surface,.crm-quote-canvas,.fin-editorial-canvas,.df-tools-canvas,.record-hero,.crm-op-profile),
+  #root #main-content .df-settings-redesign .settings-panel {
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
   }
 }
