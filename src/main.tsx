@@ -75,6 +75,7 @@ import './crm-quote-results-v26.css';
 import './crm-agenda-fit-v27.css';
 import './crm-phone-v28.css';
 import './crm-atmosphere-v32.css';
+import './crm-refinamiento-v37.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
