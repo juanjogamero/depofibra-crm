@@ -90,16 +90,13 @@ export default function RealGate() {
   return <main className="crm-real-login crm-real-login-v30">
     <section className="login-v30-shell" aria-label="Acceso al CRM Depofibra">
       <div className="login-v30-brand">
-        <div className="login-v30-water" aria-hidden="true">
-          <span className="login-v30-ripple ripple-one"/><span className="login-v30-ripple ripple-two"/><span className="login-v30-ripple ripple-three"/>
-          <span className="login-v30-drop drop-main"/><span className="login-v30-drop drop-small"/><span className="login-v30-drop drop-tiny"/>
-        </div>
+        <div className="login-v30-mesh" aria-hidden="true"/>
+        <div className="login-v30-brandmark"><span>Depofibra</span><span>CRM</span></div>
         <div className="login-v30-welcome">
-          <span>ESPACIO DE TRABAJO · DEPOFIBRA</span>
-          <h2>Que todo <em>fluya.</em></h2>
-          <p className="login-v30-description">Un espacio para conectar oportunidades, organizar tu día y seguir creciendo.</p>
+          <span>Tu espacio de trabajo</span>
+          <h2>Todo tu negocio.<br/>En un solo lugar.</h2>
+          <p className="login-v30-description">Clientes, oportunidades y seguimiento comercial.</p>
         </div>
-        <div className="login-v30-signature" aria-hidden="true"><span/> Cada gota cuenta.</div>
       </div>
       <div className="login-v30-panel">
       <img
