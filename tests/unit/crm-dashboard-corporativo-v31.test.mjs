@@ -37,7 +37,7 @@ test('V32 centraliza el fondo en todas las rutas de Dirección y Oficina sin pin
  assert.ok(css.includes('--crm-atmosphere-image:none'));
  assert.ok(!css.includes('.crm-real-login'));
  assert.ok(!css.includes('@keyframes'));
- assert.ok(!css.includes('backdrop-filter'));
+ assert.ok(!css.split('REG-CRM-V33-LIQUID-GLASS')[0].includes('backdrop-filter'));
 });
 
 test('V32.1 distribuye manchas en las zonas superior, central e inferior del lienzo',()=>{
@@ -47,4 +47,12 @@ test('V32.1 distribuye manchas en las zonas superior, central e inferior del lie
  assert.ok(css.includes('at 5% 53%'));
  assert.ok(css.includes('at 95% 77%'));
  assert.ok(css.includes('.inventory-dashboard-inner {'));
+});
+
+test('V33 glass mantiene fondo V32 y limita efectos a pantalla con respaldo accesible',()=>{
+ const css=read('src/crm-atmosphere-v32.css').split('REG-CRM-V33-LIQUID-GLASS')[1];
+ assert.ok(css);
+ for(const marker of ['@media screen and (forced-colors:none)','@supports','backdrop-filter:blur(12px)','background-color:#f5f9fe!important','prefers-reduced-transparency:reduce','inventory-summary-card:not(.is-primary)']) assert.ok(css.includes(marker),marker);
+ assert.ok(!/\b(?:padding|margin|width|height|display|position|grid-template-columns|border-radius)\s*:/.test(css));
+ assert.ok(!css.includes('.crm-real-login'));
 });
