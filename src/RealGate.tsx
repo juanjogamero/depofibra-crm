@@ -94,8 +94,13 @@ export default function RealGate() {
         <div className="login-v30-brandmark"><span>Depofibra</span><span>CRM</span></div>
         <div className="login-v30-welcome">
           <span>Tu espacio de trabajo</span>
-          <h2>Todo tu negocio.<br/>En un solo lugar.</h2>
-          <p className="login-v30-description">Clientes, oportunidades y seguimiento comercial.</p>
+          <h2>Bienvenido a Depofibra.</h2>
+          <p className="login-v30-description">Toda tu actividad comercial, en un solo lugar.</p>
+          <ul className="login-v30-features" aria-label="Áreas de trabajo">
+            <li><span aria-hidden="true">01</span><strong>Oportunidades</strong><p>Gestiona nuevas consultas.</p></li>
+            <li><span aria-hidden="true">02</span><strong>Presupuestos</strong><p>Organiza tus propuestas.</p></li>
+            <li><span aria-hidden="true">03</span><strong>Seguimiento</strong><p>Controla tu actividad.</p></li>
+          </ul>
         </div>
       </div>
       <div className="login-v30-panel">
