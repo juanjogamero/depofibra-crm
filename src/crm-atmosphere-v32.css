@@ -1,17 +1,17 @@
-/* REG-CRM-V32-ATMOSFERA · V32.1 Bruma Atlántica.
+/* REG-CRM-V32-ATMOSFERA · V32.2 Azul corporativo.
    Nubes cromáticas de pantalla completa, ancladas al lienzo visible.
    Las superficies de lectura conservan su propio fondo. */
 #root {
-  --crm-atmosphere-base:#f4f7fb;
+  --crm-atmosphere-base:#dce6f1;
   --crm-atmosphere-image:
-    radial-gradient(ellipse 42% 34% at 15% 14%,#b7d8f3 0%,#d1e5f7 25%,transparent 100%),
-    radial-gradient(ellipse 38% 30% at 79% 9%,#c2e8ef 0%,#d9eff5 30%,transparent 100%),
-    radial-gradient(ellipse 35% 29% at 91% 43%,#c0d7f4 0%,#d7e5f8 32%,transparent 100%),
-    radial-gradient(ellipse 36% 31% at 36% 49%,#c5e5ee 0%,#e0eff5 38%,transparent 100%),
-    radial-gradient(ellipse 40% 32% at 7% 75%,#c3d8f3 0%,#dce8f9 29%,transparent 100%),
-    radial-gradient(ellipse 45% 36% at 69% 86%,#bdddf0 0%,#d9eaf6 35%,transparent 100%),
-    radial-gradient(ellipse 32% 26% at 96% 98%,#c6def6 0%,transparent 100%),
-    radial-gradient(ellipse 40% 32% at 55% 22%,#fff 0%,transparent 100%);
+    radial-gradient(ellipse 42% 34% at 15% 14%,#7fa9d1 0%,#b3cde5 25%,transparent 100%),
+    radial-gradient(ellipse 38% 30% at 79% 9%,#87acd0 0%,#bdcfe3 30%,transparent 100%),
+    radial-gradient(ellipse 35% 29% at 91% 43%,#749bc5 0%,#aec6e0 32%,transparent 100%),
+    radial-gradient(ellipse 36% 31% at 36% 49%,#91b6d8 0%,#c4d7e9 38%,transparent 100%),
+    radial-gradient(ellipse 40% 32% at 7% 75%,#88a9d0 0%,#bbcee5 29%,transparent 100%),
+    radial-gradient(ellipse 45% 36% at 69% 86%,#7ca5cd 0%,#b1cce3 35%,transparent 100%),
+    radial-gradient(ellipse 32% 26% at 96% 98%,#86a9cf 0%,transparent 100%),
+    radial-gradient(ellipse 40% 32% at 55% 22%,#edf3fa 0%,transparent 100%);
 }
 #root .app-root>.app-body {
   background:var(--crm-atmosphere-base)!important;
@@ -53,11 +53,11 @@
 @media (max-width:767px){
   #root {
     --crm-atmosphere-image:
-      radial-gradient(ellipse 85% 22% at 12% 9%,#c0dcf5 0%,#deebf9 40%,transparent 100%),
-      radial-gradient(ellipse 78% 25% at 99% 29%,#bde3ed 0%,#dceef4 36%,transparent 100%),
-      radial-gradient(ellipse 80% 25% at 5% 53%,#c3d9f6 0%,#e0eafa 35%,transparent 100%),
-      radial-gradient(ellipse 84% 26% at 95% 77%,#bcdcef 0%,#dcecf7 38%,transparent 100%),
-      radial-gradient(ellipse 82% 23% at 9% 100%,#c1d9f3 0%,transparent 100%);
+      radial-gradient(ellipse 85% 22% at 12% 9%,#85acd2 0%,#bdcfe5 40%,transparent 100%),
+      radial-gradient(ellipse 78% 25% at 99% 29%,#89accf 0%,#c1d4e6 36%,transparent 100%),
+      radial-gradient(ellipse 80% 25% at 5% 53%,#80a3cc 0%,#bdd0e6 35%,transparent 100%),
+      radial-gradient(ellipse 84% 26% at 95% 77%,#86afd4 0%,#bed2e7 38%,transparent 100%),
+      radial-gradient(ellipse 82% 23% at 9% 100%,#86a8cf 0%,transparent 100%);
   }
 }
 @media (forced-colors:active), print {
