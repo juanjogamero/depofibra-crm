@@ -1,21 +1,13 @@
 #!/usr/bin/env bash
-# V30.1: solo presentación de acceso real sobre V29 o V30 inicial. API/BD intactas.
+# V30.2: solo presentación de acceso sobre V30.1 publicada. API/BD intactas.
 set -Eeuo pipefail
 HERE=$(cd -- "$(dirname -- "$0")" && pwd)
 SOURCE=$(cd -- "$HERE/../.." && pwd)
 CONF=/etc/nginx/sites-available/depofibra-panel
-# Admitir únicamente las raíces de las dos versiones conocidas.
-sudo -v
-mapfile -t ROOTS < <(sudo sed -nE 's/^[[:space:]]*root[[:space:]]+([^;[:space:]]+);[[:space:]]*$/\1/p' "$CONF")
-mapfile -t CANDIDATES < <(printf '%s\n' "${ROOTS[@]}" | grep -E '^/var/www/depofibra-crm-v2-real-v(29-google-web-seo-20261204T064153Z|30-login-[0-9]{8}T[0-9]{6}Z)$' || true)
-if (( ${#CANDIDATES[@]} != 1 )); then
-  echo 'Raíz V29/V30 anterior no reconocida; no se modificará Nginx.' >&2
-  exit 1
-fi
-OLD=${CANDIDATES[0]}
+OLD=/var/www/depofibra-crm-v2-real-v30-1-fluidez-20261204T072602Z
 STAMP=$(date -u +%Y%m%dT%H%M%SZ)
-DEST=/var/www/depofibra-crm-v2-real-v30-1-fluidez-$STAMP
-BACKUP=/var/backups/depofibra/v30-1-fluidez-previa-$STAMP
+DEST=/var/www/depofibra-crm-v2-real-v30-2-gradient-$STAMP
+BACKUP=/var/backups/depofibra/v30-2-gradient-previa-$STAMP
 CHANGED=0
 cleanup() {
   rc=$?
@@ -74,7 +66,7 @@ npm run build:real
 mapfile -t ASSETS < <(grep -oE '/assets/[^" ]+\.(js|css)' dist-real/index.html | sort -u)
 (( ${#ASSETS[@]} > 0 ))
 guard
-read -r -p 'Compilación y pruebas correctas. ¿Activar SOLO diseño de acceso V30.1 Fluidez? Escribe SI: ' APPROVAL
+read -r -p 'Compilación y pruebas correctas. ¿Activar SOLO diseño de acceso V30.2 Gradient? Escribe SI: ' APPROVAL
 [[ "$APPROVAL" == SI ]]
 guard
 sudo test ! -e "$DEST"
@@ -100,5 +92,5 @@ for asset in "${ASSETS[@]}"; do "${CURL[@]}" -fsS "$URL$asset" >/dev/null; done
 health
 sudo grep -Fq 'limit_req zone=depofibra_auth_v30 burst=4 nodelay;' "$CONF"
 CHANGED=0
-printf '\nFRONTEND_LOGIN_V30_1_FLUIDEZ_ACTIVADO\nCommit: %s\nFrontend: %s\nCopia Nginx: %s/nginx.conf\n' "$(git rev-parse HEAD)" "$DEST" "$BACKUP"
+printf '\nFRONTEND_LOGIN_V30_2_GRADIENT_ACTIVADO\nCommit: %s\nFrontend: %s\nCopia Nginx: %s/nginx.conf\n' "$(git rev-parse HEAD)" "$DEST" "$BACKUP"
 echo 'Pendiente comprobar login, recuperación, errores y acceso desde móvil/escritorio; sin registrar clientes reales.'
