@@ -244,7 +244,7 @@ export default function ResultsInsights(){
     {id:'quotes',label:'Presupuestos',description:'Propuestas, estados, importes y tiempos registrados'},
     {id:'orders',label:'Pedidos',description:'Producto, volumen, estados y entregas'},
     {id:'conversion',label:'Conversión',description:'Embudo, pérdidas y seguimientos'},
-    {id:'sources',label:'Web y SEO',description:'Fuentes GSC, GA4 y GTM, aún no conectadas'}
+    {id:'sources',label:'Web y SEO',description:'Rendimiento de Google y estado de la medición web'}
   ];
   const selectedReport=sections.find(section=>section.id===view)||sections[0];
   const currentReportIndex=sections.findIndex(section=>section.id===view);
@@ -279,7 +279,7 @@ export default function ResultsInsights(){
           </select>
         </label>
       </div>
-      <div className="ri-data-context"><span className="ri-status-dot" aria-hidden="true"/> {import.meta.env.VITE_APP_MODE==='real'?'CRM privado · Fuentes web sin conectar':'Demo local · Fuentes web sin conectar'}</div>
+      <div className="ri-data-context"><span className="ri-status-dot" aria-hidden="true"/> {import.meta.env.VITE_APP_MODE==='real'?'CRM privado · Fuentes web en su propio periodo':'Demo local · Fuentes web sin conectar'}</div>
     </div>
     <div className="ri-report-context" aria-label="Informe actual">
       <div className="ri-report-context-copy">
@@ -392,10 +392,10 @@ export default function ResultsInsights(){
       <ResultsExternalSources/>
       <details className="ri-results-secondary ri-integration-panel">
         <summary>Estado de conexiones y privacidad</summary>
-        <div className="ri-integration-note"><CircleAlert size={18}/><span>Estas fuentes <strong>no están sincronizadas</strong> con el CRM actual. Por ahora no existen aquí datos de sesiones, campañas, edades ni búsquedas de Google.</span></div>
+        <div className="ri-integration-note"><CircleAlert size={18}/><span>El estado efectivo y el periodo de GA4 y Search Console se muestran en sus pestañas. El filtro comercial de arriba no modifica los 28 días del informe de Google. No se han integrado campañas detalladas, edades ni atribución a ventas.</span></div>
         <div className="ri-sources">
-          <SourceCard icon={<BarChart3 size={19}/>} name="Google Analytics 4" status="Sin conectar" details="Sesiones, procedencia, campañas, conversiones y, si está disponible legalmente, demografía agregada."/>
-          <SourceCard icon={<Search size={19}/>} name="Search Console" status="Sin conectar" details="Clics, impresiones, CTR, consultas y páginas de búsqueda orgánica."/>
+          <SourceCard icon={<BarChart3 size={19}/>} name="Google Analytics 4" status="Consultar pestaña" details="Sesiones, usuarios, páginas vistas y eventos clave. Campañas detalladas y demografía no verificadas."/>
+          <SourceCard icon={<Search size={19}/>} name="Search Console" status="Consultar pestaña" details="Clics, impresiones, CTR, consultas y páginas de búsqueda orgánica."/>
           <SourceCard icon={<Layers3 size={19}/>} name="Google Tag Manager" status="Por verificar" details="Gestión de etiquetas y medición; no aporta por sí solo estadísticas comerciales."/>
         </div>
         <div className="ri-audience">
