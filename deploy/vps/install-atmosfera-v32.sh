@@ -1,21 +1,21 @@
 #!/usr/bin/env bash
-# V35: Cabecera integrada, conserva V31.1 y login V30.4.
+# V35.1: Fondo blanco, conserva V31.1 y login V30.4.
 set -Eeuo pipefail
 HERE=$(cd -- "$(dirname -- "$0")" && pwd)
 SOURCE=$(cd -- "$HERE/../.." && pwd)
 CONF=/etc/nginx/sites-available/depofibra-panel
-# Admitir únicamente las raíces de las versiones conocidas V30.2 a V35.
+# Admitir únicamente las raíces de las versiones conocidas V30.2 a V35.1.
 sudo -v
 mapfile -t ROOTS < <(sudo sed -nE 's/^[[:space:]]*root[[:space:]]+([^;[:space:]]+);[[:space:]]*$/\1/p' "$CONF")
-mapfile -t CANDIDATES < <(printf '%s\n' "${ROOTS[@]}" | grep -E '^/var/www/depofibra-crm-v2-real-v(30-2-gradient-20261204T073652Z|30-3-fullscreen-[0-9]{8}T[0-9]{6}Z|30-4-welcome-[0-9]{8}T[0-9]{6}Z|31-dashboard-[0-9]{8}T[0-9]{6}Z|31-1-water-[0-9]{8}T[0-9]{6}Z|32-atmosfera-[0-9]{8}T[0-9]{6}Z|32-1-bruma-[0-9]{8}T[0-9]{6}Z|32-2-corporativo-[0-9]{8}T[0-9]{6}Z|33-glass-[0-9]{8}T[0-9]{6}Z|33-1-glass-visible-[0-9]{8}T[0-9]{6}Z|34-corporativo-neutro-[0-9]{8}T[0-9]{6}Z|34-1-bruma-neutra-[0-9]{8}T[0-9]{6}Z|34-2-bruma-equilibrada-[0-9]{8}T[0-9]{6}Z|35-cabecera-integrada-[0-9]{8}T[0-9]{6}Z)$' || true)
+mapfile -t CANDIDATES < <(printf '%s\n' "${ROOTS[@]}" | grep -E '^/var/www/depofibra-crm-v2-real-v(30-2-gradient-20261204T073652Z|30-3-fullscreen-[0-9]{8}T[0-9]{6}Z|30-4-welcome-[0-9]{8}T[0-9]{6}Z|31-dashboard-[0-9]{8}T[0-9]{6}Z|31-1-water-[0-9]{8}T[0-9]{6}Z|32-atmosfera-[0-9]{8}T[0-9]{6}Z|32-1-bruma-[0-9]{8}T[0-9]{6}Z|32-2-corporativo-[0-9]{8}T[0-9]{6}Z|33-glass-[0-9]{8}T[0-9]{6}Z|33-1-glass-visible-[0-9]{8}T[0-9]{6}Z|34-corporativo-neutro-[0-9]{8}T[0-9]{6}Z|34-1-bruma-neutra-[0-9]{8}T[0-9]{6}Z|34-2-bruma-equilibrada-[0-9]{8}T[0-9]{6}Z|35-cabecera-integrada-[0-9]{8}T[0-9]{6}Z|35-1-fondo-blanco-[0-9]{8}T[0-9]{6}Z)$' || true)
 if (( ${#CANDIDATES[@]} != 1 )); then
-  echo 'Raíz V30.2/V30.3/V30.4/V31/V31.1/V32/V32.1/V32.2/V33/V33.1/V34/V34.1/V34.2/V35 no reconocida; no se modificará Nginx.' >&2
+  echo 'Raíz V30.2/V30.3/V30.4/V31/V31.1/V32/V32.1/V32.2/V33/V33.1/V34/V34.1/V34.2/V35/V35.1 no reconocida; no se modificará Nginx.' >&2
   exit 1
 fi
 OLD=${CANDIDATES[0]}
 STAMP=$(date -u +%Y%m%dT%H%M%SZ)
-DEST=/var/www/depofibra-crm-v2-real-v35-cabecera-integrada-$STAMP
-BACKUP=/var/backups/depofibra/v35-cabecera-integrada-previa-$STAMP
+DEST=/var/www/depofibra-crm-v2-real-v35-1-fondo-blanco-$STAMP
+BACKUP=/var/backups/depofibra/v35-1-fondo-blanco-previa-$STAMP
 CHANGED=0
 cleanup() {
   rc=$?
@@ -74,7 +74,7 @@ npm run build:real
 mapfile -t ASSETS < <(grep -oE '/assets/[^" ]+\.(js|css)' dist-real/index.html | sort -u)
 (( ${#ASSETS[@]} > 0 ))
 guard
-read -r -p 'Compilación y pruebas correctas. ¿Activar Cabecera integrada V35 (incluye V31.1 y login V30.4)? Escribe SI: ' APPROVAL
+read -r -p 'Compilación y pruebas correctas. ¿Activar Fondo blanco V35.1 (incluye V31.1 y login V30.4)? Escribe SI: ' APPROVAL
 [[ "$APPROVAL" == SI ]]
 guard
 sudo test ! -e "$DEST"
@@ -100,5 +100,5 @@ for asset in "${ASSETS[@]}"; do "${CURL[@]}" -fsS "$URL$asset" >/dev/null; done
 health
 sudo grep -Fq 'limit_req zone=depofibra_auth_v30 burst=4 nodelay;' "$CONF"
 CHANGED=0
-printf '\nFRONTEND_CABECERA_INTEGRADA_V35_ACTIVADO\nCommit: %s\nFrontend: %s\nCopia Nginx: %s/nginx.conf\n' "$(git rev-parse HEAD)" "$DEST" "$BACKUP"
+printf '\nFRONTEND_FONDO_BLANCO_V35_1_ACTIVADO\nCommit: %s\nFrontend: %s\nCopia Nginx: %s/nginx.conf\n' "$(git rev-parse HEAD)" "$DEST" "$BACKUP"
 echo 'Pendiente comprobar fondos en todas las rutas, fichas, Oficina y móvil/escritorio; sin registrar clientes reales.'
