@@ -141,8 +141,8 @@ function save(contents:string,name:string,type:string){
  document.body.appendChild(a);a.click();a.remove();
  window.setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-export default function ResultsExport({data,snapshot,period,series}:{
- data:CrmState;snapshot:Snapshot;period:Period;series:Point[]
+export default function ResultsExport({data,snapshot,period,series,webContext=false}:{
+ data:CrmState;snapshot:Snapshot;period:Period;series:Point[];webContext?:boolean
 }){
  const [open,setOpen]=useState(false);
  const [dataset,setDataset]=useState<Dataset>('oportunidades');
@@ -177,7 +177,7 @@ export default function ResultsExport({data,snapshot,period,series}:{
   }catch{setMessage('No se ha podido descargar. Comprueba los permisos del navegador.')}
  };
  return <>
-  <button type="button" className="ri-export-button" onClick={()=>{setMessage('');setOpen(true)}}><Download size={17}/>Exportar datos</button>
+  <button type="button" className="ri-export-button" onClick={()=>{setMessage('');setOpen(true)}}><Download size={17}/>{webContext?'Exportar datos comerciales':'Exportar datos'}</button>
   {open&&<div className="ri-export-backdrop" onClick={e=>{if(e.target===e.currentTarget)setOpen(false)}}>
    <div role="dialog" aria-modal="true" aria-labelledby="ri-export-title" className="ri-export-dialog">
     <div className="ri-export-head">
@@ -185,7 +185,7 @@ export default function ResultsExport({data,snapshot,period,series}:{
       <p>Archivos preparados para analizar tus datos o pasarlos a una IA.</p></div>
      <button type="button" className="ri-export-close" onClick={()=>setOpen(false)} aria-label="Cerrar"><X size={20}/></button>
     </div>
-    <p className="ri-export-period">Se exporta el periodo seleccionado: <strong>{period==='all'?'Todo el historial':'Últimos '+period+' días'}</strong>.</p>
+    <p className="ri-export-period">Se exporta el periodo comercial: <strong>{period==='all'?'Todo el historial':'Últimos '+period+' días'}</strong>.</p>
     <div className="ri-export-options">
      <section>
       <FileJson2 size={24}/><h3>Informe para IA · JSON</h3>
