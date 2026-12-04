@@ -1,0 +1,25 @@
+[Unit]
+Description=Depofibra Google analytics read-only synchronization
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=depofibra_google_sync
+Group=depofibra_google_sync
+LoadCredential=google-key:/etc/depofibra-google/private.pem
+ExecStart=/usr/bin/python3 -B /opt/depofibra-google-sync/sync.py
+TimeoutStartSec=600
+UMask=0027
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+CapabilityBoundingSet=
+ReadWritePaths=/var/lib/depofibra-google
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6

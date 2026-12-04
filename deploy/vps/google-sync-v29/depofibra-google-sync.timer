@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily Depofibra Google analytics synchronization
+
+[Timer]
+OnCalendar=*-*-* 08:15:00 Europe/Madrid
+Persistent=true
+Unit=depofibra-google-sync.service
+
+[Install]
+WantedBy=timers.target
