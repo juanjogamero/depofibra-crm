@@ -271,3 +271,85 @@
     }
   }
 }
+
+/* REG-CRM-V37-1-LISTADOS-ALINEADOS
+ * Oportunidades, Clientes y Pedidos: misma geometría de cabecera y filtros.
+ * No igualar alturas de tablas ni modificar su scroll o avisos. */
+@media screen and (forced-colors:none) {
+  #root .app-root>.app-body.is-opportunities>#main-content:has(>.page.op-products-reference-v22:is(:not(.op-reference-related),.page-clients,.page-orders)) {
+    scrollbar-gutter:stable;
+  }
+  #root #main-content>.page.op-products-reference-v22:is(:not(.op-reference-related),.page-clients,.page-orders) {
+    box-sizing:border-box;
+    padding:clamp(16px,2.1vw,28px)!important;
+    padding-bottom:12px!important;
+    margin:0!important;
+  }
+  #root #main-content>.page.op-products-reference-v22:is(:not(.op-reference-related),.page-clients,.page-orders)>.op-reference-canvas {
+    box-sizing:border-box;
+    padding:20px clamp(20px,2.1vw,32px) 14px!important;
+    margin:0 auto!important;
+  }
+  #root #main-content>.page.op-products-reference-v22:is(:not(.op-reference-related),.page-clients,.page-orders) .op-screen-heading {
+    box-sizing:border-box;
+    min-height:42px!important;
+    height:auto!important;
+    padding:0!important;
+    margin:0 0 10px!important;
+    align-items:center!important;
+    gap:12px;
+  }
+  #root #main-content>.page.op-products-reference-v22:is(:not(.op-reference-related),.page-clients,.page-orders) .op-heading-copy h1 {
+    margin:0!important;
+    font:750 clamp(23px,2.2vw,28px)/1.22 "Plus Jakarta Sans",Inter,sans-serif!important;
+    color:#01488e!important;
+    letter-spacing:-.035em;
+  }
+  #root #main-content>.page.op-products-reference-v22:is(:not(.op-reference-related),.page-clients,.page-orders) .op-reference-nav {
+    min-height:39px!important;
+    padding:0!important;
+    margin:0 0 12px!important;
+    gap:28px;
+  }
+  #root #main-content>.page.op-products-reference-v22:is(:not(.op-reference-related),.page-clients,.page-orders) .op-reference-toolbar {
+    min-height:42px;
+    align-items:center!important;
+    margin:0 0 12px!important;
+    padding:0!important;
+  }
+  #root #main-content>.page.op-products-reference-v22:is(:not(.op-reference-related),.page-clients,.page-orders) .op-reference-toolbar :is(.op-phase-tabs,.op-searchbar,.op-reference-segments) {
+    margin:0!important;
+  }
+  #root #main-content>.page.op-products-reference-v22:is(:not(.op-reference-related),.page-clients,.page-orders) .op-reference-toolbar .op-search {
+    min-height:42px!important;
+    box-sizing:border-box;
+    height:42px!important;
+  }
+  @media(min-width:1100px) {
+    #root #main-content>.page.op-products-reference-v22:is(:not(.op-reference-related),.page-clients,.page-orders) .op-heading-actions {
+      min-height:42px;
+      align-items:center;
+    }
+  }
+  @media(max-width:840px) {
+    #root #main-content>.page.op-products-reference-v22:is(:not(.op-reference-related),.page-clients,.page-orders) {
+      padding:12px!important;
+    }
+    #root #main-content>.page.op-products-reference-v22:is(:not(.op-reference-related),.page-clients,.page-orders)>.op-reference-canvas {
+      padding:16px!important;
+    }
+    #root #main-content>.page.op-products-reference-v22:is(:not(.op-reference-related),.page-clients,.page-orders) .op-screen-heading {
+      flex-wrap:wrap;
+      min-height:0!important;
+      align-items:stretch!important;
+    }
+    #root #main-content>.page.op-products-reference-v22:is(:not(.op-reference-related),.page-clients,.page-orders) .op-reference-nav {
+      gap:10px;
+      min-height:0!important;
+    }
+    #root #main-content>.page.op-products-reference-v22:is(:not(.op-reference-related),.page-clients,.page-orders) .op-reference-toolbar .op-search {
+      min-height:44px!important;
+      height:auto!important;
+    }
+  }
+}
