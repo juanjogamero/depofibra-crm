@@ -1,7 +1,7 @@
 /* REG-CRM-V34-2-BRUMA-EQUILIBRADA · Atmósfera corporativa de intensidad media.
    Nubes amplias de azul grisáceo, superficies sólidas, sin efecto cristal. */
 #root {
-  --crm-atmosphere-base:#e9edf1;
+  --crm-atmosphere-base:#ffffff;
   --crm-atmosphere-image:
     radial-gradient(ellipse 42% 34% at 15% 14%,#b3c5d6 0%,#d4dfe8 30%,transparent 100%),
     radial-gradient(ellipse 38% 30% at 79% 9%,#c7d0da 0%,#e1e6eb 32%,transparent 100%),
