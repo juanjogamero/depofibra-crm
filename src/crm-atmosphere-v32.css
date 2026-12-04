@@ -68,3 +68,60 @@
 @media print {
   #root {--crm-atmosphere-base:#fff;}
 }
+
+/* REG-CRM-V35-CABECERA-INTEGRADA · La utilidad superior ya no pinta una barra.
+   Un único lienzo continuo detrás de cabecera y contenido; sin duplicar
+   gradientes ni mover los controles o sus menús fuera del flujo. */
+#root .app-root>.app-body:has(>.crm-global-utility) {
+  background-color:var(--crm-atmosphere-base)!important;
+  background-image:var(--crm-atmosphere-image)!important;
+  background-repeat:no-repeat!important;
+  background-position:center!important;
+  background-size:100% 100%!important;
+}
+#root .app-root>.app-body:has(>.crm-global-utility)>.app-main#main-content {
+  background:transparent!important;
+}
+#root .app-root>.app-body>.crm-global-utility {
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+#root .app-root>.app-body>.crm-global-utility .crm-utility-date {
+  color:#47596a;
+}
+#root .app-root>.app-body>.crm-global-utility .crm-utility-date strong {
+  color:#243b50;
+}
+#root .app-root>.app-body>.crm-global-utility .crm-minimal-utilities {
+  gap:14px;
+}
+#root .app-root>.app-body>.crm-global-utility .crm-topbar-bell,
+#root .app-root>.app-body>.crm-global-utility .crm-topbar-avatar-button {
+  color:#39536b;
+}
+#root .app-root>.app-body>.crm-global-utility .crm-topbar-avatar {
+  background:transparent;
+  border-color:#aabaca;
+}
+#root .app-root>.app-body>.crm-global-utility .crm-topbar-bell:focus-visible,
+#root .app-root>.app-body>.crm-global-utility .crm-topbar-avatar-button:focus-visible {
+  outline:2px solid #01488e;
+  outline-offset:2px;
+}
+@media (min-width:841px) {
+  #root .app-root>.app-body>.crm-global-utility {
+    min-height:44px;
+    padding:4px clamp(18px,2.4vw,36px);
+  }
+}
+@media (max-width:840px) {
+  #root .app-root>.app-body>.crm-global-utility .crm-minimal-utilities {gap:8px;}
+}
+@media (forced-colors:active) {
+  #root .app-root>.app-body>.crm-global-utility .crm-utility-date,
+  #root .app-root>.app-body>.crm-global-utility .crm-utility-date strong,
+  #root .app-root>.app-body>.crm-global-utility .crm-topbar-bell,
+  #root .app-root>.app-body>.crm-global-utility .crm-topbar-avatar-button {color:CanvasText;}
+}
