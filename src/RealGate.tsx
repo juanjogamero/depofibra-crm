@@ -1,31 +1,11 @@
-import { useEffect, useState, type FormEvent, type CSSProperties } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import App from './App';
 import { OfficeWorkspace } from './AccountManagement';
 import { CrmProvider } from './store';
 import { ApiError, request } from '../secure/api';
 import type { RealIdentity } from './real-workspace';
 
-const center: CSSProperties = {
-  minHeight: '100dvh', display: 'grid', placeItems: 'center',
-  background: '#eaf2fb', padding: '24px', color: '#002d59',
-  fontFamily: 'Inter, Arial, sans-serif'
-};
-const box: CSSProperties = {
-  width: 'min(100%, 420px)', padding: '32px',
-  background: '#fff', borderRadius: '14px',
-  border: '1px solid #d7e5f3'
-};
-const field: CSSProperties = {
-  display: 'block', width: '100%', margin: '8px 0 18px',
-  padding: '13px 14px', boxSizing: 'border-box',
-  border: '1px solid #b9cbe0', borderRadius: '8px',
-  fontSize: '16px'
-};
-const action: CSSProperties = {
-  background: '#01488e', color: 'white', width: '100%',
-  padding: '14px', border: 0, borderRadius: '8px',
-  cursor: 'pointer', fontWeight: 700
-};
+import './real-login-v30.css';
 
 export default function RealGate() {
   const [phase, setPhase] = useState<'checking'|'guest'|'ready'|'fault'>('checking');
@@ -107,55 +87,71 @@ export default function RealGate() {
     </CrmProvider>;
   }
   if(!link&&!forgot&&!mailNotice&&phase==='ready'&&identity?.role==='oficina')return <OfficeWorkspace username={identity.username} logout={logout}/>;
-  return <main className="crm-real-login" style={center}>
-    <section style={box} aria-label="Acceso al CRM Depofibra">
+  return <main className="crm-real-login crm-real-login-v30">
+    <section className="login-v30-shell" aria-label="Acceso al CRM Depofibra">
+      <div className="login-v30-brand">
+        <div className="login-v30-mesh" aria-hidden="true"/>
+        <div className="login-v30-brandmark"><span>Depofibra</span><span>CRM</span></div>
+        <div className="login-v30-welcome">
+          <span>Tu espacio de trabajo</span>
+          <h2>Bienvenido a Depofibra.</h2>
+          <p className="login-v30-description">Toda tu actividad comercial, en un solo lugar.</p>
+          <ul className="login-v30-features" aria-label="Áreas de trabajo">
+            <li><span aria-hidden="true">01</span><strong>Oportunidades</strong><p>Gestiona nuevas consultas.</p></li>
+            <li><span aria-hidden="true">02</span><strong>Presupuestos</strong><p>Organiza tus propuestas.</p></li>
+            <li><span aria-hidden="true">03</span><strong>Seguimiento</strong><p>Controla tu actividad.</p></li>
+          </ul>
+        </div>
+      </div>
+      <div className="login-v30-panel">
       <img
         src="https://depofibra.com/images/depofibra_brand_assets/depofibra-logo-horizontal.png?v=20261113"
-        width={200} alt="Depofibra" style={{ maxWidth: '100%', height: 'auto' }}
+        width={200} alt="Depofibra" className="login-v30-logo"
       />
-      {mailNotice ? <><h1>Solicitud de cuenta</h1><p role="status">{mailNotice}</p><button style={action} onClick={()=>{setMailNotice('');window.location.reload();}}>Continuar</button></>
+      {mailNotice ? <><h1>Solicitud de cuenta</h1><p role="status">{mailNotice}</p><button className="login-v30-action" onClick={()=>{setMailNotice('');window.location.reload();}}>Continuar</button></>
       : link || forgot ? <>
         <h1>{link?.kind==='verificar'?'Verificar correo':link?'Establecer contraseña':'Recuperar contraseña'}</h1>
         <form onSubmit={mailSubmit}>
           {link?.kind==='recuperar'?<>
-            <label>Nueva contraseña<input style={field} type="password" autoComplete="new-password" minLength={14} maxLength={1024} required value={password} onChange={e=>setPassword(e.target.value)}/></label>
-            <label>Repetir contraseña<input style={field} type="password" autoComplete="new-password" minLength={14} maxLength={1024} required value={confirm} onChange={e=>setConfirm(e.target.value)}/></label>
+            <label>Nueva contraseña<input className="login-v30-field" type="password" autoComplete="new-password" minLength={14} maxLength={1024} required value={password} onChange={e=>setPassword(e.target.value)}/></label>
+            <label>Repetir contraseña<input className="login-v30-field" type="password" autoComplete="new-password" minLength={14} maxLength={1024} required value={confirm} onChange={e=>setConfirm(e.target.value)}/></label>
             <p>Mínimo 14 caracteres. No reutilices la contraseña de Gmail.</p>
-          </>:link?<p>Confirma que controlas el buzón asociado al CRM.</p>:<label>Correo electrónico<input style={field} type="email" autoComplete="email" maxLength={254} required value={username} onChange={e=>setUsername(e.target.value)}/></label>}
-          {error&&<p role="alert" style={{color:'#a11919'}}>{error}</p>}
-          <button style={action} disabled={working}>{working?'Procesando…':link?'Confirmar':'Solicitar enlace'}</button>
+          </>:link?<p>Confirma que controlas el buzón asociado al CRM.</p>:<label>Correo electrónico<input className="login-v30-field" type="email" autoComplete="email" maxLength={254} required value={username} onChange={e=>setUsername(e.target.value)}/></label>}
+          {error&&<p role="alert" className="login-v30-error">{error}</p>}
+          <button className="login-v30-action" disabled={working}>{working?'Procesando…':link?'Confirmar':'Solicitar enlace'}</button>
         </form>
-        <button type="button" style={{...action,background:'#eaf2fb',color:'#002d59',marginTop:12}} onClick={()=>{setLink(null);setForgot(false);setError('');setPassword('');setConfirm('');}}>Volver al acceso</button>
+        <button type="button" className="login-v30-secondary" onClick={()=>{setLink(null);setForgot(false);setError('');setPassword('');setConfirm('');}}>Volver al acceso</button>
       </> : phase === 'checking' ? <p>Comprobando tu sesión segura…</p>
       : phase === 'fault' ? <>
         <h1>Conexión no disponible</h1>
         <p>El servidor no ha confirmado la sesión. No se cargarán datos de demostración.</p>
-        <button style={action} onClick={() => window.location.reload()}>Reintentar</button>
+        <button className="login-v30-action" onClick={() => window.location.reload()}>Reintentar</button>
       </>
       : phase === 'ready' ? <>
         <h1>Acceso pendiente</h1>
         <p>El espacio operativo completo está habilitado únicamente para Dirección.
           No se habilitarán permisos de Oficina hasta verificarlos en el servidor.</p>
-        <button style={action} onClick={() => void logout()}>Cerrar sesión</button>
+        <button className="login-v30-action" onClick={() => void logout()}>Cerrar sesión</button>
       </>
       : <>
-        <h1>Acceso privado</h1>
-        <p>Entra con tu correo verificado o tu usuario autorizado. Los datos se guardarán en PostgreSQL, no en este navegador.</p>
+        <h1>Iniciar sesión</h1>
+        <p>Entra con tu correo verificado o tu usuario autorizado.</p>
         <form onSubmit={login}>
-          <label htmlFor="real-username">Correo electrónico</label>
-          <input id="real-username" style={field} autoComplete="username" value={username}
+          <label htmlFor="real-username">Correo electrónico o usuario</label>
+          <input id="real-username" className="login-v30-field" autoComplete="username" value={username}
             required minLength={3} maxLength={254}
             onChange={event => setUsername(event.target.value)} placeholder="tu@empresa.es"/>
           <label htmlFor="real-password">Contraseña</label>
-          <input id="real-password" style={field} type="password" autoComplete="current-password"
+          <input id="real-password" className="login-v30-field" type="password" autoComplete="current-password"
             value={password} required onChange={event => setPassword(event.target.value)}/>
-          {error && <p role="alert" style={{ color: '#a11919' }}>{error}</p>}
-          <button type="submit" style={action} disabled={working}>
+          {error && <p role="alert" className="login-v30-error">{error}</p>}
+          <button type="submit" className="login-v30-action" disabled={working}>
             {working ? 'Comprobando…' : 'Entrar al CRM'}
           </button>
         </form>
-        <button type="button" style={{...action,background:'#eaf2fb',color:'#002d59',marginTop:12}} onClick={()=>{setForgot(true);setError('');setPassword('');}}>He olvidado mi contraseña</button>
+        <button type="button" className="login-v30-secondary" onClick={()=>{setForgot(true);setError('');setPassword('');}}>He olvidado mi contraseña</button>
       </>}
+      </div>
     </section>
   </main>;
 }

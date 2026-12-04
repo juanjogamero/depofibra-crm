@@ -1,0 +1,172 @@
+/* V30.4 · Bienvenida de referencia, gradiente luminoso, pantalla completa. */
+.crm-real-login.crm-real-login-v30 {
+  display:flex; align-items:stretch; justify-content:center;
+  min-height:100vh; min-height:100dvh; width:100%; max-width:none;
+  margin:0; padding:0;
+  background:#fff;
+  color:#172f46; font-family:Inter,Arial,sans-serif; box-sizing:border-box;
+}
+.crm-real-login.crm-real-login-v30 *, .crm-real-login.crm-real-login-v30 *::before,
+.crm-real-login.crm-real-login-v30 *::after {box-sizing:border-box;}
+.crm-real-login.crm-real-login-v30 .login-v30-shell {
+  display:grid; grid-template-columns:minmax(0,57%) minmax(0,43%);
+  width:100%; max-width:none; min-height:100vh;
+  min-height:100dvh;
+  margin:0; padding:0; border:0; border-radius:0;
+  box-shadow:none;
+  background:#fff; position:relative; isolation:isolate; overflow:hidden;
+}
+.crm-real-login-v30 .login-v30-brand {
+  position:relative; isolation:isolate; overflow:hidden; min-width:0;
+  display:flex; flex-direction:column; justify-content:space-between;
+  padding:clamp(28px,3.8vw,64px); border-radius:0;
+  background:#01488e; color:#fff;
+}
+.crm-real-login-v30 .login-v30-mesh {
+  position:absolute; inset:-10%; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(ellipse at 74% 40%,#5ad0eb 0%,#45bce3 19%,transparent 54%),
+    radial-gradient(ellipse at 35% 33%,#76b9f1 0%,#549ee1 14%,transparent 42%),
+    radial-gradient(ellipse at 7% 6%,#204caa 0%,#164294 18%,transparent 53%),
+    radial-gradient(ellipse at 5% 90%,#5dc4eb 0%,#409de0 19%,transparent 48%),
+    radial-gradient(ellipse at 96% 99%,#14327d 0%,#002d59 24%,transparent 55%),
+    linear-gradient(135deg,#01488e,#306fc6 50%,#002d59);
+  filter:blur(clamp(12px,2vw,32px)); transform:scale(1.035);
+}
+.crm-real-login-v30 .login-v30-brand::after {
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,45,89,.22) 0%,transparent 28%,transparent 40%,rgba(0,45,89,.32) 63%,rgba(0,36,73,.67) 100%);
+}
+.crm-real-login-v30 .login-v30-brandmark {
+  display:flex; align-items:center; gap:12px; color:#fff; font-family:'Plus Jakarta Sans',Inter,Arial,sans-serif;
+  font-size:clamp(21px,2vw,32px); line-height:1.2; font-weight:700; letter-spacing:-.04em;
+}
+.crm-real-login-v30 .login-v30-brandmark>span+span {
+  font:600 11px/1 Inter,Arial,sans-serif; letter-spacing:.12em;
+  padding-left:12px; border-left:1px solid #ffffff80;
+}
+.crm-real-login-v30 .login-v30-welcome {position:relative; max-width:740px; width:100%; margin-top:clamp(32px,10vh,100px); color:#fff;}
+.crm-real-login-v30 .login-v30-welcome>span {
+  display:block; font-size:14px; line-height:20px; font-weight:500;
+  margin:0 0 16px; color:#fff; width:fit-content; padding:8px 14px; border-radius:999px; background:#002d5959;
+}
+.crm-real-login-v30 .login-v30-welcome h2 {
+  font-family:'Plus Jakarta Sans',Inter,Arial,sans-serif;
+  font-size:clamp(32px,3.7vw,60px); font-weight:700; line-height:1.12;
+  letter-spacing:-.045em; margin:0 0 16px; color:#fff;
+}
+.crm-real-login-v30 .login-v30-description {
+  max-width:520px; color:#fff; font-size:15px; line-height:1.6; margin:0;
+}
+.crm-real-login-v30 .login-v30-panel {
+  min-width:0; width:min(100%,520px); margin:auto; padding:48px 56px;
+  position:relative; z-index:2; align-self:center;
+}
+.crm-real-login-v30 .login-v30-logo {display:block;width:184px;max-width:100%;height:auto;margin:0 0 32px;}
+.crm-real-login-v30 .login-v30-panel h1 {
+  font-family:'Plus Jakarta Sans',Inter,Arial,sans-serif;font-size:26px;font-weight:700;
+  line-height:32px;letter-spacing:-.03em;margin:0 0 8px;color:#172f46;
+}
+.crm-real-login-v30 .login-v30-panel p {font-size:14px;line-height:21px;margin:0 0 20px;color:#52697d;}
+.crm-real-login-v30 .login-v30-panel form {display:block;margin:28px 0 0;}
+.crm-real-login-v30 .login-v30-panel label {display:block;font:600 12px/18px Inter,Arial,sans-serif;color:#354d62;}
+.crm-real-login-v30 .login-v30-field {
+  display:block;width:100%;min-width:0;min-height:48px;margin:8px 0 20px;padding:12px 14px;
+  background:#f5f7fa;border:1px solid #d5dfe8;border-radius:8px;color:#172f46;
+  font:400 16px/22px Inter,Arial,sans-serif;box-shadow:none;
+}
+.crm-real-login-v30 .login-v30-action,.crm-real-login-v30 .login-v30-secondary {
+  display:block;width:100%;min-height:48px;margin:0;padding:12px 16px;border:1px solid transparent;
+  border-radius:8px;font:600 14px/20px Inter,Arial,sans-serif;text-align:center;cursor:pointer;box-shadow:none;
+}
+.crm-real-login-v30 .login-v30-action {background:#01488e;color:#fff;box-shadow:0 5px 12px #01488e26;}
+.crm-real-login-v30 .login-v30-action:hover:not(:disabled) {background:#003c77;}
+.crm-real-login-v30 .login-v30-action:disabled {opacity:.65;cursor:wait;}
+.crm-real-login-v30 .login-v30-secondary {margin-top:12px;color:#01488e;background:transparent;}
+.crm-real-login-v30 .login-v30-secondary:hover {background:#f2f7fb;text-decoration:underline;}
+.crm-real-login-v30 .login-v30-field:focus-visible,.crm-real-login-v30 button:focus-visible {outline:2px solid #2f80b7;outline-offset:3px;}
+.crm-real-login-v30 .login-v30-panel .login-v30-error {color:#a11919;overflow-wrap:anywhere;}
+@media(max-width:1023px){
+  .crm-real-login-v30 .login-v30-brand {padding:32px;}
+  .crm-real-login-v30 .login-v30-panel {padding:32px;}
+}
+@media(min-width:768px) and (max-height:600px){
+  .crm-real-login-v30 .login-v30-brand {padding:24px;}
+  .crm-real-login-v30 .login-v30-welcome {margin-top:32px;}
+  .crm-real-login-v30 .login-v30-panel {padding:24px 32px;}
+  .crm-real-login-v30 .login-v30-logo {margin-bottom:20px;}
+}
+@media(max-width:767px){
+  .crm-real-login.crm-real-login-v30 {display:block;padding:0;}
+  .crm-real-login.crm-real-login-v30 .login-v30-shell {
+    grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;
+    align-content:start;padding:0;
+    min-height:100vh;min-height:100dvh;border-radius:0;overflow:visible;
+  }
+  .crm-real-login-v30 .login-v30-brand {
+    padding:24px; padding-top:max(24px,env(safe-area-inset-top));
+    padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right));
+    min-height:clamp(178px,27svh,260px);border-radius:0;
+  }
+  .crm-real-login-v30 .login-v30-brandmark {font-size:20px;}
+  .crm-real-login-v30 .login-v30-welcome {margin-top:24px;max-width:100%;}
+  .crm-real-login-v30 .login-v30-welcome>span {font-size:12px;margin-bottom:8px;}
+  .crm-real-login-v30 .login-v30-welcome h2 {font-size:clamp(24px,6.6vw,32px);margin-bottom:8px;}
+  .crm-real-login-v30 .login-v30-description {font-size:13px;}
+  .crm-real-login-v30 .login-v30-panel {
+    width:min(100%,480px);margin:auto; padding:28px 24px max(32px,env(safe-area-inset-bottom));
+    padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right));
+  }
+  .crm-real-login-v30 .login-v30-panel h1 {font-size:23px;line-height:29px;}
+  .crm-real-login-v30 .login-v30-logo {width:154px;margin-bottom:24px;}
+  .crm-real-login-v30 .login-v30-panel form {margin-top:24px;}
+}
+@media(max-width:359px){
+  .crm-real-login-v30 .login-v30-brand,.crm-real-login-v30 .login-v30-panel {padding-left:16px;padding-right:16px;}
+}
+@media(max-width:950px) and (max-height:500px) and (orientation:landscape){
+  .crm-real-login.crm-real-login-v30 .login-v30-shell {grid-template-columns:minmax(0,40%) minmax(0,60%);grid-template-rows:auto;}
+  .crm-real-login-v30 .login-v30-brand {padding:24px;min-height:0;}
+  .crm-real-login-v30 .login-v30-welcome {margin-top:24px;}
+  .crm-real-login-v30 .login-v30-welcome h2 {font-size:26px;}
+  .crm-real-login-v30 .login-v30-panel {padding:20px 24px;}
+  .crm-real-login-v30 .login-v30-logo {margin-bottom:16px;}
+}
+@media(forced-colors:active){
+  .crm-real-login-v30 .login-v30-mesh,.crm-real-login-v30 .login-v30-brand::after {display:none;}
+  .crm-real-login-v30 .login-v30-brand {border:1px solid CanvasText;}
+  .crm-real-login-v30 .login-v30-action {border-color:ButtonText;}
+}
+
+/* Informational blocks, not links, account steps or access permissions. */
+.crm-real-login-v30 .login-v30-features {
+  list-style:none; margin:clamp(24px,4vh,40px) 0 0; padding:0;
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px;
+}
+.crm-real-login-v30 .login-v30-features li {
+  display:flex; flex-direction:column; align-items:flex-start; min-width:0;
+  min-height:144px; padding:16px; border-radius:14px;
+  background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.25);
+  color:#fff; overflow-wrap:anywhere;
+}
+.crm-real-login-v30 .login-v30-features li:first-child {background:#fff;color:#002d59;border-color:#fff;}
+.crm-real-login-v30 .login-v30-features li>span {
+  display:grid; place-items:center; width:30px; height:30px;
+  border-radius:50%; background:#002d5959; color:#fff;
+  font:600 12px/1 Inter,Arial,sans-serif; margin-bottom:24px;
+}
+.crm-real-login-v30 .login-v30-features li:first-child>span {background:#01488e;}
+.crm-real-login-v30 .login-v30-features strong {display:block; font-size:14px;line-height:1.35; font-weight:600; margin-top:auto;}
+.crm-real-login-v30 .login-v30-features p {font-size:12px;line-height:1.45;color:inherit;margin:5px 0 0;}
+@media(min-width:768px) and (max-width:1100px){
+  .crm-real-login-v30 .login-v30-features {gap:8px;}
+  .crm-real-login-v30 .login-v30-features li {padding:10px;min-height:120px;}
+  .crm-real-login-v30 .login-v30-features strong {font-size:12px;}
+}
+@media(max-width:767px), (max-height:620px){
+  .crm-real-login-v30 .login-v30-features {display:none;}
+  .crm-real-login-v30 .login-v30-welcome>span {padding:5px 10px;}
+}
+@media(forced-colors:active){
+  .crm-real-login-v30 .login-v30-features li {border:1px solid CanvasText;}
+}
