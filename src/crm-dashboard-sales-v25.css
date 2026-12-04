@@ -1,7 +1,9 @@
 
 /* REG-CRM-V25-DASHBOARD-SALESMONK · Solo Inicio. Identidad Depofibra. */
 #root .app-root>.app-body.is-dashboard>.app-main:has(>.df-dashboard-sales-v25){
- display:block!important;min-height:0!important;height:auto!important;overflow-y:auto!important;overflow-x:hidden!important;background:#f5f6f7!important;
+ display:block!important;min-height:0!important;height:auto!important;overflow-y:auto!important;overflow-x:hidden!important;
+ background-color:#eef4f8!important;
+ background-image:radial-gradient(ellipse at 92% 0%,#dcebf8 0%,transparent 43%),linear-gradient(125deg,#f6f9fc 0%,#eef4f8 56%,#f4f7fa 100%)!important;
 }
 #root .app-root>.app-body.is-dashboard>.app-main>.page.df-dashboard-sales-v25{
  display:block!important;box-sizing:border-box;width:100%!important;max-width:none!important;min-width:0!important;
@@ -14,13 +16,13 @@
 }
 #root .app-root .df-dashboard-sales-v25 .df-sales-topbar{
  display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:59px;
- border-bottom:1px solid #e8ebee;padding:8px 0;
+ border-bottom:1px solid #dce5ed;padding:8px 0;
 }
 #root .app-root .df-dashboard-sales-v25 .inventory-dashboard-search{
  position:relative;inset:auto;width:min(38%,380px);opacity:1;visibility:visible;pointer-events:auto;transform:none;
 }
 #root .app-root .df-dashboard-sales-v25 .inventory-dashboard-search .focus-search-field{
- min-height:36px;border:1px solid #e2e7ec;border-radius:8px;box-shadow:none;background:#fff;
+ min-height:36px;border:1px solid #d8e3ed;border-radius:8px;box-shadow:0 1px 2px #002d5908;background:#fff;
 }
 #root .app-root .df-dashboard-sales-v25 .inventory-dashboard-search .focus-search-field input{min-height:34px;font-size:12px;}
 #root .app-root .df-dashboard-sales-v25 .focus-search-hint{display:none;}
@@ -39,10 +41,10 @@
 #root .app-root .app-main .df-dashboard-sales-v25 .inventory-summary-grid.inventory-summary-reference .inventory-summary-card{
  position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;gap:8px;
  height:auto!important;min-height:132px!important;max-height:none!important;padding:15px!important;
- border:1px solid #e1e6eb!important;border-radius:14px;background:#fff!important;color:#172c41!important;box-shadow:none!important;
+ border:1px solid #dce5ed!important;border-radius:14px;background:#fff!important;color:#172c41!important;box-shadow:0 2px 6px #002d5906,0 1px 2px #002d5905!important;
 }
 #root .app-root .app-main .df-dashboard-sales-v25 .inventory-summary-grid.inventory-summary-reference .inventory-summary-card.is-primary{
- background:#01488e!important;color:#fff!important;border-color:#01488e!important;
+ background:#01488e linear-gradient(125deg,#002f60 0%,#01488e 65%,#0b5b9e 100%)!important;color:#fff!important;border-color:#01488e!important;
 }
 #root .app-root .df-dashboard-sales-v25 .inventory-summary-card.is-primary::before,
 #root .app-root .df-dashboard-sales-v25 .inventory-summary-card.is-primary::after{
@@ -88,7 +90,7 @@
 #root .app-root .df-dashboard-sales-v25 .df-sales-bottom-row>.inventory-latest-refined,
 #root .app-root .df-dashboard-sales-v25 .df-sales-bottom-row>.inventory-latest-refined.is-sparse{
  display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0!important;height:auto!important;max-height:none!important;align-self:stretch;
- background:#fff!important;border:1px solid #e1e6eb!important;border-radius:14px;padding:17px!important;box-shadow:none!important;
+ background:#fff!important;border:1px solid #dce5ed!important;border-radius:14px;padding:17px!important;box-shadow:0 2px 6px #002d5906,0 1px 2px #002d5905!important;
 }
 #root .app-root .df-dashboard-sales-v25 .df-sales-panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;}
 #root .app-root .df-dashboard-sales-v25 .df-sales-panel-head h2,
@@ -98,14 +100,14 @@
 #root .app-root .df-dashboard-sales-v25 .df-sales-panel-head p{margin:4px 0 0;color:#67788a;font:400 11px/17px Inter,sans-serif;}
 #root .app-root .df-dashboard-sales-v25 .df-sales-panel-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
 #root .app-root .df-dashboard-sales-v25 .df-sales-panel-controls :is(select,button){
- font:500 11px/16px Inter,sans-serif;padding:6px 8px;min-height:30px;border:1px solid #e1e6eb;border-radius:7px;background:#fff;color:#29445b;
+ font:500 11px/16px Inter,sans-serif;padding:6px 8px;min-height:30px;border:1px solid #dce5ed;border-radius:7px;background:#fff;color:#29445b;
 }
 #root .app-root .df-dashboard-sales-v25 .df-sales-panel-link,
 #root .app-root .df-dashboard-sales-v25 .df-sales-activity-total>a{display:inline-flex;align-items:center;gap:4px;color:#01488e;font:600 11px/17px Inter,sans-serif;}
 #root .app-root .df-dashboard-sales-v25 .df-sales-bar-body{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:end;gap:15px;flex:1;}
 #root .app-root .df-dashboard-sales-v25 .df-sales-bars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;min-width:0;}
 #root .app-root .df-dashboard-sales-v25 .df-sales-bar-column{display:flex;flex-direction:column;gap:8px;min-width:0;}
-#root .app-root .df-dashboard-sales-v25 .df-sales-bar-track{position:relative;height:155px;border-radius:9px;background:#f0f3f6;overflow:hidden;}
+#root .app-root .df-dashboard-sales-v25 .df-sales-bar-track{position:relative;height:155px;border-radius:9px;background:#edf3f8;overflow:hidden;}
 #root .app-root .df-dashboard-sales-v25 .df-sales-bar-fill{position:absolute;bottom:0;left:0;right:0;border-radius:8px;background:#5d9cda;}
 #root .app-root .df-dashboard-sales-v25 .df-sales-bar-fill.is-light{background:#b3d6f3;}
 #root .app-root .df-dashboard-sales-v25 .df-sales-bar-fill.is-navy{background:#01488e;}
@@ -174,4 +176,68 @@
 }
 @media(max-width:840px){
  #root .app-root>.app-body.is-dashboard>.app-main>.page.df-dashboard-sales-v25{padding:0 12px 78px!important;}
+}
+
+/* REG-CRM-V31-DASHBOARD-CORPORATIVO · Capa de acabado de Inicio.
+   Mantiene V25/V28: mismas cuatro métricas, paneles, distribución y semántica. */
+#root .app-root .df-dashboard-sales-v25 .df-sales-panel-controls button[aria-pressed="true"],
+#root .app-root .df-dashboard-sales-v25 .inventory-table-filters button[aria-pressed="true"]{
+ background:#eaf2fb!important;color:#01488e!important;border-color:#bfd4e9!important;
+}
+#root .app-root .df-dashboard-sales-v25 .inventory-list-head{
+ background:#f3f7fa!important;
+}
+#root .app-root .df-dashboard-sales-v25 .inventory-dashboard-search .focus-search-field:focus-within{
+ border-color:#438fbc;box-shadow:0 0 0 3px #01488e12;
+}
+#root .app-root .df-dashboard-sales-v25 .df-sales-bar-fill{
+ transition:height 260ms cubic-bezier(.2,.7,.25,1);
+}
+#root .app-root .df-dashboard-sales-v25 .df-sales-bar-value{
+ transition:bottom 260ms cubic-bezier(.2,.7,.25,1);
+}
+#root .app-root .df-dashboard-sales-v25 .df-sales-destination-track>span{
+ transition:width 260ms cubic-bezier(.2,.7,.25,1);
+}
+@media (hover:hover) and (pointer:fine){
+ #root .app-root .app-main .df-dashboard-sales-v25 .inventory-summary-grid.inventory-summary-reference .inventory-summary-card{
+  transition:box-shadow 180ms ease,border-color 180ms ease!important;
+ }
+ #root .app-root .app-main .df-dashboard-sales-v25 .inventory-summary-grid.inventory-summary-reference .inventory-summary-card:not(.is-primary):hover{
+  box-shadow:0 5px 16px #002d5910!important;border-color:#a9c7e0!important;
+ }
+ #root .app-root .app-main .df-dashboard-sales-v25 .inventory-summary-grid.inventory-summary-reference .inventory-summary-card.is-primary:hover{
+  box-shadow:0 5px 16px #002d5929!important;border-color:#326ca2!important;
+ }
+ #root .app-root .df-dashboard-sales-v25 .inventory-opportunity-row{
+  transition:background-color 160ms ease;
+ }
+ #root .app-root .df-dashboard-sales-v25 .inventory-opportunity-row:hover{
+  background:#edf5fc!important;
+ }
+ #root .app-root .df-dashboard-sales-v25 :is(.df-sales-panel-link,.inventory-view-all):hover{
+  color:#002d59;text-decoration:underline;text-underline-offset:3px;
+ }
+ #root .app-root .df-dashboard-sales-v25 .df-sales-heading-actions a{
+  transition:background-color 160ms ease,border-color 160ms ease;
+ }
+ #root .app-root .df-dashboard-sales-v25 .df-sales-heading-actions .df-sales-add:hover{
+  background:#003c77;border-color:#003c77;color:#fff;
+ }
+ #root .app-root .df-dashboard-sales-v25 .df-sales-heading-actions .df-sales-agenda:hover{
+  border-color:#abc8e2;background:#f5f9fd;
+ }
+}
+@media (prefers-reduced-motion:reduce){
+ #root .app-root .df-dashboard-sales-v25 :is(.inventory-summary-card,.df-sales-bar-fill,.df-sales-bar-value,.inventory-opportunity-row,.df-sales-destination-track>span,.df-sales-heading-actions a){
+  transition:none!important;animation:none!important;
+ }
+}
+@media (forced-colors:active){
+ #root .app-root>.app-body.is-dashboard>.app-main:has(>.df-dashboard-sales-v25){
+  background:Canvas!important;
+ }
+ #root .app-root .df-dashboard-sales-v25 :is(.df-sales-panel,.inventory-summary-card,.inventory-latest-refined){
+  border-color:CanvasText!important;box-shadow:none!important;
+ }
 }
