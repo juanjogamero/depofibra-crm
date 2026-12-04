@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# V30.2: solo presentación de acceso sobre V30.1 publicada. API/BD intactas.
+# V30.3: login sin marco y responsive sobre V30.2 publicada. API/BD intactas.
 set -Eeuo pipefail
 HERE=$(cd -- "$(dirname -- "$0")" && pwd)
 SOURCE=$(cd -- "$HERE/../.." && pwd)
 CONF=/etc/nginx/sites-available/depofibra-panel
-OLD=/var/www/depofibra-crm-v2-real-v30-1-fluidez-20261204T072602Z
+OLD=/var/www/depofibra-crm-v2-real-v30-2-gradient-20261204T073652Z
 STAMP=$(date -u +%Y%m%dT%H%M%SZ)
-DEST=/var/www/depofibra-crm-v2-real-v30-2-gradient-$STAMP
-BACKUP=/var/backups/depofibra/v30-2-gradient-previa-$STAMP
+DEST=/var/www/depofibra-crm-v2-real-v30-3-fullscreen-$STAMP
+BACKUP=/var/backups/depofibra/v30-3-fullscreen-previa-$STAMP
 CHANGED=0
 cleanup() {
   rc=$?
@@ -66,7 +66,7 @@ npm run build:real
 mapfile -t ASSETS < <(grep -oE '/assets/[^" ]+\.(js|css)' dist-real/index.html | sort -u)
 (( ${#ASSETS[@]} > 0 ))
 guard
-read -r -p 'Compilación y pruebas correctas. ¿Activar SOLO diseño de acceso V30.2 Gradient? Escribe SI: ' APPROVAL
+read -r -p 'Compilación y pruebas correctas. ¿Activar SOLO diseño de acceso V30.3 Fullscreen? Escribe SI: ' APPROVAL
 [[ "$APPROVAL" == SI ]]
 guard
 sudo test ! -e "$DEST"
@@ -92,5 +92,5 @@ for asset in "${ASSETS[@]}"; do "${CURL[@]}" -fsS "$URL$asset" >/dev/null; done
 health
 sudo grep -Fq 'limit_req zone=depofibra_auth_v30 burst=4 nodelay;' "$CONF"
 CHANGED=0
-printf '\nFRONTEND_LOGIN_V30_2_GRADIENT_ACTIVADO\nCommit: %s\nFrontend: %s\nCopia Nginx: %s/nginx.conf\n' "$(git rev-parse HEAD)" "$DEST" "$BACKUP"
+printf '\nFRONTEND_LOGIN_V30_3_FULLSCREEN_ACTIVADO\nCommit: %s\nFrontend: %s\nCopia Nginx: %s/nginx.conf\n' "$(git rev-parse HEAD)" "$DEST" "$BACKUP"
 echo 'Pendiente comprobar login, recuperación, errores y acceso desde móvil/escritorio; sin registrar clientes reales.'
