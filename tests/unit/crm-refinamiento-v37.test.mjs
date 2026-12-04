@@ -34,3 +34,13 @@ test('V37: gráficos y mapa compactos sin retirar las funciones ni las nueve rut
  assert.ok(css.includes('@container reports-v26 (max-width:780px)'));
  for(const marker of ['ri-panel','ri-study-section','ri-digital-report','ri-trend-report','ri-geo-card'])assert.ok(css.includes(marker));
 });
+
+test('V37.1 comparte cabecera y márgenes de los tres listados sin imponer altura de tabla',()=>{
+ const css=read('src/crm-refinamiento-v37.css').split('REG-CRM-V37-1-LISTADOS-ALINEADOS')[1];
+ const sales=read('src/pages/Sales.tsx'),ops=read('src/pages/Operations.tsx');
+ assert.ok(sales.includes('page page-opportunities op-products-reference-v22'));
+ assert.ok(ops.includes('page-clients op-products-reference-v22 op-reference-related'));
+ assert.ok(ops.includes('page-orders op-products-reference-v22 op-reference-related'));
+ for(const marker of [':is(:not(.op-reference-related),.page-clients,.page-orders)','padding:20px clamp(20px,2.1vw,32px) 14px!important','margin:0 0 10px!important','margin:0 0 12px!important','scrollbar-gutter:stable','@media(max-width:840px)'])assert.ok(css.includes(marker),marker);
+ assert.doesNotMatch(css,/\.op-data-table|\.op-table-scroll|\.op-table-panel|display\s*:\s*none/);
+});
