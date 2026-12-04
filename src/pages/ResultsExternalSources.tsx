@@ -29,7 +29,7 @@ const details:Record<Source,{label:string;subtitle:string;metrics:Column[];dimen
    dimension('Dispositivos','device','Dispositivo',gscColumns),
    dimension('Fechas','date','Día',gscColumns)
   ],
-  note:'Search Console muestra rendimiento de búsqueda, no identifica directamente clientes ni ventas. Los desgloses contienen hasta 100 filas y pueden omitir consultas anonimizadas u otras filas; no tienen por qué sumar los totales.'
+  note:'Search Console muestra rendimiento de búsqueda, no identifica directamente clientes ni ventas. Los desgloses por consultas, páginas, países y dispositivos muestran hasta 100 filas; Fechas admite todos los días del intervalo devueltos por Google. Pueden omitirse consultas anonimizadas u otras filas; los desgloses no tienen por qué sumar los totales.'
  },
  ga4:{
   label:'Google Analytics 4',subtitle:'Audiencia y eventos de la web comercial',
