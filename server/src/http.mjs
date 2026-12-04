@@ -1,3 +1,4 @@
+import { readGoogleSnapshot } from './google-analytics.mjs';
 import * as accounts from './accounts.mjs';
 import { createServer } from 'node:http';
 import { loadWorkspace, saveWorkspace } from './workspace-store.mjs';
@@ -32,7 +33,7 @@ async function jsonBody(req, maxBytes = 8192) {
   catch { const error = new Error('invalid JSON'); error.status = 400; throw error; }
 }
 
-export function createApiServer(store, origin) {
+export function createApiServer(store, origin, {readGoogle = readGoogleSnapshot} = {}) {
   if (!origin || !origin.startsWith('https://')) throw new Error('CRM_ORIGIN debe ser HTTPS');
   const loginAttempts = [];
   const accountAttempts = [];
@@ -128,6 +129,18 @@ export function createApiServer(store, origin) {
           return reply(res,200,await accounts.officeView(store.pool,principal));
         }
         return reply(res,404,{error:'no_encontrado'});
+      }
+      // Google: lectura exclusiva de Dirección. No se accede a credenciales ni se modifica el snapshot.
+      if (path === '/api/google-analytics') {
+        const principal = hash ? await store.session(hash) : null;
+        if (!principal) return reply(res,401,{error:'sin_sesion'});
+        if (principal.role !== 'direccion') return reply(res,403,{error:'sin_permiso'});
+        if (req.method !== 'GET') return reply(res,405,{error:'metodo_no_permitido'},{Allow:'GET'});
+        try {
+          return reply(res,200,await readGoogle());
+        } catch {
+          return reply(res,503,{error:'google_datos_no_disponibles'});
+        }
       }
       // El CRM original conserva sus pantallas, pero solo Dirección puede
       // consultar y modificar su espacio real persistido. No hay datos demo.
