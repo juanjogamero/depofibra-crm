@@ -85,7 +85,7 @@ function report(data:CrmState,s:Snapshot,period:Period,series:Point[]){
   metadata:{
    esquema:'depofibra-analitica-anonimizada-v2',generado:new Date().toISOString(),
    periodo:period==='all'?'Historial completo':'Últimos '+period+' días',
-   fuente:'CRM local de DEMOSTRACIÓN, sin backend ni analítica web sincronizada',
+   fuente:import.meta.env.VITE_APP_MODE==='real'?'CRM privado, datos comerciales del servidor':'CRM local de DEMOSTRACIÓN, sin backend',
    privacidad:'Identificadores seudonimizados. Sin nombres, alias, contactos, conversaciones, notas ni direcciones exactas.',
    advertencias:[
     'Uso interno. Contiene importes comerciales; revisar antes de compartir con terceros.',
@@ -93,7 +93,7 @@ function report(data:CrmState,s:Snapshot,period:Period,series:Point[]){
     'Los estados de oportunidades y pedidos son actuales y pueden ser posteriores a su fecha de registro.',
     'Las zonas son provincias/distritos reconocibles por su texto; ubicación aproximada, nunca domicilio.',
     'Con periodo historial completo, la gráfica solo recoge las últimas ocho semanas.',
-    'No incluye visitas GA4, Search Console, campañas ni edades; fuentes no conectadas.',
+    'Esta exportación comercial no incluye GA4, Search Console, campañas ni edades.',
     'En oportunidades sin origen de captación declarado, el origen exportado es una aproximación basada en el canal de contacto.'
    ]
   },
