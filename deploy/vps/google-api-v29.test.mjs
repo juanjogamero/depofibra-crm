@@ -12,7 +12,7 @@ function fixture() {
   const gsTotals = {rows:[{clicks:82,impressions:8649,ctr:.00948,position:36.89}],rowLimit:100};
   const unavailable = keys => Object.fromEntries(keys.map(k => [k,{status:'unavailable',rows:[]}]));
   return {schemaVersion:1,syncedAt:'2026-12-04T06:28:06.339340+00:00',status:'partial',unknown:'secret-not-returned',
-    ga4:{property:'517173374',period,totals:gaTotals,breakdowns:unavailable(['date','sessionDefaultChannelGroup','landingPage','deviceCategory','country','eventName'])},
+    ga4:{property:'517173374',period:{...period},totals:gaTotals,breakdowns:unavailable(['date','sessionDefaultChannelGroup','landingPage','deviceCategory','country','eventName'])},
     gsc:{property:'sc-domain:depofibra.com',period:{start:'2026-11-03',end:'2026-11-30',timezone:'America/Los_Angeles'},totals:gsTotals,breakdowns:unavailable(['query','page','country','device','date'])}};
 }
 test('snapshot validado, propiedad fija, parcial, sin campos ajenos',()=>{
@@ -71,6 +71,14 @@ test('V36 valida cuatro ventanas independientes, dias completos y compatibilidad
     v.gsc.breakdowns.date={status:'ok',rows:dates.reverse(),rowLimit:Math.max(100,days)};
     return [String(days),{status:'partial',ga4:v.ga4,gsc:v.gsc}];
   }));
+  // Each fixture owns its date range; expanding one cannot mutate another.
+  assert.equal(base.ga4.period.start,'2026-11-06');
+  assert.equal(extended.ga4.period.start,'2026-11-06');
+  assert.equal(fixture().ga4.period.start,'2026-11-06');
+  for(const days of [30,90,180,365]){
+    const p=extended.periods[String(days)];
+    assert.equal(Date.parse(p.ga4.period.end)-Date.parse(p.ga4.period.start),(days-1)*86400000);
+  }
   const result=normalizeGoogleSnapshot(extended,now);
   assert.equal(normalizeGoogleSnapshot(base,now).periods,undefined);
   assert.deepEqual(Object.keys(result.periods),['30','90','180','365']);
