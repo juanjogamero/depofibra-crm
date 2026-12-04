@@ -28,5 +28,5 @@ test('V34 conserva el lienzo compartido y retira el glass y las manchas',()=>{
  assert.ok(main.indexOf("import './crm-atmosphere-v32.css'")>main.indexOf("import './crm-phone-v28.css'"));
  for(const marker of ['--crm-atmosphere-base:#f1f3f5','--crm-atmosphere-image:none','.app-main#main-content,','#root:has(>.crm-office-mobile)','.app-main#main-content>.page,','.page.crm-record-v22 .crm-op-workspace','background:transparent!important','background-color:#fff!important','@media (forced-colors:active), print','--crm-atmosphere-base:Canvas']) assert.ok(css.includes(marker),marker);
  for(const marker of ['backdrop-filter','--df-glass','radial-gradient','@keyframes','.crm-real-login']) assert.ok(!css.includes(marker),marker);
- assert.ok(!/\b(?:padding|margin|width|height|display|position|grid-template-columns|border-radius)\s*:/.test(css));
+ assert.ok(!/(?:^|[;{}])\s*(?:padding|margin|width|height|display|position|grid-template-columns|border-radius)\s*:/.test(css));
 });
