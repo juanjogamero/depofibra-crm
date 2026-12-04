@@ -1,26 +1,32 @@
-/* REG-CRM-V32-ATMOSFERA · Lienzo compartido, no superficies de lectura.
-   Malla de nubes cromáticas estáticas; sin imágenes, filtros ni animación. */
+/* REG-CRM-V32-ATMOSFERA · V32.1 Bruma Atlántica.
+   Nubes cromáticas de pantalla completa, ancladas al lienzo visible.
+   Las superficies de lectura conservan su propio fondo. */
 #root {
-  --crm-atmosphere-base:#f5f8fc;
+  --crm-atmosphere-base:#f4f7fb;
   --crm-atmosphere-image:
-    radial-gradient(ellipse 66% 42% at 91% 4%,rgba(124,182,233,.30) 0%,rgba(155,201,239,.16) 32%,transparent 77%),
-    radial-gradient(ellipse 46% 48% at 4% 19%,rgba(163,210,231,.27) 0%,rgba(186,221,238,.12) 36%,transparent 83%),
-    radial-gradient(ellipse 50% 34% at 62% 49%,rgba(191,216,248,.26) 0%,rgba(212,230,251,.12) 38%,transparent 85%),
-    radial-gradient(ellipse 59% 37% at 10% 85%,rgba(140,193,232,.23) 0%,rgba(177,215,240,.12) 36%,transparent 80%),
-    radial-gradient(ellipse 48% 43% at 99% 97%,rgba(173,219,234,.29) 0%,rgba(202,235,243,.14) 40%,transparent 85%),
-    radial-gradient(ellipse 36% 24% at 46% 14%,rgba(255,255,255,.82) 0%,transparent 95%);
+    radial-gradient(ellipse 42% 34% at 15% 14%,#b7d8f3 0%,#d1e5f7 25%,transparent 100%),
+    radial-gradient(ellipse 38% 30% at 79% 9%,#c2e8ef 0%,#d9eff5 30%,transparent 100%),
+    radial-gradient(ellipse 35% 29% at 91% 43%,#c0d7f4 0%,#d7e5f8 32%,transparent 100%),
+    radial-gradient(ellipse 36% 31% at 36% 49%,#c5e5ee 0%,#e0eff5 38%,transparent 100%),
+    radial-gradient(ellipse 40% 32% at 7% 75%,#c3d8f3 0%,#dce8f9 29%,transparent 100%),
+    radial-gradient(ellipse 45% 36% at 69% 86%,#bdddf0 0%,#d9eaf6 35%,transparent 100%),
+    radial-gradient(ellipse 32% 26% at 96% 98%,#c6def6 0%,transparent 100%),
+    radial-gradient(ellipse 40% 32% at 55% 22%,#fff 0%,transparent 100%);
 }
-/* El ID real del contenedor resuelve las antiguas excepciones de fondo,
-   sin modificar altura, grid, padding, scroll ni comportamiento. */
 #root .app-root>.app-body {
   background:var(--crm-atmosphere-base)!important;
 }
+/* Se usa el área de scroll como superficie de pintura: attachment:scroll
+   mantiene el fondo fijo respecto a su caja, no respecto al contenido largo.
+   Sin pseudo-elementos superpuestos que intercepten acciones. */
 #root .app-root>.app-body>.app-main#main-content,
 #root:has(>.crm-office-mobile) {
   background-color:var(--crm-atmosphere-base)!important;
   background-image:var(--crm-atmosphere-image)!important;
   background-repeat:no-repeat!important;
+  background-position:center!important;
   background-size:100% 100%!important;
+  background-attachment:scroll!important;
 }
 #root .app-root>.app-body>.app-main#main-content>.page,
 #root .app-root>.app-body>.app-main#main-content>.page.crm-record-v22 .crm-op-workspace,
@@ -28,24 +34,39 @@
   background:transparent!important;
   background-image:none!important;
 }
-/* Las fichas y tablas retienen sus superficies propias, y la barra
-   superior, navegación, diálogos y pantalla de acceso no se rediseñan. */
+/* Los envoltorios de pantalla permiten ver las manchas entre los bloques.
+   No se cambian dimensiones, scroll, campos, tablas, controles ni diálogos. */
+#root .app-root>.app-body>.app-main#main-content>.page :is(.inventory-dashboard-inner,.op-reference-canvas,.agenda-min-surface) {
+  background-color:rgba(255,255,255,.52)!important;
+  background-image:none!important;
+}
+#root .app-root>.app-body>.app-main#main-content>.page .inventory-dashboard-inner {
+  background-color:transparent!important;
+}
+/* Cabeceras de trabajo: acento editorial de marca, sin cambiar el layout. */
+#root .app-root>.app-body>.app-main#main-content>.page .op-screen-heading {
+  background-color:transparent!important;
+}
 #root>.crm-office-mobile .settings-panel {
   background-color:#fff!important;
 }
 @media (max-width:767px){
   #root {
     --crm-atmosphere-image:
-      radial-gradient(ellipse 95% 27% at 100% 0%,rgba(124,182,233,.28) 0%,rgba(155,201,239,.14) 36%,transparent 85%),
-      radial-gradient(ellipse 75% 32% at 0% 40%,rgba(163,210,231,.25) 0%,rgba(186,221,238,.10) 43%,transparent 89%),
-      radial-gradient(ellipse 85% 30% at 100% 75%,rgba(177,207,244,.25) 0%,rgba(212,230,251,.11) 42%,transparent 89%),
-      radial-gradient(ellipse 85% 24% at 0% 100%,rgba(140,193,232,.19) 0%,transparent 87%);
+      radial-gradient(ellipse 85% 22% at 12% 9%,#c0dcf5 0%,#deebf9 40%,transparent 100%),
+      radial-gradient(ellipse 78% 25% at 99% 29%,#bde3ed 0%,#dceef4 36%,transparent 100%),
+      radial-gradient(ellipse 80% 25% at 5% 53%,#c3d9f6 0%,#e0eafa 35%,transparent 100%),
+      radial-gradient(ellipse 84% 26% at 95% 77%,#bcdcef 0%,#dcecf7 38%,transparent 100%),
+      radial-gradient(ellipse 82% 23% at 9% 100%,#c1d9f3 0%,transparent 100%);
   }
 }
 @media (forced-colors:active), print {
   #root {
     --crm-atmosphere-base:Canvas;
     --crm-atmosphere-image:none;
+  }
+  #root .app-root>.app-body>.app-main#main-content>.page :is(.op-reference-canvas,.agenda-min-surface) {
+    background-color:Canvas!important;
   }
 }
 @media print {
