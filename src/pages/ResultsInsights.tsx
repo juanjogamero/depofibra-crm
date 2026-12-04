@@ -257,7 +257,7 @@ export default function ResultsInsights(){
         <h1>Resultados</h1>
         <p className="ri-header-subtitle">Actividad comercial, rendimiento y evolución de Depofibra.</p>
       </div>
-      <ResultsExport data={data} snapshot={insights} period={period} series={times.points}/>
+      <ResultsExport data={data} snapshot={insights} period={period} series={times.points} webContext={view==='sources'}/>
     </header>
     <nav className="ri-reports-nav" aria-label="Accesos directos a informes">
       {sections.map(section=><Link key={section.id}
