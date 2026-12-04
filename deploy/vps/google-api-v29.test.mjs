@@ -55,3 +55,40 @@ test('endpoint: sin sesión 401, oficina 403, dirección GET 200, escritura 405 
     assert.equal(bad.status,503);assert.deepEqual(await bad.json(),{error:'google_datos_no_disponibles'});
   } finally {server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
 });
+
+test('V36 valida cuatro ventanas independientes, dias completos y compatibilidad V29',()=>{
+  const base=fixture();
+  const extended=fixture();
+  extended.periods=Object.fromEntries([30,90,180,365].map(days=>{
+    const v=fixture();
+    for(const key of ['ga4','gsc']){
+      const end=Date.parse(v[key].period.end);
+      v[key].period.start=new Date(end-(days-1)*86400000).toISOString().slice(0,10);
+    }
+    v.ga4.totals.rows[0].activeUsers=days+11;
+    v.gsc.totals.rows[0].clicks=days+7;
+    const dates=Array.from({length:days},(_,i)=>({key:new Date(Date.parse(v.gsc.period.start)+i*86400000).toISOString().slice(0,10),clicks:1,impressions:4,ctr:.25,position:5}));
+    v.gsc.breakdowns.date={status:'ok',rows:dates.reverse(),rowLimit:Math.max(100,days)};
+    return [String(days),{status:'partial',ga4:v.ga4,gsc:v.gsc}];
+  }));
+  const result=normalizeGoogleSnapshot(extended,now);
+  assert.equal(normalizeGoogleSnapshot(base,now).periods,undefined);
+  assert.deepEqual(Object.keys(result.periods),['30','90','180','365']);
+  for(const days of [30,90,180,365]){
+    const p=result.periods[String(days)];
+    assert.equal(p.gsc.totals.rows[0].clicks,days+7);
+    assert.equal(p.ga4.totals.rows[0].activeUsers,days+11);
+    assert.equal(p.gsc.breakdowns.date.rows.length,days);
+    assert.equal(p.gsc.breakdowns.date.rows[0].key,p.gsc.period.start);
+    assert.equal(p.gsc.breakdowns.date.rows.at(-1).key,p.gsc.period.end);
+  }
+  assert.equal(result.gsc.totals.rows[0].clicks,82);
+  const mismatch=structuredClone(extended);
+  mismatch.periods['90'].ga4.period.start=mismatch.periods['30'].ga4.period.start;
+  assert.throws(()=>normalizeGoogleSnapshot(mismatch,now));
+  const missing=structuredClone(extended);delete missing.periods['180'];
+  assert.throws(()=>normalizeGoogleSnapshot(missing,now));
+  const duplicate=structuredClone(extended);
+  duplicate.periods['365'].gsc.breakdowns.date.rows[0].key=duplicate.periods['365'].gsc.breakdowns.date.rows[1].key;
+  assert.throws(()=>normalizeGoogleSnapshot(duplicate,now));
+});
