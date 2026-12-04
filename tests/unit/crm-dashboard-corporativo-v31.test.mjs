@@ -5,7 +5,7 @@ const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
 
 test('V31 conserva composición de Inicio y aplica el gradiente al lienzo propio',()=>{
  const css=read('src/crm-dashboard-sales-v25.css'), src=read('src/pages/Dashboard.tsx');
- assert.match(css,/#root \.app-root>\.app-body\.is-dashboard>\.app-main:has\(>\.df-dashboard-sales-v25\)\s*\{[^}]*background-image:radial-gradient/);
+ assert.match(css,/#root \.app-root>\.app-body\.is-dashboard>\.app-main:has\(>\.df-dashboard-sales-v25\)\s*\{[^}]*background-image:var\(--crm-atmosphere-image,none\)/);
  assert.equal((src.match(/className="inventory-summary-card/g)||[]).length,4);
  assert.ok(css.includes('grid-template-columns:repeat(4,minmax(0,1fr))'));
  assert.ok(css.includes('grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)'));
@@ -21,4 +21,21 @@ test('V31 respeta movimiento reducido y alto contraste; no anima el fondo',()=>{
  assert.ok(!finish.includes('@keyframes'));
  assert.ok(!finish.includes('transform:'));
  assert.ok(finish.includes('button[aria-pressed="true"]'));
+});
+
+test('V32 centraliza el fondo en todas las rutas de Dirección y Oficina sin pintar los paneles',()=>{
+ const css=read('src/crm-atmosphere-v32.css'), main=read('src/main.tsx');
+ assert.ok(main.indexOf("import './crm-atmosphere-v32.css'")>main.indexOf("import './crm-phone-v28.css'"));
+ assert.ok((css.match(/radial-gradient\(ellipse/g)||[]).length>=8);
+ assert.ok(css.includes('.app-main#main-content,'));
+ assert.ok(css.includes('#root:has(>.crm-office-mobile)'));
+ assert.ok(css.includes('.app-main#main-content>.page,'));
+ assert.ok(css.includes('.page.crm-record-v22 .crm-op-workspace'));
+ assert.ok(css.includes('background:transparent!important'));
+ assert.ok(css.includes('@media (max-width:767px)'));
+ assert.ok(css.includes('@media (forced-colors:active), print'));
+ assert.ok(css.includes('--crm-atmosphere-image:none'));
+ assert.ok(!css.includes('.crm-real-login'));
+ assert.ok(!css.includes('@keyframes'));
+ assert.ok(!css.includes('backdrop-filter'));
 });
