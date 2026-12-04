@@ -52,7 +52,13 @@ test('V32.1 distribuye manchas en las zonas superior, central e inferior del lie
 test('V33 glass mantiene fondo V32 y limita efectos a pantalla con respaldo accesible',()=>{
  const css=read('src/crm-atmosphere-v32.css').split('REG-CRM-V33-LIQUID-GLASS')[1];
  assert.ok(css);
- for(const marker of ['@media screen and (forced-colors:none)','@supports','backdrop-filter:blur(12px)','background-color:#f5f9fe!important','prefers-reduced-transparency:reduce','inventory-summary-card:not(.is-primary)']) assert.ok(css.includes(marker),marker);
+ for(const marker of ['@media screen and (forced-colors:none)','@supports','backdrop-filter:blur(18px) saturate(155%)','background-color:var(--df-glass-fill)!important','prefers-reduced-transparency:reduce','inventory-summary-card:not(.is-primary)']) assert.ok(css.includes(marker),marker);
  assert.ok(!/\b(?:padding|margin|width|height|display|position|grid-template-columns|border-radius)\s*:/.test(css));
  assert.ok(!css.includes('.crm-real-login'));
+});
+
+test('V33.1 supera fondos opacos y conserva contraste y selección de filas',()=>{
+ const css=read('src/crm-atmosphere-v32.css').split('REG-CRM-V33-LIQUID-GLASS')[1];
+ for(const marker of ['rgba(244,251,255,.38)','--df-glass-fill:transparent','#root #main-content .df-dashboard-sales-v25 :is(.df-sales-panel,.inventory-chart-refined,.inventory-latest-refined)','op-reference-canvas :is(.op-table-panel,.op-data-table,.op-table-scroll)','background-color:var(--df-glass-row)!important',':not(:hover):not(:focus-within):not([aria-selected="true"])','backdrop-filter:none']) assert.ok(css.includes(marker),marker);
+ assert.ok(css.includes('--df-glass-fill:#fff'));
 });
