@@ -2,8 +2,8 @@
 /* REG-CRM-V25-DASHBOARD-SALESMONK · Solo Inicio. Identidad Depofibra. */
 #root .app-root>.app-body.is-dashboard>.app-main:has(>.df-dashboard-sales-v25){
  display:block!important;min-height:0!important;height:auto!important;overflow-y:auto!important;overflow-x:hidden!important;
- background-color:#eef4f8!important;
- background-image:radial-gradient(ellipse at 92% 0%,#dcebf8 0%,transparent 43%),linear-gradient(125deg,#f6f9fc 0%,#eef4f8 56%,#f4f7fa 100%)!important;
+ background-color:var(--crm-atmosphere-base,#eef4f8)!important;
+ background-image:var(--crm-atmosphere-image,none)!important;
 }
 #root .app-root>.app-body.is-dashboard>.app-main>.page.df-dashboard-sales-v25{
  display:block!important;box-sizing:border-box;width:100%!important;max-width:none!important;min-width:0!important;

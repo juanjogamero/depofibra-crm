@@ -1,0 +1,74 @@
+/* REG-CRM-V32-ATMOSFERA · V32.2 Azul corporativo.
+   Nubes cromáticas de pantalla completa, ancladas al lienzo visible.
+   Las superficies de lectura conservan su propio fondo. */
+#root {
+  --crm-atmosphere-base:#dce6f1;
+  --crm-atmosphere-image:
+    radial-gradient(ellipse 42% 34% at 15% 14%,#7fa9d1 0%,#b3cde5 25%,transparent 100%),
+    radial-gradient(ellipse 38% 30% at 79% 9%,#87acd0 0%,#bdcfe3 30%,transparent 100%),
+    radial-gradient(ellipse 35% 29% at 91% 43%,#749bc5 0%,#aec6e0 32%,transparent 100%),
+    radial-gradient(ellipse 36% 31% at 36% 49%,#91b6d8 0%,#c4d7e9 38%,transparent 100%),
+    radial-gradient(ellipse 40% 32% at 7% 75%,#88a9d0 0%,#bbcee5 29%,transparent 100%),
+    radial-gradient(ellipse 45% 36% at 69% 86%,#7ca5cd 0%,#b1cce3 35%,transparent 100%),
+    radial-gradient(ellipse 32% 26% at 96% 98%,#86a9cf 0%,transparent 100%),
+    radial-gradient(ellipse 40% 32% at 55% 22%,#edf3fa 0%,transparent 100%);
+}
+#root .app-root>.app-body {
+  background:var(--crm-atmosphere-base)!important;
+}
+/* Se usa el área de scroll como superficie de pintura: attachment:scroll
+   mantiene el fondo fijo respecto a su caja, no respecto al contenido largo.
+   Sin pseudo-elementos superpuestos que intercepten acciones. */
+#root .app-root>.app-body>.app-main#main-content,
+#root:has(>.crm-office-mobile) {
+  background-color:var(--crm-atmosphere-base)!important;
+  background-image:var(--crm-atmosphere-image)!important;
+  background-repeat:no-repeat!important;
+  background-position:center!important;
+  background-size:100% 100%!important;
+  background-attachment:scroll!important;
+}
+#root .app-root>.app-body>.app-main#main-content>.page,
+#root .app-root>.app-body>.app-main#main-content>.page.crm-record-v22 .crm-op-workspace,
+#root>.crm-office-mobile {
+  background:transparent!important;
+  background-image:none!important;
+}
+/* Los envoltorios de pantalla permiten ver las manchas entre los bloques.
+   No se cambian dimensiones, scroll, campos, tablas, controles ni diálogos. */
+#root .app-root>.app-body>.app-main#main-content>.page :is(.inventory-dashboard-inner,.op-reference-canvas,.agenda-min-surface) {
+  background-color:rgba(255,255,255,.52)!important;
+  background-image:none!important;
+}
+#root .app-root>.app-body>.app-main#main-content>.page .inventory-dashboard-inner {
+  background-color:transparent!important;
+}
+/* Cabeceras de trabajo: acento editorial de marca, sin cambiar el layout. */
+#root .app-root>.app-body>.app-main#main-content>.page .op-screen-heading {
+  background-color:transparent!important;
+}
+#root>.crm-office-mobile .settings-panel {
+  background-color:#fff!important;
+}
+@media (max-width:767px){
+  #root {
+    --crm-atmosphere-image:
+      radial-gradient(ellipse 85% 22% at 12% 9%,#85acd2 0%,#bdcfe5 40%,transparent 100%),
+      radial-gradient(ellipse 78% 25% at 99% 29%,#89accf 0%,#c1d4e6 36%,transparent 100%),
+      radial-gradient(ellipse 80% 25% at 5% 53%,#80a3cc 0%,#bdd0e6 35%,transparent 100%),
+      radial-gradient(ellipse 84% 26% at 95% 77%,#86afd4 0%,#bed2e7 38%,transparent 100%),
+      radial-gradient(ellipse 82% 23% at 9% 100%,#86a8cf 0%,transparent 100%);
+  }
+}
+@media (forced-colors:active), print {
+  #root {
+    --crm-atmosphere-base:Canvas;
+    --crm-atmosphere-image:none;
+  }
+  #root .app-root>.app-body>.app-main#main-content>.page :is(.op-reference-canvas,.agenda-min-surface) {
+    background-color:Canvas!important;
+  }
+}
+@media print {
+  #root {--crm-atmosphere-base:#fff;}
+}
