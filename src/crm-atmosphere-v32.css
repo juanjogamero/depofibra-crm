@@ -1,24 +1,13 @@
-/* REG-CRM-V32-ATMOSFERA · V32.2 Azul corporativo.
-   Nubes cromáticas de pantalla completa, ancladas al lienzo visible.
-   Las superficies de lectura conservan su propio fondo. */
+/* REG-CRM-V34-CORPORATIVO-NEUTRO · Retorno a superficies sólidas.
+   Fondo neutro uniforme; sin manchas ni efecto cristal. */
 #root {
-  --crm-atmosphere-base:#dce6f1;
-  --crm-atmosphere-image:
-    radial-gradient(ellipse 42% 34% at 15% 14%,#7fa9d1 0%,#b3cde5 25%,transparent 100%),
-    radial-gradient(ellipse 38% 30% at 79% 9%,#87acd0 0%,#bdcfe3 30%,transparent 100%),
-    radial-gradient(ellipse 35% 29% at 91% 43%,#749bc5 0%,#aec6e0 32%,transparent 100%),
-    radial-gradient(ellipse 36% 31% at 36% 49%,#91b6d8 0%,#c4d7e9 38%,transparent 100%),
-    radial-gradient(ellipse 40% 32% at 7% 75%,#88a9d0 0%,#bbcee5 29%,transparent 100%),
-    radial-gradient(ellipse 45% 36% at 69% 86%,#7ca5cd 0%,#b1cce3 35%,transparent 100%),
-    radial-gradient(ellipse 32% 26% at 96% 98%,#86a9cf 0%,transparent 100%),
-    radial-gradient(ellipse 40% 32% at 55% 22%,#edf3fa 0%,transparent 100%);
+  --crm-atmosphere-base:#f1f3f5;
+  --crm-atmosphere-image:none;
 }
 #root .app-root>.app-body {
   background:var(--crm-atmosphere-base)!important;
 }
-/* Se usa el área de scroll como superficie de pintura: attachment:scroll
-   mantiene el fondo fijo respecto a su caja, no respecto al contenido largo.
-   Sin pseudo-elementos superpuestos que intercepten acciones. */
+/* Lienzo compartido por Dirección y Oficina; sin alterar scroll ni geometría. */
 #root .app-root>.app-body>.app-main#main-content,
 #root:has(>.crm-office-mobile) {
   background-color:var(--crm-atmosphere-base)!important;
@@ -34,10 +23,9 @@
   background:transparent!important;
   background-image:none!important;
 }
-/* Los envoltorios de pantalla permiten ver las manchas entre los bloques.
-   No se cambian dimensiones, scroll, campos, tablas, controles ni diálogos. */
+/* Envoltorios de trabajo sólidos: se recupera el blanco anterior al glass. */
 #root .app-root>.app-body>.app-main#main-content>.page :is(.inventory-dashboard-inner,.op-reference-canvas,.agenda-min-surface) {
-  background-color:rgba(255,255,255,.52)!important;
+  background-color:#fff!important;
   background-image:none!important;
 }
 #root .app-root>.app-body>.app-main#main-content>.page .inventory-dashboard-inner {
@@ -50,16 +38,6 @@
 #root>.crm-office-mobile .settings-panel {
   background-color:#fff!important;
 }
-@media (max-width:767px){
-  #root {
-    --crm-atmosphere-image:
-      radial-gradient(ellipse 85% 22% at 12% 9%,#85acd2 0%,#bdcfe5 40%,transparent 100%),
-      radial-gradient(ellipse 78% 25% at 99% 29%,#89accf 0%,#c1d4e6 36%,transparent 100%),
-      radial-gradient(ellipse 80% 25% at 5% 53%,#80a3cc 0%,#bdd0e6 35%,transparent 100%),
-      radial-gradient(ellipse 84% 26% at 95% 77%,#86afd4 0%,#bed2e7 38%,transparent 100%),
-      radial-gradient(ellipse 82% 23% at 9% 100%,#86a8cf 0%,transparent 100%);
-  }
-}
 @media (forced-colors:active), print {
   #root {
     --crm-atmosphere-base:Canvas;
@@ -71,110 +49,4 @@
 }
 @media print {
   #root {--crm-atmosphere-base:#fff;}
-}
-
-
-/* REG-CRM-V33-LIQUID-GLASS · V33.1 cristal visible.
-   El lienzo V32.2 queda intacto. Los selectores con #main-content superan
-   las antiguas reglas blancas !important sin alterar la geometría. */
-@media screen and (forced-colors:none) {
-  #root {
-    --df-glass-panel:linear-gradient(145deg,rgba(255,255,255,.62) 0%,rgba(244,251,255,.38) 42%,rgba(225,239,254,.48) 76%,rgba(255,255,255,.68) 100%);
-    --df-glass-edge:rgba(255,255,255,.94);
-    --df-glass-shadow:inset 0 1px 1px rgba(255,255,255,.98),inset 1px 0 0 rgba(255,255,255,.68),inset 0 -2px 3px rgba(53,100,150,.13),0 1px 2px rgba(0,45,89,.12),0 8px 24px rgba(0,45,89,.13);
-    --df-glass-fill:#e9f1f9;
-    --df-glass-inner:rgba(255,255,255,.48);
-    --df-glass-row:rgba(255,255,255,.38);
-    --df-glass-row-alt:rgba(247,251,255,.52);
-  }
-
-  /* Paneles hoja de Inicio: incluye la gráfica que seguía siendo blanca. */
-  #root #main-content .df-dashboard-sales-v25 .inventory-summary-card:not(.is-primary),
-  #root #main-content .df-dashboard-sales-v25 :is(.df-sales-panel,.inventory-chart-refined,.inventory-latest-refined),
-  #root #main-content .page :is(.op-reference-canvas,.agenda-min-surface,.crm-quote-canvas,.fin-editorial-canvas,.df-tools-canvas),
-  #root #main-content .page.crm-record-v22 :is(.record-hero,.crm-op-profile,.panel),
-  #root #main-content .df-settings-redesign .settings-panel,
-  #root #main-content .page.crm-results-editorial-v23 :is(.ri-focus-overview,.ri-geo-card,.ri-study-section,.ri-trend-report,.ri-integration-panel,.ri-panel,.ri-product-card,.ri-distribution-card,.ri-digital-report,.ri-activity-board,.ri-overview),
-  #root #main-content .page.crm-finance-editorial-v23 .fin-panel,
-  #root #main-content .page.crm-catalog-editorial-v23 :is(.catalog3-sidebar,.catalog3-workspace),
-  #root #main-content .crm-quote-editorial-v26 .panel,
-  #root>.crm-office-mobile .settings-panel {
-    background-color:var(--df-glass-fill)!important;
-    background-image:var(--df-glass-panel)!important;
-    background-clip:padding-box;
-    border-color:var(--df-glass-edge)!important;
-    box-shadow:var(--df-glass-shadow)!important;
-  }
-
-  @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))) {
-    #root {
-      --df-glass-fill:transparent;
-    }
-    #root #main-content .df-dashboard-sales-v25 .inventory-summary-card:not(.is-primary),
-    #root #main-content .df-dashboard-sales-v25 :is(.df-sales-panel,.inventory-chart-refined,.inventory-latest-refined),
-    #root #main-content .page :is(.op-reference-canvas,.agenda-min-surface,.crm-quote-canvas,.fin-editorial-canvas,.df-tools-canvas),
-    #root #main-content .df-settings-redesign .settings-panel,
-    #root #main-content .page.crm-record-v22 :is(.record-hero,.crm-op-profile) {
-      -webkit-backdrop-filter:blur(18px) saturate(155%);
-      backdrop-filter:blur(18px) saturate(155%);
-    }
-  }
-
-  /* Evitar cristal sobre cristal: superficies interiores ligeras, no otro filtro. */
-  #root #main-content .page.crm-record-v22,
-  #root #main-content .page.crm-record-v22 .crm-op-workspace,
-  #root #main-content .op-reference-canvas :is(.op-table-panel,.op-data-table,.op-table-scroll) {
-    background-color:transparent!important;
-    background-image:none!important;
-  }
-  #root #main-content .op-reference-canvas .op-table-panel {
-    box-shadow:none!important;
-  }
-  #root #main-content .op-reference-canvas .op-data-table tbody tr:not(:hover):not(:focus-within):not([aria-selected="true"]):not(.selected):not(.is-selected) {
-    background-color:transparent!important;
-  }
-  #root #main-content .op-reference-canvas .op-data-table tbody tr:not(:hover):not(:focus-within):not([aria-selected="true"]):not(.selected):not(.is-selected) td {
-    background-color:var(--df-glass-row)!important;
-  }
-  #root #main-content .op-reference-canvas .op-data-table tbody tr:nth-child(even):not(:hover):not(:focus-within):not([aria-selected="true"]):not(.selected):not(.is-selected) td {
-    background-color:var(--df-glass-row-alt)!important;
-  }
-  #root #main-content .op-reference-canvas .op-data-table thead th,
-  #root #main-content .op-reference-canvas .op-table-footer,
-  #root #main-content .df-dashboard-sales-v25 .inventory-list-head {
-    background-color:var(--df-glass-inner)!important;
-  }
-  #root #main-content .df-dashboard-sales-v25 .inventory-opportunity-row:not(:hover):not(:focus-within) {
-    background-color:var(--df-glass-row)!important;
-  }
-
-  /* Navegación azul: reflejos de borde y luz, sin cambiar texto/estados ni
-     crear un contexto de posicionamiento que afecte al menú emergente. */
-  #root .app-root>.sidebar.sidebar-reference {
-    background-image:radial-gradient(ellipse at 8% 0%,rgba(144,197,245,.24),transparent 48%),linear-gradient(155deg,rgba(255,255,255,.15),transparent 35%,rgba(77,139,201,.18) 82%,rgba(255,255,255,.10))!important;
-    box-shadow:inset -1px 0 0 rgba(219,240,255,.58),inset 1px 1px 0 rgba(255,255,255,.24),3px 0 18px rgba(0,45,89,.12)!important;
-  }
-  #root #main-content .df-dashboard-sales-v25 .inventory-summary-card.is-primary {
-    box-shadow:inset 0 1px 1px rgba(255,255,255,.62),inset 1px 0 0 rgba(207,239,255,.30),inset 0 -2px 4px rgba(0,32,70,.22),0 7px 19px rgba(0,45,89,.20)!important;
-  }
-  #root #main-content .df-dashboard-sales-v25 .inventory-summary-card:not(.is-primary):hover {
-    box-shadow:var(--df-glass-shadow),0 5px 12px rgba(0,45,89,.07)!important;
-  }
-}
-@media screen and (forced-colors:none) and (prefers-reduced-transparency:reduce) {
-  #root {
-    --df-glass-panel:linear-gradient(#fff,#fff);
-    --df-glass-fill:#fff;
-    --df-glass-shadow:none;
-    --df-glass-edge:#c5d5e5;
-    --df-glass-inner:#f1f5f9;
-    --df-glass-row:#fff;
-    --df-glass-row-alt:#f6f9fc;
-  }
-  #root #main-content .df-dashboard-sales-v25 :is(.inventory-summary-card,.df-sales-panel,.inventory-chart-refined,.inventory-latest-refined),
-  #root #main-content .page :is(.op-reference-canvas,.agenda-min-surface,.crm-quote-canvas,.fin-editorial-canvas,.df-tools-canvas,.record-hero,.crm-op-profile),
-  #root #main-content .df-settings-redesign .settings-panel {
-    -webkit-backdrop-filter:none;
-    backdrop-filter:none;
-  }
 }
