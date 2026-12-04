@@ -1,0 +1,79 @@
+/* V30: acceso real únicamente; sin estilos de aplicación autenticada. */
+.crm-real-login.crm-real-login-v30 {
+  min-height: 100vh; min-height: 100dvh;
+  display: grid; place-items: center; padding: 32px;
+  background: linear-gradient(155deg,#2479b9 0%,#01488e 56%,#002d59 100%);
+  color: #172f46; font-family: Inter, Arial, sans-serif;
+  box-sizing: border-box;
+}
+.crm-real-login-v30 *, .crm-real-login-v30 *::before, .crm-real-login-v30 *::after { box-sizing: border-box; }
+.crm-real-login-v30 .login-v30-shell {
+  width: min(100%, 1056px); min-height: 592px;
+  display: grid; grid-template-columns: 52% 48%; position: relative; isolation: isolate;
+  overflow: hidden; background: #fff; border-radius: 16px;
+  box-shadow: 0 16px 52px #002d592b; border: 1px solid #ffffff33;
+}
+.crm-real-login-v30 .login-v30-brand {
+  position: relative; display: flex; align-items: flex-start; justify-content: center;
+  flex-direction: column; min-width: 0; padding: 64px 56px 112px;
+  isolation: isolate; overflow: visible;
+}
+.crm-real-login-v30 .login-v30-brand::before {
+  content: ""; position: absolute; z-index: -2; pointer-events: none;
+  width: 140%; aspect-ratio: 1; border-radius: 50%;
+  right: 2%; top: -34%; background: linear-gradient(145deg,#348cc8,#01488e 62%,#002d59);
+}
+.crm-real-login-v30 .login-v30-brand::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  width: 44%; aspect-ratio: 1; right: 4%; bottom: 8%; border-radius: 50%;
+  background: radial-gradient(circle at 30% 20%,#4098ce,#0965a5 60%,#003b74);
+  box-shadow: 0 6px 20px #002d591a;
+}
+.crm-real-login-v30 .login-v30-shell::before,
+.crm-real-login-v30 .login-v30-shell::after {
+  content: ""; position: absolute; z-index: 1; pointer-events: none; border-radius: 50%;
+  background: radial-gradient(circle at 24% 20%,#398bc5,#01488e);
+}
+.crm-real-login-v30 .login-v30-shell::before { width: 200px; height: 200px; bottom: -96px; left: -52px; }
+.crm-real-login-v30 .login-v30-shell::after { width: 156px; height: 156px; bottom: -76px; right: -76px; }
+.crm-real-login-v30 .login-v30-welcome { color: #fff; position: relative; z-index: 2; max-width: 340px; }
+.crm-real-login-v30 .login-v30-welcome > span { display: block; font-size: 13px; font-weight: 600; letter-spacing: .14em; margin-bottom: 32px; }
+.crm-real-login-v30 .login-v30-welcome > p:not(.login-v30-description) { font-family: 'Plus Jakarta Sans', Inter, Arial, sans-serif; font-size: 34px; line-height: 1.16; font-weight: 700; letter-spacing: .055em; margin: 0 0 12px; color: #fff; }
+.crm-real-login-v30 .login-v30-welcome h2 { font-family: 'Plus Jakarta Sans', Inter, Arial, sans-serif; font-size: 18px; font-weight: 600; line-height: 1.4; margin: 0 0 16px; color: #fff; }
+.crm-real-login-v30 .login-v30-description { font-size: 14px; line-height: 1.6; margin: 0; max-width: 280px; color: #fff; }
+.crm-real-login-v30 .login-v30-panel { min-width: 0; position: relative; z-index: 2; align-self: center; padding: 48px 56px 64px 32px; }
+.crm-real-login-v30 .login-v30-logo { display: block; width: 172px; max-width: 100%; height: auto; margin: 0 0 28px; }
+.crm-real-login-v30 .login-v30-panel h1 { font-family: 'Plus Jakarta Sans', Inter, Arial, sans-serif; font-size: 26px; font-weight: 700; line-height: 32px; letter-spacing: -.03em; margin: 0 0 8px; color: #172f46; }
+.crm-real-login-v30 .login-v30-panel p { font-size: 14px; line-height: 21px; margin: 0 0 20px; color: #52697d; }
+.crm-real-login-v30 .login-v30-panel form { display: block; margin: 24px 0 0; }
+.crm-real-login-v30 .login-v30-panel label { display: block; font-family: Inter, Arial, sans-serif; color: #354d62; font-size: 12px; font-weight: 600; line-height: 18px; }
+.crm-real-login-v30 .login-v30-field { display: block; width: 100%; min-width: 0; min-height: 48px; margin: 8px 0 20px; padding: 12px 14px; background: #f3f7fa; border: 1px solid #d8e5ed; border-radius: 8px; color: #172f46; font: 400 16px/22px Inter, Arial, sans-serif; box-shadow: none; }
+.crm-real-login-v30 .login-v30-action, .crm-real-login-v30 .login-v30-secondary { display: block; width: 100%; min-height: 44px; margin: 0; padding: 12px 16px; border: 1px solid transparent; border-radius: 8px; font: 600 14px/20px Inter, Arial, sans-serif; text-align: center; cursor: pointer; box-shadow: none; }
+.crm-real-login-v30 .login-v30-action { background: #01488e; color: #fff; }
+.crm-real-login-v30 .login-v30-action:hover:not(:disabled) { background: #003c77; }
+.crm-real-login-v30 .login-v30-action:disabled { opacity: .65; cursor: wait; }
+.crm-real-login-v30 .login-v30-secondary { margin-top: 12px; color: #01488e; background: #fff; border-color: #d8e5ed; }
+.crm-real-login-v30 .login-v30-secondary:hover { background: #eaf2fb; }
+.crm-real-login-v30 .login-v30-field:focus-visible, .crm-real-login-v30 button:focus-visible { outline: 2px solid #2f80b7; outline-offset: 3px; }
+.crm-real-login-v30 .login-v30-panel .login-v30-error { color: #a11919; overflow-wrap: anywhere; }
+@media (max-width: 950px) {
+  .crm-real-login.crm-real-login-v30 { padding: 24px; }
+  .crm-real-login-v30 .login-v30-brand { padding: 48px 32px 112px; }
+  .crm-real-login-v30 .login-v30-panel { padding: 40px 32px 56px 24px; }
+  .crm-real-login-v30 .login-v30-welcome > p:not(.login-v30-description) { font-size: 28px; }
+}
+@media (max-width: 767px) {
+  .crm-real-login.crm-real-login-v30 { padding: 16px; place-items: center; }
+  .crm-real-login-v30 .login-v30-shell { grid-template-columns: minmax(0,1fr); min-height: 0; max-width: 480px; border-radius: 12px; }
+  .crm-real-login-v30 .login-v30-brand { overflow: hidden; min-height: 168px; padding: 24px; }
+  .crm-real-login-v30 .login-v30-brand::before { width: 130%; right: 0; top: auto; bottom: -35%; }
+  .crm-real-login-v30 .login-v30-brand::after { width: 136px; right: -20px; bottom: -50px; }
+  .crm-real-login-v30 .login-v30-welcome > span { margin-bottom: 12px; }
+  .crm-real-login-v30 .login-v30-welcome > p:not(.login-v30-description) { font-size: 23px; margin-bottom: 6px; }
+  .crm-real-login-v30 .login-v30-welcome h2 { font-size: 15px; margin: 0 0 8px; }
+  .crm-real-login-v30 .login-v30-panel { padding: 24px 24px 40px; }
+  .crm-real-login-v30 .login-v30-panel h1 { font-size: 23px; line-height: 29px; }
+  .crm-real-login-v30 .login-v30-logo { width: 144px; margin-bottom: 20px; }
+  .crm-real-login-v30 .login-v30-shell::before, .crm-real-login-v30 .login-v30-shell::after { display: none; }
+}
+@media (forced-colors: active) { .crm-real-login-v30 .login-v30-brand { border-bottom: 1px solid CanvasText; } .crm-real-login-v30 .login-v30-action { border-color: ButtonText; } }
