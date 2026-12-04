@@ -69,7 +69,13 @@ sudo install -o root -g root -m 644 "$SOURCE/server/src/google-analytics.mjs" "$
 sudo install -o root -g root -m 644 "$HERE/google-api-v29.test.mjs" "$STAGE/google-api-v29.test.mjs"
 sudo -u "$API_USER" /usr/bin/node --check "$STAGE/http.mjs"
 sudo -u "$API_USER" /usr/bin/node --check "$STAGE/google-analytics.mjs"
-sudo -u "$API_USER" /usr/bin/node --test "$STAGE/google-api-v29.test.mjs"
+# Ejecutar node:test en el mismo proceso, desde un cwd accesible al usuario técnico.
+# El runner directo conserva los asserts, TAP y código de salida no cero al fallar.
+# Evita el spawn EACCES observado al lanzar node --test desde /home/ubuntu.
+(
+  cd /tmp
+  sudo -u "$API_USER" /usr/bin/node "$STAGE/google-api-v29.test.mjs"
+)
 sudo -u "$API_USER" test ! -r /etc/depofibra-google/private.pem
 sudo -u "$API_USER" /usr/bin/node --input-type=module - "$STAGE/google-analytics.mjs" <<'JS'
 import {pathToFileURL} from 'node:url';
