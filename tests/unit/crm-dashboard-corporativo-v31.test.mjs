@@ -39,3 +39,12 @@ test('V32 centraliza el fondo en todas las rutas de Dirección y Oficina sin pin
  assert.ok(!css.includes('@keyframes'));
  assert.ok(!css.includes('backdrop-filter'));
 });
+
+test('V32.1 distribuye manchas en las zonas superior, central e inferior del lienzo',()=>{
+ const css=read('src/crm-atmosphere-v32.css');
+ const desktop=css.slice(0,css.indexOf('@media (max-width:767px)'));
+ for(const marker of ['at 15% 14%','at 79% 9%','at 91% 43%','at 36% 49%','at 7% 75%','at 69% 86%','at 96% 98%','background-size:100% 100%!important','background-attachment:scroll!important','background-color:rgba(255,255,255,.52)!important'])assert.ok(desktop.includes(marker),marker);
+ assert.ok(css.includes('at 5% 53%'));
+ assert.ok(css.includes('at 95% 77%'));
+ assert.ok(css.includes('.inventory-dashboard-inner {'));
+});
