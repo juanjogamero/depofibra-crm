@@ -23,7 +23,7 @@ test('V31 respeta movimiento reducido y alto contraste; no anima el fondo',()=>{
  assert.ok(finish.includes('button[aria-pressed="true"]'));
 });
 
-test('V35.1 mantiene bruma equilibrada sobre blanco sin glass',()=>{
+test('V35.2 mantiene focos localizados sobre blanco sin glass',()=>{
  const css=read('src/crm-atmosphere-v32.css'), main=read('src/main.tsx');
  assert.ok(main.indexOf("import './crm-atmosphere-v32.css'")>main.indexOf("import './crm-phone-v28.css'"));
  for(const marker of ['--crm-atmosphere-base:#ffffff','--crm-atmosphere-image:none','.app-main#main-content,','#root:has(>.crm-office-mobile)','.app-main#main-content>.page,','.page.crm-record-v22 .crm-op-workspace','background:transparent!important','background-color:#fff!important','@media (forced-colors:active), print','--crm-atmosphere-base:Canvas']) assert.ok(css.includes(marker),marker);
@@ -43,4 +43,16 @@ test('V35 integra las utilidades superiores sin franja ni controles nuevos',()=>
  assert.match(css,/\.app-body>\.crm-global-utility\s*\{\s*background:transparent!important;\s*background-image:none!important;\s*border:0!important;\s*box-shadow:none!important/);
  assert.ok(app.includes('!onDashboard&&<div className="crm-global-utility"><CrmTopActions onSignOut={signOut} showDate/>'));
  assert.ok(!/backdrop-filter|position\s*:\s*(fixed|absolute)|display\s*:\s*none/.test(css));
+});
+
+test('V35.2 deja zonas de blanco puro entre las manchas tanto en escritorio como en móvil',()=>{
+ const css=read('src/crm-atmosphere-v32.css');
+ const parts=css.split('@media (max-width:767px)');
+ for(const part of parts.slice(0,2)){
+  const spots=[...part.matchAll(/radial-gradient\(ellipse (\d+)% (\d+)% at (\d+)% (\d+)%,(#[a-f0-9]{6})[^;\n]*?transparent (\d+)%\)/g)].filter(m=>m[5]!=='#ffffff').map(m=>[+m[1],+m[2],+m[3],+m[4],+m[6]/100]);
+  assert.ok(spots.length>=5);
+  let white=0;
+  for(let x=.5;x<100;x++)for(let y=.5;y<100;y++)if(spots.every(([rx,ry,cx,cy,end])=>Math.hypot((x-cx)/rx,(y-cy)/ry)>=end))white++;
+  assert.ok(white>=4000,'Al menos 40% del lienzo sin tinta de las manchas');
+ }
 });
