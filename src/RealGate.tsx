@@ -89,8 +89,17 @@ export default function RealGate() {
   if(!link&&!forgot&&!mailNotice&&phase==='ready'&&identity?.role==='oficina')return <OfficeWorkspace username={identity.username} logout={logout}/>;
   return <main className="crm-real-login crm-real-login-v30">
     <section className="login-v30-shell" aria-label="Acceso al CRM Depofibra">
-      <div className="login-v30-brand" aria-hidden="true">
-        <div className="login-v30-welcome"><span>DEPOFIBRA</span><p>BIENVENIDO</p><h2>Tu espacio de trabajo</h2><p className="login-v30-description">Gestiona tu actividad comercial desde un único lugar.</p></div>
+      <div className="login-v30-brand">
+        <div className="login-v30-water" aria-hidden="true">
+          <span className="login-v30-ripple ripple-one"/><span className="login-v30-ripple ripple-two"/><span className="login-v30-ripple ripple-three"/>
+          <span className="login-v30-drop drop-main"/><span className="login-v30-drop drop-small"/><span className="login-v30-drop drop-tiny"/>
+        </div>
+        <div className="login-v30-welcome">
+          <span>ESPACIO DE TRABAJO · DEPOFIBRA</span>
+          <h2>Que todo <em>fluya.</em></h2>
+          <p className="login-v30-description">Un espacio para conectar oportunidades, organizar tu día y seguir creciendo.</p>
+        </div>
+        <div className="login-v30-signature" aria-hidden="true"><span/> Cada gota cuenta.</div>
       </div>
       <div className="login-v30-panel">
       <img
