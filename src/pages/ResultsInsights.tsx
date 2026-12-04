@@ -9,7 +9,7 @@ import ResultsIberiaMap from './ResultsIberiaMap';
 import {ResultsExecutiveOverview} from './ResultsDecisionPanels';
 import ResultsExport from './ResultsExport';
 import ResultsTrendReport from './ResultsTrendReport';
-import ResultsExternalSources from './ResultsExternalSources';
+import ResultsExternalSources, {type GooglePeriod} from './ResultsExternalSources';
 import {ProductsResearch,ChannelsResearch,QuotesResearch,OrdersResearch} from './ResultsResearchPanels';
 import {ProductRankCard,DistributionCard} from './ResultsProductPanels';
 import { today, CHANNELS, sourceChannel, type Channel, type Opportunity, type Order, type Quote, type CrmState } from '../domain';
@@ -184,6 +184,7 @@ function SourceCard({name,status,details,icon}:{name:string;status:string;detail
 export default function ResultsInsights(){
   const {data}=useCrm();
   const [period,setPeriod]=useState<Period>('90');
+  const [webPeriod,setWebPeriod]=useState<GooglePeriod>('30');
   const navigate=useNavigate();
   const route=useParams()['*']||'overview';
   const allowed=['overview','activity','products','channels','zones','quotes','orders','conversion','sources'];
@@ -267,7 +268,11 @@ export default function ResultsInsights(){
     <div className="ri-toolbar ri-toolbar-workspace">
       <div className="ri-toolbar-actions">
         <div className="ri-period-pills" role="group" aria-label="Periodo de análisis">
-          {([
+          {view==='sources' ? ([
+            ['30','30 días'],['90','3 meses'],['180','6 meses'],['365','12 meses']
+          ] as const).map(([id,label])=><button type="button" key={id}
+            aria-pressed={webPeriod===id} className={webPeriod===id?'is-active':''}
+            onClick={()=>setWebPeriod(id)}>{label}</button>) : ([
             ['30','30 días'],['90','3 meses'],['365','12 meses'],['all','Histórico']
           ] as const).map(([id,label])=><button type="button" key={id}
             aria-pressed={period===id} className={period===id?'is-active':''}
@@ -279,7 +284,7 @@ export default function ResultsInsights(){
           </select>
         </label>
       </div>
-      <div className="ri-data-context"><span className="ri-status-dot" aria-hidden="true"/> {import.meta.env.VITE_APP_MODE==='real'?'CRM privado · Fuentes web en su propio periodo':'Demo local · Fuentes web sin conectar'}</div>
+      <div className="ri-data-context"><span className="ri-status-dot" aria-hidden="true"/> {import.meta.env.VITE_APP_MODE==='real'?(view==='sources'?'CRM privado · Periodo de Google seleccionado':'CRM privado · Periodo comercial'):'Demo local · Fuentes web sin conectar'}</div>
     </div>
     <div className="ri-report-context" aria-label="Informe actual">
       <div className="ri-report-context-copy">
@@ -389,10 +394,10 @@ export default function ResultsInsights(){
       </div>
     </>}
     {view==='sources'&&<>
-      <ResultsExternalSources/>
+      <ResultsExternalSources period={webPeriod}/>
       <details className="ri-results-secondary ri-integration-panel">
         <summary>Estado de conexiones y privacidad</summary>
-        <div className="ri-integration-note"><CircleAlert size={18}/><span>El estado efectivo y el periodo de GA4 y Search Console se muestran en sus pestañas. El filtro comercial de arriba no modifica los 28 días del informe de Google. No se han integrado campañas detalladas, edades ni atribución a ventas.</span></div>
+        <div className="ri-integration-note"><CircleAlert size={18}/><span>El estado efectivo y el periodo de GA4 y Search Console se muestran en sus pestañas. En Web y SEO, el selector superior cambia el periodo real de Search Console y Analytics; el histórico comercial permanece independiente. No se han integrado campañas detalladas, edades ni atribución a ventas.</span></div>
         <div className="ri-sources">
           <SourceCard icon={<BarChart3 size={19}/>} name="Google Analytics 4" status="Consultar pestaña" details="Sesiones, usuarios, páginas vistas y eventos clave. Campañas detalladas y demografía no verificadas."/>
           <SourceCard icon={<Search size={19}/>} name="Search Console" status="Consultar pestaña" details="Clics, impresiones, CTR, consultas y páginas de búsqueda orgánica."/>
