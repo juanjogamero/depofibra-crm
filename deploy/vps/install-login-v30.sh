@@ -7,12 +7,12 @@ CONF=/etc/nginx/sites-available/depofibra-panel
 # Admitir únicamente las raíces de las dos versiones conocidas.
 sudo -v
 mapfile -t ROOTS < <(sudo sed -nE 's/^[[:space:]]*root[[:space:]]+([^;[:space:]]+);[[:space:]]*$/\1/p' "$CONF")
-mapfile -t CANDIDATES < <(printf '%s\n' "{ROOTS[@]}" | grep -E '^/var/www/depofibra-crm-v2-real-v(29-google-web-seo-20261204T064153Z|30-login-[0-9]{8}T[0-9]{6}Z)$' || true)
-if (( {#CANDIDATES[@]} != 1 )); then
+mapfile -t CANDIDATES < <(printf '%s\n' "${ROOTS[@]}" | grep -E '^/var/www/depofibra-crm-v2-real-v(29-google-web-seo-20261204T064153Z|30-login-[0-9]{8}T[0-9]{6}Z)$' || true)
+if (( ${#CANDIDATES[@]} != 1 )); then
   echo 'Raíz V29/V30 anterior no reconocida; no se modificará Nginx.' >&2
   exit 1
 fi
-OLD={CANDIDATES[0]}
+OLD=${CANDIDATES[0]}
 STAMP=$(date -u +%Y%m%dT%H%M%SZ)
 DEST=/var/www/depofibra-crm-v2-real-v30-1-fluidez-$STAMP
 BACKUP=/var/backups/depofibra/v30-1-fluidez-previa-$STAMP
