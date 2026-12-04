@@ -22,9 +22,9 @@ function date(value) {
   ensure(Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0,10) === value);
   return value;
 }
-function period(value) {
+function period(value, days = 28) {
   const start = date(value?.start), end = date(value?.end);
-  ensure(Date.parse(end)-Date.parse(start) === 27 * 86400000);
+  ensure(Date.parse(end)-Date.parse(start) === (days-1) * 86400000);
   ensure(typeof value.timezone === 'string' && value.timezone.length <= 100);
   new Intl.DateTimeFormat('es-ES', {timeZone:value.timezone});
   return {start,end,timezone:value.timezone};
@@ -47,41 +47,65 @@ function rows(value, metrics, dimension, maxRows) {
     return result;
   });
 }
-function report(raw, metrics, dimension, isGA) {
+function report(raw, metrics, dimension, isGA, days = 28) {
   if (dimension && raw?.status === 'unavailable') return {status:'unavailable',rows:[]};
   ensure(raw && (!dimension || raw.status === 'ok'));
-  const r = {status:'ok',rows:rows(raw.rows,metrics,dimension,dimension?100:1)};
+  const limit = dimension === 'date' ? Math.max(100, days) : 100;
+  const r = {status:'ok',rows:rows(raw.rows,metrics,dimension,dimension?limit:1)};
   if (isGA) {
     ensure(Number.isSafeInteger(raw.rowCount) && raw.rowCount >= r.rows.length);
     r.rowCount = raw.rowCount;
     r.thresholded = raw.thresholded === true;
     r.dataLossFromOtherRow = raw.dataLossFromOtherRow === true;
   } else {
-    ensure(raw.rowLimit === 100);
-    r.rowLimit = 100;
+    ensure(raw.rowLimit === limit);
+    r.rowLimit = limit;
     r.aggregation = ['auto','byPage','byProperty'].includes(raw.aggregation) ? raw.aggregation : null;
   }
   return r;
 }
-function source(raw, property, metrics, dimensions, isGA) {
+function source(raw, property, metrics, dimensions, isGA, days = 28) {
   ensure(raw?.property === property);
+  const window = period(raw.period, days);
   const breakdowns = {};
   for (const [dimension, measures] of Object.entries(dimensions)) {
-    breakdowns[dimension] = report(raw.breakdowns?.[dimension],measures,dimension,isGA);
+    breakdowns[dimension] = report(raw.breakdowns?.[dimension],measures,dimension,isGA,days);
+    if (dimension === 'date') {
+      const keys = breakdowns[dimension].rows.map(row => row.key);
+      ensure(keys.every(key => key >= window.start && key <= window.end) && new Set(keys).size === keys.length);
+      breakdowns[dimension].rows.sort((a,b) => a.key.localeCompare(b.key));
+    }
   }
-  return {property,period:period(raw.period),totals:report(raw.totals,metrics,null,isGA),breakdowns};
+  return {property,period:window,totals:report(raw.totals,metrics,null,isGA,days),breakdowns};
 }
 export function normalizeGoogleSnapshot(raw, now = Date.now()) {
   ensure(raw?.schemaVersion === 1 && ['ok','partial'].includes(raw.status));
   ensure(typeof raw.syncedAt === 'string' && raw.syncedAt.length <= 40);
   const synced = Date.parse(raw.syncedAt);
   ensure(Number.isFinite(synced) && synced <= now+5*60*1000);
-  const ga4 = source(raw.ga4,'517173374',gaMetrics,gaDimensions,true);
-  const gsc = source(raw.gsc,'sc-domain:depofibra.com',gscMetrics,gscDimensions,false);
-  const partial = [ga4,gsc].some(s => Object.values(s.breakdowns).some(r => r.status === 'unavailable'));
-  return {schemaVersion:1,syncedAt:new Date(synced).toISOString(),
-    status:partial || raw.status === 'partial' ? 'partial' : 'ok',
-    stale:now-synced > MAX_AGE,ga4,gsc};
+  const normalizeWindow = (window,days) => {
+    ensure(window && ['ok','partial'].includes(window.status));
+    const ga4 = source(window.ga4,'517173374',gaMetrics,gaDimensions,true,days);
+    const gsc = source(window.gsc,'sc-domain:depofibra.com',gscMetrics,gscDimensions,false,days);
+    const partial = [ga4,gsc].some(s => Object.values(s.breakdowns).some(r => r.status === 'unavailable'));
+    return {status:partial || window.status === 'partial' ? 'partial' : 'ok',ga4,gsc};
+  };
+  const legacy = normalizeWindow(raw,28);
+  const result = {schemaVersion:1,syncedAt:new Date(synced).toISOString(),
+    stale:now-synced > MAX_AGE,...legacy};
+  // Legacy snapshots remain readable. Extended windows are validated independently.
+  if (raw.periods !== undefined) {
+    ensure(raw.periods && typeof raw.periods === 'object' && !Array.isArray(raw.periods));
+    const supported = ['30','90','180','365'];
+    ensure(Object.keys(raw.periods).length === supported.length);
+    result.periods = Object.fromEntries(supported.map(key => {
+      const window = normalizeWindow(raw.periods[key],Number(key));
+      ensure(window.ga4.period.end === legacy.ga4.period.end && window.gsc.period.end === legacy.gsc.period.end);
+      ensure(window.ga4.period.timezone === legacy.ga4.period.timezone && window.gsc.period.timezone === legacy.gsc.period.timezone);
+      return [key,window];
+    }));
+  }
+  return result;
 }
 export async function readGoogleSnapshot() {
   const file = await open(SNAPSHOT,constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);
