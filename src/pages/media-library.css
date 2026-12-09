@@ -1,0 +1,9 @@
+.df-media-library .df-media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}
+.df-media-grid article,.df-media-form{border:1px solid #d8e5ed;border-radius:8px;padding:12px;min-width:0;background:#fff}
+.df-media-grid article strong,.df-media-grid article p{overflow-wrap:anywhere}
+.df-media-grid article img{max-width:100%;max-height:300px;object-fit:contain;display:block;margin:auto}
+.df-media-grid article details{font-size:12px;color:#52697d}
+.df-media-form{display:grid;gap:12px;margin:12px 0}
+.df-media-error{color:#a12727}
+.df-media-library header .df-commercial-actions{margin:0}
+.df-media-library a.catalog3-outline{text-decoration:none;display:inline-flex;align-items:center}

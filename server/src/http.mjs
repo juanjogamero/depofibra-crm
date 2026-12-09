@@ -1,6 +1,7 @@
 import { readGoogleSnapshot } from './google-analytics.mjs';
 import * as accounts from './accounts.mjs';
 import { createServer } from 'node:http';
+import { handleMedia } from './media.mjs';
 import { loadWorkspace, saveWorkspace } from './workspace-store.mjs';
 import { validateOpportunity, validateChange } from './opportunities.mjs';
 import { listOpportunities, createOpportunity, updateOpportunity, isUuid } from './opportunities-store.mjs';
@@ -129,6 +130,12 @@ export function createApiServer(store, origin, {readGoogle = readGoogleSnapshot}
           return reply(res,200,await accounts.officeView(store.pool,principal));
         }
         return reply(res,404,{error:'no_encontrado'});
+      }
+      if(path==='/api/media'||path.startsWith('/api/media/')){
+        const principal=hash?await store.session(hash):null;
+        if(!principal)return reply(res,401,{error:'sin_sesion'});
+        if(principal.role!=='direccion')return reply(res,403,{error:'sin_permiso'});
+        return await handleMedia({req,res,path,pool:store.pool,principal,reply,headers:HEADERS});
       }
       // Google: lectura exclusiva de Dirección. No se accede a credenciales ni se modifica el snapshot.
       if (path === '/api/google-analytics') {
