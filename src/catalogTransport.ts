@@ -95,5 +95,6 @@ export function planCatalogImport(state:CrmState,seed:CatalogSeed){
  // No sobrescribir una tabla de portes ya configurada ni precios existentes.
  const trailerAdded=!state.transport.trailer?.length;
  const transport=trailerAdded?{...state.transport,smallRate:1.10,largeRate:1.40,distanceLimit:290,specialExtra:150,buffer:state.transport.buffer||20,trailer:seed.trailer.map(r=>({...r,base:[...r.base]}))}:state.transport;
- return {state:{...state,products,productCategories:categories,transport},added,existing,filled,newCategories,conflicts,trailerAdded};
+ const changed=added>0||filled>0||newCategories>0||trailerAdded;
+ return {state:changed?{...state,products,productCategories:categories,transport}:state,added,existing,filled,newCategories,conflicts,trailerAdded};
 }
