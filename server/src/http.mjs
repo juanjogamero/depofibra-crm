@@ -1,6 +1,7 @@
 import { readGoogleSnapshot } from './google-analytics.mjs';
 import * as accounts from './accounts.mjs';
 import { createServer } from 'node:http';
+import { handleShare, readPublicShare, publicRateLimit } from './commercial-shares.mjs';
 import { loadWorkspace, saveWorkspace } from './workspace-store.mjs';
 import { validateOpportunity, validateChange } from './opportunities.mjs';
 import { listOpportunities, createOpportunity, updateOpportunity, isUuid } from './opportunities-store.mjs';
@@ -37,6 +38,7 @@ export function createApiServer(store, origin, {readGoogle = readGoogleSnapshot}
   if (!origin || !origin.startsWith('https://')) throw new Error('CRM_ORIGIN debe ser HTTPS');
   const loginAttempts = [];
   const accountAttempts = [];
+  const allowPublicShare=publicRateLimit();
   function limitAccount(){const now=Date.now();while(accountAttempts.length&&accountAttempts[0]<now-60000)accountAttempts.shift();if(accountAttempts.length>=12)return false;accountAttempts.push(now);return true;}
   return createServer(async (req, res) => {
     try {
@@ -92,6 +94,12 @@ export function createApiServer(store, origin, {readGoogle = readGoogleSnapshot}
         const result=await accounts.redeemToken(store.pool,input);
         return reply(res,200,result,result.purpose==='verify'?{}:{'Set-Cookie':clearSessionCookie()});
       }
+      if(path==='/api/public-sheet'){
+        if(!isPost)return reply(res,405,{error:'metodo_no_permitido'},{Allow:'POST'});
+        if(!allowPublicShare())return reply(res,429,{error:'demasiadas_solicitudes'},{'Retry-After':'60'});
+        const sheet=await readPublicShare(store.pool,await jsonBody(req,1024));
+        return reply(res,sheet?200:404,sheet?{sheet}:{error:'ficha_no_disponible'},{'X-Robots-Tag':'noindex, nofollow, noarchive'});
+      }
       const cookie = readSessionCookie(req.headers.cookie);
       const hash = cookie ? tokenHash(cookie) : null;
       if (req.method === 'GET' && path === '/api/me') {
@@ -129,6 +137,12 @@ export function createApiServer(store, origin, {readGoogle = readGoogleSnapshot}
           return reply(res,200,await accounts.officeView(store.pool,principal));
         }
         return reply(res,404,{error:'no_encontrado'});
+      }
+      if(path==='/api/commercial-sheets'||path.startsWith('/api/commercial-sheets/')){
+        const principal=hash?await store.session(hash):null;
+        if(!principal)return reply(res,401,{error:'sin_sesion'});
+        if(principal.role!=='direccion')return reply(res,403,{error:'sin_permiso'});
+        return await handleShare({req,res,path,pool:store.pool,principal,reply,jsonBody});
       }
       // Google: lectura exclusiva de Dirección. No se accede a credenciales ni se modifica el snapshot.
       if (path === '/api/google-analytics') {
