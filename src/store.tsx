@@ -1,3 +1,4 @@
+import {planCatalogImport,type CatalogSeed} from './catalogTransport';
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
 import { ApiError } from '../secure/api';
 import { emptyRealState, loadRealWorkspace, saveRealWorkspace, type RealIdentity } from './real-workspace';
@@ -28,6 +29,7 @@ type ContextValue = {
   addInternalNote: (item: Pick<InternalNote, 'title'|'body'|'category'>) => void;
   updateInternalNote: (id:string, patch:Partial<Pick<InternalNote,'title'|'body'|'category'|'pinned'>>) => void;
   deleteInternalNote: (id:string) => void;
+  importCatalog: (seed: CatalogSeed) => void;
   addProduct: (item: Omit<Product, 'id'>) => void;
   updateProduct: (id: string, patch: Partial<Omit<Product, 'id'>>) => void;
   addProductCategory: (category: ProductCategory) => void;
@@ -383,6 +385,7 @@ export function CrmProvider({ children, realIdentity }: {
       internalNotes:(d.internalNotes||[]).map(n=>n.id===id?{...n,...patch,updatedAt:new Date().toISOString()}:n)
     })),
     deleteInternalNote: (id:string) => setData(d => ({...d,internalNotes:(d.internalNotes||[]).filter(n=>n.id!==id)})),
+    importCatalog: (seed: CatalogSeed) => setData(d=>planCatalogImport(d,seed).state),
     addProduct: (item: Omit<Product, 'id'>) => setData(d => ({ ...d,
       products: [{ ...item, id: uid('PR') }, ...d.products] })),
     updateProduct: (id: string, patch: Partial<Omit<Product, 'id'>>) => setData(d => ({
