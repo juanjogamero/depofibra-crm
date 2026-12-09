@@ -1,0 +1,15 @@
+.df-public-sheet{min-height:100vh;background:#eaf2fb;padding:24px 12px;color:#172f46;font:400 14px/1.6 Inter,sans-serif}
+.df-sheet-document{box-sizing:border-box;max-width:780px;margin:12px auto;padding:24px;background:white;border:1px solid #d8e5ed;border-radius:12px;color:#172f46;overflow-wrap:anywhere}
+.df-sheet-document header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #d8e5ed;padding-bottom:16px;margin-bottom:20px}
+.df-sheet-document header img{max-width:160px;width:42%;height:auto}.df-sheet-document header span{font-size:12px;color:#52697d}
+.df-sheet-document h1{font:700 26px/1.25 "Plus Jakarta Sans",sans-serif;color:#002d59;margin:0 0 8px}
+.df-sheet-document h2{font:700 16px/1.4 "Plus Jakarta Sans",sans-serif;margin:20px 0 8px}
+.df-sheet-capacity{font-size:18px;color:#01488e;font-weight:600}.df-sheet-description{white-space:pre-wrap}
+.df-sheet-images{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;margin:16px 0}
+.df-sheet-images figure{margin:0}.df-sheet-images img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#f0f6fa;border-radius:8px}.df-sheet-images figcaption{font-size:11px;color:#52697d}
+.df-sheet-document dl{margin:0}.df-sheet-document dl div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #d8e5ed}.df-sheet-document dd{margin:0;font-weight:600}
+.df-sheet-document ul{padding-left:22px}.df-sheet-price{margin:20px 0;padding:16px;background:#eaf2fb;border-radius:8px;display:grid;gap:4px}.df-sheet-price strong{font:700 26px/1.3 "Plus Jakarta Sans",sans-serif;color:#01488e}.df-sheet-price span,.df-sheet-note{font-size:12px;color:#52697d}
+.df-sheet-link{display:block;text-align:center;padding:12px;background:#01488e;color:white!important;border-radius:8px;text-decoration:none;margin-top:16px}
+.df-share-admin form{display:grid;gap:12px}.df-share-admin textarea{width:100%;min-width:0;box-sizing:border-box;border:1px solid #d8e5ed;border-radius:8px;padding:10px;font:400 14px/1.5 Inter,sans-serif}
+.df-share-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:12px}.df-share-choices label{padding:10px;border:1px solid #d8e5ed;border-radius:8px;font-size:12px}.df-share-choices img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#f0f6fa}.df-share-result{margin:16px 0;padding:12px;background:#eaf2fb;border-radius:8px}
+@media(max-width:600px){.df-sheet-document{padding:16px}.df-public-sheet{padding:12px 8px}.df-sheet-document h1{font-size:22px}}
