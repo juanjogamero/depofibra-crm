@@ -272,13 +272,13 @@ export default function CatalogManager(){
      </div>
      <div className="catalog3-table-scroll" role="region" aria-label="Productos y precios" tabIndex={0}>
       <table className="catalog3-table">
-       <thead><tr><th>REF. INTERNA</th><th>PRODUCTO</th><th>PRECIO DE VENTA</th><th>ESTADO</th></tr></thead>
+       <thead><tr><th>CAPACIDAD / VARIANTE</th><th>PRODUCTO Y MEDIDAS</th><th>PRECIO DE VENTA</th><th>ESTADO</th></tr></thead>
        <tbody>{visibleProducts.map(p=><tr key={p.id} className="catalog3-product-row"
         tabIndex={0} role="button" aria-label={'Editar '+(p.name||selected.name)+' · '+catalogCapacity(p)+(catalogDimensions(p)?' · '+catalogDimensions(p):'')}
         onClick={()=>startProduct(p)}
         onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();startProduct(p)}}}>
-        <td className="catalog3-ref">{p.id}</td>
-        <td><strong>{p.name||selected.name}</strong><small>{catalogCapacity(p)} · {catalogDimensions(p)||'Medidas pendientes'}</small></td>
+        <td><strong>{catalogCapacity(p)}</strong></td>
+        <td><strong>{p.name||selected.name}</strong><small>{catalogDimensions(p)||'Medidas pendientes'}</small></td>
         <td className={p.salePriceConfigured?'catalog3-price':'catalog3-muted-price'}>{priceText(p)}</td>
         <td><span className={'catalog3-status'+(p.active?' is-active':'')}>
          <i/>{p.active?'Activo':'Inactivo'}</span></td>
