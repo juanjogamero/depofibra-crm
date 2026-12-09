@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+import ts from 'typescript';
+const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
+const load=(path,require=()=>{throw Error('unexpected import')})=>{const exports={};runInNewContext(ts.transpileModule(read(path),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{exports,require});return exports;};
+const transport=load('src/catalogTransport.ts');
+const {areaKey,confirmedPrice,estimateArea,localDiameter}=load('src/commercialTools.ts',name=>{assert.equal(name,'./catalogTransport');return transport});
+const t={smallRate:1.1,largeRate:1.4,distanceLimit:290,buffer:20,specialExtra:150};
+const row={destination:'Prueba',base:[100,200,300,400,600,800,1000,1360],increase:15};
+test('V39: precios no confirmados no se muestran como oferta',()=>{assert.equal(confirmedPrice({price:850}),null);assert.equal(confirmedPrice({price:0,salePriceConfigured:true}),null);assert.equal(confirmedPrice({price:850,salePriceConfigured:true}),850)});
+test('V39: tramos 2 y 3 m, incremento una vez, recargo opcional',()=>{assert.equal(estimateArea(t,undefined,row,1650,null,false,true).total,230);assert.equal(estimateArea(t,undefined,row,2500,null,true,true).total,495);assert.equal(estimateArea(t,undefined,row,14000,null,false,true),null)});
+test('V39: distancias sin inventar, intervalo de diámetro y límite por km',()=>{const p={diameterMm:1700};assert.equal(estimateArea(t,p,row,2500,null,false,false),null);assert.equal(estimateArea(t,p,row,2500,100,false,false).total,130);assert.equal(estimateArea(t,p,row,2500,290,false,false).total,339);assert.equal(estimateArea(t,p,row,2500,291,false,false).total,345);assert.equal(estimateArea(t,p,undefined,2500,291,false,false),null);assert.equal(localDiameter({diameterMm:2700}),null);assert.equal(estimateArea(t,{diameterMm:2700},row,2500,100,false,false),null)});
+test('V39: equivalencias explícitas, no inferir destino ambiguo',()=>{assert.equal(areaKey('Gerona'),areaKey('Girona'));assert.notEqual(areaKey('Murcia / Alicante'),areaKey('Murcia'));});
+test('V39: herramientas opcionales sin escritura o publicación de datos',()=>{const s=read('src/pages/CommercialTools.tsx');assert.ok(s.includes('No crea oportunidades'));assert.ok(!/localStorage|fetch\(|saveRealWorkspace|updateProduct\(/.test(s));assert.ok(read('src/pages/CatalogManager.tsx').includes('<ProductComparison'));assert.ok(read('src/pages/TransportRouteCalculator.tsx').includes('<TransportTariffMap'));});

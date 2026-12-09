@@ -3,6 +3,7 @@ import {useRef,useState,type FormEvent} from 'react';
 import {Check,CheckCircle2,ChevronDown,Copy,ExternalLink,Info,LoaderCircle,MapPin,RotateCcw,Route,Truck} from 'lucide-react';
 import {decimal,type TransportSettings,type Product} from '../domain';
 import {trailerQuote,validTrailer} from '../catalogTransport';
+import {TransportTariffMap} from './CommercialTools';
 import {calculateGoogleRoute,googleRouteUrl,ORIGIN} from './googleTransportRoutes';
 
 import {readKey,readRememberedKey,saveKey,rememberKey,forgetKey} from './browserMapsKey';
@@ -245,5 +246,6 @@ export default function TransportRouteCalculator({tariffs,products=[]}:{tariffs:
    </aside>
   </div>
  </section>
+ <TransportTariffMap tariffs={tariffs} products={products}/>
  </>;
 }
