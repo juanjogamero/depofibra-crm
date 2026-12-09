@@ -589,7 +589,7 @@ export function QuoteNew(){
  const [sent,setSent]=useState(false);
  const [validUntil,setValidUntil]=useState('');
  const available=data.products.filter(p=>p.active).slice().sort((a,b)=>a.family.localeCompare(b.family,'es')
-  ||a.name.localeCompare(b.name,'es')
+  ||(a.categoryId||'').localeCompare(b.categoryId||'','es')
   ||compareCatalogProducts(a,b));
  const categories=(data.productCategories||[]).filter(cat=>available.some(p=>p.categoryId===cat.id)).slice().sort((a,b)=>a.name.localeCompare(b.name,'es'));
  const setLine=(id:string,patch:Partial<QuoteDraftItem>)=>
