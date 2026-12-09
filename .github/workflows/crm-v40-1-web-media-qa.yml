@@ -1,0 +1,27 @@
+name: CRM V40.1 biblioteca web - QA frontend
+on:
+  pull_request:
+    branches:
+      - feat/crm-v39-herramientas-comerciales-20261209
+  push:
+    branches:
+      - feat/crm-v40-1-biblioteca-web-20261209
+permissions:
+  contents: read
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: bash -n deploy/vps/install-atmosfera-v32.sh
+      - run: npm install --ignore-scripts --include=optional --no-audit --no-fund
+      - run: |
+          if ! node -e "require('@rollup/rollup-linux-x64-gnu')"; then
+            ROLLUP_VERSION=$(node -p "require('./node_modules/rollup/package.json').version")
+            npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund "@rollup/rollup-linux-x64-gnu@$ROLLUP_VERSION"
+          fi
+      - run: npm run check && npm run test:unit && npm run build:real
