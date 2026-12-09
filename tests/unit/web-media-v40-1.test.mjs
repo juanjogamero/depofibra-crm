@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+import ts from 'typescript';
+const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
+const manifest=JSON.parse(read('src/webMediaManifest.json'));
+const exports={};
+runInNewContext(ts.transpileModule(read('src/webMedia.ts'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText,{exports,require:name=>{assert.equal(name,'./webMediaManifest.json');return manifest}});
+test('V40.1: 36 unique own-domain assets and explicit reference scopes',()=>{assert.equal(manifest.length,36);assert.equal(new Set(manifest.map(m=>m.path)).size,36);for(const m of manifest){assert.match(m.path,/^\/images\/[a-z0-9/-]+\.(webp|svg)$/);assert.ok(['family','web-model'].includes(m.scope));assert.equal(new URL(exports.imageUrl(m)).origin,'https://depofibra.com');assert.ok(exports.sourceUrl(m));}assert.equal(exports.imageUrl({path:'/unlisted'}),null);assert.equal(manifest.filter(m=>m.kind==='diagram').length,5);});
+test('V40.1: family mapping explicit, no inference for unknown category or exact capacity',()=>{assert.equal(exports.galleryForCategory('Depósitos verticales base plana').length,8);assert.equal(exports.galleryForCategory('Depósito horizontal con cunas').length,4);assert.equal(exports.galleryForCategory('Fosas de oxidación total').length,1);assert.equal(exports.galleryForCategory('Piscinas').length,12);assert.equal(exports.galleryForCategory('No existe').length,0);assert.ok(exports.galleryForCategory('Depósito vertical base plana').every(m=>m.scope==='family'));});
+test('V40.1: direct img, lazy and no API upload or file storage',()=>{const ui=read('src/pages/WebMediaLibrary.tsx');assert.match(ui,/loading="lazy"/);assert.match(ui,/referrerPolicy="no-referrer"/);assert.ok(!/fetch\(|localStorage|\/api\/|type="file"|base64/.test(ui));assert.ok(read('src/pages/CatalogManager.tsx').includes('<WebMediaLibrary'));assert.ok(read('deploy/vps/install-atmosfera-v32.sh').includes('URLS_WEB_VERIFICADAS_36_SIN_DESCARGA'));});
