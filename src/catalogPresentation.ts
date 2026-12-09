@@ -1,6 +1,6 @@
 import type {Product} from './domain';
 
-const locale=new Intl.NumberFormat('es-ES',{maximumFractionDigits:3});
+const locale=new Intl.NumberFormat('es-ES',{minimumFractionDigits:2,maximumFractionDigits:3});
 const litresFormat=new Intl.NumberFormat('es-ES',{maximumFractionDigits:3,useGrouping:true});
 const valid=(n:number|undefined):n is number=>typeof n==='number'&&Number.isFinite(n)&&n>0;
 const litresPattern=/^\s*(\d+(?:[.\s]\d{3})*(?:,\d+)?)\s*(?:litros?|l)\b/i;
