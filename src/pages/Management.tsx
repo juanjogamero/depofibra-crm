@@ -286,7 +286,7 @@ function TariffsEditor(){
     {Boolean(edit.trailer?.length)&&<div className="transport-fast-tariff-grid settings-tariff-grid">
       <Field label="Destino · tabla de tráiler"><select value={tariffDestination} onChange={e=>setTariffDestination(e.target.value)}><option value="">Selecciona un destino</option>{edit.trailer?.map(r=><option key={r.destination}>{r.destination}</option>)}</select></Field>
       {currentTrailer&&<><Field label="Incremento sobre base (%)"><input type="number" min="0" max="1000" step=".1" value={currentTrailer.increase} onChange={e=>patchTrailer({increase:Number(e.target.value)})}/></Field>
-      {BANDS_MM.map((mm,i)=><Field key={mm} label={'Base '+(mm/1000).toLocaleString('es-ES')+' m · €'}><input type="number" min="0" max="100000" step=".01" value={currentTrailer.base[i]} onChange={e=>patchTrailer({base:currentTrailer.base.map((v,j)=>i===j?Number(e.target.value):v)})}/></Field>)}</>}
+      {BANDS_MM.map((mm,i)=><Field key={mm} label={'Base '+(mm/1000).toLocaleString('es-ES')+' m · €'}><input type="number" min=".01" max="100000" step=".01" value={currentTrailer.base[i]} onChange={e=>patchTrailer({base:currentTrailer.base.map((v,j)=>i===j?Number(e.target.value):v)})}/></Field>)}</>}
     </div>}
     <div className="settings-actions"><Button disabled={!valid} onClick={()=>{updateTransport(edit);setSaved(true)}}><Check size={16}/>{realMode?'Guardar parámetros en el servidor':'Guardar parámetros locales'}</Button>
       <Link to="/transporte" className="settings-inline-link">Ir a la calculadora <ArrowRight size={15}/></Link></div>
