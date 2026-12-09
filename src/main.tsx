@@ -4,6 +4,7 @@ import { HashRouter } from 'react-router-dom';
 import { CrmProvider } from './store';
 import App from './App';
 import RealGate from './RealGate';
+import PublicCommercialSheet from './pages/PublicCommercialSheet';
 import './styles.css';
 import './corporate.css';
 import './sidebar-reference.css';
@@ -77,12 +78,13 @@ import './crm-phone-v28.css';
 import './crm-atmosphere-v32.css';
 import './crm-refinamiento-v37.css';
 
+const publicSheetRoute=import.meta.env.VITE_APP_MODE==='real'&&window.location.hash.startsWith('#/ficha/');
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <HashRouter>
+    {publicSheetRoute?<PublicCommercialSheet/>:<HashRouter>
       {import.meta.env.VITE_APP_MODE === 'real'
         ? <RealGate />
         : <CrmProvider><App /></CrmProvider>}
-    </HashRouter>
+    </HashRouter>}
   </React.StrictMode>
 );

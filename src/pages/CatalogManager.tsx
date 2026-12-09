@@ -8,6 +8,7 @@ import {decimal,uid,type AttributeAnswerType,type CatalogAttribute,type Product,
 import {Modal} from '../ui';
 import {ProductComparison} from './CommercialTools';
 import WebMediaLibrary from './WebMediaLibrary';
+import CommercialSheets from './CommercialSheets';
 
 type Mode='categories'|'products'|'attributes';
 type Editor='category'|'attribute'|'product'|null;
@@ -38,6 +39,7 @@ export default function CatalogManager(){
  const [mode,setMode]=useState<Mode>('products');
  const [comparisonOpen,setComparisonOpen]=useState(false);
  const [mediaOpen,setMediaOpen]=useState(false);
+ const [sheetsOpen,setSheetsOpen]=useState(false);
  const [query,setQuery]=useState('');
  const [editor,setEditor]=useState<Editor>(null);
  const [editingCategoryId,setEditingCategoryId]=useState('');
@@ -192,7 +194,7 @@ export default function CatalogManager(){
   <div className="df-tools-canvas">
   <header className="catalog3-heading">
    <div><h1>Catálogo</h1><p>Organiza las categorías, productos y precios para preparar presupuestos.</p></div>
-   <div className="catalog3-heading-actions"><button type="button" className="catalog3-outline" aria-expanded={mediaOpen} onClick={()=>{setMediaOpen(v=>!v);setComparisonOpen(false)}}>{mediaOpen?'Cerrar biblioteca':'Biblioteca multimedia'}</button><button type="button" className="catalog3-outline" aria-expanded={comparisonOpen} onClick={()=>{setComparisonOpen(v=>!v);setMediaOpen(false)}}>{comparisonOpen?'Cerrar comparador':'Comparar productos'}</button><Link to="/presupuestos/nuevo" className="catalog3-link">Preparar presupuesto <ChevronRight size={16}/></Link></div>
+   <div className="catalog3-heading-actions">{role==='direccion'&&import.meta.env.VITE_APP_MODE==='real'&&<button type="button" className="catalog3-outline" aria-expanded={sheetsOpen} onClick={()=>{setSheetsOpen(v=>!v);setMediaOpen(false);setComparisonOpen(false)}}>{sheetsOpen?'Cerrar fichas':'Compartir ficha comercial'}</button>}<button type="button" className="catalog3-outline" aria-expanded={mediaOpen} onClick={()=>{setMediaOpen(v=>!v);setComparisonOpen(false);setSheetsOpen(false)}}>{mediaOpen?'Cerrar biblioteca':'Biblioteca multimedia'}</button><button type="button" className="catalog3-outline" aria-expanded={comparisonOpen} onClick={()=>{setComparisonOpen(v=>!v);setMediaOpen(false);setSheetsOpen(false)}}>{comparisonOpen?'Cerrar comparador':'Comparar productos'}</button><Link to="/presupuestos/nuevo" className="catalog3-link">Preparar presupuesto <ChevronRight size={16}/></Link></div>
   </header>
   {role==='direccion'&&<details className="catalog3-attribute-quick">
    <summary>Importar catálogo y tarifas privadas</summary>
@@ -207,6 +209,7 @@ export default function CatalogManager(){
     {savePending&&<p role="status">Guardando en el CRM…</p>}{storageError&&<p role="alert">{storageError}</p>}
    </div>
   </details>}
+  {sheetsOpen&&<CommercialSheets products={data.products} categories={categories} initialCategory={selected?.id||''} onClose={()=>setSheetsOpen(false)}/>}
   {mediaOpen&&<WebMediaLibrary categories={categories} initialCategory={selected?.id||''} onClose={()=>setMediaOpen(false)}/>}
   {comparisonOpen&&<ProductComparison products={data.products} categories={categories} initialCategory={selected?.id||''} onClose={()=>setComparisonOpen(false)}/>}
   <nav className="catalog3-tabs" aria-label="Secciones del catálogo">
