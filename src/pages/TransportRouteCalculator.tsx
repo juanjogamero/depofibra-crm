@@ -1,3 +1,4 @@
+import {catalogProductLabel,compareCatalogProducts} from '../catalogPresentation';
 import {useRef,useState,type FormEvent} from 'react';
 import {Check,CheckCircle2,ChevronDown,Copy,ExternalLink,Info,LoaderCircle,MapPin,RotateCcw,Route,Truck} from 'lucide-react';
 import {decimal,type TransportSettings,type Product} from '../domain';
@@ -92,7 +93,7 @@ export default function TransportRouteCalculator({tariffs,products=[]}:{tariffs:
    'DEPOFIBRA · Estimación interna de transporte',
    'Ruta de referencia: '+ORIGIN+' → '+target,
    'Distancia de ida: '+formatKm(km)+' km'+(route?' (Google Maps)':' (introducción manual)'),
-   ...(product?['Producto: '+product.name+' · '+product.capacity]:[]),
+   ...(product?['Producto: '+product.name+' · '+catalogProductLabel(product)]:[]),
    ...(tooFar&&shared?['Tráiler · '+tariffDestination+' · '+formatLength(mm/1000)+' m ocupados → tramo '+formatLength(shared.band/1000)+' m','Base: '+decimal(shared.base),'Incremento '+row?.increase+' %: '+decimal(shared.increase)]:[
    'Diámetro: '+(diameter==='small'?'hasta 2,45 m':'desde 3,00 m'),
    'Cálculo: '+formatKm(km)+' km × '+decimal(rate)+'/km',
@@ -170,7 +171,7 @@ export default function TransportRouteCalculator({tariffs,products=[]}:{tariffs:
     <label className="transport-fast-field"><span>Producto del catálogo</span>
       <select value={productId} onChange={e=>chooseProduct(e.target.value)}><option value="">Carga manual / sin producto</option>
        {[...new Set(products.filter(p=>p.active).map(p=>p.name))].sort((a,b)=>a.localeCompare(b,'es')).map(name=><optgroup key={name} label={name}>
-        {products.filter(p=>p.active&&p.name===name).slice().sort((a,b)=>a.capacity.localeCompare(b.capacity,'es',{numeric:true})).map(p=><option key={p.id} value={p.id}>{p.capacity}{p.lengthMm?' · '+formatLength(p.lengthMm/1000)+' m de largo':''}</option>)}
+        {products.filter(p=>p.active&&p.name===name).slice().sort(compareCatalogProducts).map(p=><option key={p.id} value={p.id}>{catalogProductLabel(p)}</option>)}
        </optgroup>)}
       </select>
       {product&&<small>Medidas nominales del catálogo: {product.lengthMm?formatLength(product.lengthMm/1000)+' m de largo':'longitud pendiente'}{product.diameterMm?' · Ø '+formatLength(product.diameterMm/1000)+' m':''}. Confirma medidas reales y disposición de carga.</small>}
