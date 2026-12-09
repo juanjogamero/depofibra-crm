@@ -3,9 +3,7 @@ import {Check,CheckCircle2,ChevronDown,Copy,ExternalLink,Info,LoaderCircle,MapPi
 import {decimal,type TransportSettings} from '../domain';
 import {calculateGoogleRoute,googleRouteUrl,ORIGIN} from './googleTransportRoutes';
 
-const STORAGE_KEY='depofibra-browser-maps-key';
-const readKey=()=>{try{return sessionStorage.getItem(STORAGE_KEY)||''}catch{return ''}};
-const saveKey=(key:string)=>{try{if(key)sessionStorage.setItem(STORAGE_KEY,key);else sessionStorage.removeItem(STORAGE_KEY)}catch{/* No storage available */}};
+import {readKey,readRememberedKey,saveKey,rememberKey,forgetKey} from './browserMapsKey';
 const formatKm=(value:number)=>new Intl.NumberFormat('es-ES',{maximumFractionDigits:1}).format(value);
 type CalculatedRoute={km:number;minutes:number|null;destination:string};
 
@@ -17,12 +15,15 @@ export default function TransportRouteCalculator({tariffs}:{tariffs:TransportSet
  const [special,setSpecial]=useState(false);
  const [apiKey,setApiKey]=useState(readKey);
  const [showApiKey,setShowApiKey]=useState(false);
+ const [rememberedKey,setRememberedKey]=useState(readRememberedKey);
+ const [keyNotice,setKeyNotice]=useState('');
  const [route,setRoute]=useState<CalculatedRoute|null>(null);
  const [busy,setBusy]=useState(false);
  const [error,setError]=useState('');
  const [copied,setCopied]=useState(false);
  const requestId=useRef(0);
 
+ const keyRemembered=Boolean(apiKey.trim())&&apiKey.trim()===rememberedKey;
  const target=destination.trim()?destination.trim()+', '+country:'';
  const km=kilometres.trim()?Number(kilometres.replace(',','.')):NaN;
  const validKm=Number.isFinite(km)&&km>0&&km<=20000;
@@ -88,14 +89,29 @@ export default function TransportRouteCalculator({tariffs}:{tariffs:TransportSet
  <section className="transport-maps-standalone" aria-label="Configuración de Google Maps">
   <div className="transport-fast-bottom">
    <button type="button" className="transport-fast-key-trigger" aria-expanded={showApiKey} aria-controls="transport-maps-api-panel"
-    onClick={()=>setShowApiKey(v=>!v)}>Configurar Google Maps <ChevronDown size={15} className={showApiKey?'turned':''}/></button>
+    onClick={()=>setShowApiKey(v=>!v)}>Configurar Google Maps{keyRemembered?' · Clave guardada':''} <ChevronDown size={15} className={showApiKey?'turned':''}/></button>
   </div>
   {showApiKey&&<div className="transport-fast-key-panel" id="transport-maps-api-panel">
    <label className="transport-fast-field" htmlFor="transport-fast-key"><span>Clave API de Google Maps para navegador</span>
     <input id="transport-fast-key" type="password" autoComplete="off" value={apiKey}
-     placeholder="Clave restringida al dominio del CRM" onChange={e=>{invalidate(Boolean(route));setApiKey(e.target.value);saveKey(e.target.value)}}/>
+     placeholder="Clave restringida al dominio del CRM" onChange={e=>{invalidate(Boolean(route));setApiKey(e.target.value);saveKey(e.target.value);setKeyNotice('')}}/>
    </label>
-   <p>Se guarda únicamente en la sesión de esta pestaña. Para rutas automáticas se requieren Maps JavaScript API y Routes API, facturación habilitada y clave restringida por dominio. Google puede aplicar cargos.</p>
+   <div className="transport-fast-route-actions">
+    <button type="button" className="transport-fast-primary" disabled={!apiKey.trim()||keyRemembered} onClick={()=>{
+     const value=apiKey.trim();
+     if(rememberKey(value)){
+      setApiKey(value);setRememberedKey(value);setKeyNotice('Clave guardada en este navegador. No tendrás que volver a introducirla al cerrar la pestaña.');
+     }else setKeyNotice('El navegador no ha permitido guardarla permanentemente. Revisa sus permisos de almacenamiento.');
+    }}><Check size={16}/>Guardar en este navegador</button>
+    <button type="button" className="transport-fast-clear" disabled={!apiKey&&!rememberedKey} onClick={()=>{
+     invalidate(Boolean(route));
+     const removed=forgetKey();
+     setApiKey('');setRememberedKey(readRememberedKey());
+     setKeyNotice(removed?'Clave olvidada en este navegador.':'No se ha podido confirmar el borrado. Revisa los datos del sitio en el navegador.');
+    }}><RotateCcw size={15}/>Olvidar clave</button>
+   </div>
+   <p role="status">{keyNotice||(keyRemembered?'Clave recordada en este navegador.':'Sin guardar permanentemente, solo se conserva en esta pestaña.')}</p>
+   <p>Guarda únicamente una clave de navegador restringida a panel.depofibra.com y a Maps JavaScript API y Routes API. No guardes claves de servidor ni uses esta opción en equipos compartidos. Google puede aplicar cargos; se requiere facturación habilitada.</p>
    <a href="https://developers.google.com/maps/documentation/javascript/routes/start" target="_blank" rel="noopener noreferrer">Documentación oficial <ExternalLink size={13}/></a>
    <p className="transport-fast-key-info">Casariche es únicamente la referencia comercial; la ruta por carretera no garantiza acceso a camiones.</p>
    <p className="transport-fast-attribution">Las distancias automáticas se consultan con <span translate="no">Google Maps</span> solo al pulsar «Obtener kilómetros».</p>
