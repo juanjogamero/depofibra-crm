@@ -1,21 +1,21 @@
 #!/usr/bin/env bash
-# V37.2: Clave Maps recordada, conserva V31.1 y login V30.4.
+# V38: Catálogo y transporte en tráiler, conserva V31.1 y login V30.4.
 set -Eeuo pipefail
 HERE=$(cd -- "$(dirname -- "$0")" && pwd)
 SOURCE=$(cd -- "$HERE/../.." && pwd)
 CONF=/etc/nginx/sites-available/depofibra-panel
-# Admitir únicamente las raíces de las versiones conocidas V30.2 a V37.2.
+# Admitir únicamente las raíces de las versiones conocidas V30.2 a V38.
 sudo -v
 mapfile -t ROOTS < <(sudo sed -nE 's/^[[:space:]]*root[[:space:]]+([^;[:space:]]+);[[:space:]]*$/\1/p' "$CONF")
-mapfile -t CANDIDATES < <(printf '%s\n' "${ROOTS[@]}" | grep -E '^/var/www/depofibra-crm-v2-real-v(30-2-gradient-20261204T073652Z|30-3-fullscreen-[0-9]{8}T[0-9]{6}Z|30-4-welcome-[0-9]{8}T[0-9]{6}Z|31-dashboard-[0-9]{8}T[0-9]{6}Z|31-1-water-[0-9]{8}T[0-9]{6}Z|32-atmosfera-[0-9]{8}T[0-9]{6}Z|32-1-bruma-[0-9]{8}T[0-9]{6}Z|32-2-corporativo-[0-9]{8}T[0-9]{6}Z|33-glass-[0-9]{8}T[0-9]{6}Z|33-1-glass-visible-[0-9]{8}T[0-9]{6}Z|34-corporativo-neutro-[0-9]{8}T[0-9]{6}Z|34-1-bruma-neutra-[0-9]{8}T[0-9]{6}Z|34-2-bruma-equilibrada-[0-9]{8}T[0-9]{6}Z|35-cabecera-integrada-[0-9]{8}T[0-9]{6}Z|35-1-fondo-blanco-[0-9]{8}T[0-9]{6}Z|35-2-blanco-visible-[0-9]{8}T[0-9]{6}Z|36-google-periodos-[0-9]{8}T[0-9]{6}Z|37-refinamiento-corporativo-[0-9]{8}T[0-9]{6}Z|37-1-listados-alineados-[0-9]{8}T[0-9]{6}Z|37-2-maps-key-[0-9]{8}T[0-9]{6}Z)$' || true)
+mapfile -t CANDIDATES < <(printf '%s\n' "${ROOTS[@]}" | grep -E '^/var/www/depofibra-crm-v2-real-v(30-2-gradient-20261204T073652Z|30-3-fullscreen-[0-9]{8}T[0-9]{6}Z|30-4-welcome-[0-9]{8}T[0-9]{6}Z|31-dashboard-[0-9]{8}T[0-9]{6}Z|31-1-water-[0-9]{8}T[0-9]{6}Z|32-atmosfera-[0-9]{8}T[0-9]{6}Z|32-1-bruma-[0-9]{8}T[0-9]{6}Z|32-2-corporativo-[0-9]{8}T[0-9]{6}Z|33-glass-[0-9]{8}T[0-9]{6}Z|33-1-glass-visible-[0-9]{8}T[0-9]{6}Z|34-corporativo-neutro-[0-9]{8}T[0-9]{6}Z|34-1-bruma-neutra-[0-9]{8}T[0-9]{6}Z|34-2-bruma-equilibrada-[0-9]{8}T[0-9]{6}Z|35-cabecera-integrada-[0-9]{8}T[0-9]{6}Z|35-1-fondo-blanco-[0-9]{8}T[0-9]{6}Z|35-2-blanco-visible-[0-9]{8}T[0-9]{6}Z|36-google-periodos-[0-9]{8}T[0-9]{6}Z|37-refinamiento-corporativo-[0-9]{8}T[0-9]{6}Z|37-1-listados-alineados-[0-9]{8}T[0-9]{6}Z|37-2-maps-key-[0-9]{8}T[0-9]{6}Z|38-catalogo-trailer-[0-9]{8}T[0-9]{6}Z)$' || true)
 if (( ${#CANDIDATES[@]} != 1 )); then
-  echo 'Raíz V30.2/V30.3/V30.4/V31/V31.1/V32/V32.1/V32.2/V33/V33.1/V34/V34.1/V34.2/V35/V35.1/V35.2/V36/V37/V37.1/V37.2 no reconocida; no se modificará Nginx.' >&2
+  echo 'Raíz V30.2/V30.3/V30.4/V31/V31.1/V32/V32.1/V32.2/V33/V33.1/V34/V34.1/V34.2/V35/V35.1/V35.2/V36/V37/V37.1/V37.2/V38 no reconocida; no se modificará Nginx.' >&2
   exit 1
 fi
 OLD=${CANDIDATES[0]}
 STAMP=$(date -u +%Y%m%dT%H%M%SZ)
-DEST=/var/www/depofibra-crm-v2-real-v37-2-maps-key-$STAMP
-BACKUP=/var/backups/depofibra/v37-2-maps-key-previa-$STAMP
+DEST=/var/www/depofibra-crm-v2-real-v38-catalogo-trailer-$STAMP
+BACKUP=/var/backups/depofibra/v38-catalogo-trailer-previa-$STAMP
 CHANGED=0
 cleanup() {
   rc=$?
@@ -74,7 +74,7 @@ npm run build:real
 mapfile -t ASSETS < <(grep -oE '/assets/[^" ]+\.(js|css)' dist-real/index.html | sort -u)
 (( ${#ASSETS[@]} > 0 ))
 guard
-read -r -p 'Compilación y pruebas correctas. ¿Activar clave Maps recordada V37.2 (incluye V31.1 y login V30.4)? Escribe SI: ' APPROVAL
+read -r -p 'Compilación y pruebas correctas. ¿Activar catálogo y tráiler V38 (incluye V31.1 y login V30.4)? Escribe SI: ' APPROVAL
 [[ "$APPROVAL" == SI ]]
 guard
 sudo test ! -e "$DEST"
@@ -100,5 +100,5 @@ for asset in "${ASSETS[@]}"; do "${CURL[@]}" -fsS "$URL$asset" >/dev/null; done
 health
 sudo grep -Fq 'limit_req zone=depofibra_auth_v30 burst=4 nodelay;' "$CONF"
 CHANGED=0
-printf '\nFRONTEND_MAPS_CLAVE_V37_2_ACTIVADA\nCommit: %s\nFrontend: %s\nCopia Nginx: %s/nginx.conf\n' "$(git rev-parse HEAD)" "$DEST" "$BACKUP"
-echo 'Pendiente comprobar alineación de Oportunidades, Clientes y Pedidos en escritorio/móvil; sin registrar clientes reales.'
+printf '\nFRONTEND_CATALOGO_TRAILER_V38_ACTIVADO\nCommit: %s\nFrontend: %s\nCopia Nginx: %s/nginx.conf\n' "$(git rev-parse HEAD)" "$DEST" "$BACKUP"
+echo 'Entra como Dirección e importa el archivo privado desde Catálogo. Comprueba sincronización, recarga y verifica referencias y tarifas. El instalador no modifica PostgreSQL.'
