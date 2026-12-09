@@ -6,6 +6,7 @@ import {ArrowLeft,Check,ChevronRight,Info,Plus,Search,Settings2,X} from 'lucide-
 import {useCrm} from '../store';
 import {decimal,uid,type AttributeAnswerType,type CatalogAttribute,type Product,type ProductCategory} from '../domain';
 import {Modal} from '../ui';
+import {ProductComparison} from './CommercialTools';
 
 type Mode='categories'|'products'|'attributes';
 type Editor='category'|'attribute'|'product'|null;
@@ -34,6 +35,7 @@ export default function CatalogManager(){
  const categories=data.productCategories||[];
  const [selectedId,setSelectedId]=useState(categories[0]?.id||'');
  const [mode,setMode]=useState<Mode>('products');
+ const [comparisonOpen,setComparisonOpen]=useState(false);
  const [query,setQuery]=useState('');
  const [editor,setEditor]=useState<Editor>(null);
  const [editingCategoryId,setEditingCategoryId]=useState('');
@@ -188,7 +190,7 @@ export default function CatalogManager(){
   <div className="df-tools-canvas">
   <header className="catalog3-heading">
    <div><h1>Catálogo</h1><p>Organiza las categorías, productos y precios para preparar presupuestos.</p></div>
-   <Link to="/presupuestos/nuevo" className="catalog3-link">Preparar presupuesto <ChevronRight size={16}/></Link>
+   <div className="catalog3-heading-actions"><button type="button" className="catalog3-outline" aria-expanded={comparisonOpen} onClick={()=>setComparisonOpen(v=>!v)}>{comparisonOpen?'Cerrar comparador':'Comparar productos'}</button><Link to="/presupuestos/nuevo" className="catalog3-link">Preparar presupuesto <ChevronRight size={16}/></Link></div>
   </header>
   {role==='direccion'&&<details className="catalog3-attribute-quick">
    <summary>Importar catálogo y tarifas privadas</summary>
@@ -203,6 +205,7 @@ export default function CatalogManager(){
     {savePending&&<p role="status">Guardando en el CRM…</p>}{storageError&&<p role="alert">{storageError}</p>}
    </div>
   </details>}
+  {comparisonOpen&&<ProductComparison products={data.products} categories={categories} initialCategory={selected?.id||''} onClose={()=>setComparisonOpen(false)}/>}
   <nav className="catalog3-tabs" aria-label="Secciones del catálogo">
    <button type="button" aria-current={mode==='categories'?'page':undefined} className={mode==='categories'?'is-active':''} onClick={openCategories}>Categorías</button>
    <button type="button" aria-current={mode==='products'?'page':undefined} className={mode==='products'?'is-active':''} onClick={()=>{setQuery('');setMode('products');}}>Productos</button>
