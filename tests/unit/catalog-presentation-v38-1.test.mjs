@@ -38,7 +38,9 @@ test('V38.1: piscinas por longitud real; fosas por litros sin sumar habitantes',
 test('V38.1: catálogo, calculadora y selector de presupuestos comparten el orden; no se reescriben los productos',()=>{
  const catalog=read('src/pages/CatalogManager.tsx'),calc=read('src/pages/TransportRouteCalculator.tsx'),sales=read('src/pages/Sales.tsx');
  assert.ok(catalog.includes('.sort(compareCatalogProducts)'));
- assert.ok(catalog.includes('catalogCapacity(p)} · {catalogDimensions(p)'));
+ assert.ok(catalog.includes('<td><strong>{catalogCapacity(p)}</strong></td>'));
+ assert.ok(catalog.includes("{catalogDimensions(p)||'Medidas pendientes'}"));
+ assert.ok(catalog.includes("editingProduct?.id||'Se asigna al guardar'"));
  assert.ok(calc.includes('.sort(compareCatalogProducts)'));
  assert.ok(calc.includes('catalogProductLabel(p)'));
  assert.ok(sales.includes('||compareCatalogProducts(a,b)'));
