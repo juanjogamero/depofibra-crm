@@ -1,3 +1,4 @@
+import {catalogProductLabel,compareCatalogProducts} from '../catalogPresentation';
 import { useState, useEffect, useRef, type FormEvent } from 'react';
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowRight, CalendarDays, Check, CheckCircle2, ChevronDown, ChevronRight, CircleAlert, Download, FileText, Filter, LayoutGrid, List, MoreHorizontal, MapPin, Package, Plus, Search, Shield, Truck, ExternalLink, X, Pencil, Trash2, RotateCcw, Archive, ClipboardCheck } from 'lucide-react';
@@ -589,8 +590,8 @@ export function QuoteNew(){
  const [validUntil,setValidUntil]=useState('');
  const available=data.products.filter(p=>p.active).slice().sort((a,b)=>a.family.localeCompare(b.family,'es')
   ||a.name.localeCompare(b.name,'es')
-  ||(Number(a.capacity.replace(/[^\d]/g,''))||0)-(Number(b.capacity.replace(/[^\d]/g,''))||0));
- const categories=(data.productCategories||[]).filter(cat=>available.some(p=>p.categoryId===cat.id));
+  ||compareCatalogProducts(a,b));
+ const categories=(data.productCategories||[]).filter(cat=>available.some(p=>p.categoryId===cat.id)).slice().sort((a,b)=>a.name.localeCompare(b.name,'es'));
  const setLine=(id:string,patch:Partial<QuoteDraftItem>)=>
    setLines(previous=>previous.map(line=>line.id===id?{...line,...patch}:line));
  const addLine=(kind:QuoteItemKind)=>setLines(previous=>[...previous,newQuoteDraft(kind)]);
@@ -668,9 +669,9 @@ export function QuoteNew(){
              <select value={line.productId} onChange={e=>chooseCatalog(line.id,e.target.value)}>
               <option value="">Producto introducido manualmente</option>
               {categories.map(cat=><optgroup key={cat.id} label={cat.name}>
-                {available.filter(p=>p.categoryId===cat.id).map(p=><option key={p.id} value={p.id}>{p.name} · {p.capacity}{p.salePriceConfigured?' · '+decimal(p.price):' · Precio sin verificar'}</option>)}
+                {available.filter(p=>p.categoryId===cat.id).map(p=><option key={p.id} value={p.id}>{p.name} · {catalogProductLabel(p)}{p.salePriceConfigured?' · '+decimal(p.price):' · Precio sin verificar'}</option>)}
               </optgroup>)}
-              {available.filter(p=>!categories.some(cat=>cat.id===p.categoryId)).map(p=><option key={p.id} value={p.id}>{p.name} · {p.capacity}</option>)}
+              {available.filter(p=>!categories.some(cat=>cat.id===p.categoryId)).map(p=><option key={p.id} value={p.id}>{p.name} · {catalogProductLabel(p)}</option>)}
              </select></Field>}
            <div className="crm-quote-line-description"><Field label="Descripción">
              <input required value={line.description} onChange={e=>setLine(line.id,{description:e.target.value,productId:''})} placeholder={line.kind==='product'?'Depósito vertical 10.000 L':line.kind==='service'?'Revestimiento alimentario':'Concepto cobrado al cliente'}/>
