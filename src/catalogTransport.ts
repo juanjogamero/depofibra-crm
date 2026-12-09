@@ -12,8 +12,8 @@ const clean=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowe
 const aliases:Record<string,string[]>={
  vasos:['Vasos','Depósitos tipo vaso','Depósitos de poliéster tipo vaso'],
  vertical:['Verticales base plana','Depósitos verticales base plana','Depósito vertical base plana','Depósitos verticales de base plana','Depósitos de poliéster verticales de base plana'],
- enterrable:['Horizontales enterrables','Depósitos horizontales enterrables','Depósito horizontal enterrable','Depósitos horizontales para enterrar','Depósitos de poliéster horizontales enterrables'],
- cunas:['Horizontales cunas','Depósitos horizontales con cunas','Depósito horizontal con cunas','Depósitos horizontales con patas cuna','Depósitos de poliéster horizontales con cunas'],
+ enterrable:['Horizontales enterrables','Depósitos horizontales enterrables','Depósito horizontal enterrable','Depósitos horizontales para enterrar','Depósitos de poliéster horizontales enterrables','Depósitos de poliéster horizontales para enterrar'],
+ cunas:['Horizontales cunas','Depósitos horizontales con cunas','Depósito horizontal con cunas','Depósitos horizontales con patas cuna','Depósitos de poliéster horizontales con cunas','Depósitos de poliéster horizontales con patas cuna','Depósitos horizontales con patas'],
  cuba:['Cubas cisternas','Cubas y cisternas','Cuba / cisterna','Cubas'],
  piscina:['Piscinas'],
  filtro:['Fosas filtro','Fosas sépticas con filtro','Fosa séptica con filtro'],
@@ -23,7 +23,7 @@ const isRecord=(x:unknown):x is Record<string,unknown>=>!!x&&typeof x==='object'
 const string=(v:unknown,max=200):v is string=>typeof v==='string'&&v.trim().length>0&&v.length<=max;
 const number=(v:unknown,max:number):v is number=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=max;
 export function validTrailerRow(x:unknown):x is TrailerRate{
- return isRecord(x)&&string(x.destination,80)&&Array.isArray(x.base)&&x.base.length===8&&x.base.every(v=>number(v,100000))&&number(x.increase,1000);
+ return isRecord(x)&&string(x.destination,80)&&Array.isArray(x.base)&&x.base.length===8&&x.base.every(v=>number(v,100000)&&v>0)&&number(x.increase,1000);
 }
 export function validTrailer(rows:unknown):rows is TrailerRate[]{
  return Array.isArray(rows)&&rows.length>0&&rows.length<=100&&rows.every(validTrailerRow)&&new Set(rows.map(r=>clean(r.destination))).size===rows.length;
@@ -41,7 +41,11 @@ export function parseCatalogSeed(x:unknown):CatalogSeed{
  if(!cats.every(c=>isRecord(c)&&string(c.key,40)&&Object.hasOwn(aliases,c.key)&&string(c.name,120)&&string(c.family,100))||new Set(cats.map(c=>c.key)).size!==cats.length)throw Error('Categorías inválidas o duplicadas.');
  const keys=new Set(cats.map(c=>c.key));
  if(!x.products.every(p=>isRecord(p)&&string(p.id,100)&&/^DF-[A-Z0-9-]+$/.test(p.id)&&string(p.categoryKey,40)&&keys.has(p.categoryKey)&&string(p.name,120)&&string(p.capacity,120)&&typeof p.description==='string'&&p.description.length<=200&&dimensions.every(k=>p[k]===undefined||(number(p[k],100000)&&Number.isInteger(p[k])&&(p[k] as number)>0)))||new Set(x.products.map(p=>p.id)).size!==x.products.length)throw Error('Referencias inválidas o duplicadas.');
- return x as unknown as CatalogSeed;
+ const seed=x as unknown as CatalogSeed;
+ return {schema:seed.schema,categories:seed.categories.map(c=>({key:c.key,name:c.name,family:c.family})),
+  products:seed.products.map(p=>({id:p.id,categoryKey:p.categoryKey,name:p.name,capacity:p.capacity,description:p.description,
+   diameterMm:p.diameterMm,lengthMm:p.lengthMm,widthMm:p.widthMm,heightMm:p.heightMm})),
+  trailer:seed.trailer.map(r=>({destination:r.destination,base:[...r.base],increase:r.increase}))};
 }
 const capKey=(v:string)=>clean(v.split('·')[0]);
 /** A single workspace mutation; preserve existing prices, attributes and all other business data. */
@@ -69,6 +73,12 @@ export function planCatalogImport(state:CrmState,seed:CatalogSeed){
   const match=same.length===1?same[0]:matchingDims.length===1?matchingDims[0]:undefined;
   if(match){existing++;continue;}
   const ambiguous=candidates.filter(q=>q.lengthMm===undefined||q.diameterMm===undefined&&p.diameterMm!==undefined);
+  const knownDescription=ambiguous.filter(q=>q.description&&p.description&&clean(q.description)===clean(p.description));
+  if(knownDescription.length===1&&dimensions.every(k=>knownDescription[0][k]===undefined||p[k]===undefined||knownDescription[0][k]===p[k])){
+   const old=knownDescription[0],next={...old};
+   for(const k of dimensions)if(next[k]===undefined&&p[k]!==undefined)next[k]=p[k];
+   products[products.indexOf(old)]=next;filled++;existing++;continue;
+  }
   const variants=seed.products.filter(q=>q.categoryKey===p.categoryKey&&capKey(q.capacity)===capKey(p.capacity));
   if(ambiguous.length){
    if(ambiguous.length===1&&candidates.length===1&&variants.length===1&&dimensions.every(k=>ambiguous[0][k]===undefined||p[k]===undefined||ambiguous[0][k]===p[k])){
