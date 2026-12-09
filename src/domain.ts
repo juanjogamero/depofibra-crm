@@ -134,8 +134,11 @@ export type Product = {
   /** Optional for legacy CRM products; populated by catalog migration without losing existing data. */
   categoryId?: string;
   description?: string;
+  /** Dimensiones nominales editables; no equivalen a dimensiones de carga verificadas. */
+  diameterMm?: number; lengthMm?: number; widthMm?: number; heightMm?: number;
 };
-export type TransportSettings = { smallRate: number; largeRate: number; buffer: number; distanceLimit: number; specialExtra: number };
+export type TrailerRate = { destination: string; base: number[]; increase: number };
+export type TransportSettings = { smallRate: number; largeRate: number; buffer: number; distanceLimit: number; specialExtra: number; trailer?: TrailerRate[] };
 export type CrmState = {
   opportunities: Opportunity[]; quotes: Quote[]; customers: Customer[]; orders: Order[];
   tasks: Task[]; products: Product[]; transport: TransportSettings;
