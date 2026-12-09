@@ -11,7 +11,7 @@ const text=(x,max,empty=false)=>typeof x==='string'&&x.length<=max&&(empty||x.tr
 const positive=n=>typeof n==='number'&&Number.isFinite(n)&&n>0;
 const keys=['diameterMm','lengthMm','widthMm','heightMm'];
 export function validateShareInput(x){
- if(!obj(x)||Object.keys(x).sort().join(',')!=='capacity,days,description,dimensions,equipment,images,includePrice,productId,title,verified'||!text(x.productId,120)||!text(x.title,140)||!text(x.capacity,100,true)||!text(x.description,1200,true)||!Array.isArray(x.equipment)||x.equipment.length>12||!x.equipment.every(v=>text(v,160))||!Array.isArray(x.images)||x.images.length>6||!x.images.every(v=>text(v,240))||new Set(x.images).size!==x.images.length||!Array.isArray(x.dimensions)||!x.dimensions.every(v=>keys.includes(v))||new Set(x.dimensions).size!==x.dimensions.length||typeof x.includePrice!=='boolean'||x.verified!==true||![1,7,15,30].includes(x.days))throw fail(400);
+ if(!obj(x)||Object.keys(x).sort().join(',')!=='capacity,days,description,dimensions,equipment,expected,images,includePrice,productId,title,verified'||!obj(x.expected)||Object.keys(x.expected).sort().join(',')!=='dimensions,price'||!Array.isArray(x.expected.dimensions)||!text(x.productId,120)||!text(x.title,140)||!text(x.capacity,100,true)||!text(x.description,1200,true)||!Array.isArray(x.equipment)||x.equipment.length>12||!x.equipment.every(v=>text(v,160))||!Array.isArray(x.images)||x.images.length>6||!x.images.every(v=>text(v,240))||new Set(x.images).size!==x.images.length||!Array.isArray(x.dimensions)||!x.dimensions.every(v=>keys.includes(v))||new Set(x.dimensions).size!==x.dimensions.length||typeof x.includePrice!=='boolean'||x.verified!==true||![1,7,15,30].includes(x.days))throw fail(400);
  return x;
 }
 export function buildSnapshot(state,input){
@@ -28,6 +28,7 @@ export function buildSnapshot(state,input){
  const dimensions=x.dimensions.map(key=>{if(!positive(p[key])||p[key]>1000000)throw fail(400);return {key,mm:p[key]};});
  let price=null;
  if(x.includePrice){if(p.salePriceConfigured!==true||!positive(p.price)||p.price>10000000)throw fail(400);price=Math.round(p.price*100)/100;}
+ if(JSON.stringify(x.expected.dimensions)!==JSON.stringify(dimensions)||x.expected.price!==price)throw fail(409);
  return {title:x.title.trim(),capacity:x.capacity.trim(),description:x.description.trim(),equipment:x.equipment.map(v=>v.trim()),dimensions,images,price};
 }
 export function publicRateLimit(max=120,windowMs=60000,clock=Date.now){
