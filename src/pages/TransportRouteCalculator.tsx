@@ -6,6 +6,7 @@ import {calculateGoogleRoute,googleRouteUrl,ORIGIN} from './googleTransportRoute
 
 import {readKey,readRememberedKey,saveKey,rememberKey,forgetKey} from './browserMapsKey';
 const formatKm=(value:number)=>new Intl.NumberFormat('es-ES',{maximumFractionDigits:1}).format(value);
+const formatLength=(value:number)=>new Intl.NumberFormat('es-ES',{maximumFractionDigits:3}).format(value);
 type CalculatedRoute={km:number;minutes:number|null;destination:string};
 
 export default function TransportRouteCalculator({tariffs,products=[]}:{tariffs:TransportSettings;products?:Product[]}){
@@ -24,7 +25,7 @@ export default function TransportRouteCalculator({tariffs,products=[]}:{tariffs:
   setProductId(id);setCopied(false);
   const p=products.find(x=>x.id===id);
   setLoadMetres(p?.lengthMm?String(p.lengthMm/1000):'');
-  const mm=p?.diameterMm??p?.widthMm;
+  const mm=p?.diameterMm;
   setDiameterConfirmed(!id||Boolean(mm&&(mm<=2450||mm>=3000)));
   if(mm&&(mm<=2450||mm>=3000))setDiameter(mm<=2450?'small':'large');
  };
@@ -47,7 +48,7 @@ export default function TransportRouteCalculator({tariffs,products=[]}:{tariffs:
  const validRate=Number.isFinite(rate)&&rate>0;
  const adjustment=tariffs.buffer;
  const surcharge=special?tariffs.specialExtra:0;
- const mm=loadMetres.trim()?Math.round(Number(loadMetres.replace(',','.'))*1000):NaN;
+ const mm=loadMetres.trim()?Math.ceil(Number(loadMetres.replace(',','.'))*1000-1e-8):NaN;
  const row=trailerRows.find(r=>r.destination===tariffDestination);
  const shared=tooFar&&country==='España'?trailerQuote(row,mm,surcharge):null;
  const estimate=tooFar?(shared?.total??NaN):validKm&&validRate&&diameterConfirmed?km*rate+adjustment+surcharge:NaN;
@@ -92,7 +93,7 @@ export default function TransportRouteCalculator({tariffs,products=[]}:{tariffs:
    'Ruta de referencia: '+ORIGIN+' → '+target,
    'Distancia de ida: '+formatKm(km)+' km'+(route?' (Google Maps)':' (introducción manual)'),
    ...(product?['Producto: '+product.name+' · '+product.capacity]:[]),
-   ...(tooFar&&shared?['Tráiler · '+tariffDestination+' · '+formatKm(mm/1000)+' m ocupados → tramo '+formatKm(shared.band/1000)+' m','Base: '+decimal(shared.base),'Incremento '+row?.increase+' %: '+decimal(shared.increase)]:[
+   ...(tooFar&&shared?['Tráiler · '+tariffDestination+' · '+formatLength(mm/1000)+' m ocupados → tramo '+formatLength(shared.band/1000)+' m','Base: '+decimal(shared.base),'Incremento '+row?.increase+' %: '+decimal(shared.increase)]:[
    'Diámetro: '+(diameter==='small'?'hasta 2,45 m':'desde 3,00 m'),
    'Cálculo: '+formatKm(km)+' km × '+decimal(rate)+'/km',
    'Ajuste: '+decimal(adjustment)]),
@@ -168,9 +169,11 @@ export default function TransportRouteCalculator({tariffs,products=[]}:{tariffs:
     <div className="transport-fast-step-label"><span>02</span><strong>Condiciones de la carga</strong></div>
     <label className="transport-fast-field"><span>Producto del catálogo</span>
       <select value={productId} onChange={e=>chooseProduct(e.target.value)}><option value="">Carga manual / sin producto</option>
-       {products.filter(p=>p.active).map(p=><option key={p.id} value={p.id}>{p.name} · {p.capacity}{p.lengthMm?' · '+formatKm(p.lengthMm/1000)+' m':''}</option>)}
+       {[...new Set(products.filter(p=>p.active).map(p=>p.name))].sort((a,b)=>a.localeCompare(b,'es')).map(name=><optgroup key={name} label={name}>
+        {products.filter(p=>p.active&&p.name===name).slice().sort((a,b)=>a.capacity.localeCompare(b.capacity,'es',{numeric:true})).map(p=><option key={p.id} value={p.id}>{p.capacity}{p.lengthMm?' · '+formatLength(p.lengthMm/1000)+' m de largo':''}</option>)}
+       </optgroup>)}
       </select>
-      {product&&<small>Medidas nominales del catálogo: {product.lengthMm?formatKm(product.lengthMm/1000)+' m de largo':'longitud pendiente'}{product.diameterMm?' · Ø '+formatKm(product.diameterMm/1000)+' m':''}. Confirma medidas reales y disposición de carga.</small>}
+      {product&&<small>Medidas nominales del catálogo: {product.lengthMm?formatLength(product.lengthMm/1000)+' m de largo':'longitud pendiente'}{product.diameterMm?' · Ø '+formatLength(product.diameterMm/1000)+' m':''}. Confirma medidas reales y disposición de carga.</small>}
     </label>
     <div className="transport-fast-inputs">
      <label className="transport-fast-field transport-fast-km">
@@ -216,13 +219,13 @@ export default function TransportRouteCalculator({tariffs,products=[]}:{tariffs:
      {!validKm?'Introduce un destino y obtén los kilómetros, o escríbelos manualmente.'
       :tooFar?(shared?'Tarifa de tráiler calculada por destino y tramo superior.':country!=='España'?'Portugal no está incluido en la tabla. Consulta el porte.':!trailerRows.length?'Importa primero las tarifas privadas desde Catálogo.':!row?'Selecciona el destino de tarifa.':'Confirma los metros ocupados (hasta 13,60 m).')
       :!validRate?'Configura primero la tarifa correspondiente al diámetro seleccionado.'
-      :'Coste calculado con los parámetros internos guardados.'}
+      :!diameterConfirmed?'Confirma el diámetro antes de calcular.':'Coste calculado con los parámetros internos guardados.'}
     </p>
     <div className="transport-fast-breakdown">
      <div><span>Recorrido (ida)</span><strong>{validKm?formatKm(km)+' km':'—'}</strong></div>
      {tooFar?<>
       <div><span>Modalidad</span><strong>Tráiler compartido</strong></div>
-      <div><span>Tramo de carga</span><strong>{shared?formatKm(shared.band/1000)+' m':'—'}</strong></div>
+      <div><span>Tramo de carga</span><strong>{shared?formatLength(shared.band/1000)+' m':'—'}</strong></div>
       <div><span>Tarifa base</span><strong>{shared?decimal(shared.base):'—'}</strong></div>
       <div><span>Incremento {row?row.increase+' %':''}</span><strong>{shared?decimal(shared.increase):'—'}</strong></div>
      </>:<>
