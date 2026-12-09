@@ -1,3 +1,4 @@
+import {parseCatalogSeed,planCatalogImport,type CatalogSeed} from '../catalogTransport';
 import {useEffect,useMemo,useState,type FormEvent} from 'react';
 import {Link} from 'react-router-dom';
 import {ArrowLeft,Check,ChevronRight,Info,Plus,Search,Settings2,X} from 'lucide-react';
@@ -28,7 +29,7 @@ const responseValues=(a:CatalogAttribute)=>a.responseType==='single'||a.response
  :a.value||'Sin valor definido';
 
 export default function CatalogManager(){
- const {data,addProduct,updateProduct,addProductCategory,updateProductCategory}=useCrm();
+ const {data,addProduct,updateProduct,addProductCategory,updateProductCategory,importCatalog,storageError,savePending,role}=useCrm();
  const categories=data.productCategories||[];
  const [selectedId,setSelectedId]=useState(categories[0]?.id||'');
  const [mode,setMode]=useState<Mode>('products');
@@ -42,6 +43,29 @@ export default function CatalogManager(){
  const [productName,setProductName]=useState('');
  const [capacity,setCapacity]=useState('');
  const [price,setPrice]=useState('');
+ const [lengthMm,setLengthMm]=useState('');
+ const [diameterMm,setDiameterMm]=useState('');
+ const [widthMm,setWidthMm]=useState('');
+ const [heightMm,setHeightMm]=useState('');
+ const [seed,setSeed]=useState<CatalogSeed|null>(null);
+ const [importNotice,setImportNotice]=useState('');
+ const [importError,setImportError]=useState('');
+ const plan=useMemo(()=>seed?planCatalogImport(data,seed):null,[data,seed]);
+ const readImport=async(file:File|undefined)=>{
+  setSeed(null);setImportError('');setImportNotice('');
+  if(!file)return;
+  try{
+   if(file.size>500000)throw Error('El archivo supera el límite de importación.');
+   setSeed(parseCatalogSeed(JSON.parse(await file.text())));
+  }catch(e){setImportError(e instanceof Error?e.message:'No se pudo leer el archivo.');}
+ };
+ const confirmImport=()=>{
+  if(!seed||!plan||savePending||storageError||role!=='direccion')return;
+  if(!window.confirm('Añadir '+plan.added+' productos sin precio y '+plan.newCategories+' categorías. Se conservarán los registros existentes; los conflictos se omitirán. ¿Continuar?'))return;
+  importCatalog(seed);
+  setImportNotice('Importación solicitada: '+plan.added+' nuevas referencias, '+plan.existing+' conservadas, '+plan.filled+' medidas completadas. '+plan.conflicts.length+' incidencias omitidas. Comprueba la sincronización y recarga para verificar.');
+  setSeed(null);
+ };
  const [description,setDescription]=useState('');
  const [active,setActive]=useState(true);
  const [priceTouched,setPriceTouched]=useState(false);
@@ -85,6 +109,8 @@ export default function CatalogManager(){
   setCapacity(p?.capacity||'');
   setDescription(p?.description||'');
   setPrice(p&&p.price>0?String(p.price):'');
+  setLengthMm(p?.lengthMm?String(p.lengthMm):'');setDiameterMm(p?.diameterMm?String(p.diameterMm):'');
+  setWidthMm(p?.widthMm?String(p.widthMm):'');setHeightMm(p?.heightMm?String(p.heightMm):'');
   setPriceTouched(false);setConfirmPreviousPrice(false);
   setActive(p?.active??true);setError('');setEditor('product');
  };
@@ -120,10 +146,13 @@ export default function CatalogManager(){
   if(price!==''&&(!Number.isFinite(Number(price))||Number(price)<0)){
    setError('El precio no es válido.');return;
   }
+  if([lengthMm,diameterMm,widthMm,heightMm].some(v=>v!==''&&(!Number.isInteger(Number(v))||Number(v)<=0||Number(v)>100000))){setError('Las dimensiones deben ser milímetros enteros positivos.');return;}
   const amount=price===''?0:Number(price);
   const verified=amount>0&&Boolean(editingProduct?.salePriceConfigured||priceTouched||confirmPreviousPrice);
   const item={name:productName.trim(),description:description.slice(0,200),family:selected.family,
-   categoryId:selected.id,capacity:capacity.trim(),price:amount,active,salePriceConfigured:verified};
+   categoryId:selected.id,capacity:capacity.trim(),price:amount,active,salePriceConfigured:verified,
+   lengthMm:lengthMm?Number(lengthMm):undefined,diameterMm:diameterMm?Number(diameterMm):undefined,
+   widthMm:widthMm?Number(widthMm):undefined,heightMm:heightMm?Number(heightMm):undefined};
   if(editingProductId)updateProduct(editingProductId,item);
   else addProduct(item);
   setEditor(null);
@@ -160,6 +189,19 @@ export default function CatalogManager(){
    <div><h1>Catálogo</h1><p>Organiza las categorías, productos y precios para preparar presupuestos.</p></div>
    <Link to="/presupuestos/nuevo" className="catalog3-link">Preparar presupuesto <ChevronRight size={16}/></Link>
   </header>
+  {role==='direccion'&&<details className="catalog3-attribute-quick">
+   <summary>Importar catálogo y tarifas privadas</summary>
+   <div className="catalog3-modal-form">
+    <p>Selecciona el archivo de carga preparado para Depofibra. Se añaden referencias sin precio; no se sustituyen precios, categorías ni tarifas de tráiler existentes.</p>
+    <label>Archivo JSON privado<input type="file" accept=".json,application/json" onChange={e=>{void readImport(e.target.files?.[0]);e.target.value=''}} disabled={savePending||Boolean(storageError)}/></label>
+    {importError&&<p role="alert">{importError}</p>}
+    {plan&&<div><p>{plan.added} productos nuevos · {plan.existing} existentes · {plan.filled} medidas a completar · {plan.newCategories} categorías nuevas. {plan.trailerAdded?'Se incorporará la tabla de tráiler y los parámetros 290 km / 1,10 / 1,40 / 150 €.':'Se conserva la tabla de tráiler existente.'}</p>
+     {plan.conflicts.length>0&&<details><summary>{plan.conflicts.length} incidencias que no se modificarán</summary><ul>{plan.conflicts.map((c,i)=><li key={i}>{c}</li>)}</ul></details>}
+     <button type="button" className="catalog3-primary" disabled={savePending||Boolean(storageError)} onClick={confirmImport}>Importar todas las referencias</button></div>}
+    {importNotice&&<p role="status">{importNotice}</p>}
+    {savePending&&<p role="status">Guardando en el CRM…</p>}{storageError&&<p role="alert">{storageError}</p>}
+   </div>
+  </details>}
   <nav className="catalog3-tabs" aria-label="Secciones del catálogo">
    <button type="button" aria-current={mode==='categories'?'page':undefined} className={mode==='categories'?'is-active':''} onClick={openCategories}>Categorías</button>
    <button type="button" aria-current={mode==='products'?'page':undefined} className={mode==='products'?'is-active':''} onClick={()=>{setQuery('');setMode('products');}}>Productos</button>
@@ -327,6 +369,11 @@ export default function CatalogManager(){
       <label>En nuevos presupuestos<select value={active?'active':'inactive'} onChange={e=>setActive(e.target.value==='active')}>
        <option value="active">Activo, se ofrece</option><option value="inactive">Inactivo, no se ofrece</option>
       </select></label>
+      <label>Longitud nominal (mm)<input type="number" min="1" max="100000" step="1" value={lengthMm} onChange={e=>setLengthMm(e.target.value)} placeholder="Sin medida"/></label>
+      <label>Diámetro nominal (mm)<input type="number" min="1" max="100000" step="1" value={diameterMm} onChange={e=>setDiameterMm(e.target.value)} placeholder="Sin medida"/></label>
+      <label>Ancho (mm)<input type="number" min="1" max="100000" step="1" value={widthMm} onChange={e=>setWidthMm(e.target.value)} placeholder="Sin medida"/></label>
+      <label>Alto (mm)<input type="number" min="1" max="100000" step="1" value={heightMm} onChange={e=>setHeightMm(e.target.value)} placeholder="Sin medida"/></label>
+      <small>Medidas nominales; confirma la disposición real de carga y salientes antes de cotizar.</small>
       <label>Descripción corta<textarea rows={4} maxLength={200} value={description} onChange={e=>setDescription(e.target.value)}/><small>Hasta 200 caracteres. Es información interna de apoyo.</small></label>
       <label>Precio de venta orientativo (sin IVA) · €<input type="number" min="0" step=".01" value={price}
        onChange={e=>{setPrice(e.target.value);setPriceTouched(true)}} placeholder="Sin precio configurado"/>
