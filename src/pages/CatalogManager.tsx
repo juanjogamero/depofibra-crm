@@ -1,3 +1,4 @@
+import {catalogCapacity,catalogDimensions,compareCatalogProducts} from '../catalogPresentation';
 import {parseCatalogSeed,planCatalogImport,type CatalogSeed} from '../catalogTransport';
 import {useEffect,useMemo,useState,type FormEvent} from 'react';
 import {Link} from 'react-router-dom';
@@ -80,8 +81,8 @@ export default function CatalogManager(){
  const selectedProducts=useMemo(()=>data.products.filter(p=>p.categoryId===selected?.id),[data.products,selected?.id]);
  const visibleProducts=useMemo(()=>{
   const q=query.trim().toLocaleLowerCase('es-ES');
-  return selectedProducts.filter(p=>!q||[p.id,p.name,p.description||'',p.capacity].join(' ').toLocaleLowerCase('es-ES').includes(q))
-   .slice().sort((a,b)=>a.capacity.localeCompare(b.capacity,'es',{numeric:true}));
+  return selectedProducts.filter(p=>!q||[p.id,p.name,p.description||'',p.capacity,catalogCapacity(p),catalogDimensions(p)].join(' ').toLocaleLowerCase('es-ES').includes(q))
+   .slice().sort(compareCatalogProducts);
  },[selectedProducts,query]);
  const visibleCategories=useMemo(()=>{
   const q=query.trim().toLocaleLowerCase('es-ES');
@@ -271,13 +272,13 @@ export default function CatalogManager(){
      </div>
      <div className="catalog3-table-scroll" role="region" aria-label="Productos y precios" tabIndex={0}>
       <table className="catalog3-table">
-       <thead><tr><th>REF.</th><th>PRODUCTO</th><th>PRECIO DE VENTA</th><th>ESTADO</th></tr></thead>
+       <thead><tr><th>REF. INTERNA</th><th>PRODUCTO</th><th>PRECIO DE VENTA</th><th>ESTADO</th></tr></thead>
        <tbody>{visibleProducts.map(p=><tr key={p.id} className="catalog3-product-row"
-        tabIndex={0} role="button" aria-label={'Editar '+(p.name||selected.name)+' · '+p.capacity}
+        tabIndex={0} role="button" aria-label={'Editar '+(p.name||selected.name)+' · '+catalogCapacity(p)+(catalogDimensions(p)?' · '+catalogDimensions(p):'')}
         onClick={()=>startProduct(p)}
         onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();startProduct(p)}}}>
         <td className="catalog3-ref">{p.id}</td>
-        <td><strong>{p.name||selected.name}</strong><small>{p.capacity}{p.description?' · '+p.description:''}</small></td>
+        <td><strong>{p.name||selected.name}</strong><small>{catalogCapacity(p)} · {catalogDimensions(p)||'Medidas pendientes'}</small></td>
         <td className={p.salePriceConfigured?'catalog3-price':'catalog3-muted-price'}>{priceText(p)}</td>
         <td><span className={'catalog3-status'+(p.active?' is-active':'')}>
          <i/>{p.active?'Activo':'Inactivo'}</span></td>
