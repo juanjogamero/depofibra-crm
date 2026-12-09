@@ -6,7 +6,9 @@ import {createApiServer} from '../src/http.mjs';
 import {makeSession} from '../src/security.mjs';
 import {emptyWorkspace} from '../src/workspace-store.mjs';
 const origin='https://crm.example.test';
-test('V40 PG: store separate bytes, private preview/download, archive/restore and exact model binding',{skip:!process.env.TEST_ADMIN_DATABASE_URL||!process.env.CRM_DATABASE_URL},async()=>{
+test('V40 PG: store separate bytes, private preview/download, archive/restore and exact model binding',{skip:process.env.NODE_ENV!=='test'||process.env.CRM_INTEGRATION_TEST!=='1'||!process.env.TEST_ADMIN_DATABASE_URL||!process.env.CRM_DATABASE_URL},async()=>{
+ const adminUrl=new URL(process.env.TEST_ADMIN_DATABASE_URL);
+ assert.ok(['127.0.0.1','localhost'].includes(adminUrl.hostname)&&adminUrl.pathname==='/depofibra_crm_v2'&&adminUrl.username==='postgres');
  const admin=new pg.Pool({connectionString:process.env.TEST_ADMIN_DATABASE_URL});
  const db=new Database({testConnectionString:process.env.CRM_DATABASE_URL});
  let server,dirId,officeId;
@@ -32,5 +34,5 @@ test('V40 PG: store separate bytes, private preview/download, archive/restore an
  assert.equal((await call(p+'/archive',dir,'POST')).status,200);assert.equal((await call(p+'/preview')).status,404);assert.equal((await call(p+'/restore',dir,'POST')).status,200);
  assert.equal((await call(p+'/download')).status,200);
  assert.equal(Number((await admin.query('SELECT version FROM crm.business_workspace WHERE workspace_id=1')).rows[0].version),1);
- }finally{if(server)await new Promise(r=>server.close(r));await admin.query('DELETE FROM crm.media_assets');await admin.query('DELETE FROM crm.business_workspace WHERE workspace_id=1 AND updated_by=$1',[dirId||null]);await admin.query('DELETE FROM crm.users WHERE id=ANY($1::uuid[])',[[dirId,officeId].filter(Boolean)]);await db.close();await admin.end();}
+ }finally{if(server)await new Promise(r=>server.close(r));if(dirId)await admin.query('DELETE FROM crm.media_assets WHERE created_by=$1',[dirId]);if(dirId)await admin.query('DELETE FROM crm.business_workspace WHERE workspace_id=1 AND updated_by=$1',[dirId]);if(dirId||officeId)await admin.query('DELETE FROM crm.users WHERE id=ANY($1::uuid[])',[[dirId,officeId].filter(Boolean)]);await db.close();await admin.end();}
 });
