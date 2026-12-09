@@ -6,7 +6,7 @@ import {createApiServer} from '../src/http.mjs';
 import {makeSession,tokenHash} from '../src/security.mjs';
 import {emptyWorkspace} from '../src/workspace-store.mjs';
 const origin='https://crm.example.test';
-test('V41 PostgreSQL: create, hash-only, expire, revoke, roles, no workspace changes',{skip:process.env.NODE_ENV!=='test'||process.env.CRM_INTEGRATION_TEST!=='1'||!process.env.TEST_ADMIN_DATABASE_URL||!process.env.CRM_DATABASE_URL},async()=>{
+test('V41 PostgreSQL: create, hash-only, expire, revoke, roles, no workspace changes',{skip:process.env.CRM_V41_INTEGRATION_TEST!=='1'||process.env.NODE_ENV!=='test'||process.env.CRM_INTEGRATION_TEST!=='1'||!process.env.TEST_ADMIN_DATABASE_URL||!process.env.CRM_DATABASE_URL},async()=>{
  const u=new URL(process.env.TEST_ADMIN_DATABASE_URL);assert.ok(['127.0.0.1','localhost'].includes(u.hostname)&&u.pathname==='/depofibra_crm_v2'&&u.username==='postgres');
  const admin=new pg.Pool({connectionString:process.env.TEST_ADMIN_DATABASE_URL});const db=new Database({testConnectionString:process.env.CRM_DATABASE_URL});
  let server,dirId,officeId;

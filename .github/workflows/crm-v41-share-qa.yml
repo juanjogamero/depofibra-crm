@@ -28,6 +28,7 @@ jobs:
       PGPASSWORD: ci_synthetic_not_for_vps
       NODE_ENV: test
       CRM_INTEGRATION_TEST: '1'
+      CRM_V41_INTEGRATION_TEST: '1'
       TEST_ADMIN_DATABASE_URL: postgresql://postgres:ci_synthetic_not_for_vps@127.0.0.1:5432/depofibra_crm_v2
       CRM_DATABASE_URL: postgresql://depofibra_v2_api:ci_synthetic_not_for_vps@127.0.0.1:5432/depofibra_crm_v2
     steps:
@@ -52,6 +53,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: bash -n deploy/vps/install-v41-fichas.sh
       - run: npm install --ignore-scripts --include=optional --no-audit --no-fund
       - run: |
           if ! node -e "require('@rollup/rollup-linux-x64-gnu')"; then
