@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+import path from 'node:path';
+const dir='dist-real';
+let html=fs.readFileSync(dir+'/index.html','utf8');
+let scripts=0,styles=0;
+html=html.replace(/<script\b[^>]*\bsrc="([^"]+)"[^>]*><\/script>/g,(_,p)=>{scripts++;const js=fs.readFileSync(path.join(dir,p.replace(/^\//,'')),'utf8').replace(/<\/script/gi,'<\\/script');return '<script type="module">'+js+'</script>'});
+html=html.replace(/<link\b[^>]*rel="stylesheet"[^>]*href="([^"]+)"[^>]*>/g,(all,p)=>{if(/^https?:/.test(p))return all;styles++;const css=fs.readFileSync(path.join(dir,p.replace(/^\//,'')),'utf8').replace(/<\/style/gi,'<\\/style');return '<style>'+css+'</style>'});
+if(scripts!==1||styles<1||/src="\/assets\//.test(html))throw Error('Inline failed: '+scripts+' '+styles);
+if(/AIza[0-9A-Za-z_-]{35}|-----BEGIN (?:RSA |EC )?PRIVATE KEY-----/.test(html))throw Error('Possible credential');
+fs.mkdirSync('showcase-out',{recursive:true});fs.writeFileSync('showcase-out/Depofibra-CRM-demo.html',html);
+fs.writeFileSync('showcase-out/LEEME.txt','DEPOFIBRA CRM · DEMOSTRACIÓN V41\n\nAbre Depofibra-CRM-demo.html con Chrome, Edge o Firefox. Usuario demo / demo1234. Oficina: oficina / demo1234.\nDatos ficticios y tarifas simuladas. El trabajo se guarda localmente si el navegador permite almacenamiento de archivos. No es un sistema seguro de producción. No uses datos reales, claves ni contraseñas personales. Google, correo, usuarios y enlaces públicos están simulados; las fichas se abren en este mismo navegador, no son enlaces compartibles por Internet. Las imágenes y fuentes web necesitan Internet. Restablecer demo borra los datos locales de esta demo.\n');
+console.log('DEMO_HTML_CREATED',fs.statSync('showcase-out/Depofibra-CRM-demo.html').size);

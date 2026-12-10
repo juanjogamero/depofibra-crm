@@ -1,0 +1,30 @@
+name: Demo comercial V41 - HTML autónomo
+on:
+  push:
+    branches:
+      - demo/crm-v41-html-comercial-20261210
+permissions:
+  contents: read
+jobs:
+  html:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/prepare-showcase.mjs
+      - run: npm install --ignore-scripts --include=optional --no-audit --no-fund
+      - run: |
+          if ! node -e "require('@rollup/rollup-linux-x64-gnu')"; then
+            ROLLUP_VERSION=$(node -p "require('./node_modules/rollup/package.json').version")
+            npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund "@rollup/rollup-linux-x64-gnu@$ROLLUP_VERSION"
+          fi
+      - run: npm run build:real
+      - run: node scripts/pack-showcase.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Depofibra-CRM-demo-HTML
+          path: showcase-out/
+          retention-days: 30
